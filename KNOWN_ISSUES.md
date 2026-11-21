@@ -1,6 +1,18 @@
-# Known issues — v0.5.1
+# Known issues — v0.5.2
 
-**v0.5.1: the new options are off by default; their limits are listed first. The v0.5.0 items and older items below still apply.**
+## v0.5.2
+
+- **Auxiliary input timing.** A scheduled read must find the corresponding
+  timestamp on the WRF clock. Active delayed auxinput4 begin is explicitly
+  refused at setup.
+- **Opt-in nudging and MYNN restart controls.** The targeted nudging and
+  subgrid restart cases have focused CPU validation. Coupled GPU and
+  station qualification for these controls is pending.
+- **72-hour Tenerife comparison.** The d03 lead-72 QGRAUP trace remains
+  the sole output-integrity flag. Six d03 RAINNC rows are floor-limited
+  and zero are real failures. Desktop GPU load reduced the clean timing
+  subset to two candidate arms and one control.
+  [Scope and measurements](release_notes/RELEASE_NOTES_v0.5.2.md#release-checks)
 
 ## v0.5.1: limits of the new options
 

@@ -15,6 +15,8 @@ SCHEMA_VERSION = 1
 STATE_FIELDS = frozenset("u v w theta qv qc qr qi qs qg qh Nc Nn Ni Nr Ns Ng Nh qvolg qvolh nwfa nifa qke p_perturbation ph_perturbation t_skin".split())
 LAND_FIELDS = frozenset("smois tslb sh2o tsno snice snliq snowh sneqv canliq canice tv tg tah lai sai t_skin".split())
 PARAMETER_KEYS = frozenset({"surface_controls", "diffusion_parameters", "mynn_parameters", "thompson_parameters"})
+MYNN_SUBGRID_FIELDS = ("qke", "qsq", "el_pbl", "qc_bl", "qi_bl", "cldfra_bl")
+MYNN_OPTIONAL_FIELDS = ("tsq", "cov", "sh3d")
 
 
 def digest(value):
@@ -38,6 +40,23 @@ def _unique(pairs):
     return result
 
 
+def _mynn_subgrid_policy(groups):
+    policy = groups.get("mynn_subgrid")
+    if not isinstance(policy, dict) or set(policy) - {"mode", "state"}:
+        raise ValueError("mynn_subgrid requires an object with mode and optional state edits")
+    mode, edits = policy.get("mode"), policy.get("state", {})
+    if mode not in ("preserve", "neutralize"):
+        raise ValueError("mynn_subgrid mode must be preserve or neutralize")
+    if not isinstance(edits, dict) or set(edits) - set(MYNN_SUBGRID_FIELDS + MYNN_OPTIONAL_FIELDS):
+        raise ValueError("mynn_subgrid state contains an unsupported field")
+    if mode == "neutralize" and edits:
+        raise ValueError("mynn_subgrid neutralize cannot be combined with subgrid edits")
+    state_edits = groups.get("state", {})
+    if isinstance(state_edits, dict) and "qke" in state_edits:
+        raise ValueError("declare QKE edits in mynn_subgrid.state when a MYNN subgrid policy is present")
+    return mode, edits
+
+
 def load_manifest(path):
     path = Path(path)
     if path.stat().st_size > 1024**2:
@@ -56,11 +75,12 @@ def load_manifest(path):
         raise ValueError("branch parameter changes require a supported traced parameter family")
     # Bind every external array by its bytes. No implicit broadcasting or pickle.
     for domain, groups in value.get("domains", {}).items():
-        if not isinstance(groups, dict) or set(groups) - {"state", "land"}:
-            raise ValueError(f"{domain}: only state/land overrides are supported")
+        if not isinstance(groups, dict) or set(groups) - {"state", "land", "mynn_subgrid"}:
+            raise ValueError(f"{domain}: only state/land and MYNN subgrid overrides are supported")
         for group, edits in groups.items():
-            allowed = STATE_FIELDS if group == "state" else LAND_FIELDS
-            if not isinstance(edits, dict) or set(edits) - allowed:
+            if group == "mynn_subgrid":
+                _, edits = _mynn_subgrid_policy(groups)
+            elif not isinstance(edits, dict) or set(edits) - (STATE_FIELDS if group == "state" else LAND_FIELDS):
                 raise ValueError(f"{domain}/{group}: unsupported field; MU/base/static edits are refused")
             for field, operation in edits.items():
                 if not isinstance(operation, dict) or len(operation) != 1 or not set(operation) <= {"set", "add", "multiply"}:
@@ -168,6 +188,36 @@ def _edit(old, operation):
     return new
 
 
+def _apply_mynn_subgrid(fields, groups):
+    mode, edits = _mynn_subgrid_policy(groups)
+    missing = [name for name in MYNN_SUBGRID_FIELDS if fields.get(name) is None]
+    if missing:
+        raise ValueError(f"checkpoint lacks required MYNN subgrid fields: {missing}")
+    if mode == "neutralize":
+        edits = dict.fromkeys(name for name in MYNN_SUBGRID_FIELDS + MYNN_OPTIONAL_FIELDS
+                              if fields.get(name) is not None)
+    counts = {}
+    for name, operation in edits.items():
+        if fields.get(name) is None:
+            raise ValueError(f"checkpoint has no active MYNN subgrid state/{name} leaf")
+        old = np.asarray(fields[name])
+        if old.shape != fields["qke"].shape:
+            raise ValueError(f"checkpoint MYNN subgrid shape differs for {name}")
+        if mode == "neutralize":
+            if old.dtype.kind != "f" or not np.all(np.isfinite(old)):
+                raise ValueError(f"MYNN subgrid {name} must be a finite floating array")
+            new = np.zeros_like(old)
+        else:
+            new = _edit(old, operation)
+            if name not in {"cov", "sh3d"} and np.any(new < 0):
+                raise ValueError(f"MYNN subgrid {name} cannot be negative")
+            if name == "cldfra_bl" and np.any(new > 1):
+                raise ValueError("MYNN subgrid cldfra_bl cannot exceed 1")
+        fields[name] = new
+        counts[name] = int(np.count_nonzero(new != old))
+    return counts
+
+
 def apply_overrides(snapshot, changes, *, validate):
     """Copy only edited payload arrays; validate every domain before device puts.
 
@@ -201,6 +251,9 @@ def apply_overrides(snapshot, changes, *, validate):
                     # Both public representations receive the same REAL increment.
                     delta = new.astype(np.float64) - old.astype(np.float64)
                     result[key][partner] = _edit(fields[partner], {"add": delta})
+            if group == "state" and "mynn_subgrid" in edits:
+                counts = _apply_mynn_subgrid(result[key], edits)
+                changed[name].update({f"{group}.{field}": count for field, count in counts.items()})
         reports[name] = validate(name, result, edits, changes.get("waivers", {}).get(name, {}), payload)
         carries[name] = result
     driver = dict(snapshot["driver_state"])

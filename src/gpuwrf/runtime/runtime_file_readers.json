@@ -34,6 +34,7 @@
   "__init__.py:<module>:path:0.4.6",
   "__init__.py:<module>:path:0.5.0",
   "__init__.py:<module>:path:0.5.1",
+  "__init__.py:<module>:path:0.5.2",
   "asset/scripts/extract_rrtmg_tables.py:<module>._lw_planck_tables:call:2e2162852923b8095d13a34eadf3a0ed978345a0bc886f8cbdd6f5c486fb0599:1",
   "asset/scripts/extract_rrtmg_tables.py:<module>._lw_planck_tables:path:totplk16\\((\\d+):(\\d+)\\)\\s*=\\s*\\(/\\s*&(?P<body>.*?)\\s*/\\)",
   "asset/scripts/extract_rrtmg_tables.py:<module>._lw_planck_tables:path:totplnk\\((\\d+):(\\d+),\\s*(\\d+)\\)\\s*=\\s*\\(/\\s*&(?P<body>.*?)\\s*/\\)",
@@ -1494,6 +1495,12 @@
   "io/data_inventory.py:<module>.reject_gen2_write_target:call:c4b629495a6e643da3774e82f742688d4a24128b1ff8b4448236e96c64f51421:1",
   "io/data_inventory.py:<module>.write_json:call:c4b629495a6e643da3774e82f742688d4a24128b1ff8b4448236e96c64f51421:1",
   "io/disabled_surface_history.py:<module>.load_disabled_surface_history:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
+  "io/fdda_mask.py:<module>.read_mask:call:5d7e06a689a700731a634a1f71461d35662d2aa5e713316748d7125ab59efdf2:1",
+  "io/fdda_mask.py:<module>.read_mask:call:d7d2b1d3f5b3313cd24906b00f77863075a83ccc502a11ff12b073fd43d10854:1",
+  "io/fdda_mask.py:<module>:path:gpuwrf.fdda_mask.v1",
+  "io/fdda_namelist.py:<module>.grid_fdda_mask_selection:call:1e2b369c84607fc284f8b63409efa7f12dc1e39e858f56e0ef12061bb0641c18:1",
+  "io/fdda_namelist.py:<module>.grid_fdda_mask_selection:path:.",
+  "io/fdda_namelist.py:<module>.grid_fdda_mask_selection:path:..",
   "io/field_override.py:<module>._edit:call:192c06379b4719bdb789e1773e034c3de0f80a62e910681b5ef1ff9c7bfcc1cb:1",
   "io/field_override.py:<module>._edit:call:7eabda6c0c1a3bd141df22750db3e98295fe5685356e8ecc03609f78bfe5dbc4:1",
   "io/field_override.py:<module>._mask:call:3caba37244ce91917c393b6f9cc0362f7e8b00a452e0d384a8b580b23b346254:1",
@@ -1575,6 +1582,8 @@
   "io/land_state.py:<module>.build_land_state_manifest:call:4acbb01e4bafc59e90fe982e0408af1f730898b5dd3f35937125e7ede2f010d0:1",
   "io/lower_boundary.py:<module>.load_lower_boundary:call:5d7e06a689a700731a634a1f71461d35662d2aa5e713316748d7125ab59efdf2:1",
   "io/lower_boundary.py:<module>.load_lower_boundary:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
+  "io/lower_boundary_setup.py:<module>.load_checked_lower_boundary:call:5d7e06a689a700731a634a1f71461d35662d2aa5e713316748d7125ab59efdf2:1",
+  "io/lower_boundary_setup.py:<module>.load_checked_lower_boundary:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
   "io/lsm_static_extract.py:<module>._parse_landuse_table:call:26d10a400ee4847c87cb9e1a120330c58c5ee1d67b53eb4e93e01a0167a28ce4:1",
   "io/lsm_static_extract.py:<module>._parse_landuse_table:call:6f5b3f538cc7e19410b08f8be3c28081a9ce52ef26c87cf4f8e875c0bd8b66b4:1",
   "io/lsm_static_extract.py:<module>._parse_landuse_table:path:LANDUSE.TBL",
@@ -1758,6 +1767,7 @@
   "io/wrfbdy_coverage.py:<module>.wrfbdy_coverage:call:3fd8dd608ca026f4b9bb2396e668af74856ecd0a1da7773ad5e599431322f1ae:1",
   "io/wrfbdy_coverage.py:<module>.wrfbdy_coverage:call:5fd8e11d87f3abef3e99b97d4fc37cad474406af2dfbc91813dad6a35e7c392a:1",
   "io/wrfbdy_coverage.py:<module>.wrfbdy_coverage:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
+  "io/wrffdda.py:<module>._load_surface_fdda:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
   "io/wrffdda.py:<module>.load_grid_fdda:call:5d7e06a689a700731a634a1f71461d35662d2aa5e713316748d7125ab59efdf2:1",
   "io/wrffdda.py:<module>.load_grid_fdda:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
   "io/wrffdda.py:<module>.read_times:call:816995c4a422a3f85ac24a412e804d8c2dcaf1baffdf55316caf14cfbd692f47:1",
@@ -3735,6 +3745,18 @@
     "surface_params/grid_lock.py:<module>.domain_fingerprint:call:9c56b238111dea95472527a824ad89cb202e65f1dc54acdecfcd1073d5c0127a:1",
     "surface_params/grid_lock.py:<module>.fingerprint:call:3fd8dd608ca026f4b9bb2396e668af74856ecd0a1da7773ad5e599431322f1ae:1",
     "surface_params/grid_lock.py:<module>:path:gpuwrf.surface_controls.grid_lock.v1"
+   ]
+  },
+  "fdda_mask_case_asset": {
+   "binding": "bindings.case_and_restart",
+   "note": "Opt-in case mask composed at load time. Restart identity hashes the consumed support, MSL inversion and inverse taper values via the operational namelist. Forecast issue provenance and source bytes are pinned by the research run seal. Schema literal and basename tests are not file inputs.",
+   "reader_sites": [
+    "io/fdda_mask.py:<module>.read_mask:call:5d7e06a689a700731a634a1f71461d35662d2aa5e713316748d7125ab59efdf2:1",
+    "io/fdda_mask.py:<module>.read_mask:call:d7d2b1d3f5b3313cd24906b00f77863075a83ccc502a11ff12b073fd43d10854:1",
+    "io/fdda_mask.py:<module>:path:gpuwrf.fdda_mask.v1",
+    "io/fdda_namelist.py:<module>.grid_fdda_mask_selection:call:1e2b369c84607fc284f8b63409efa7f12dc1e39e858f56e0ef12061bb0641c18:1",
+    "io/fdda_namelist.py:<module>.grid_fdda_mask_selection:path:.",
+    "io/fdda_namelist.py:<module>.grid_fdda_mask_selection:path:.."
    ]
   }
  },

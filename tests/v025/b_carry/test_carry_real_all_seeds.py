@@ -94,8 +94,8 @@ def test_nested_loader_reseeds_real_after_noahmp_post_seed(monkeypatch, tmp_path
     monkeypatch.setattr(nested_pipeline, "_initial_carry_for_run", fake_initial_carry)
     monkeypatch.setattr(nested_pipeline, "_commit_to_operational_device", lambda carry, *_a, **_k: carry)
     monkeypatch.setattr(nested_pipeline, "_root_boundary_cadence_override", lambda nml, *_a, **_k: nml)
-    import gpuwrf.io.lower_boundary as lower_boundary
-    monkeypatch.setattr(lower_boundary, "load_lower_boundary", lambda *_a, **_k: None)
+    import gpuwrf.io.lower_boundary_setup as lower_boundary
+    monkeypatch.setattr(lower_boundary, "load_checked_lower_boundary", lambda *_a, **_k: None)
     config = NestedPipelineConfig(input_dir=source, output_dir=tmp_path / "out", proof_dir=tmp_path / "proof",
                                   hours=1, max_dom=2)
     *_rest, initial_carries = _load_domains(config, ("d01", "d02"))

@@ -1,0 +1,54 @@
+fixture_id: fdda-mask-mynn-ne-h180-real4
+source: Pristine WRF 4.7.1 FDDAGD and ESMF plus sealed ALISIOS GFS49 H180 0516 and 0604 inputs
+source_commit: f52c197ed39d12e087d02c50f412d90d418f6186
+created_utc: 2026-11-19T21:52:50Z
+scenario:
+  disposition: research twin, historical arrival not proven
+  issues: [20260516_18z, 20260604_18z]
+  dt_s: 54
+  active_auxinput10_steps: [0, 200, 400]
+  crop_half_open_ji: [[52, 70], [74, 120]]
+  root_shape_kji: [44, 70, 120]
+  gains_per_s: {gt: 0.0001, guv: 0.0001, gq: 0}
+  clock: H180, end 6 h, final 120 min ramp, every-step rates
+  operator: lower w-interface AGL strictly above current post-MYNN FDDAGD PBLH plus 300 m
+  horizontal: north and east 12-cell belts with inner four-cell taper and excluded edges
+  caller: native ESMF exact Times, pristine FDDAGD, independent mask, hybrid mass and ownership
+  pblh: native OFF history sampled at or before each replay lead as the shared FDDAGD operand
+variables:
+  - name: raw RUNDGDTEN and RVNDGDTEN
+    units: m s-2
+    shape: [U 44x18x47, V 44x19x46]
+    dtype: float32
+    absolute_tolerance: 4 eps times guv times max(abs(OLD), abs(NEW))
+    relative_tolerance: 4 eps
+  - name: raw RTHNDGDTEN
+    units: K s-1 on a dry theta basis
+    shape: [44, 18, 46]
+    dtype: float32
+    absolute_tolerance: 4 eps times gt times (max(abs(OLD), abs(NEW)) plus abs(dry model theta))
+    relative_tolerance: 4 eps
+  - name: coupled and owned U, V and theta rates
+    units: Pa times the corresponding raw units
+    shape: corresponding C-grid layout
+    dtype: float32
+    absolute_tolerance: raw absolute tolerance times hybrid mass
+    relative_tolerance: 6 eps for rate and mass multiplication
+  - name: moisture, protected rates, record pairs and restart identity
+    units: native field units
+    shape: corresponding C-grid layout
+    dtype: float32
+    absolute_tolerance: 0
+    relative_tolerance: 0
+files:
+  rnd_decision_sha256: 4d3ad54c9cb4c1121c9c1603b3219e886b8a28326e4e6aa7ef4d91efcf8338d3
+  cph02_geometry_sha256: 0ec14f074bf2d26ddedc29f61c0fabe4793d45df0acd4b9aeafa8eb6b6c90a81
+  pristine_fddagd_sha256: 1d8aaf15a102ffe30ef25c96663c237cdfc16905b9c002064e9b8b387bc10648
+  pristine_esmf_lib_sha256: 7dafaccd07f74c34510e43ffcf3c303da16b1dfbc34cb72bb0cc93f4b5163a81
+  packed_0516_sha256: 057c2a0e0eb6a35e1618dc1c569f96d5b209b57d59635739fdd807ec3c0ea7e7
+  packed_0604_sha256: 01716d0523f7f4032b4ea5275045f2fc85d360a827a044860f71a7dfd231c942
+  padded_0516_sha256: e448a04be93fc7ece251240bfd2c29c8bffd9a2689f4d71752dc6030aea48a5b
+  padded_0604_sha256: 91893af702bdab76fc6fe1d50b1498af7aa78d86a21bc7de54699fe046283f3e
+  signed_witness_sha256: 369cb2ce917fd6b4328bcd66a73537ce4e4ebc42d406674f55c2a5330a581821
+  history_and_input_pins: retained in the signed witness
+license_notes: WRF code remains under upstream terms. ALISIOS archived inputs and history remain external.

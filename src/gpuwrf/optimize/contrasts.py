@@ -312,8 +312,8 @@ def consumer_reads(consumer):
         def __getitem__(self, key):
             value = self.variable[key]
             if self.field != "Times":
-                # load_lower_boundary reads all records once, before jnp.asarray.
-                for i, row in enumerate(value):
+                indices = range(self.variable.shape[0])[key] if isinstance(key, slice) else key
+                for i, row in zip(indices, value, strict=True):
                     consumer.observe(self.path, self.field, i, row, "load_lower_boundary")
             return value
 

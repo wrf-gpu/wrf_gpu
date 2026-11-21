@@ -109,22 +109,101 @@ def test_wrffdda_reader_records_activation_and_refusals(tmp_path):
     times = [start + timedelta(minutes=60 * k) for k in range(7)]
     _write_wrffdda(tmp_path / "wrffdda_d01", times)
     kw = dict(run_start=start, nz=3, ny=4, nx=5)
-    inputs = load_grid_fdda(tmp_path, nl(), "d01", dt_s=54.0, run_seconds=6 * 3600.0, **kw)
-    # records 0..6 h (end_h=6 inclusive), read at the first step at/after t: ceil(3600 k / 54)
-    assert inputs.record_steps == tuple(int(np.ceil(3600 * k / 54.0)) for k in range(6))
+    inputs = load_grid_fdda(tmp_path, nl(), "d01", dt_s=18.0, run_seconds=6 * 3600.0, **kw)
+    # The forecast stops at hour 6, so there is no step entry at the cutoff.
+    assert inputs.record_steps == (0, 200, 400, 600, 800, 1000)
     assert np.asarray(inputs.u_old).shape == (6, 3, 4, 6) and float(inputs.t_new[2, 0, 0, 0]) == 21.0
     # end_h bounds the stream: end_h=2 -> records 0,1,2 h only
-    assert load_grid_fdda(tmp_path, nl(gfdda_end_h=[2]), "d01", dt_s=54.0, run_seconds=6 * 3600.0,
-                          **kw).record_steps == (0, 67, 134)
+    assert load_grid_fdda(tmp_path, nl(gfdda_end_h=[2]), "d01", dt_s=18.0, run_seconds=6 * 3600.0,
+                          **kw).record_steps == (0, 200, 400)
     assert load_grid_fdda(tmp_path, nl(grid_fdda=[0]), "d01", dt_s=54.0, **kw) is None
-    with pytest.raises(ValueError, match="has records up to"):
-        load_grid_fdda(tmp_path, nl(gfdda_end_h=[12]), "d01", dt_s=54.0, run_seconds=12 * 3600.0, **kw)
-    with pytest.raises(ValueError, match="gfdda_interval_m"):
-        load_grid_fdda(tmp_path, nl(gfdda_interval_m=[30]), "d01", dt_s=54.0, run_seconds=3600.0, **kw)
+    with pytest.raises(ValueError, match=r"Could not find matching time.*auxinput10.*07:00:00"):
+        load_grid_fdda(tmp_path, nl(gfdda_end_h=[12]), "d01", dt_s=18.0, run_seconds=12 * 3600.0, **kw)
+    with pytest.raises(ValueError, match=r"Could not find matching time.*auxinput10.*00:30:00"):
+        load_grid_fdda(tmp_path, nl(gfdda_interval_m=[30]), "d01", dt_s=18.0, run_seconds=3600.0, **kw)
     with pytest.raises(ValueError, match="needs the real.exe analysis file"):
         load_grid_fdda(tmp_path / "missing", nl(), "d01", dt_s=54.0, **kw)
     with pytest.raises(ValueError, match="must be finite"):
         load_grid_fdda(tmp_path, nl(), "d01", dt_s=54.0, run_seconds=3600.0, run_start=start, nz=3, ny=4, nx=6)
+
+
+@pytest.mark.parametrize("minutes,expected", [(180, (0, 200, 400)), (360, (0, 400))])
+def test_wrffdda_dt54_admits_exact_cutoff_and_selects_wrf_records(tmp_path, minutes, expected):
+    from gpuwrf.io.wrffdda import load_grid_fdda
+
+    start = datetime(2026, 5, 17)
+    # Old labels before run start and between matching records exercise
+    # input_wrf's forward cursor. Include an unused record past the cutoff.
+    times = [start + timedelta(minutes=offset) for offset in (-60, 0, 60, 180, 360, 720)]
+    _write_wrffdda(tmp_path / "wrffdda_d01", times)
+    options = nl(gfdda_interval_m=[minutes])
+    inp = load_grid_fdda(tmp_path, options, "d01", run_start=start, dt_s=54,
+                         nz=3, ny=4, nx=5, run_seconds=12 * 3600)
+    assert inp.record_steps == expected
+    rows = [10, 30, 40] if minutes == 180 else [10, 40]
+    np.testing.assert_array_equal(inp.t_old[:, 0, 0, 0], rows)
+    np.testing.assert_array_equal(inp.t_new[:, 0, 0, 0], np.array(rows) + 1)
+
+
+def test_wrffdda_dt54_refuses_hourly_first_required_read(tmp_path):
+    from gpuwrf.io.wrffdda import load_grid_fdda
+
+    start = datetime(2026, 5, 17)
+    times = [start + timedelta(hours=k) for k in range(7)]
+    _write_wrffdda(tmp_path / "wrffdda_d01", times)
+    kw = dict(run_start=start, dt_s=54, nz=3, ny=4, nx=5)
+    with pytest.raises(ValueError, match=r"WRF FATAL: Could not find matching time.*wrffdda_d01.*01:00:18.*step 67"):
+        load_grid_fdda(tmp_path, nl(), "d01", run_seconds=12 * 3600, **kw)
+    # The first nominal ring is at the cutoff, but its actual entry is past it.
+    assert load_grid_fdda(tmp_path, nl(gfdda_end_h=[1]), "d01", run_seconds=12 * 3600, **kw).record_steps == (0,)
+    # No aux read is issued once the model reaches its forecast stop.
+    assert load_grid_fdda(tmp_path, nl(), "d01", run_seconds=3618, **kw).record_steps == (0,)
+
+
+@pytest.mark.parametrize("minutes", [180, 360])
+def test_aligned_grid_fdda_keeps_operational_hlo_and_aot_key(tmp_path, monkeypatch, minutes):
+    import jax
+    import jax.numpy as jnp
+    from gpuwrf.assimilation.fdda_grid import GridFddaInputs, GridFddaOptions
+    from gpuwrf.contracts import state as state_contract
+    from gpuwrf.io.wrffdda import load_grid_fdda
+    from tests.test_aot_cheap_key import _build_call, _cheap_key, _real_hlo_sha256
+
+    assert jax.default_backend() == "cpu"
+    monkeypatch.setattr(state_contract, "_gpu_device", lambda: jax.devices("cpu")[0])
+    start = datetime(2026, 5, 17)
+    offsets = np.arange(0, 12 * 3600 + 1, minutes * 60)
+    times = [start + timedelta(seconds=int(t)) for t in offsets]
+    path = tmp_path / "wrffdda_d01"
+    _write_wrffdda(path, times, nz=10, ny=8, nx=8)
+    options = nl(gfdda_interval_m=[minutes])
+    actual = load_grid_fdda(tmp_path, options, "d01", run_start=start, dt_s=54,
+                            nz=10, ny=8, nx=8, run_seconds=12 * 3600)
+
+    # Previous loader on this aligned regular file: prefix through hour 6,
+    # with those labels mapped to step entries by ceil(offset / dt).
+    steps = tuple(map(int, np.ceil(offsets[offsets <= 21600] / 54)))
+    with netCDF4.Dataset(path) as ds:
+        frames = {
+            f"{field}_{side}": jnp.asarray(ds[f"{field.upper()}_NDG_{side.upper()}"][:len(steps)].data)
+            for field in ("u", "v", "t", "q") for side in ("old", "new")
+        }
+    expected = GridFddaInputs(**frames, options=GridFddaOptions(**fn.grid_fdda_options(options, "d01", 54)),
+                              record_steps=steps)
+    leaves, tree = jax.tree.flatten(actual)
+    expected_leaves, expected_tree = jax.tree.flatten(expected)
+    assert tree == expected_tree
+    for observed, reference in zip(leaves, expected_leaves, strict=True):
+        assert observed.shape == reference.shape and observed.dtype == reference.dtype
+        assert np.asarray(observed).tobytes() == np.asarray(reference).tobytes()
+
+    def identity(inputs):
+        jax.clear_caches()
+        args = _build_call({"data_assimilation": inputs, "dt_s": 54., "rad_rk_tendf": 1,
+                            "use_flux_advection": True})
+        return _real_hlo_sha256(*args), _cheap_key(*args)
+
+    assert identity(actual) == identity(expected)
 
 
 @pytest.mark.parametrize("form", ["list", "scalar"])

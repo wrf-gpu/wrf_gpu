@@ -316,21 +316,21 @@ def test_grid_fdda_domain_files_coefficients_clocks_and_defaults(tmp_path):
     sys.path.insert(0, str(ROOT / "tests/v040/fdda"))
     from test_o2_fdda_namelist_io import _write_wrffdda
     start = datetime(2023, 1, 15)
-    _write_wrffdda(tmp_path / "wrffdda_d01", [start + timedelta(hours=k) for k in range(3)],
+    _write_wrffdda(tmp_path / "wrffdda_d01", [start + timedelta(hours=3*k) for k in range(3)],
                    nz=3, ny=4, nx=5)
     _write_wrffdda(tmp_path / "wrffdda_d02", [start + timedelta(minutes=30*k) for k in range(5)],
                    nz=3, ny=5, nx=7)
     with Dataset(tmp_path / "wrffdda_d02", "a") as ds:
         ds["U_NDG_NEW"][:] += F32(100.)
     nml = {"domains": {"max_dom": 3}, "fdda": {"grid_fdda": [1, 1],
-        "gfdda_interval_m": [60, 30], "gfdda_end_h": [2, 2], "guv": [3.e-4, 6.e-4]}}
+        "gfdda_interval_m": [180, 30], "gfdda_end_h": [3, 2], "guv": [3.e-4, 6.e-4]}}
     refuse_unqualified_nested_options(nml, 3)
     parent = load_grid_fdda(tmp_path, nml, "d01", run_start=start, dt_s=54.,
-                            nz=3, ny=4, nx=5, run_seconds=7200.)
+                            nz=3, ny=4, nx=5, run_seconds=14418.)
     child = load_grid_fdda(tmp_path, nml, "d02", run_start=start, dt_s=18.,
                            nz=3, ny=5, nx=7, run_seconds=7200.)
     assert parent.options.guv == 3.e-4 and child.options.guv == 6.e-4
-    assert parent.record_steps == (0, 67) and child.record_steps == (0, 100, 200, 300)
+    assert parent.record_steps == (0, 200) and child.record_steps == (0, 100, 200, 300)
     assert float(parent.u_new[0, 0, 0, 0]) == 1. and float(child.u_new[0, 0, 0, 0]) == 101.
     assert parent.u_new.shape == (2, 3, 4, 6) and child.u_new.shape == (4, 3, 5, 8)
     # WRF Registry max_domains default: omitted grid_fdda(3) = 0, not the child's 1.

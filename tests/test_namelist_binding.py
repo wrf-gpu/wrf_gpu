@@ -110,9 +110,9 @@ def _load_nested(monkeypatch, tmp_path, edits, extra_physics="", *, names=("d01"
                                                         cumulus_tendencies=None, radiation_diagnostics=None))
     monkeypatch.setattr(nested_pipeline, "_commit_to_operational_device", lambda carry, *_a, **_k: carry)
     monkeypatch.setattr(nested_pipeline, "_root_boundary_cadence_override", lambda nml, *_a, **_k: nml)
-    import gpuwrf.io.lower_boundary as lower_boundary
+    import gpuwrf.io.lower_boundary_setup as lower_boundary
 
-    monkeypatch.setattr(lower_boundary, "load_lower_boundary", lambda *_a, **_k: None)
+    monkeypatch.setattr(lower_boundary, "load_checked_lower_boundary", lambda *_a, **_k: None)
     config = nested_pipeline.NestedPipelineConfig(
         input_dir=case, output_dir=tmp_path / "out", proof_dir=tmp_path / "proof", hours=1, max_dom=len(names))
     _h, bundles, *_rest = nested_pipeline._load_domains(config, names)

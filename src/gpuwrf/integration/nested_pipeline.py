@@ -952,6 +952,8 @@ def _load_domains(
     from gpuwrf.io.nesting_options import resolve_nesting_options
     nesting = resolve_nesting_options(run.namelist, feedback=config.feedback)
     dt_by_domain = _dt_by_domain(run, names)
+    aux_dt_by_domain = _dt_by_domain(run, names, exact=True)
+    aux_run_seconds = Fraction(str(config.hours)) * 3600
 
     run_start = _coerce_run_start(str(root_case.metadata["run_start_label"]))
     edges: list[DomainNest] = []
@@ -1223,19 +1225,20 @@ def _load_domains(
             namelist=dataclass_replace(namelist,noahmp_land=None)
         if name == names[0]:
             namelist = _root_boundary_cadence_override(namelist, case.metadata, run.namelist)
-        from gpuwrf.io.lower_boundary import load_lower_boundary
-        lower_boundary = load_lower_boundary(
+        from gpuwrf.io.lower_boundary_setup import load_checked_lower_boundary
+        lower_boundary = load_checked_lower_boundary(
             run_dir, run.namelist, name,
-            run_start=run_start, dt_s=dt_by_domain[name], shape=state.t_skin.shape,
+            run_start=run_start, dt_s=aux_dt_by_domain[name], shape=state.t_skin.shape,
+            run_seconds=aux_run_seconds,
         )
         if lower_boundary is not None:
             namelist = dataclass_replace(namelist, lower_boundary=lower_boundary)
         # grid_fdda=1 analysis nudging (lane o2-fdda): wrffdda_d0N auxinput10 records + &fdda options.
         from gpuwrf.io.wrffdda import load_grid_fdda
         fdda_inputs = load_grid_fdda(
-            run_dir, run.namelist, name, run_start=run_start, dt_s=dt_by_domain[name],
+            run_dir, run.namelist, name, run_start=run_start, dt_s=aux_dt_by_domain[name],
             nz=state.theta.shape[0], ny=state.theta.shape[1], nx=state.theta.shape[2],
-            run_seconds=float(config.hours) * 3600.0,
+            run_seconds=aux_run_seconds,
             dx_m=float(namelist.grid.projection.dx_m),
         )
         if fdda_inputs is not None:

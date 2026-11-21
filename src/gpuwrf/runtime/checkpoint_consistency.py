@@ -36,18 +36,23 @@ def _finite_payload(payload):
 def checkpoint_validator(input_dir, bundles):
     def validate(name, payload, edits, waivers, original):
         count = _finite_payload(payload)
-        controls = getattr(getattr(bundles.get(name), "namelist", None), "surface_controls", None)
+        namelist = getattr(bundles.get(name), "namelist", None)
+        subgrid = edits.get("mynn_subgrid")
+        if subgrid is not None and getattr(namelist, "bl_pbl_physics", None) != 5:
+            raise ValueError("mynn_subgrid requires bl_pbl_physics=5 on the branch domain")
+        controls = getattr(namelist, "surface_controls", None)
         controlled_cap = None if controls is None else controls.get("smcmax")
         cap_report = None
         if controlled_cap is not None:
             from gpuwrf.surface_params.lsmparams import validate_retained_porosity
             cap_report = validate_retained_porosity(bundles[name].namelist, payload.get("noahmp_land_fields"))
-        # An untouched model state can be supersaturated. Empty branches do not
-        # reinterpret it as a new balanced real.exe analysis or repair it.
-        if not any(edits.values()):
+        # A subgrid-only or empty branch inherits its resolved thermodynamics.
+        # MYNN condensate is a diagnostic and is separate from resolved water.
+        if not (edits.get("state") or edits.get("land")):
             if waivers:
                 raise ValueError("consistency waivers require an actual domain override")
-            return {"passed": True, "finite_arrays": count, "scope": "unchanged checkpoint bytes",
+            return {"passed": True, "finite_arrays": count,
+                    "scope": "unchanged checkpoint bytes" if subgrid is None else "MYNN subgrid state",
                     **({"controlled_soil_porosity": cap_report} if cap_report is not None else {})}
         from gpuwrf.io.wrfinput_consistency import validate_fields
         from gpuwrf.io.netcdf_lock import Dataset

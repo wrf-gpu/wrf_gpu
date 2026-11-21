@@ -621,7 +621,10 @@ pipelines. Bound `&fdda` keys: `gfdda_interval_m` (or `gfdda_interval`), `gfdda_
 `bl_pbl_physics=5`, the PBLH carrier), `if_zfac_uv/t/q` + `k_zfac_*`, `if_ramping`, `dtramp_min`. Per-domain
 `&fdda` entries that are not written take the WRF Registry default like a Fortran namelist read (`grid_fdda = 1,`
 nudges d01 only; `guv = 3e-4,` leaves the other domains at 0). Records are read
-at the first step at/after `k*gfdda_interval_m` up to `gfdda_end_h` (WRF alarm `StopTime`); the first-interval OLD
+at a WRF auxinput10 alarm, including an alarm at `gfdda_end_h` when the run steps past it.
+The record's `Times` must match the actual step-entry clock exactly. For example, with a 54 s step,
+hourly records fail at the first hourly read (01:00:18 relative to the start), while 3 h and 6 h
+records align. A missing match is a setup error. The first-interval OLD
 analysis is the model state at step 1 (WRF `fddagd_driver`). The coupled tendencies follow WRF's
 `calculate_phy_tend` → `phy_fg_ten` (`add_a2a`/`add_c2c_*`, specified ring excluded) → `conv_t_tendf_to_moist`
 → RK, and the held rates are decoupled with the end-of-step mass (`phy_prep_part2`); the analysis pair and the

@@ -50,21 +50,78 @@ def test_namelist_and_auxinput9_cursor(code,tmp_path):
     start=datetime(2023,1,15);times=[start+timedelta(hours=i) for i in range(3)]
     helper()._write_wrffdda(tmp_path/'wrffdda_d01',times)
     write_surface(tmp_path/'sgfdda_d01',times)
-    inp=load_grid_fdda(tmp_path,nl,'d01',run_start=start,dt_s=54,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
-    assert isinstance(inp,SurfaceGridFddaInputs) and inp.surface_steps==(0,67,134)
+    inp=load_grid_fdda(tmp_path,nl,'d01',run_start=start,dt_s=18,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
+    assert isinstance(inp,SurfaceGridFddaInputs) and inp.surface_steps==(0,200,400)
     assert inp.options.end_h_sfc==2 and inp.options.guv_sfc==3e-4
     np.testing.assert_array_equal(inp.surface.th2_old[1],np.float32(291.))
     from gpuwrf.assimilation.fdda_surface import read_surface_record
     c=initial_fdda_carry(inp,jnp.float32)
-    c=read_surface_record(c,inp,67,jnp.float32)
+    c=read_surface_record(c,inp,200,jnp.float32)
     assert int(c.surface_cursor)==0
-    c=read_surface_record(c,inp,68,jnp.float32)
+    c=read_surface_record(c,inp,201,jnp.float32)
     assert int(c.surface_cursor)==1
     np.testing.assert_array_equal(c.surface.th2_old,np.float32(291.))
     validate_surface_restart(c,SimpleNamespace(data_assimilation=inp))
     with Dataset(tmp_path/'sgfdda_d01','r+') as ds:ds['Q2_NDG_NEW'][0,0,0]=np.nan
     with pytest.raises(ValueError,match='finite'):
-        load_grid_fdda(tmp_path,nl,'d01',run_start=start,dt_s=54,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
+        load_grid_fdda(tmp_path,nl,'d01',run_start=start,dt_s=18,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
+
+
+def test_auxinput9_rejects_hourly_at_dt54_independently_of_auxinput10(tmp_path):
+    nl = namelist()
+    nl["fdda"]["gfdda_interval_m"] = [180]
+    start = datetime(2026, 5, 17)
+    helper()._write_wrffdda(tmp_path / "wrffdda_d01", [start, start + timedelta(hours=3)])
+    write_surface(tmp_path / "sgfdda_d01", [start + timedelta(hours=i) for i in range(3)])
+    with pytest.raises(ValueError, match=r"Could not find matching time.*auxinput9.*01:00:18"):
+        load_grid_fdda(tmp_path, nl, "d01", run_start=start, dt_s=54, nz=3, ny=4,
+                       nx=5, dx_m=3000, run_seconds=4 * 3600)
+
+
+@pytest.mark.parametrize(
+    "dt,offsets,steps,rows",
+    [(18, (0, 0, 120, 3600, 3600, 7200, 9000), (0, 200, 400), (0, 3, 5)),
+     (54, (0, 3618, 7236), (0, 67, 134), (0, 1, 2))],
+)
+def test_auxinput9_consumes_exact_cursor_rows(tmp_path, dt, offsets, steps, rows):
+    start = datetime(2026, 5, 17)
+    nl = namelist()
+    nl["fdda"].update(gfdda_interval_m=[180], sgfdda_end_h=[3])
+    helper()._write_wrffdda(tmp_path / "wrffdda_d01", [start])
+    write_surface(tmp_path / "sgfdda_d01", [start + timedelta(seconds=t) for t in offsets])
+    inputs = load_grid_fdda(tmp_path, nl, "d01", run_start=start, dt_s=dt,
+                            nz=3, ny=4, nx=5, dx_m=3000, run_seconds=10800)
+    assert inputs.surface_steps == steps
+    np.testing.assert_array_equal(inputs.surface.th2_old[:, 0, 0], 290 + np.asarray(rows))
+    np.testing.assert_array_equal(inputs.surface.th2_new[:, 0, 0], 291 + np.asarray(rows))
+
+
+@pytest.mark.parametrize("prefix,step_field", [("sgfdda", "surface_steps"), ("gfdda", "record_steps")])
+def test_auxinput9_and_10_domain_timing_defaults(tmp_path, prefix, step_field):
+    start = datetime(2026, 5, 17)
+    times = [start + timedelta(hours=i) for i in range(3)]
+    nl = namelist()
+    controls = nl["fdda"]
+    controls.update(grid_fdda=[1, 1], grid_sfdda=[1, 1], gfdda_interval_m=[60, 60],
+                    sgfdda_interval_m=[60, 60], rinblw=[100., 100.])
+    controls[f"{prefix}_end_h"] = 1
+    for domain in ("d01", "d02"):
+        helper()._write_wrffdda(tmp_path / f"wrffdda_{domain}", times)
+        write_surface(tmp_path / f"sgfdda_{domain}", times)
+
+    def load(domain):
+        return load_grid_fdda(tmp_path, nl, domain, run_start=start, dt_s=18, nz=3, ny=4,
+                              nx=5, dx_m=3000, run_seconds=10800)
+
+    assert getattr(load("d01"), step_field) == (0, 200)
+    assert getattr(load("d02"), step_field) == (0, 200, 400)
+    controls[f"{prefix}_begin_h"] = 1
+    with pytest.raises(ValueError, match=f"{prefix}_begin_h"):
+        load("d01")
+    assert getattr(load("d02"), step_field) == (0, 200, 400)
+    controls[f"{prefix}_interval_m"] = 60
+    with pytest.raises(ValueError, match=f"{prefix}_interval_m"):
+        load("d02")
 
 
 @pytest.mark.parametrize('changes,word',[
@@ -180,7 +237,7 @@ def test_actual_surface_loader_refuses_finite_double_overflow(field,value,tmp_pa
     with Dataset(tmp_path/'sgfdda_d01','r+') as ds:ds[field][0,0,0]=value
     assert np.isfinite(value)
     with pytest.raises(ValueError,match=field+'.*REAL32'):
-        load_grid_fdda(tmp_path,namelist(),'d01',run_start=start,dt_s=54,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
+        load_grid_fdda(tmp_path,namelist(),'d01',run_start=start,dt_s=18,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
 
 
 @pytest.mark.parametrize('modes',[(1,2),(2,1),(2,1,2)])
@@ -196,9 +253,9 @@ def test_mixed_surface_modes_share_wrf_radius_normalization(modes,tmp_path):
     start=datetime(2023,1,15);times=[start+timedelta(hours=i) for i in range(3)]
     helper()._write_wrffdda(tmp_path/f'wrffdda_{domain}',times)
     write_surface(tmp_path/f'sgfdda_{domain}',times)
-    inp=load_grid_fdda(tmp_path,nl,domain,run_start=start,dt_s=54,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
+    inp=load_grid_fdda(tmp_path,nl,domain,run_start=start,dt_s=18,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
     assert inp.options.rinblw==100. and inp.options.surface_code==modes[-1]
     nl['fdda']['grid_sfdda']=[2]*n
     assert any('rinblw' in e for e in surface_errors(nl,domain))
     with pytest.raises(ValueError,match='rinblw'):
-        load_grid_fdda(tmp_path,nl,domain,run_start=start,dt_s=54,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)
+        load_grid_fdda(tmp_path,nl,domain,run_start=start,dt_s=18,nz=3,ny=4,nx=5,dx_m=3000,run_seconds=8000)

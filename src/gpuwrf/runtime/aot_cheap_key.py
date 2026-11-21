@@ -975,6 +975,16 @@ def static_config_hash(namelist: Any) -> str:
     (content, not id()), and the date-blind ``_DateClockAux`` (sentinel).
     """
     _children, aux = namelist.tree_flatten()
+    inputs = getattr(namelist, "data_assimilation", None)
+    if inputs is not None:
+        from gpuwrf.assimilation.fdda_grid import MaskedGridFddaInputs, MynnFddaMask
+
+        if isinstance(inputs, MaskedGridFddaInputs):
+            # These control FDDAGD and the read alarm inside the trace. They live
+            # in the FDDA child treedef, which carry_aval_hash deliberately omits.
+            _, fdda_aux = inputs.tree_flatten()
+            tag = "ne-mynn-grid-fdda-v1" if isinstance(inputs.mask, MynnFddaMask) else "masked-grid-fdda-v1"
+            aux = (aux, (tag, fdda_aux))
     return canonical_digest(aux)
 
 

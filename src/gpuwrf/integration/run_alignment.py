@@ -7,6 +7,7 @@ used to refuse it only after init (FINDINGS E187/E225).
 
 from __future__ import annotations
 
+from fractions import Fraction
 from typing import Any
 
 
@@ -22,11 +23,11 @@ def domain_list_value(value: Any, index: int, default: Any) -> Any:
     return default if value is None else value
 
 
-def dt_by_domain(run, names: tuple[str, ...]) -> dict[str, float]:
+def dt_by_domain(run, names: tuple[str, ...], *, exact: bool = False) -> dict[str, float | Fraction]:
     """Per-domain model timestep from the namelist (root time_step / ratio chain).
 
-    WRF sets the child timestep from ``parent_time_step / parent_grid_ratio``; the
-    Canary nests use a fixed integer ratio so the result is exact.
+    In the supported fixed-ratio nests, the time and grid ratios coincide.
+    The auxiliary I/O clock requests the ratio chain before any float rounding.
     """
 
     nml = run.namelist
@@ -35,7 +36,7 @@ def dt_by_domain(run, names: tuple[str, ...]) -> dict[str, float]:
         root_dt = domain_list_value(nml.get("time_control", {}).get("time_step"), 0, None)
     if root_dt is None:
         raise ValueError("namelist has no domains/time_control time_step for the root domain")
-    dt: dict[str, float] = {names[0]: float(root_dt)}
+    dt = {names[0]: Fraction(str(root_dt)) if exact else float(root_dt)}
     for name in names[1:]:
         grid = run.grid(name)
         parent = f"d{int(grid.parent_id):02d}"
@@ -44,7 +45,7 @@ def dt_by_domain(run, names: tuple[str, ...]) -> dict[str, float]:
             raise ValueError(f"{name}: parent_grid_ratio must be > 1 for a child, got {ratio}")
         if parent not in dt:
             raise ValueError(f"{name}: parent {parent} not loaded before child (bad domain order)")
-        dt[name] = dt[parent] / float(ratio)
+        dt[name] = dt[parent] / ratio
     return dt
 
 

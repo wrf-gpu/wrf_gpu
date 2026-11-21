@@ -75,9 +75,9 @@ def test_real_loader_seeds_live_child_scalar_records(case_name, tmp_path, monkey
     monkeypatch.setattr(nested_pipeline, "_initial_carry_for_run", capture_carry)
     monkeypatch.setattr(nested_pipeline, "_commit_to_operational_device", lambda carry, *_a, **_k: carry)
     monkeypatch.setattr(nested_pipeline, "_root_boundary_cadence_override", lambda nml, *_a, **_k: nml)
-    import gpuwrf.io.lower_boundary as lower_boundary
+    import gpuwrf.io.lower_boundary_setup as lower_boundary
 
-    monkeypatch.setattr(lower_boundary, "load_lower_boundary", lambda *_a, **_k: None)
+    monkeypatch.setattr(lower_boundary, "load_checked_lower_boundary", lambda *_a, **_k: None)
     config = NestedPipelineConfig(
         input_dir=source, output_dir=tmp_path / "out", proof_dir=tmp_path / "proof",
         hours=1, max_dom=len(names),

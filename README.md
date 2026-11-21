@@ -1,6 +1,6 @@
 # wrf_gpu
 
-[![Version](https://img.shields.io/badge/version-v0.5.1-2ea44f)](release_notes/RELEASE_NOTES_v0.5.1.md)
+[![Version](https://img.shields.io/badge/version-v0.5.2-2ea44f)](release_notes/RELEASE_NOTES_v0.5.2.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-user%20guide-informational)](https://wrf-gpu.github.io/wrf_gpu/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
@@ -12,29 +12,30 @@ It reads WPS/`real.exe` inputs and `namelist.input`, and writes WRF NetCDF
 history for your existing tools. The goal is faster regional forecasting
 with less energy per forecast hour.
 
-v0.5.1 adds an experimental bare-ground roughness control for fixed grids.
-With it off, the forecast programs equal v0.5.0. [Checks and
-limits](release_notes/RELEASE_NOTES_v0.5.1.md).
+v0.5.2 checks scheduled input against WRF's clock and adds opt-in
+nudging and MYNN restart controls.
 
 [First forecast](#your-first-forecast-in-three-steps) ·
 [User guide](https://wrf-gpu.github.io/wrf_gpu/) ·
 [Published support matrix (v0.4.4)](docs/release/SUPPORT_MATRIX_v0.4.4.md) ·
 [Validation](docs/release/VALIDATION_v0.4.0.md) ·
-[Release notes](release_notes/RELEASE_NOTES_v0.5.1.md)
+[Release notes](release_notes/RELEASE_NOTES_v0.5.2.md)
 
 `wrf_gpu` is an independent project, not WRF itself, and is not affiliated
 with or endorsed by UCAR/NCAR.
 
-## What's new in v0.5.1
+## What's new in v0.5.2
 
-Released 17 November 2026; the new options are off by default.
+- **Catch mis-timed input early.** Missing scheduled SST or nudging
+  timestamps are reported at setup.
+- **Keep or reset turbulence.** MYNN restart experiments can preserve
+  or neutralize selected subgrid fields.
+- **Target nudging.** An opt-in mask can limit nudging to the north and
+  east inflow region above a MYNN boundary-layer buffer.
+- **Reuse warm caches across dates.** The release checks include a
+  48-hour input case.
 
-- **Bare-ground roughness (`z0bare`), experimental:** set per nest from a static file, no recompile between values ([guide](docs/surface_params.md#experimental-bare-ground-roughness-z0bare)).
-- **Grid-locked control files:** a file runs only on the grid it was built for.
-- **`--history-znt`:** writes the carried roughness length to history.
-- The 72-hour check against CPU-WRF passed with two disclosed items: the known 1 km graupel trace, and 1 km rain that moved between two compiles of the same program ([details](release_notes/RELEASE_NOTES_v0.5.1.md#accumulated-rain-on-the-1-km-nest-two-compiles-of-the-same-program)).
-
-[Release notes](release_notes/RELEASE_NOTES_v0.5.1.md) · [Known issues](KNOWN_ISSUES.md)
+[Release notes and measurement scope](release_notes/RELEASE_NOTES_v0.5.2.md) · [Known issues](KNOWN_ISSUES.md)
 
 ## Tune WRF for your region: inverse modelling
 
@@ -252,6 +253,10 @@ gpuwrf doctor /path/to/case
 gpuwrf run --input-dir /path/to/case --output-dir runs/my_case \
   --domains-from-namelist --hours 24
 ```
+
+**Nested runs.** Put settings in `<input-dir>/namelist.input`. Separate
+`--namelist` files are ignored for case settings, confirmed in v0.5.0 through
+v0.5.2 (earlier releases not yet checked). Fix planned.
 
 Independent cases can share the card. The launcher checks GPU and host memory
 and queues the rest:

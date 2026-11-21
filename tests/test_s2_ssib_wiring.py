@@ -316,7 +316,7 @@ def test_both_pipeline_loaders_bind_ssib_bundles(cpu_pallas_interpret,monkeypatc
     from gpuwrf.validation.moving_nest_testbed import build_flat_grid, build_neutral_state, _zero_tendencies
     from gpuwrf.runtime.operational_state import initial_operational_carry
     from test_m7_netcdf_writer import authenticated_source_grid
-    import gpuwrf.io.lower_boundary as lower
+    import gpuwrf.io.lower_boundary_setup as lower
     _input(tmp_path / "wrfinput_d01")
     (tmp_path / "namelist.input").write_text(
         "&domains\n max_dom=1, time_step=18,\n/\n&physics\n sf_surface_physics=8, "
@@ -332,7 +332,7 @@ def test_both_pipeline_loaders_bind_ssib_bundles(cpu_pallas_interpret,monkeypatc
     mod = daily if pipeline == "daily" else nested
     monkeypatch.setattr(mod, "build_replay_case", lambda *a, **kw: case)
     monkeypatch.setattr(mod, "load_radiation_static", lambda *a, **kw: (None, {}))
-    monkeypatch.setattr(lower, "load_lower_boundary", lambda *a, **kw: None)
+    monkeypatch.setattr(lower, "load_checked_lower_boundary", lambda *a, **kw: None)
     if pipeline == "daily":
         monkeypatch.setattr(daily, "dealias_state_buffers", lambda s: s)
         monkeypatch.setattr(daily, "_load_static_latlon_writer_diagnostics", lambda *a, **kw: (None, {}))

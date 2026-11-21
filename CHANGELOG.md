@@ -7,6 +7,30 @@ WRF v4 GPU port — see `PROJECT_PLAN.md`).
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.5.2] — 2026-11-21
+
+- Scheduled SST and nudging files now follow the WRF domain clock for
+  auxinput4, auxinput9 and auxinput10. Missing scheduled timestamps fail at
+  setup. Per-domain timing defaults, exact nest clocks and forward record
+  selection preserve WRF's input choice on aligned cases.
+- Opt-in research controls add masked root grid nudging and supported
+  MYNN subgrid restart import, preservation and neutralization. The
+  supported standalone restart import also restores held ozone.
+- [M] RW1, RW2 and RW4 pass with zero new compiles on warm replays.
+  Swiss 24 h passes on 25 paired frames. The WN3 72 h floor check has six
+  floor-limited rows and zero real failures. The d03 lead-72 QGRAUP trace
+  remains disclosed.
+- [M] RW3 timing is PASS_DISCLOSED. The pooled d03 stepping ratio is
+  0.9984×, and desktop load leaves a clean subset with two candidate
+  arms and one control. The descriptive ratio for that subset is 1.00009×.
+  The cold-minus-warm compile control passes at 0.99130×, with 481.878 s
+  for v0.5.2 and 486.106 s for v0.5.1 in the same session.
+- **Known issue, confirmed in v0.5.0 through v0.5.2 (earlier releases
+  not yet checked).** Nested runs read model settings from
+  `<input-dir>/namelist.input`. A separate `--namelist` is ignored by the
+  nested model. Put your settings in the case file. A fix is planned for v0.5.3.
+- [Release notes](release_notes/RELEASE_NOTES_v0.5.2.md)
+
 ## [0.5.1] — 2026-11-17
 
 - New experimental, off-by-default `z0bare` surface control: bare-ground roughness per nest as a traced input

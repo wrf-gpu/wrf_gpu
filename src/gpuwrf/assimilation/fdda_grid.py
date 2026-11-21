@@ -29,7 +29,7 @@ in ``fdda_surface`` and selected by a resident surface-input subtype.
 from __future__ import annotations
 
 from dataclasses import dataclass, fields
-from typing import Any
+from typing import Any, NamedTuple
 
 import jax
 import jax.numpy as jnp
@@ -125,6 +125,42 @@ class GridFddaInputs:
     def tree_unflatten(cls, aux, children):
         names = [f"{n}_{s}" for n in FDDA_FIELDS for s in ("old", "new")]
         return cls(**dict(zip(names, children)), options=aux[0], record_steps=aux[1])
+
+
+class GridFddaMask(NamedTuple):
+    """Resident root-grid support, inversion height (MSL), and inverse taper depth."""
+
+    support: Any
+    zi_msl_m: Any
+    inv_taper_m: Any
+
+
+class MynnFddaMask(NamedTuple):
+    """Resident north/east support. The vertical gate uses the MYNN PBLH passed to FDDAGD."""
+
+    support: Any
+
+
+@jax.tree_util.register_pytree_node_class
+@dataclass(frozen=True, kw_only=True)
+class MaskedGridFddaInputs(GridFddaInputs):
+    """Opt-in PSU grid FDDA; the default input pytree and carry are unchanged."""
+
+    mask: GridFddaMask | MynnFddaMask
+
+    def __post_init__(self):
+        if self.options.stepfg != 1 or self.options.gq != 0:
+            raise ValueError("masked grid FDDA requires every-step recomputation and gq=0")
+
+    def tree_flatten(self):
+        children, aux = super().tree_flatten()
+        return (*children, self.mask), aux
+
+    @classmethod
+    def tree_unflatten(cls, aux, children):
+        names = [f"{n}_{s}" for n in FDDA_FIELDS for s in ("old", "new")]
+        return cls(**dict(zip(names, children[:-1])), options=aux[0], record_steps=aux[1],
+                   mask=children[-1])
 
 
 @jax.tree_util.register_pytree_node_class
@@ -313,7 +349,7 @@ def _agl_y(z_at_w, ht):
 # fddagd                                                                      #
 # --------------------------------------------------------------------------- #
 def fddagd(options: GridFddaOptions, pair: GridFddaCarry, u, v, th_phy, qv, pblh, ht, z_at_w,
-           lead_seconds, dtype, *, surface_context=None, _with_early_off=False):
+           lead_seconds, dtype, *, surface_context=None, _with_early_off=False, mask=None):
     """Uncoupled R*NDGDTEN of one ``fddagd`` call (tendencies reset to 0 first).
 
     u (nz, ny, nx+1), v (nz, ny+1, nx), th_phy (dry, K) / qv (nz, ny, nx),
@@ -360,6 +396,23 @@ def fddagd(options: GridFddaOptions, pair: GridFddaCarry, u, v, th_phy, qv, pblh
     rvn_i = initial_v + strength(options.guv, wpbl_v, wz_uv) * (val(pair.v_old, pair.v_new)[..., 1:-1, :] - v[..., 1:-1, :])
     rth = initial_t + strength(options.gt, wpbl_t, wz_t) * ((val(pair.t_old, pair.t_new) - th_phy) + one(_THETA_OFFSET))
     rqv = initial_q + strength(options.gq, wpbl_q, wz_q) * (val(pair.q_old, pair.q_new) - qv)
+    if mask is not None:
+        # Use the lower interface so a layer intersecting the inversion stays protected.
+        if isinstance(mask, MynnFddaMask):
+            valid = jnp.isfinite(pblh) & (pblh >= zero)
+            above = zagl_mass[:-1] > pblh + one(300.0)
+            weight = jnp.where(valid & above, cast(mask.support), zero)
+        else:
+            rise = z_at_w[:-1] - cast(mask.zi_msl_m)
+            weight = cast(mask.support) * jnp.clip(rise * cast(mask.inv_taper_m), zero, one(1.0))
+
+        def apply(raw, w):
+            return jnp.where((w > zero) & (tfac > zero), raw * w, zero)
+
+        run_i = apply(run_i, jnp.minimum(weight[..., :-1], weight[..., 1:]))
+        rvn_i = apply(rvn_i, jnp.minimum(weight[..., :-1, :], weight[..., 1:, :]))
+        rth = apply(rth, weight)
+        rqv = jnp.zeros_like(rqv)
     run = jnp.zeros_like(u).at[..., 1:-1].set(jnp.broadcast_to(run_i, u[..., 1:-1].shape))
     rvn = jnp.zeros_like(v).at[..., 1:-1, :].set(jnp.broadcast_to(rvn_i, v[..., 1:-1, :].shape))
     rth = jnp.broadcast_to(rth, th_phy.shape)
@@ -435,9 +488,11 @@ def fdda_driver_tendencies(carry: GridFddaCarry, inputs: GridFddaInputs, u, v, t
             return result.replace(hfx_fdda=history_hfx(c, rates, off, surface_context[1]))
         carry = carry.replace(rundgdten=tend[0],rvndgdten=tend[1],rthndgdten=tend[2],rqvndgdten=tend[3])
         return jax.lax.cond(recompute,update,lambda c:c,carry)
+    mask_kwargs = {"mask": inputs.mask} if isinstance(inputs, MaskedGridFddaInputs) else {}
+
     def compute(c):
         rates, early_off = fddagd(options, c, u, v, th_phy, qv, pblh, ht, z_at_w, lead_seconds, dtype,
-                                 _with_early_off=True)
+                                 _with_early_off=True, **mask_kwargs)
         hfx = getattr(c, "hfx_fdda", None)
         if p_phy is not None and isinstance(c, GridFddaHistoryCarry):
             # Literal module_fdda_psufddagd.F:655-656. WRF uses dry potential

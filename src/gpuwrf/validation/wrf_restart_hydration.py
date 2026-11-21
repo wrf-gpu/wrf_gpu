@@ -53,6 +53,7 @@ RAD_FIELDS = {
 }
 KF_FIELDS = ('RTHCUTEN', 'RQVCUTEN', 'RQCCUTEN', 'RQRCUTEN', 'RQICUTEN', 'RQSCUTEN', 'PRATEC')
 CLOCK_FIELDS = ('ITIMESTEP', 'STEPRA', 'STEPBL', 'STEPCU')
+MYNN_PDF_FIELDS = {'tsq': 'TSQ', 'cov': 'COV', 'sh3d': 'SH3D'}
 STATIC_STATE = {
     'u_bdy', 'v_bdy', 'w_bdy', 'theta_bdy', 'qv_bdy', 'ph_bdy', 'mu_bdy',
     'p_bdy', 'pb_bdy', 'phb_bdy', 'mub_bdy',
@@ -83,13 +84,19 @@ class WRFRestart:
     sha256: str
 
 
-def read_wrfrst(path: Path) -> WRFRestart:
-    """Read a complete, stable original-WRF savepoint, never a history substitute."""
+def read_wrfrst(path: Path, *, mynn_subgrid=False) -> WRFRestart:
+    """Read a stable original-WRF savepoint.
+
+    Use ``mynn_subgrid=True`` here and in ``hydrate_wrfrst`` for PDF 0/1
+    import. Original WRF stores these moments on the restart stream.
+    """
     path = Path(path)
     before = path.stat()
     from gpuwrf.runtime.history_accumulators import LAND_FLUX_FIELDS, ENERGY_ACCUMULATORS
     wanted = set(STATE_FIELDS.values()) | set(LAND_FIELDS.values()) | set(RAD_FIELDS.values())
     wanted |= set(KF_FIELDS) | set(CLOCK_FIELDS) | set(LAND_FLUX_FIELDS) | set(ENERGY_ACCUMULATORS)
+    if mynn_subgrid:
+        wanted.update(MYNN_PDF_FIELDS.values())
     wanted |= {'THM_2', 'P', 'PB', 'PH_2', 'PHB', 'MU_2', 'MUB', 'RHO', 'WW',
                'RTHRATEN', 'H_DIABATIC', 'W0AVG', 'NCA', 'O3RAD', 'EL_PBL', 'RTHFTEN', 'RQVFTEN',
                'RUCUTEN', 'RVCUTEN', 'RAINCV', 'RAINSHV', 'RAINNCV', 'SNOWNCV',
@@ -120,7 +127,20 @@ def read_wrfrst(path: Path) -> WRFRestart:
                 raise ValueError(f'non-integral restart counter: {name}')
         steps = int(values['ITIMESTEP'])
         elapsed = (stamp - epoch).total_seconds()
-        if steps < 0 or steps * dt != elapsed or float(values['XTIME']) * 60 != elapsed:
+        xtime = values['XTIME']
+        if mynn_subgrid:
+            # WRF domain_clock_get stores minutes in REAL and rounds the
+            # seconds/60 term before adding whole days. Check the stored
+            # representation (e.g. 108 seconds is REAL(1.8) minutes).
+            if xtime.size != 1 or xtime.dtype.kind != 'f':
+                raise ValueError('restart XTIME must be a scalar WRF REAL')
+            days, seconds = divmod(int(elapsed), 86400)
+            real = xtime.dtype.type
+            expected_xtime = real(days) * real(24) * real(60) + real(seconds) / real(60)
+            xtime_matches = float(xtime) == float(expected_xtime)
+        else:
+            xtime_matches = float(xtime) * 60 == elapsed
+        if steps < 0 or steps * dt != elapsed or not xtime_matches:
             raise ValueError('restart own-step/DT/XTIME/epoch disagree')
         physics = {name: int(ds.getncattr(name)) for name in
                    ('USE_THETA_M', 'MP_PHYSICS', 'RA_LW_PHYSICS', 'RA_SW_PHYSICS',
@@ -191,8 +211,13 @@ def _hydrate_cu_forcing(carry, cu_physics, source, put):
         for old, name in zip(carry.cu_forcing, ('RTHFTEN', 'RQVFTEN'), strict=True))}
 
 
-def hydrate_wrfrst(carry, restart: WRFRestart, namelist, *, require_ozone=True):
-    """Return the hydrated carry, phase-preserving namelist and per-leaf audit."""
+def hydrate_wrfrst(carry, restart: WRFRestart, namelist, *, require_ozone=True, mynn_subgrid=False):
+    """Return the hydrated carry, phase-preserving namelist and per-leaf audit.
+
+    Opt-in MYNN hydration copies the active previous-step PDF moments.
+    The caller supplies the same MYNN PDF selection used for the savepoint.
+    A root RRTMG restart can also materialize held ozone directly from WRF.
+    """
     import jax
     import jax.numpy as jnp
 
@@ -211,6 +236,12 @@ def hydrate_wrfrst(carry, restart: WRFRestart, namelist, *, require_ozone=True):
         if name not in values:
             raise ValueError(f'missing active restart field: {name}')
         return finite(values[name], name)
+
+    if mynn_subgrid:
+        if restart.physics['BL_PBL_PHYSICS'] != 5 or namelist.bl_pbl_physics != 5:
+            raise ValueError('MYNN subgrid restart requires bl_pbl_physics=5 in source and target')
+        if float(source('STEPBL')) != 1:
+            raise ValueError('MYNN subgrid restart requires an every-step PBL call (STEPBL=1)')
 
     def put(old, raw, label, origin):
         if old is None:
@@ -239,6 +270,14 @@ def hydrate_wrfrst(carry, restart: WRFRestart, namelist, *, require_ozone=True):
         old = getattr(carry.state, attr, None)
         if old is not None:
             updates[attr] = put(old, source(name), 'state.' + attr, name)
+    if mynn_subgrid:
+        from gpuwrf.contracts.precision import mynn_cloudpdf_leaves
+        # Cases 0/1 read these previous-step moments before MYNN updates them.
+        # Case 2 consumes QSQ, already in STATE_FIELDS. The diagnostic cloud
+        # triplet likewise survives import until the next normal MYNN call.
+        for attr in mynn_cloudpdf_leaves(namelist):
+            name = MYNN_PDF_FIELDS[attr]
+            updates[attr] = put(getattr(carry.state, attr), source(name), 'state.' + attr, name)
     updates['theta'] = put(carry.state.theta, source('THM_2').astype(np.float64) + 300.,
                            'state.theta', 'THM_2 + 300; one rounding to target dtype')
     for stem, perturb, base in (('p', 'P', 'PB'), ('ph', 'PH_2', 'PHB'), ('mu', 'MU_2', 'MUB')):
@@ -322,7 +361,12 @@ def hydrate_wrfrst(carry, restart: WRFRestart, namelist, *, require_ozone=True):
     if require_ozone:
         old = getattr(carry, 'o3rad', None)
         if old is None:
-            raise ValueError('RC must provide a seeded held o3rad leaf')
+            root = getattr(getattr(namelist, 'boundary_config', None), 'force_geopotential', True)
+            if not mynn_subgrid or not root or (namelist.ra_lw_physics, namelist.ra_sw_physics) != (4, 4):
+                raise ValueError('RC must provide a seeded held o3rad leaf')
+            # The cold standalone loader omits O3RAD. Specify native REAL4
+            # shape and dtype without allocating a temporary device array.
+            old = jax.ShapeDtypeStruct(carry.state.theta.shape, np.float32)
         if restart.units.get('O3RAD') != 'ppmv':
             raise ValueError('CPU O3RAD Registry units label must be ppmv')
         # WRF's ozn_p_int produces o3vmr and RRTMG consumes O3RAD directly

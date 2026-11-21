@@ -23,12 +23,15 @@ Classic-Noah FASDAS indirect soil updates and ``io_form_gfdda != 2`` are refused
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, Mapping
 import math
 
 #: &fdda keys this port binds for grid_fdda=1, with their WRF Registry defaults.
 BOUND_DEFAULTS: dict[str, Any] = {
     "grid_fdda": 0,
+    "gpuwrf_fdda_mask_file": "",
+    "gpuwrf_fdda_ne_pbl_mask": False,
     "grid_sfdda": 0,
     "sgfdda_inname": "sgfdda_d<domain>",
     "sgfdda_interval_m": 0,
@@ -123,6 +126,46 @@ def _index(domain: str) -> int:
 
 def grid_fdda_code(wrf_namelist: Mapping[str, Any], domain: str) -> int:
     return int(_value(wrf_namelist, "grid_fdda", _index(domain)))
+
+
+def grid_fdda_mask_selection(wrf_namelist: Mapping[str, Any]) -> tuple[str, bool]:
+    """Validate the host-only switch and its root-only every-step contract."""
+
+    fdda = wrf_namelist.get("fdda") or {}
+    key = "gpuwrf_fdda_mask_file"
+    filename = fdda.get(key, "")
+    if not isinstance(filename, str) or (filename and (
+            Path(filename).name != filename or filename in (".", "..") or not filename.strip())):
+        raise ValueError(f"&fdda {key} must be a single filename in the run directory")
+    ne_pbl = fdda.get("gpuwrf_fdda_ne_pbl_mask", False)
+    if type(ne_pbl) is not bool:
+        raise ValueError("&fdda gpuwrf_fdda_ne_pbl_mask must be a scalar logical")
+    if ne_pbl and filename:
+        raise ValueError("&fdda select only one grid FDDA mask")
+    if not (filename or ne_pbl):
+        return "", False
+    if ne_pbl:
+        key = "gpuwrf_fdda_ne_pbl_mask"
+        pbl = (wrf_namelist.get("physics") or {}).get("bl_pbl_physics")
+        root_pbl = pbl[0] if isinstance(pbl, (tuple, list)) and pbl else pbl
+        if root_pbl != 5:
+            raise ValueError(f"&fdda {key} requires MYNN (bl_pbl_physics=5) on d01")
+    if grid_fdda_code(wrf_namelist, "d01") != 1:
+        raise ValueError(f"&fdda {key} requires grid_fdda=1 on d01")
+    grid_codes = (wrf_namelist.get("fdda") or {}).get("grid_fdda")
+    if isinstance(grid_codes, (list, tuple)) and any(int(v or 0) != 0 for v in grid_codes[1:]):
+        raise ValueError(f"&fdda {key} requires grid_fdda=0 on children")
+    if any(float(_value(wrf_namelist, option, 0)) != 0
+           for option in ("grid_sfdda", "gq", "gph", "fgdt")):
+        raise ValueError(f"&fdda {key} requires grid_sfdda=gq=gph=fgdt=0 on d01")
+    bdy = wrf_namelist.get("bdy_control") or {}
+    for name in ("periodic_x", "periodic_y"):
+        value = bdy.get(name, False)
+        if isinstance(value, (list, tuple)):
+            value = value[0] if value else False
+        if value:
+            raise ValueError(f"&fdda {key} requires nonperiodic d01 boundaries")
+    return filename, ne_pbl
 
 
 def fdda_domain_errors(wrf_namelist: Mapping[str, Any], domain: str, dt_s: float | None = None) -> list[str]:
@@ -255,6 +298,10 @@ def fdda_namelist_errors(wrf_namelist: Mapping[str, Any], domains: tuple[str, ..
     """Every &fdda refusal of the run (CLI pre-JAX check)."""
 
     errors: list[str] = []
+    try:
+        grid_fdda_mask_selection(wrf_namelist)
+    except ValueError as exc:
+        errors.append(str(exc))
     for domain in domains:
         errors.extend(fdda_domain_errors(wrf_namelist, domain))
     from gpuwrf.io.obs_namelist import DEFAULTS as OBS_DEFAULTS

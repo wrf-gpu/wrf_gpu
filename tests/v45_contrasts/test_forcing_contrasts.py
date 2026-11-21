@@ -87,7 +87,7 @@ def engine_reads(member, *, skip=None):
     """Stub stepping; actual IC materializer, bdy decoder and aux4 loader run."""
     from gpuwrf.io.gen2_accessor import Gen2Run
     from gpuwrf.io.boundary_replay import decode_wrfbdy
-    from gpuwrf.io.lower_boundary import load_lower_boundary
+    from gpuwrf.io.lower_boundary_setup import load_checked_lower_boundary
     run = Gen2Run(member["input_dir"])
     for filename, record in member["files"].items():
         if filename.startswith("wrfinput"):
@@ -99,8 +99,9 @@ def engine_reads(member, *, skip=None):
             for i in range(3):
                 decode_wrfbdy(record["identity"]["path"], time_index=i)
     if skip != ("wrflowinp_d01", "*"):
-        boundary = load_lower_boundary(member["input_dir"], member["config"], "d01",
-                                       run_start=datetime(2026, 1, 1), dt_s=60, shape=(2, 2))
+        boundary = load_checked_lower_boundary(member["input_dir"], member["config"], "d01",
+                                               run_start=datetime(2026, 1, 1), dt_s=60,
+                                               shape=(2, 2), run_seconds=7200)
         assert boundary.sst.shape == (3, 2, 2)
     return 0
 

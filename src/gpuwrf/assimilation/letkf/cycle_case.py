@@ -229,7 +229,7 @@ def _admit(case, hours, start, land="cycled", source_wrfinput=None):
     from gpuwrf.cli import main
     from gpuwrf.cycling.core import MARKER, LAND_LEAVES, restore_land_state
     from gpuwrf.ens.workflows import _case
-    from gpuwrf.io.lower_boundary import load_lower_boundary
+    from gpuwrf.io.lower_boundary_setup import load_checked_lower_boundary
     from gpuwrf.io.wrfbdy_coverage import require_wrfbdy_coverage
 
     config = parse_namelist(case / "namelist.input")
@@ -250,10 +250,12 @@ def _admit(case, hours, start, land="cycled", source_wrfinput=None):
                                       for name, attr in LAND_LEAVES.items() if name in ds.variables})
             marker = restore_land_state(ds, sink)
             land_check = {"status": "PASS", "valid_time": marker["valid_time"], "fields": len(marker["fields"])}
-    dt = float(Fraction(str(_first(config["domains"], "time_step"))) +
-               Fraction(str(_first(config["domains"], "time_step_fract_num", 0))) /
-               Fraction(str(_first(config["domains"], "time_step_fract_den", 1))))
-    lower = load_lower_boundary(case, config, "d01", run_start=start, dt_s=dt, shape=shape)
+    dt = (Fraction(str(_first(config["domains"], "time_step"))) +
+          Fraction(str(_first(config["domains"], "time_step_fract_num", 0))) /
+          Fraction(str(_first(config["domains"], "time_step_fract_den", 1))))
+    lower = load_checked_lower_boundary(
+        case, config, "d01", run_start=start, dt_s=dt, shape=shape, run_seconds=hours * 3600,
+    )
     stdout, stderr = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
         rc = main(["run", "--input-dir", str(case), "--output-dir", str(case / "forecast"),
