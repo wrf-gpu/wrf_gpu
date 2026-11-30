@@ -49,6 +49,6 @@ This is CPU-WRF `iofields_filename` content. Compare PBL condensates
 separately from radiation inputs and compare day/night heating and surface
 fluxes. The optional [radiation diagnostics](radiation_diagnostics.md) expose
 the gpuwrf mediated condensates. See the original-WRF oracle and GPU scope in
-the merged [RADDIAG report](../proofs/w44_raddiag/RADDIAG.md).
+the merged [RADDIAG report](../proofs/evidence_ee487388d0/RADDIAG.md).
 
 Return to [Tune WRF for your region](regional_optimization.md).

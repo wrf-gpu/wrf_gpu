@@ -3,23 +3,23 @@
     "canonical_lock": {
       "exported_label": "m0-core-w1-w2-w3-session",
       "holder_file": "/tmp/wrf_gpu2_gpu.lock.holder",
-      "holder_record": "holder=m0-core-w1-w2-w3-session pid=2983997 since=2026-07-30T06:25:58Z token=gpuwrf-lock-2983997-9930-1785392758608982630 cmd=<USER_HOME>/miniconda3/bin/python <USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_three_window_executor.py --manager-core-session-held --receipt .agent/sprints/2026-07-30-v0250-m0-review10-device-session/GPU_COORDINATION_RECEIPT.json",
+      "holder_record": "holder=m0-core-w1-w2-w3-session pid=2983997 since=2026-07-30T06:25:58Z token=gpuwrf-lock-2983997-9930-1785392758608982630 cmd=<USER_HOME>/miniconda3/bin/python evidence-87c74d845e51 --manager-core-session-held --receipt evidence-cb63f383c18c",
       "label_matched": true,
       "token_matched": true
     },
     "cpu_preflight_content_sha256": "771f3700c04a8447c36080ad5106d82cc6dcd51fddfc53596472365d5bfbd5b7",
-    "cpu_preflight_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/cpu_preflight.json",
+    "cpu_preflight_path": "evidence-a9b4d12af2a5",
     "cpu_preflight_sha256": "f89c9be17149d82fc343122de3dffc065f550b3bfb6b49faa5a03458823b8935",
     "label": "m0-core-w1-w2-w3-session",
     "lock_acquisitions": 1,
     "prelock_revalidation_content_sha256": "a259d4831b0c1e6164ffb8cd603063449015676f29ffe885afa3827a13513e66",
-    "prelock_revalidation_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/prelock_revalidation.json",
+    "prelock_revalidation_path": "evidence-28db10274110",
     "prelock_revalidation_sha256": "24e9667a4c5f54e408b925c2e5ccd028c5bfe6d249dcca2c3f76eaeba08fa7c0",
     "receipt_fingerprint": "080dc746bc700e58474a93bf842943b2e02975d4a5e2ff378340878fb5e5c8ac",
-    "receipt_path": ".agent/sprints/2026-07-30-v0250-m0-review10-device-session/GPU_COORDINATION_RECEIPT.json",
+    "receipt_path": "evidence-cb63f383c18c",
     "receipt_spent_at_utc": "2026-07-30T06:25:58.736734+00:00",
     "session_identity_content_sha256": "973e19cffc4ea16cc600d9b8e38d912686f0968422e09fa48c91bcec39939cdc",
-    "session_identity_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/session_preflight_identity.json",
+    "session_identity_path": "evidence-ce19a3ff3d7e",
     "session_identity_sha256": "12727462d36abf18c8d556bbc003dac3f01561674dae18fc98948f6c376ea33c",
     "spend_record": {
       "managers": [
@@ -39,20 +39,20 @@
   "compiler_dump_flags": [],
   "cpu_preflight": {
     "content_sha256": "771f3700c04a8447c36080ad5106d82cc6dcd51fddfc53596472365d5bfbd5b7",
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/cpu_preflight.json",
+    "path": "evidence-a9b4d12af2a5",
     "sha256": "f89c9be17149d82fc343122de3dffc065f550b3bfb6b49faa5a03458823b8935"
   },
   "elapsed_seconds": 0.159781819,
   "finished_at_utc": "2026-07-30T06:25:58.869656+00:00",
   "first_failure": {
-    "error": "WindowRefusal: cold_empty_cache_readiness_1 child returned 1; log tail: Traceback (most recent call last):\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py\", line 1496, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py\", line 1425, in main\n    authorization = consume_authorization_handoff(\n        args.handoff,\n    ...<2 lines>...\n        expected_run_id=args.run_id,\n    )\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py\", line 1368, in consume_authorization_handoff\n    lock = run_gpu_arm.check_canonical_lock(\n        os.environ, expected_label=expected_window\n    )\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/run_gpu_arm.py\", line 381, in check_canonical_lock\n    raise WindowNotAuthorised(\n    ...<2 lines>...\n    )\nrun_gpu_arm.WindowNotAuthorised: the exported canonical-lock label differs from the exact authorized label: 'm0-core-w1-w2-w3-session' != 'W1'\n",
+    "error": "WindowRefusal: cold_empty_cache_readiness_1 child returned 1; log tail: Traceback (most recent call last):\n  File \"evidence-a8e2563fc257\", line 1496, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"evidence-a8e2563fc257\", line 1425, in main\n    authorization = consume_authorization_handoff(\n        args.handoff,\n    ...<2 lines>...\n        expected_run_id=args.run_id,\n    )\n  File \"evidence-a8e2563fc257\", line 1368, in consume_authorization_handoff\n    lock = run_gpu_arm.check_canonical_lock(\n        os.environ, expected_label=expected_window\n    )\n  File \"evidence-d3c8f7c2f0cf\", line 381, in check_canonical_lock\n    raise WindowNotAuthorised(\n    ...<2 lines>...\n    )\nrun_gpu_arm.WindowNotAuthorised: the exported canonical-lock label differs from the exact authorized label: 'm0-core-w1-w2-w3-session' != 'W1'\n",
     "kind": "SAFETY_CORRECTNESS_OR_IDENTITY_FAILURE",
     "stage": "W1_CACHED_AND_CORRECTNESS"
   },
   "global_deadline_seconds": 4500.0,
   "graph": {
     "first_failure": {
-      "error": "WindowRefusal: cold_empty_cache_readiness_1 child returned 1; log tail: Traceback (most recent call last):\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py\", line 1496, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py\", line 1425, in main\n    authorization = consume_authorization_handoff(\n        args.handoff,\n    ...<2 lines>...\n        expected_run_id=args.run_id,\n    )\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py\", line 1368, in consume_authorization_handoff\n    lock = run_gpu_arm.check_canonical_lock(\n        os.environ, expected_label=expected_window\n    )\n  File \"<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/run_gpu_arm.py\", line 381, in check_canonical_lock\n    raise WindowNotAuthorised(\n    ...<2 lines>...\n    )\nrun_gpu_arm.WindowNotAuthorised: the exported canonical-lock label differs from the exact authorized label: 'm0-core-w1-w2-w3-session' != 'W1'\n",
+      "error": "WindowRefusal: cold_empty_cache_readiness_1 child returned 1; log tail: Traceback (most recent call last):\n  File \"evidence-a8e2563fc257\", line 1496, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"evidence-a8e2563fc257\", line 1425, in main\n    authorization = consume_authorization_handoff(\n        args.handoff,\n    ...<2 lines>...\n        expected_run_id=args.run_id,\n    )\n  File \"evidence-a8e2563fc257\", line 1368, in consume_authorization_handoff\n    lock = run_gpu_arm.check_canonical_lock(\n        os.environ, expected_label=expected_window\n    )\n  File \"evidence-d3c8f7c2f0cf\", line 381, in check_canonical_lock\n    raise WindowNotAuthorised(\n    ...<2 lines>...\n    )\nrun_gpu_arm.WindowNotAuthorised: the exported canonical-lock label differs from the exact authorized label: 'm0-core-w1-w2-w3-session' != 'W1'\n",
       "kind": "SAFETY_CORRECTNESS_OR_IDENTITY_FAILURE",
       "stage": "W1_CACHED_AND_CORRECTNESS"
     },
@@ -88,7 +88,7 @@
   "postlock_analysis_runs_after_release": true,
   "prelock_revalidation": {
     "content_sha256": "a259d4831b0c1e6164ffb8cd603063449015676f29ffe885afa3827a13513e66",
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/prelock_revalidation.json",
+    "path": "evidence-28db10274110",
     "sha256": "24e9667a4c5f54e408b925c2e5ccd028c5bfe6d249dcca2c3f76eaeba08fa7c0"
   },
   "process_group_proof": {
@@ -229,7 +229,7 @@
   },
   "session_identity": {
     "content_sha256": "973e19cffc4ea16cc600d9b8e38d912686f0968422e09fa48c91bcec39939cdc",
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/session_preflight_identity.json",
+    "path": "evidence-ce19a3ff3d7e",
     "sha256": "12727462d36abf18c8d556bbc003dac3f01561674dae18fc98948f6c376ea33c"
   },
   "session_sha256": "db482baca047ad324341f177329105d682f16fd839d466aa5dc7aefd113114b6",

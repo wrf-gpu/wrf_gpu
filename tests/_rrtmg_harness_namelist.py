@@ -5,7 +5,7 @@ RRTMG_SWRAD/RRTMG_LWRAD calls from scripts/wrf_rrtmg_harness.f90 with cldovrlp=1
 icld_lw=1 (:387): McICA RANDOM overlap. The product selects the overlap from the namelist
 (io.namelist_check.apply_cldovrlp: cldovrlp=1 pins GPUWRF_RRTMG_MAXRAND=0 before radiation is
 imported); the release default MAXRAND=1 implements WRF's Registry default cldovrlp=2, which has
-its own WRF oracles (tests/v025/b_rad/test_mcica_maxrand*.py). In one test process the import-time
+its own WRF oracles (tests/v025/evidence_f521bba064/test_mcica_maxrand*.py). In one test process the import-time
 flag is already resolved, so pin the module constant the product consults and drop every compiled
 trace on entry and exit (E161: traces capture it).
 """

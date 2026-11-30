@@ -309,11 +309,11 @@ def main():
     parser.add_argument('--receipt', required=True, type=Path)
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    assert args.receipt.resolve().is_relative_to(Path('<USER_HOME>/wrf_gpu2_lanes/mass-sol'))
+    assert args.receipt.resolve().is_relative_to(Path('<USER_HOME>/wrf_validation/evidence-7811dd6211'))
     if args.mode == 'audit':
         audit(args)
     else:
-        assert args.out is not None and args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_gpu2_lanes/mass-sol'))
+        assert args.out is not None and args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_validation/evidence-7811dd6211'))
         run(args)
 
 

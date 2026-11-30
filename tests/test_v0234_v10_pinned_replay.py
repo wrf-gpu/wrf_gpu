@@ -26,7 +26,7 @@ from scripts.v0234_v10_replay_evidence import (
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-21-v0234-gpt-v10-replay"
+SPRINT = REPO / 'validation_records/historical/evidence-f2af644e0617'
 
 
 def _decisive(*, red: tuple[str, ...] = ()) -> dict:

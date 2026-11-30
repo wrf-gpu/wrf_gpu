@@ -38,7 +38,7 @@ def case():
 def test_final_pd_preload_literal_original_wrf(tmp_path, monkeypatch, adv_opt):
     """The limiter receives pristine rk_update_scalar_pd's REAL numerator."""
     from gpuwrf.dynamics import flux_advection
-    path = Path(__file__).parent / "v025/b_diff/pristine_scalar_rk.py"
+    path = Path(__file__).parent / "v025/diffusion_kernels/pristine_scalar_rk.py"
     spec = importlib.util.spec_from_file_location("tracer_scalar_rk_oracle", path)
     oracle = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(oracle)

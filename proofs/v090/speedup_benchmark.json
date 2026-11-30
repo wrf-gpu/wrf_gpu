@@ -2,11 +2,11 @@
   "schema": "GpuwrfV090SpeedupBenchmark",
   "schema_version": 1,
   "purpose": "Honest REAL-USER-TIME wall-clock speedup benchmark for the v0.9.0 release: one RTX 5090 single-domain forecast vs 28-rank CPU-WRF v4.7.1 on the SAME workstation, same case / solution / forecast-length. v0.9.0 ships fp64 operationally; the recorded d02 wall-clock was measured by the replay harness in gated-fp32 (metadata.namelist.force_fp64=false), and is used for the fp64 ship-mode headline because the committed roofline/precision analysis shows fp32-vs-fp64 is ~1.00x on this launch/bandwidth-bound workload. CPU numbers are recovered from EXISTING run artifacts (NO new CPU runs).",
-  "prepared_by": "worker/opus/v090-speedup-benchmark",
+  "prepared_by": "review-ref-092359526386",
   "prepared_on": "2026-06-04",
   "branch_base": {
     "trunk_0_9_0_commit": "7b7c26e079014b810f3341c87809798b23a67c74",
-    "qke_fix_branch": "worker/opus/v090-d02replay-qke-fix",
+    "qke_fix_branch": "review-ref-cd3a572df1b0",
     "qke_fix_commit": "90fa7eb68ab65f959d2d008eae32c3235396ca87",
     "note": "The GPU forecast path (gpuwrf.integration.daily_pipeline.execute_daily_pipeline) is on trunk-0.9.0; the d02-replay harness scripts/m7_l2_d02_replay.py + the d02_replay qke cold-start seed are on the qke-fix branch. The d03 1km replay scripts/d03_replay.py is on trunk."
   },
@@ -356,14 +356,14 @@
         "steady_state_s_per_fc_hr": null,
         "precision_mode": "gated-fp32 experimental preview attempted and blocked; v0.9.0 ship mode is fp64. Full fp64 has only a short finite d03 window, not a complete 24h wall-clock.",
         "MEASUREMENT_STATUS": "BLOCKED",
-        "blocked_reason": "STILL UNMEASURED after the qke->FP64 promotion (worker/opus/v090-qke-fp64-fix, 2026-06-04). The qke->fp64 change was implemented + verified active inside the gated path, but the original root-cause hypothesis ('qke fp32 OVERFLOW') was FALSIFIED: qke still goes NONFINITE at forecast hour 1 with the IDENTICAL ~3036-cell signature (see proofs/v090/d03_1km_validation_qkefix.json). The d03 1km hour-1 blow-up is a dynamics-driven structural instability over steep Tenerife terrain (qke is the canary field), not a precision-range overflow. Full fp64 is finite only over the committed 0.3h / 360-step short window, so no complete 24h d03 GPU wall-clock exists. The 1km speedup remains UNMEASURED -- to be filled only after a real v0.10.0 numerics/stability fix lands a finite 24h d03 run."
+        "blocked_reason": "STILL UNMEASURED after the qke->FP64 promotion (review-ref-1e3627d165cf, 2026-06-04). The qke->fp64 change was implemented + verified active inside the gated path, but the original root-cause hypothesis ('qke fp32 OVERFLOW') was FALSIFIED: qke still goes NONFINITE at forecast hour 1 with the IDENTICAL ~3036-cell signature (see proofs/v090/d03_1km_validation_qkefix.json). The d03 1km hour-1 blow-up is a dynamics-driven structural instability over steep Tenerife terrain (qke is the canary field), not a precision-range overflow. Full fp64 is finite only over the committed 0.3h / 360-step short window, so no complete 24h d03 GPU wall-clock exists. The 1km speedup remains UNMEASURED -- to be filled only after a real v0.10.0 numerics/stability fix lands a finite 24h d03 run."
       },
       "results": {
         "PLACEHOLDER": true,
         "real_user_speedup_compile_inclusive": null,
         "steady_state_speedup_compile_excluded": null,
         "dt_matched_floor_speedup": null,
-        "note": "STILL NOT FILLED after qke->FP64: the fp32-overflow premise was falsified; d03 gated-fp32 still NaNs at hour 1 (dynamics-driven, qke the canary), and full-fp64 has only a short finite window. Fill only after a stability/numerics fix produces a finite 24h d03 run. See proofs/v090/d03_1km_validation_qkefix.json + .agent/reviews/2026-06-04-opus-qke-fp64-fix.md.",
+        "note": "STILL NOT FILLED after qke->FP64: the fp32-overflow premise was falsified; d03 gated-fp32 still NaNs at hour 1 (dynamics-driven, qke the canary), and full-fp64 has only a short finite window. Fill only after a stability/numerics fix produces a finite 24h d03 run. See proofs/v090/d03_1km_validation_qkefix.json + evidence-a78e2912bd3a.",
         "MEASUREMENT_STATUS": "BLOCKED"
       }
     }
@@ -375,7 +375,7 @@
     "precision": "v0.9.0 GPU ship mode is fp64. The recorded d02 GPU wall-clock was gated-fp32 replay, explicitly treated as fp64-applicable because fp32-vs-fp64 is ~1.00x on this launch/bandwidth-bound workload."
   },
   "manager_steps_to_fill_gpu_numbers": [
-    "PRECONDITION: the qke-fix (worker/opus/v090-d02replay-qke-fix, 90fa7eb) is merged/landed and the d02-replay hour-1 stability is GREEN.",
+    "PRECONDITION: the qke-fix (review-ref-cd3a572df1b0, 90fa7eb) is merged/landed and the d02-replay hour-1 stability is GREEN.",
     "CASE nested_9_3km GPU number: run the d02 validation forecast that the manager already runs for the qke-confirm, but for the full forecast length matching the CPU denominator: `taskset -c 0-3 python3 scripts/m7_l2_d02_replay.py --run-id 20260523_18z_l2_72h_20260524T004313Z --hours 72 --proof-dir proofs/v090/speedup_d02`. (--hours 24 is acceptable as a faster proxy; the per-forecast-hour number is what feeds the speedup. The longer run amortizes compile better and is the more honest real-user number.) GPU on the free GPU; orchestration pinned to cores 0-3.",
     "CASE single_1km GPU number: run `taskset -c 0-3 python3 scripts/d03_replay.py --hours 24 --proof-dir proofs/v090/speedup_d03` once the d03 1km path is stable post-qke-fix.",
     "Each run writes proofs/v090/speedup_*/pipeline_run*.json (carrying wall_clock_total_s, wall_clock_per_hour_s [the per-hour list], wall_clock_per_forecast_hour_s) and wall_clock_*.json.",
@@ -387,8 +387,8 @@
     "publish/runtime_optimization_analysis.md (5.3x/7.84x compile-EXCLUDED kernel ceiling + roofline)",
     "proofs/perf/speedup_denominator.md (d02 CPU denominator 83 clean / 123 realistic s/fc-hr, retraction of 50-85x)",
     "proofs/m20/cpu_baseline_manifest.json (corpus run inventory)",
-    "proofs/v090/readme_case_manifest.json @ worker/opus/v090-naive-gate-prep (naive gate sample case)",
-    "scripts/m7_l2_d02_replay.py @ worker/opus/v090-d02replay-qke-fix (d02 GPU replay harness, emits wall_clock_*.json)",
+    "proofs/v090/readme_case_manifest.json @ review-ref-481fe2acbfea (naive gate sample case)",
+    "scripts/m7_l2_d02_replay.py @ review-ref-cd3a572df1b0 (d02 GPU replay harness, emits wall_clock_*.json)",
     "scripts/d03_replay.py @ trunk-0.9.0 (d03 1km GPU replay harness)",
     "src/gpuwrf/integration/daily_pipeline.py (execute_daily_pipeline; wall_clock_total_s, per_hour_wall_s, speedup_vs_cpu_24h)"
   ],

@@ -1,4 +1,4 @@
-"""Restart-seam analysis injection (A1 R5, lane w41-da-cycle): keep each member's model state across the analysis.
+"""Restart-seam analysis injection (A1 R5, lane evidence-242efd7251): keep each member's model state across the analysis.
 
 The file seam (``cycle_case``) restarts every member from an analysis wrfinput, so the port re-initialises
 its held physics at every cycle (radiation tendency RTHRATEN until the next radiation call, KF trigger and

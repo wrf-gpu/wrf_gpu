@@ -22,7 +22,7 @@ from scripts import v0234_nested_boundary_spatial_causal as spatial
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO_ROOT / ".agent/sprints/2026-07-14-v0234-1500-scientific-rca"
+SPRINT_DIR = REPO_ROOT / "evidence-9674da92c195"
 CASE_ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z"

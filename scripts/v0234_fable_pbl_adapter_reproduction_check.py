@@ -30,7 +30,7 @@ import sys
 
 import numpy as np
 
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-kimi-pbl-solve-discriminator")
+REPO = Path("evidence-95f65b64d7c3")
 BRIEF_ROOT = Path("<DATA_ROOT>/wrf_gpu2/v0234_pristine_pbl_entry_closure_ac6712170cbe5084")
 CAPTURE_ROOT = BRIEF_ROOT / "capture/authentic-ac6712170cbe5084"
 INPUT_DIR = Path("<DATA_ROOT>/wrf_gpu2/v0234_pristine_pbl_entry_closure_0b18530a1dc9cac2/capture-inputs")

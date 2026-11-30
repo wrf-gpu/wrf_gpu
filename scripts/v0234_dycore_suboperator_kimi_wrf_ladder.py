@@ -37,9 +37,9 @@ from pathlib import Path
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi"
+SPRINT = REPO / "evidence-6008695ff781"
 CONTINUATION_SPRINT = (
-    REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-continuation"
+    REPO / "evidence-21758f05a769"
 )
 PATCH_PATH = SPRINT / "wrf-ladder-instrumentation.patch"
 LADDER_ENVELOPES_OUTPUT = CONTINUATION_SPRINT / "ladder-envelopes.json"

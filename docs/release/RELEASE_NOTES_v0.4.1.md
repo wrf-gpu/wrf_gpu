@@ -349,7 +349,7 @@ in a later release ([support matrix](SUPPORT_MATRIX_v0.4.1.md#nested-boundary-la
   band tests against the original WRF at strict bounds are marked as expected failures, each
   citing the recorded per-band disposition (largest band error 0.0014 W/m²; ten bands lie
   outside the native-compiler envelope and are not independently bounded).
-  [Per-band dispositions](../../proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json).
+  [Per-band dispositions](../../proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json).
 - All v0.4.0 limits remain: see [KNOWN_ISSUES](../../KNOWN_ISSUES.md).
 
 ## Note for users of v0.3.0 to v0.3.4: nested runs with a shared compile cache
@@ -381,8 +381,8 @@ preprocessing chain), these results do not carry over. With v0.3.x, set
 `GPUWRF_AOT_VERIFY=1` when one compile cache serves several dates: the run then rebuilds
 the nested program from its own inputs, compares it with the loaded one and recompiles on
 a mismatch (about 6 minutes on v0.3.3). Upgrading to v0.4.1 removes the need for it.
-[Impact record](../../proofs/w41_v033impact/IMPACT.json),
-[land `TMN` check](../../proofs/w41_v033impact/TMN_LAND_INVARIANCE.json).
+[Impact record](../../proofs/evidence_9fcbe6063b/IMPACT.json),
+[land `TMN` check](../../proofs/evidence_9fcbe6063b/TMN_LAND_INVARIANCE.json).
 
 ## Upgrading from v0.4.0
 
@@ -410,22 +410,22 @@ Technical evidence for each item, kept out of the summary above:
 
 | Item | Evidence |
 | --- | --- |
-| Data assimilation | [core qualification](../../proofs/w41_da_core/QUALIFICATION.md), [ensemble design](../../proofs/a1_da/ens/ENS_DESIGN.md), [cycle tools](../../proofs/w41_da_cycle/) |
-| `topo_wind` | [GPU comparisons](../../proofs/w41_topowind/GPU_ARMS.json), [WRF start-up oracle](../../proofs/w41_topowind/CTOPO_ORACLE.json) |
-| `aer_opt` | [oracle and forecast receipts](../../proofs/w41_aerosol/) |
-| `icloud` | [oracle](../../proofs/w41_icloud/), [`icloud=2` GPU comparison](../../proofs/w41_icloud2/README.md) |
-| Surface parameters | [receipts](../../proofs/w41_trackp/) |
-| Regional optimisation | [receipts](../../proofs/w41_optimize/) |
-| Stochastic physics | [receipts](../../proofs/w41_stoch/) |
-| WDM5/WDM7 safeguard | [compiler and GPU evidence](../../proofs/w41_wdm57/README.md) |
+| Data assimilation | [core qualification](../../proofs/evidence_c4d0ae21de/QUALIFICATION.md), [ensemble design](../../proofs/letkf/ens/ENS_DESIGN.md), [cycle qualification](../da-cycle.md#evidence) |
+| `topo_wind` | [GPU comparisons](../../proofs/evidence_b44797f4c2/GPU_ARMS.json), [WRF start-up oracle](../../proofs/evidence_b44797f4c2/CTOPO_ORACLE.json) |
+| `aer_opt` | [oracle and forecast receipts](../../proofs/evidence_b19f705e0d/) |
+| `icloud` | [oracle](../../proofs/evidence_941400d07f/), [`icloud=2` GPU comparison](../../proofs/evidence_517c0b02b1/README.md) |
+| Surface parameters | [receipts](../../proofs/evidence_16bc250a6a/) |
+| Regional optimisation | [receipts](../../proofs/evidence_8c474d75e0/) |
+| Stochastic physics | [receipts](../../proofs/evidence_5d1c6fbd23/) |
+| WDM5/WDM7 safeguard | [compiler and GPU evidence](../../proofs/evidence_401d913d15/README.md) |
 | Release attachments | [staging tool](../../tools/release_attachments.py) |
 | Nested program, one key per grid | [three-date regression test](../../tests/test_fused_cascade_case_blind.py) |
-| v0.3.x shared-cache impact | [impact record](../../proofs/w41_v033impact/IMPACT.json), [land `TMN` check](../../proofs/w41_v033impact/TMN_LAND_INVARIANCE.json), [GPU comparison](../../proofs/w41_v033impact/gpu147/) |
+| v0.3.x shared-cache impact | [impact record](../../proofs/evidence_9fcbe6063b/IMPACT.json), [land `TMN` check](../../proofs/evidence_9fcbe6063b/TMN_LAND_INVARIANCE.json), [GPU comparison](../../proofs/evidence_9fcbe6063b/gpu147/) |
 | `gpuwrf aot-key` | [tests](../../tests/test_aot_key_cli.py) |
-| CPU test repairs | [NTU and CAM-MG GPU code identity](../../proofs/w41_redfix/FACADE_IMPORT_CUDA_LOWERING.json) |
-| `SWDDIR` fix | [WRF oracle tests](../../tests/v025/w41_swddir/test_swddir_oracle.py), [Swiss oracle columns](../../proofs/w41_swddir/s01_summary.json), [slope estimate](../../proofs/w41_swddir/slope_estimate.py) |
-| Input length out of the compiled program | [GPU comparison tools](../../proofs/w41_bdyrec/gpu_requal.sh) |
-| Speed, nested forecasts on three dates | [benchmark run](../../proofs/w41_bdyrec/receipts/b1_RESULT.json), [one nested key for three dates](../../proofs/w41_bdyrec/receipts/b1_FUSED_KEYS.json), [v0.4.1 against v0.4.0](../../proofs/w41_bdyrec/receipts/s1ab_AB.json), [follow-up](../../proofs/w41_bdyrec/receipts/s1ab_FOLLOWUP.json) |
+| CPU test repairs | [NTU and CAM-MG GPU code identity](../../proofs/evidence_e7a0783afe/FACADE_IMPORT_CUDA_LOWERING.json) |
+| `SWDDIR` fix | [WRF oracle tests](../../tests/v025/evidence_2647adb112/test_swddir_oracle.py), [Swiss oracle columns](../../proofs/evidence_2647adb112/s01_summary.json), [slope estimate](../../proofs/evidence_2647adb112/slope_estimate.py) |
+| Input length out of the compiled program | [GPU comparison tools](../../proofs/evidence_9da73978a9/gpu_requal.sh) |
+| Speed, nested forecasts on three dates | [benchmark run](../../proofs/evidence_9da73978a9/receipts/b1_RESULT.json), [one nested key for three dates](../../proofs/evidence_9da73978a9/receipts/b1_FUSED_KEYS.json), [v0.4.1 against v0.4.0](../../proofs/evidence_9da73978a9/receipts/s1ab_AB.json), [follow-up](../../proofs/evidence_9da73978a9/receipts/s1ab_FOLLOWUP.json) |
 
 ## Appendix: real-world release checks
 
@@ -451,9 +451,9 @@ check runs the released program on the GPU:
 | RW3 speed | The same 72 h forecast | Not conclusively measured on this host: other workloads ran on the GPU host cores during the comparison runs. A single 72 h pair without that control took 7.6 % longer with v0.4.1 for the whole run. The matched Canary Islands comparison shows unchanged stepping (±1.7 %, see Speed), and in the least-disturbed Tenerife pair the forecast part took 0.7 % longer with v0.4.1. A clean re-measurement follows as an addendum to these notes. |
 | RW4 compiled bundle | The sealed v0.4.1 bundle on Tenerife 27 February (72 h), 2 May, 14 June and 27 February with 48-hour inputs, plus the Swiss Alps and Canary Islands cases | **Pass.** No program compiled in any of the six runs; the bundle was unchanged before and after each run |
 
-Receipts: [real-world checks](../../proofs/w41_bundle041/receipts/RW_VERDICT.json),
-[benchmark and nested-program runs](../../proofs/w41_bdyrec/receipts/b1_RESULT.json),
-[version comparison](../../proofs/w41_bdyrec/receipts/s1ab_AB.json).
+Receipts: [real-world checks](../../proofs/evidence_2d33f525fe/receipts/RW_VERDICT.json),
+[benchmark and nested-program runs](../../proofs/evidence_9da73978a9/receipts/b1_RESULT.json),
+[version comparison](../../proofs/evidence_9da73978a9/receipts/s1ab_AB.json).
 
 ## Addendum (19 October 2026): RW3 speed, measured again
 
@@ -491,9 +491,9 @@ run-to-run noise of this shared host. These are measurements of the counted 24-h
 the two versions, and there is no counted 72-hour comparison. In the same 24-hour runs the peak GPU memory per
 process was 5,268 against 5,370 MiB and host memory 6.0 against 5.8 GiB.
 
-Receipts: [session 1 result](../../proofs/w41_rw3add/receipts/S1_VERDICT.json),
-[session 2 result](../../proofs/w41_rw3add/receipts/S2_VERDICT.json),
-[both sessions and pairs](../../proofs/w41_rw3add/receipts/SUMMARY_BOTH.json),
-pre-registered rules [session 1](../../proofs/w41_rw3add/receipts/PREREG.json) and
-[session 2](../../proofs/w41_rw3add/receipts/PREREG2.json),
-[release-day attempts](../../proofs/w41_bundle041/receipts/ATTRIB2b_ACCEPT.json).
+Receipts: [session 1 result](../../proofs/evidence_3d0c0da029/receipts/S1_VERDICT.json),
+[session 2 result](../../proofs/evidence_3d0c0da029/receipts/S2_VERDICT.json),
+[both sessions and pairs](../../proofs/evidence_3d0c0da029/receipts/SUMMARY_BOTH.json),
+pre-registered rules [session 1](../../proofs/evidence_3d0c0da029/receipts/PREREG.json) and
+[session 2](../../proofs/evidence_3d0c0da029/receipts/PREREG2.json),
+[release-day attempts](../../proofs/evidence_2d33f525fe/receipts/ATTRIB2b_ACCEPT.json).

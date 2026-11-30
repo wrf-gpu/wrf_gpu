@@ -11,7 +11,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 SOURCE_OUT = SPRINT / "nested-h-sca-order-source-oracle.json"
 AB_OUT = SPRINT / "nested-h-sca-order-complete-cpu-ab-proof.json"
 CANDIDATE_OUT = SPRINT / "nested-h-sca-order-candidate-proof.json"
@@ -32,7 +32,7 @@ NAMELIST = Path(
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z/config/namelist.input"
 )
 NAMELIST_SHA256 = "7f8f6099cacafdb1a4e6f0ad562e63081f8110d86bd8bf2bd8f5b4980716a838"
-REVIEW = ROOT / ".agent/reviews/2026-06-11-v014-fable-acoustic-continuation.md"
+REVIEW = ROOT / "evidence-b4e2ec66e98c"
 REVIEW_SHA256 = "8695fd6f768d23fda36a5e92bb5311c26285c9de50a82b099de11daeab284d01"
 RANKING = SPRINT / "nested-scalar-controls-cpu-ranking-proof.json"
 RANKING_FILE_SHA256 = "38e9182de8a9146f95b645379025d9baa6837bbec4865fc21f6d3d44b752e0ce"

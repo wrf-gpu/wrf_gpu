@@ -2,7 +2,7 @@
 
 - **Tag:** `v0.11.0`
 - **Release commit:** resolve with `git rev-parse v0.11.0^{commit}` after the annotated tag is created. Trunk HEAD at docs-commit: see `git log --oneline -1`.
-- **Branch:** `worker/opus/v0110-integration`
+- **Branch:** `review-ref-fec96063da5b`
 - **Binding numbers:** every performance or fidelity figure below traces to committed proof objects under [`proofs/v0110/`](../proofs/v0110) and the v0.9.0/v0.10.0 baselines. Nothing is rounded upward, invented, or relaxed to manufacture a pass.
 
 ## What v0.11.0 is

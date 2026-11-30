@@ -21,7 +21,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "root-rk1-mudf-complete-cpu-ab-proof.json"
 BLOCKER = SPRINT / "root-rk1-mudf-complete-cpu-ab-blocker.json"
 CASE = Path(

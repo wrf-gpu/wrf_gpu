@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-single-authority-attribution"
+SPRINT = REPO / "evidence-71eabc3cbdda"
 REPORT = SPRINT / "WORKER_REPORT.md"
 JUNIT = SPRINT / "postfix-harness-pytest.xml"
 

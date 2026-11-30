@@ -1,6 +1,6 @@
 {
   "source_artifact": "VAL31b/cubin/wave_gate/wave_gate.json",
-  "owner_lane": "integrate",
+  "owner_lane": "release operator",
   "source_sha256": "c7d3377e5a83d10c94c3e114b38e0d944c3de2bd4e1c46345cf3900dbdee8388",
   "hard_stack_gate": "PASS",
   "max_stack_bytes": 32,

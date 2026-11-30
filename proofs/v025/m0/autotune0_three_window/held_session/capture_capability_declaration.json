@@ -41,7 +41,7 @@
   "boundary": {
     "content_sha256": "f35c28a524749d62568e621b97988938e1aaadf251d83c231bf9248730760546",
     "file_sha256": "db95824bf8951d5ec9d62bc6003c7b02bba029b18681e27c2bb7fa97b74dd3b0",
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/cpu_real_boundary_preflight.json",
+    "path": "evidence-1b319c064e8a",
     "stablehlo_sha256": "25be79df47a6f5664aa08cb5dc287466a11c9c10b174f9e1ef23e8bf36015ba5"
   },
   "content_address": {
@@ -160,7 +160,7 @@
     "emitter": "scripts/v025/m0_exact_boundary_child.py",
     "emitter_source": {
       "all_required_tokens_present": true,
-      "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py",
+      "path": "evidence-a8e2563fc257",
       "required_tokens": [
         "RANGE_NAME = \"GPUWRF_M0_FORECAST_INTEGRATION\"",
         "with jax.profiler.TraceAnnotation(RANGE_NAME):",
@@ -171,7 +171,7 @@
     "emitter_symbol": "run_boundary",
     "parent_source": {
       "all_required_tokens_present": true,
-      "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_window_parent.py",
+      "path": "evidence-ccf4623c9a33",
       "required_tokens": [
         "\"GPUWRF_M0_EVIDENCE\",",
         "*EVIDENCE_ENV,",
@@ -187,7 +187,7 @@
   "invariant_source_identities": {
     "executor": {
       "all_required_tokens_present": true,
-      "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_three_window_executor.py",
+      "path": "evidence-87c74d845e51",
       "required_tokens": [
         "if stage == \"W2_PROFILED_CAPTURE\":",
         "\"W2_AND_W3_REMAINING_BUDGET\"",
@@ -200,7 +200,7 @@
     },
     "export": {
       "all_required_tokens_present": true,
-      "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/nsys_export.py",
+      "path": "evidence-ff9de7964edc",
       "required_tokens": [
         "\"--force-export=true\"",
         "\"READ_EXISTING\"",
@@ -211,7 +211,7 @@
     },
     "postlock": {
       "all_required_tokens_present": true,
-      "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_postlock_census.py",
+      "path": "evidence-0da388c649a7",
       "required_tokens": [
         "expected_source_sha256=artifacts[\"source_rep\"][\"sha256\"]",
         "analyze_w2("

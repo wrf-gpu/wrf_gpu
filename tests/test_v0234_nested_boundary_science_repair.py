@@ -32,7 +32,7 @@ from v0234_wrf_sint_source_oracle import sint_full, wrf_sides
 
 SEALED_AUTHORITY = (
     Path(__file__).resolve().parents[1]
-    / ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/authority-proof.json"
+    / 'validation_records/historical/evidence-b019dcf22514/authority-proof.json'
 )
 
 

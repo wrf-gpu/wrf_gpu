@@ -1,7 +1,7 @@
 """WRF P3 rime consistency and three-moment spectral shape.
 
 QZI wrapper conversion is deliberately withheld: XLA's subnormal treatment
-does not yet reproduce original WRF (see proofs/s2_p3 and docs/P3_FOUNDATION.md).
+does not yet reproduce original WRF (see proofs/evidence_4081f2790a and docs/P3_FOUNDATION.md).
 """
 
 import jax.numpy as jnp

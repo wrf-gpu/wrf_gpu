@@ -45,7 +45,7 @@ def _git(cwd, *args):
 
 
 def test_no_release_is_hard_coded():
-    pins = ('default="0.3.4"', "'0.3.4'", '"0.3.4"', "v034-release-prep", "wrf_gpu2_lanes/rel034", "taskset -c 24,25",
+    pins = ('default="0.3.4"', "'0.3.4'", '"0.3.4"', "v034-release-prep", "wrf_validation/evidence-b768c9c41e", "taskset -c 24,25",
             "curated v0.3.4")
     for path in TOOLS.iterdir():
         if path.is_file():
@@ -705,8 +705,8 @@ def test_proofs_scope_rules():
            "proofs/a/fixtures/archive.tar.gz": 10, "proofs/a/helper.py": 100, "proofs/a/data/z.npz": 100,
            "proofs/b/VERDICT.md": 100, "proofs/b/big.json": 2 * mib, "proofs/b/raw.npz": 100,
            "proofs/b/trace.nsys-rep": 10, "proofs/b/wrfout_d01_x": 10, "proofs/b/__pycache__/m.cpython-313.pyc": 10,
-           "proofs/s2_integrate/b1/QUALIFICATION.json": 100, "proofs/s2_integrate/b1/integrate_b1.py": 100,
-           "proofs/s2_integrate/b1/sanity.log.gz": 100, "proofs/t_redsuite/FINAL.json": 2 * mib,
+           "proofs/evidence_374c5585c6/b1/QUALIFICATION.json": 100, "proofs/evidence_374c5585c6/b1/integrate_b1.py": 100,
+           "proofs/evidence_374c5585c6/b1/sanity.log.gz": 100, "proofs/evidence_fe349c8bcc/FINAL.json": 2 * mib,
            "proofs/c/huge.npz": 11 * mib}
     readers = {"tests/test_a.py": "ROOT/'proofs/a/fixtures'\nsys.path.insert(0, str(ROOT/'proofs/a'))",
                "tests/test_c.py": "np.load(ROOT / 'proofs/c/huge.npz')",
@@ -721,9 +721,9 @@ def test_proofs_scope_rules():
     assert c["proofs/b/big.json"]["docs"] == ["docs/x.md"]
     assert d["proofs/b/raw.npz"] == d["proofs/b/trace.nsys-rep"] == d["proofs/b/wrfout_d01_x"] == "exclude"
     assert d["proofs/b/__pycache__/m.cpython-313.pyc"] == "refuse" and d["proofs/c/huge.npz"] == "refuse"
-    assert d["proofs/s2_integrate/b1/QUALIFICATION.json"] == "receipt"
-    assert d["proofs/s2_integrate/b1/integrate_b1.py"] == d["proofs/s2_integrate/b1/sanity.log.gz"] == "exclude"
-    assert d["proofs/t_redsuite/FINAL.json"] == "exclude"
+    assert d["proofs/evidence_374c5585c6/b1/QUALIFICATION.json"] == "receipt"
+    assert d["proofs/evidence_374c5585c6/b1/integrate_b1.py"] == d["proofs/evidence_374c5585c6/b1/sanity.log.gz"] == "exclude"
+    assert d["proofs/evidence_fe349c8bcc/FINAL.json"] == "exclude"
     assert ps.dependent_tests(c, readers) == {"tests/test_a.py": ["proofs/a/fixtures/archive.tar.gz",
                                                                   "proofs/a/fixtures/run.log"]}
     idx = ps.retained_index(c, {p: "s" for p in c})
@@ -986,7 +986,7 @@ def test_repository_attachments_are_indexed_and_out_of_the_tree():
             assert len(blob) == info["bytes"] and hashlib.sha256(blob).hexdigest() == info["sha256"]
 
 
-# --- public README plain-language gate (lane w41-readme, Owner 2026-10-17) ---------------------------------------
+# --- public README plain-language gate (lane evidence-aa0733a76d, Owner 2026-10-17) ---------------------------------------
 _LINT_BODY = ("# wrf_gpu\n\n## Speed\n![s](docs/release/img/v032_speed.png)\n## What's new\n## How we check it\n"
               "## Install\n## Quickstart\n## Limitations\n## Citing\n## License\n")
 

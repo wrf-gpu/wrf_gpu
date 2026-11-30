@@ -24,7 +24,7 @@ REQUIRED_ENV = {
     "GPUWRF_JAX_CACHE_LOCK": "0",
 }
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-scalar-diffusion-source-oracle.json"
 STEP0 = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"

@@ -36,7 +36,7 @@ class PackedFields(Mapping):
     """Same-shape named fields stacked in ONE array: one carry leaf per family.
 
     Every executable parameter costs host work per execute (PjRt/XLA buffer
-    handling, ~14 us/param measured with the 74 history fields, b-diff BD73),
+    handling, ~14 us/param measured with the 74 history fields, diffusion-kernels BD73),
     so each history family rides the hot carry as a single [k, ny, nx] leaf.
     Read access by name returns the stacked slice (values unchanged).
     """

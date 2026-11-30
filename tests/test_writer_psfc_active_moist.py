@@ -18,7 +18,7 @@ from gpuwrf.io import wrfout_writer as writer
 from test_m7_netcdf_writer import authenticated_source_grid, synthetic_case
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "proofs/t_qhmass"))
+sys.path.insert(0, str(ROOT / "proofs/evidence_2126581830"))
 from wrf_moist_oracle import build_oracle
 
 

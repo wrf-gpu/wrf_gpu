@@ -12,7 +12,7 @@ from typing import Any, Mapping
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO_ROOT / ".agent/sprints/2026-07-14-v0234-1500-scientific-rca"
+SPRINT_DIR = REPO_ROOT / "evidence-9674da92c195"
 CORRECTION_PARENT = "7465711d"
 MODEL_COMMIT = "0b4374a5"
 MODEL_FILES = (
@@ -247,7 +247,7 @@ def build_proof() -> dict[str, Any]:
         ],
         "commands": [
             "python scripts/v0234_1500_scientific_rca_source_oracle.py",
-            "python scripts/v0234_candidate_off_e0d0_proof.py --output .agent/sprints/2026-07-14-v0234-1500-scientific-rca/interface-transfer-proof.json",
+            "python scripts/v0234_candidate_off_e0d0_proof.py --output evidence-94046f350255",
             "python scripts/v0234_1500_scientific_rca_candidate_proof.py",
             "git diff --check",
         ],

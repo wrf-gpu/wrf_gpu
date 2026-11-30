@@ -1,9 +1,0 @@
-{
-  "commit": "0a067d3a226cc057839243b4fe48e98eed58e5cd",
-  "count": 21266,
-  "errors": 0,
-  "seconds": 37.07,
-  "archive": "slim ROOT, all tests plus proofs/docs Python helpers and 57 exact demonstrated support imports",
-  "cache": "NONE",
-  "warning": "preexisting unknown pytest slow mark"
-}

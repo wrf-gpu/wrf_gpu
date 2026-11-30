@@ -15,7 +15,7 @@ from gpuwrf.io.wrfout_writer import bind_wrfout_domain_authority
 from test_initial_history_wrf_t0 import _writer
 from test_m7_netcdf_writer import synthetic_case, authenticated_source_grid
 
-FIXTURE = Path(__file__).resolve().parents[1] / "proofs/t_c01nophys/held_surface.npz"
+FIXTURE = Path(__file__).resolve().parents[1] / "proofs/evidence_6aaed4aa59/held_surface.npz"
 
 
 def _input(path, arrays, *, missing_th2=False):

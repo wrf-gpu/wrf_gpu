@@ -1,8 +1,0 @@
-{
-  "UTC": "2026-10-14T23:08:11.457828+00:00",
-  "source_only": true,
-  "consumer": "tests/test_ysu_surface_contract.py::test_each_sf1_pbl_consumes_selected_contract scheme12",
-  "fact": "columns() stub has no kethl; approvedgbm_pbl_adapter now unconditionally retains out[kethl]",
-  "measured_failure": false,
-  "plan_unchanged": "reorder preflight refused because C0hadstarted; no files/nodes/order changed"
-}

@@ -62,7 +62,7 @@ def test_literal_condensation_hgfr_path_and_number_ownership() -> None:
 def test_contract_and_read_only_guards_are_bound() -> None:
     contract = (
         ROOT
-        / ".agent/sprints/2026-07-17-v0234-thompson-ice-ownership-audit/CONTRACT.md"
+        / 'validation_records/historical/evidence-a8b8ecaca1b9/CONTRACT.md'
     ).read_text()
     source = (ROOT / "scripts/v0234_thompson_first_ice_audit.py").read_text()
     assert audit.CONTRACT_COMMIT == "b86dcf701732cce525120baf29ecf53ce6d95b43"

@@ -1,4 +1,4 @@
-"""AOT cheap key is value-blind for stochastic members (critic FIX v50-stoch finding 10).
+"""AOT cheap key is value-blind for stochastic members (critic FIX evidence-2270df6687 finding 10).
 
 nens, seeds, pattern scales and the host-only nest_init_rounds only change initial carry values; the
 traced step reads the static switch layout alone (StochasticConfig._layout, the holder's own hash/eq).

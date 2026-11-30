@@ -25,7 +25,7 @@
         ]
       }
     },
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-land-tsk/data/fixtures/wrf-cam-ozone-v1.npz",
+    "path": "evidence-a2e3e8b37f2c",
     "sha256": "621981243488618988b5d8b5926e981c5658d4a82ebabdf8c680874f3a3fec95"
   },
   "description": "WRF v4 ozone.formatted monthly VMR on its 64-latitude x 59-pressure grid; read order and float32 storage match module_ra_cam_support.F::oznini",

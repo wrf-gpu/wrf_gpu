@@ -1,0 +1,74 @@
+{
+  "schema": "evidence-c2e6c4cbbf-composition-v1",
+  "utc": "2026-10-14T00:37:58Z",
+  "measured_source": "86ad9006eb88b698c765f7db047a247c59dfedda",
+  "model_tree": "4f54a09e18a58a67b261d84a9fccc4db47591384",
+  "new_main_merge": "53c05aa38 stochastic physics default OFF",
+  "prior_packet_sha256": "c5c770a77d260d1517b87bb224c5fd98cf6a93ab23e5672c66effabace5c9475",
+  "note": "RESULTS.json remains the immutable prior measured packet. This addendum binds final main composition, without relabelling the prior source or claiming finalGPU24h science.",
+  "numerical_reuse": {
+    "src/gpuwrf/coupling/scan_adapters.py": {
+      "exact_bytes": true,
+      "sha256": "ae692e21b714a2b06330977219928a0540ec472c7fc35b062b1e9fe761fd6634"
+    },
+    "src/gpuwrf/contracts/state.py": {
+      "exact_bytes": true,
+      "sha256": "fec7d3ce7418749f1e4f0d4d9f897f9819c22d7b7991015afb763eb5fec34db7"
+    },
+    "src/gpuwrf/contracts/precision.py": {
+      "exact_bytes": true,
+      "sha256": "00ea0f26dc4128800772da2173307cad8214390cf998830e3e122276f83417be"
+    },
+    "src/gpuwrf/contracts/physics_interfaces.py": {
+      "exact_bytes": true,
+      "sha256": "d86074348e878eced8c121f9a35f4279d278a2a30e72b0320b7d20f67644a7ba"
+    },
+    "src/gpuwrf/physics/microphysics_wdm6.py": {
+      "exact_bytes": true,
+      "sha256": "e2e0a7c59fa4372c9271134140820a039e7c0ade3e8ec667dc893d623f620e6c"
+    },
+    "src/gpuwrf/physics/microphysics_wdm7.py": {
+      "exact_bytes": true,
+      "sha256": "71b24837a2acc39f7bc779f382d51f7ac0fa13e93625ab73eeb34cfbaa299a4d"
+    },
+    "src/gpuwrf/physics/microphysics_wsm7.py": {
+      "exact_bytes": true,
+      "sha256": "736275dddb32b01be8fe1d7116119ff37ae4682b03e003c61a01fa3e9916dc0c"
+    },
+    "src/gpuwrf/physics/microphysics_morrison_aero.py": {
+      "exact_bytes": true,
+      "sha256": "ee3768008efd34789a53be3156999a3abab7c9f82cea3ee3627674de6cb66e3c"
+    },
+    "tests/test_non_thompson_precipitation.py": {
+      "exact_bytes": true,
+      "sha256": "79369cd771aeda0534c637975de52544d39a93b016dabb74c67fa4ddab968a5e"
+    },
+    "tests/test_v013_operational_smoke.py": {
+      "exact_bytes": true,
+      "sha256": "dc555a060367a69b767d4671be9e059a54d8793cf56f6c99b58412c16193e91d"
+    }
+  },
+  "direct_helper_AST_exact": [
+    "_dry_temperature_from_state",
+    "_dry_theta_view",
+    "_output_dtype",
+    "_rho_from_state",
+    "_rvovrd",
+    "_temperature_from_theta",
+    "_theta_m_from_microphysics"
+  ],
+  "composed_tests_passed": 240,
+  "physical_smoke_reuse": "Original complete299pass includes unchanged test_v013_operational_smoke; rain adapter/column sources/direct helpers exact, new stochastic controls OFF; final frozen default program identity unchanged. No duplicate full legacy-physics compile.",
+  "release_identity_sha256": "2bf12cb8374d3a84a440e47dea4b77b0c7436108fc2ee2616bba6ec79b17962a",
+  "logs": {
+    "RA15_composed_shared.log": {
+      "path": "<USER_HOME>/wrf_validation/evidence-c2e6c4cbbf/RA15_composed_shared.log",
+      "sha256": "f0c6435c6fcad7c7f1e790ee767b4adbb6a21612b524bfddc1bf4644fb0955d7"
+    },
+    "RA16_composed_release_identity.json": {
+      "path": "<USER_HOME>/wrf_validation/evidence-c2e6c4cbbf/RA16_composed_release_identity.json",
+      "sha256": "df4a554e054d9178595ee934dea264a4fc261657333beeaa92666fda6e1c3073"
+    }
+  },
+  "limits": "GPU24h requalification16/24/26/40 and F2 operator justification OPEN as in prior packet; no catalog/admission/tolerance changes."
+}

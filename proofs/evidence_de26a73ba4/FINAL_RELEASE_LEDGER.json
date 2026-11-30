@@ -1,0 +1,3979 @@
+{
+  "schema": "v040-FINAL-release-validation-ledger-v1",
+  "utc": "2026-10-17T00:30:45.643194+00:00",
+  "verdict": "PASS_ACCEPTED_COMPOSITE_D6_SCOPES",
+  "authority": "Manager MAILBOX2026-10-17T00:26:54Z validationCOMPLETE",
+  "required_composites": 66,
+  "scientific_D6_PASS": 66,
+  "scientific_FAIL": 0,
+  "scientific_INCOMPLETE": 0,
+  "still_to_run": [],
+  "scope_counts": {
+    "full24h_composites": 65,
+    "accepted6h_composites": 1,
+    "accepted6h_case_ids": [
+      "c45"
+    ],
+    "domain_inventories": 67,
+    "paired_GPU_CPU_frames": 1656,
+    "CPU_field_inventory_count_range": [
+      159,
+      400
+    ]
+  },
+  "special_scopes": {
+    "c45": "Goddard radiation accepted6h/7frames; no24hclaim",
+    "c49": "DFL natural24frames cover24h; manageraccepted, not25synthetic frames",
+    "c42": "Nestedfeedback1 d01+d02 full24h/25frames each"
+  },
+  "actual_E41_counts": {
+    "PASS": 33,
+    "FAIL_disclosed": 32,
+    "UNKNOWN": 1
+  },
+  "E41_disclosure": {
+    "path": "producer:evidence-689a1c6733-tree/proofs/v040/final_validation/FINAL_E41_DISCLOSURES.json",
+    "sha256": "27ab017d6d8553cf940d30c8792a849d65bc9ab489d96161609a26e7e14952f7"
+  },
+  "defaults": {
+    "current_gate": "C5prime full24 originalCPU D6/E41 PASS; defaults remain hardE41gate",
+    "receipt": {
+      "path": "producer:evidence-689a1c6733-tree/proofs/v040/final_validation/C5_GATE_FINAL.json",
+      "sha256": "71417328068a13ecda62c2e82481dc0067e0cc091b6c752826980f345d03c1f4"
+    }
+  },
+  "raw_final_status": {
+    "path": "producer:evidence-689a1c6733-tree/proofs/v040/final_validation/FINAL_STATUS.json",
+    "sha256": "88828871362f52e37ea546aba4bb50cefc9e75f68e665bfdcec7a8ad27c08629"
+  },
+  "registered_plan": {
+    "path": "producer:evidence-689a1c6733-tree/proofs/v040/final_validation/FINAL_PLAN.json",
+    "sha256": "6527f415ced7215ee9344dff45b410c0a69878aeec97c47628b3847c20374c3b"
+  },
+  "rows": [
+    {
+      "case": "c00",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c00/D6_d01.json",
+            "sha256": "14cae9fe444172362bb6fa3ad024a924c5c9294cdb777a13e87e1b7fc627a5bc"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "f329545872ba65dbb3d74d0531aecca319335cd0d80843e0575498f09bea6334",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "f09ff3a6de0b04ade0ff0e472c061d03c801de460bb123080ab2fa7f5eb1eae3",
+      "original_cpu_outputs_manifest_sha256": "3602a92bb6fcbb2eb536d78496e07b2f6131747e1524f480e1edc416b9d2191a",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c00/gpu_run.json",
+        "sha256": "48ae5311e594cd5380b275a0ff6e32ca06e74a45672ab87eda7bb9953038b778"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c00/QUALIFICATION.json",
+          "sha256": "73adc62a081a3e02436c57a10098495d22cdb899b669b315f881d8b0951bf517"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c00/gpu_launch.json",
+          "sha256": "6c8ebda6e8976855ceadbd44e76dd0574f10cd114e37a9eb047b9b7b660065c1"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c00/D6_d01.json",
+          "sha256": "14cae9fe444172362bb6fa3ad024a924c5c9294cdb777a13e87e1b7fc627a5bc"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c00/e41/wave_gate.json",
+          "sha256": "ec0859088b07b3ccf4d8179fbf534e8ef29744e23b323bcd637e546453a07e89"
+        }
+      }
+    },
+    {
+      "case": "c01",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 0,
+        "cu_physics": 0,
+        "bl_pbl_physics": 0,
+        "sf_sfclay_physics": 0,
+        "sf_surface_physics": 0,
+        "ra_lw_physics": 0,
+        "ra_sw_physics": 0
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 159,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c01/D6_d01.json",
+            "sha256": "38cadf339f5c19d443136d3503c53530df9f943705e2764b51bbc7170f848fc6"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "249214e0451e9e0ef874d47c685529a21a9f261619bedfce5e7e126f94f53e90",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "ea7e19c8691d90e2aa9abc91615cb6b8fd729eed1964ca5fe7803911098efe1f",
+      "original_cpu_outputs_manifest_sha256": "be3bc6c5edd88f0f3854dfece4004e55a0278b2158deee1d1a3554519976e129",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c01/gpu_run.json",
+        "sha256": "aeb74cdaac8beffeaf956b089d48c09735a7a1c4662004084cb94b5644565177"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c01/QUALIFICATION.json",
+          "sha256": "ba732e56d5c607fbb91574718c493eaaa05b34c86309e39f52c1f57cac3bf545"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c01/gpu_launch.json",
+          "sha256": "d9653e6fe7f219adfc9286244211d0630cc98056ab442cdcc168f8576d260f69"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c01/D6_d01.json",
+          "sha256": "38cadf339f5c19d443136d3503c53530df9f943705e2764b51bbc7170f848fc6"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c01/e41/wave_gate.json",
+          "sha256": "5ea91998a06ccfbc6814541cb5ce094dd682ba4191a03cd844833b6606904d77"
+        }
+      }
+    },
+    {
+      "case": "c02",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 1,
+        "cu_physics": 1,
+        "bl_pbl_physics": 1,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 1,
+        "ra_sw_physics": 1
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 318,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c02/D6_d01.json",
+            "sha256": "5cab8ede9aee2af1780434f2d93880a19d1c0c3f17dcebc9b07d995fe4ce8599"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "1e5530bff2152d544dfe86023e6462a1a59cc01f8ee8de542134b6722b9308e8",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "9a83c3e05ac997aec20a4b8fd61eaeb9ccf8fb6cfa8813902c5f573e1f1eef65",
+      "original_cpu_outputs_manifest_sha256": "cf50e9aa9d24e2a9533c95fce98e9ec4a8f63741364fad76e9c079326cfcce8d",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c02/gpu_run.json",
+        "sha256": "1942b42c53ed748db081f958a5dff0609945e05821fb0c865a8c99bbb82a7c7e"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c02/QUALIFICATION.json",
+          "sha256": "b34d97a765b48b9f7ad8ec4afcbd2b7f05d8bdc1e265d95b7488b72511632dfc"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c02/gpu_launch.json",
+          "sha256": "97f778918f54d0681946b717a4f26798afd495ef20f109716bbf391426542b8d"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c02/D6_d01.json",
+          "sha256": "5cab8ede9aee2af1780434f2d93880a19d1c0c3f17dcebc9b07d995fe4ce8599"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c02/e41/wave_gate.json",
+          "sha256": "0ded585e97b5dadb9e6549ee9b56718c792ba93e711afe7f098fc864dff877a5"
+        }
+      }
+    },
+    {
+      "case": "c03",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 2,
+        "cu_physics": 2,
+        "bl_pbl_physics": 2,
+        "sf_sfclay_physics": 2,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 2
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 341,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c03/D6_d01.json",
+            "sha256": "329cf44259421ffe33b9cacee76a2253a65f0cf72f47f4d61bdee0fe18f17599"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "6aeaff3fd937714c79c261069917d3543d286ff3a2bf548e89c087af1092c661",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "695dd6c9185b46deb4cf34be2704bbc645dea0a9fa04354f35cb4384e82157a1",
+      "original_cpu_outputs_manifest_sha256": "ca7cef0d21530f79be4a8756c09bc1518cc6259b49ce01971e1bc7dcf0894880",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c03/gpu_run.json",
+        "sha256": "1383791e8070f1e921a30a841013bd67e84665a525065c7a72962020a92be033"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c03/QUALIFICATION.json",
+          "sha256": "cb64f95cd88b9c186ed105c35c6d1ba04304e439ca7b628ec524ce019c8c4109"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c03/gpu_launch.json",
+          "sha256": "6fcf248d7593c1ad5f2d0d5572785ab643bc932d58eabcde5bcffdec24ac4170"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c03/D6_d01.json",
+          "sha256": "329cf44259421ffe33b9cacee76a2253a65f0cf72f47f4d61bdee0fe18f17599"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c03/e41/wave_gate.json",
+          "sha256": "92683b83955cf050c1c9e7bc5bff95ae3d45c9cd8f68fd748ddd2656a1fd6c8a"
+        }
+      }
+    },
+    {
+      "case": "c04",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 3,
+        "cu_physics": 3,
+        "bl_pbl_physics": 3,
+        "sf_sfclay_physics": 3,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 1
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 334,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c04/D6_d01.json",
+            "sha256": "b1fe929bdab3c62d12607a0a0dfc43d969da5c333c35a001683a4777f0abeb1b"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "21edcb1fdc984ecfa208abceb0756f146d57c57e1aa2a758ec2c844d9ce2bfbd",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "b8cdeb86d2454cd72cd6591ef5c760da9aceed46d79cc462d2e12b42aec6a750",
+      "original_cpu_outputs_manifest_sha256": "6915729be4b07cfad7852f0fb57a2a2d69c06cbbe981bbb02f7815f87fcf53bd",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c04/gpu_run.json",
+        "sha256": "16516163fe510319ce18f9550674991a5ae5a67dcf6293634cf281233ef69085"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c04/QUALIFICATION.json",
+          "sha256": "612808a58364a3fa2dea49a5e7123c9f4d32372ed2aa2effb8a0c68fa0265598"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c04/gpu_launch.json",
+          "sha256": "943a9b8287a56f244266921f1b591fd862389f82dca6fe4ebe62bd92cb46595a"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c04/D6_d01.json",
+          "sha256": "b1fe929bdab3c62d12607a0a0dfc43d969da5c333c35a001683a4777f0abeb1b"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c04/e41/wave_gate.json",
+          "sha256": "d27a57a2b1bb2ced1a065b99687b9e7b4bed26c41316731f15e82ac5c78480d1"
+        }
+      }
+    },
+    {
+      "case": "c05",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 4,
+        "cu_physics": 5,
+        "bl_pbl_physics": 7,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 352,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c05/D6_d01.json",
+            "sha256": "4665224a8966e2b7103dbc18ca46d50068491d0fdecf04ef6e444227478ea370"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "2113bd1682776aacb166756e3370cb9f5a1a8b50486dbc1868a1057badc2e731",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "96d1e8a5f76a0ce69366573040d48e2b64b1d7fad5e849e5f234d6c32c4350a1",
+      "original_cpu_outputs_manifest_sha256": "7c7dc56c7789c3436f9173481bdf42556f2f1bd0eb405858b39da715c5ab3548",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c05/gpu_run.json",
+        "sha256": "aa779412b7748e4cd033700c16cdb0458f597669faa2400b2603429d23bc60d8"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c05/QUALIFICATION.json",
+          "sha256": "73d000207fbddf053bb42af0b8681dab49983031740e0800e01aeabdb7dec262"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c05/gpu_launch.json",
+          "sha256": "6fee0ec12837190ecbdadb693b397ffb6b88ad98fdbc814259290960f595fe46"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c05/D6_d01.json",
+          "sha256": "4665224a8966e2b7103dbc18ca46d50068491d0fdecf04ef6e444227478ea370"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c05/e41/wave_gate.json",
+          "sha256": "816787c3267edffb1bd50763de40bb50cac3e41ec51ccfc94a314371b14ed38e"
+        }
+      }
+    },
+    {
+      "case": "c06",
+      "source_commit": "db78f9bd8cc519daaf05193347ffe3ee781e6225",
+      "options": {
+        "mp_physics": 6,
+        "cu_physics": 6,
+        "bl_pbl_physics": 8,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 355,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c06/D6_d01.json",
+            "sha256": "e7adcce631ed806c8518f09726f2c5780aab3e05f9de740e1664792b610b6e96"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "4d80d9d0eebd49bc8d6ba570d82a3cabd5a5d6e5615cdb1dbf76834085d1fd26",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "c5692f01c13c3907d0e929fb37aa5160b707d1fff8ce88a9de56c555f150d48a",
+      "original_cpu_outputs_manifest_sha256": "bd9a1eefb28335dd71ce0a0d2191a3ee8904a999214ef55bdc13dbec5d1c3f82",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c06/gpu_run.json",
+        "sha256": "6ff4281d82b5905ea54a37a96994f6b2b3159c48b0915bbf967af59d44be0819"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c06/QUALIFICATION.json",
+          "sha256": "a916fedbb38ea11647eff29bc1e0c52d800b503250ecf63d55c0e62e06c585ff"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c06/gpu_launch.json",
+          "sha256": "3793e4d4f09bb86e535d1c4d83ef0cf3262af0c228aca436247cbcee441a5dbd"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c06/D6_d01.json",
+          "sha256": "e7adcce631ed806c8518f09726f2c5780aab3e05f9de740e1664792b610b6e96"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c06/e41/wave_gate.json",
+          "sha256": "c7c67321edeef429e2456278f32c1aef3a6a30cfa75404fb700ae7fa79fcbdbf"
+        }
+      }
+    },
+    {
+      "case": "c07",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 9,
+        "cu_physics": 16,
+        "bl_pbl_physics": 11,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 364,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c07/D6_d01.json",
+            "sha256": "8306d880337052f1b21b103b0c9a370e11cf8fc88b9c190cfc90dffccaa18d21"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "edfa84743e0bbfaf998f48db127a4aca956f9e40da7191b67df9ecd900a5a43d",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "4840de3b21b68f1c4ae9bb4f4c8db2954aa9965c1682e7a5a092344a39041d25",
+      "original_cpu_outputs_manifest_sha256": "a639e970e0cd02d01e7bd741177fa3731a25f5f500e98688f1a3d341c1ecfa49",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c07/gpu_run.json",
+        "sha256": "e4b2329eaf6708cff5f7c1f74bbae024c0e5709723c44963292b61dcdd3cdc2d"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c07/QUALIFICATION.json",
+          "sha256": "a4165bf8a398df29a2dba81cf58189790540b5267958b94660c404841c6e5e1b"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c07/gpu_launch.json",
+          "sha256": "5dc589a6f0ae369bea44c9a4676f62fad6bd19072b8470f24b0c457f33dd3833"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c07/D6_d01.json",
+          "sha256": "8306d880337052f1b21b103b0c9a370e11cf8fc88b9c190cfc90dffccaa18d21"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c07/e41/wave_gate.json",
+          "sha256": "1e690f29eb46116a04ead98df61b657cd01f3dbe984827c05daf002a3ab9e884"
+        }
+      }
+    },
+    {
+      "case": "c08",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 10,
+        "cu_physics": 14,
+        "bl_pbl_physics": 12,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 360,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c08/D6_d01.json",
+            "sha256": "4e427553e7930737e4e36d0a799bd86684e59ccf4c2f026bef789e4f1242514a"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "93238842ee599a49f0ba69168c63e77c33192bd05f765884052449506195a99e",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "5cb409768022f27d2380def717514162f75f25d885c5982c797c73f311e15cfd",
+      "original_cpu_outputs_manifest_sha256": "f9096bdfdfeb1c3e3d5c62da314cb1072927908942437a37d92a5bb5edb7467f",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c08/gpu_run.json",
+        "sha256": "2d566eab61c8545da574dfc4fe3760718c88700b3785bb6dff65a9b6296e2d7e"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c08/QUALIFICATION.json",
+          "sha256": "93587e30cc680d87c05ece2aa232c1bd5f1dd2156c327907455bb2a6976a0085"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c08/gpu_launch.json",
+          "sha256": "327a10f51fedb32734ee273f274a7965d345613eba5a0c2fab98d1556cdf47a7"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c08/D6_d01.json",
+          "sha256": "4e427553e7930737e4e36d0a799bd86684e59ccf4c2f026bef789e4f1242514a"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c08/e41/wave_gate.json",
+          "sha256": "86585ac5e3683f4b74e5912cadbf0ab7d314eba0fbfc95f3f19482e9a207a7ae"
+        }
+      }
+    },
+    {
+      "case": "c09",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 13,
+        "cu_physics": 94,
+        "bl_pbl_physics": 99,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 353,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c09/D6_d01.json",
+            "sha256": "7dfcb49dc655e0fe41ff17ad40d785b1e06ab2456825a7d2f8a8bdf4edf7c535"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "775ec8478c15ec2b84dd374b6ee14d037fcb288c12ec2d9994def830a933b2dc",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "fc75fc0db013b8f78905d242a43298867dae0058ee7271493dd554aad3269572",
+      "original_cpu_outputs_manifest_sha256": "da0ab42801e999c54dfebaa4b44f5abd946995c9af0c05c5238377838c954928",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c09/gpu_run.json",
+        "sha256": "6b5b2a8b09c03a6959813657b52fda62b0fac72ada2782a3a123dac719a54fe0"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c09/QUALIFICATION.json",
+          "sha256": "ca0cb4a69132c5e89afb6c5c4b554b5cc77dd5c285113622b642e5a2c4bf406b"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c09/gpu_launch.json",
+          "sha256": "f984b6334ead8432cfebc75c9e4f43488770e90d711832214d7e4ba263c35791"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c09/D6_d01.json",
+          "sha256": "7dfcb49dc655e0fe41ff17ad40d785b1e06ab2456825a7d2f8a8bdf4edf7c535"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c09/e41/wave_gate.json",
+          "sha256": "368d362b32f3d4cffe0f9ce514aff60976f9b79ae231bd00877c61d496b8ad64"
+        }
+      }
+    },
+    {
+      "case": "c10",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 14,
+        "cu_physics": 95,
+        "bl_pbl_physics": 16,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 357,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c10/D6_d01.json",
+            "sha256": "d090994dba5878267d775d43bbd27cc1167f5f851db22a06e37e215bdf5e8ea8"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "1d5f69832ff625e48c019540a80d523cfdb0362606efb9f2b5349abecf60fde0",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "dff3dc90138d83ec91dcf6f944ab6d82a156c4044d8618bb9b51ac47b0542d4b",
+      "original_cpu_outputs_manifest_sha256": "ddea7df7011d6fedff046516355560553bee1887773a23d9e9b538558a4dbe8b",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c10/gpu_run.json",
+        "sha256": "d13071166fdf194518389344c48da07be96acd4973a747d71e07839cd5f1bdb6"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c10/QUALIFICATION.json",
+          "sha256": "225b8479846678b47bf948fff25389330cb426e11eb4c38274fb1cd9f76da791"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c10/gpu_launch.json",
+          "sha256": "a54383f314fa40e8d17561d35de735479dbcaf41860dae6f9ac2eb67108cde5a"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c10/D6_d01.json",
+          "sha256": "d090994dba5878267d775d43bbd27cc1167f5f851db22a06e37e215bdf5e8ea8"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c10/e41/wave_gate.json",
+          "sha256": "0f3c2f9399fe9e946cddc58471aa5a3f3fab97b9228fbf35dcd2254da3aee4b2"
+        }
+      }
+    },
+    {
+      "case": "c11",
+      "source_commit": "b823c8ca872afd58455b0ef47004e622ca9ce1f3",
+      "options": {
+        "mp_physics": 16,
+        "cu_physics": 96,
+        "bl_pbl_physics": 17,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 360,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c11/D6_d01.json",
+            "sha256": "816a613f9f42282ab5567a10efed51af71655b2ed3340e2e73bfb03876b0292b"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "bdf26e93c4a3ad931195adc8c040f5ba27015271d9f52077ab9eb952cff440b6",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "e593b5e6cd9466d8f4e127c8d2a4c285b25a146757f55850f827b17c4422db52",
+      "original_cpu_outputs_manifest_sha256": "f11ff990f6dff3697bc3019bf77acda1f89344ebdaaef914f9e8b2e3a212d6e8",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c11/gpu_run.json",
+        "sha256": "1c3b894309390af493f0561ca5ea2765c83307e8edcafd07f49041bbbe9a9af7"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c11/QUALIFICATION.json",
+          "sha256": "9ec7b6e989e3df0325aca5b0842010668fee195048dee1c10dc9e525cf3ef7f3"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c11/gpu_launch.json",
+          "sha256": "8ce0cd73d7a2222ae7e162319eb9022ce911b32050d06e26d95a6e2730370949"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c11/D6_d01.json",
+          "sha256": "816a613f9f42282ab5567a10efed51af71655b2ed3340e2e73bfb03876b0292b"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c11/e41/wave_gate.json",
+          "sha256": "4de5d12b80754bd9b536c6a12a0daecd56b25e84dce14d5e7471af055dafbdf2"
+        }
+      }
+    },
+    {
+      "case": "c12",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 17,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 371,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c12/D6_d01.json",
+            "sha256": "b16984851600cd3a01f7d1385308a06a746a9c71f060f77d993563cd10015e75"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "2bcabe9c96ec729d09df680189242ebbd36390e23d34515dd2b363f22f611781",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "36aa1d3b36e83f4332685308efbc0b0c057129a3caa6b9b79d93c23c90e19a14",
+      "original_cpu_outputs_manifest_sha256": "7f2f6c18f0ef26494b510aa814f5135557cedebef3911e82cbb1fc29b17327e0",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c12/gpu_run.json",
+        "sha256": "7b5a1fb5534ccf9ddaaa1174e2de8fb90ebda66e27eba510e103c1ea9469e073"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c12/QUALIFICATION.json",
+          "sha256": "040c5e23dd709f51fcc444850f1279b9cf6c683359ab381a6425d5f0c570e3bb"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c12/gpu_launch.json",
+          "sha256": "2fee50f606e24bc0849bad85fef5f08bdda1acab0164a82e255eeebd66012119"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c12/D6_d01.json",
+          "sha256": "b16984851600cd3a01f7d1385308a06a746a9c71f060f77d993563cd10015e75"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c12/e41/wave_gate.json",
+          "sha256": "99d4657bcb9f34a6d1e1dd554d7b0e73da560e750b31f147c81c396aacd5e5ea"
+        }
+      }
+    },
+    {
+      "case": "c13",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 18,
+        "cu_physics": 5,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 371,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c13/D6_d01.json",
+            "sha256": "3f9e435855d4c200bf24e1f28bf2e5958e8561b48dc888c91cc228f125e7a773"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "f03fb19d278550c1f8fb56a74dcd4186ae8edd0966dcd9a536332ec73aa5b945",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "f2536cdfb466099bdc61174dbfafeafb6a5a36b8b4208cad09d7207d03f5c7f4",
+      "original_cpu_outputs_manifest_sha256": "36431d896663c3059d8eaa6d8b231638a5c2ded2106c8f1d102fb9f166ac9116",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c13/gpu_run.json",
+        "sha256": "af7291ed07eb37bae388ed6b599b2903b2d127ffe7814354a6a8294bdf308528"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c13/QUALIFICATION.json",
+          "sha256": "c1f4b1d1c6ef37544aced72fb8dc980a947bf30129727c98a0855ebc566d97e4"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c13/gpu_launch.json",
+          "sha256": "cb1046261f527b29cbd03eab9dc03d97ad63be14f1626889017a2b8e02fef2e9"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c13/D6_d01.json",
+          "sha256": "3f9e435855d4c200bf24e1f28bf2e5958e8561b48dc888c91cc228f125e7a773"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c13/e41/wave_gate.json",
+          "sha256": "1a04e76439e677707506c6e2753918701dc7c686a953690e1376c2073c4d5536"
+        }
+      }
+    },
+    {
+      "case": "c14",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 19,
+        "cu_physics": 99,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 364,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c14/D6_d01.json",
+            "sha256": "37081e9d27e633336b541ccec9d546a9424e2b74272ec5fcafeb65dd25638b88"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "412923f8d33ccaf1d9a1c62ae17dbb716cf598558fb08cf8b6022b66530e53b7",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "c446bb4f57ee496fd4930b37a7139540ebaf959ce780824064f9fdf30c1eaa79",
+      "original_cpu_outputs_manifest_sha256": "85701f82824c3a1a874e59b470b2b54d182ccd6186f9f35d0ba6f71667999616",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c14/gpu_run.json",
+        "sha256": "8772be746d9eaa8c9d7001148bb1428078d3bda8b204c5ef7ec85ddc31b0af43"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c14/QUALIFICATION.json",
+          "sha256": "701e45228cd0f9ce55cf730371f3842ec99d0d79ce5bbd5073d17b860d9d4fd6"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c14/gpu_launch.json",
+          "sha256": "cfb84adb59c4ac6d78dcfe1eb94ae3b0b4076b354526c56e1fbc0263965e9ad0"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c14/D6_d01.json",
+          "sha256": "37081e9d27e633336b541ccec9d546a9424e2b74272ec5fcafeb65dd25638b88"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c14/e41/wave_gate.json",
+          "sha256": "93891f0c85468cbdce3447004bbff625cb48e81de5fb5bc52655631e80151694"
+        }
+      }
+    },
+    {
+      "case": "c15",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 21,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c15/D6_d01.json",
+            "sha256": "c26eb25e8156b00d94e1767fb35dc0cb5abe88b06ceff95f085001a8ae1caa86"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "61d740265e341e702ab43c927fcabffa2606800e1ce1758f31263b5e744a6909",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d70970b9401c4fe9f25577c4cff2570f52fa8aab439dfd54eab93ac9d3d1ded7",
+      "original_cpu_outputs_manifest_sha256": "394adeaf0add67efa55d5c085b0f8118401d23c5347f36fb55c61953c629e95f",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c15/gpu_run.json",
+        "sha256": "e5aebc46f2cf64cdf6f031f5f98638415cf18c01a4f36845e3020c4bcd2f510c"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c15/QUALIFICATION.json",
+          "sha256": "7bfce814d5f5796517e124219ecca2be8daefca6d1d16167be76f1c6ed6808b8"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c15/gpu_launch.json",
+          "sha256": "74c2919c47c9431b7cebbe8b0306f580a44edcc793a5894d4bbd74ada294a0a2"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c15/D6_d01.json",
+          "sha256": "c26eb25e8156b00d94e1767fb35dc0cb5abe88b06ceff95f085001a8ae1caa86"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c15/e41/wave_gate.json",
+          "sha256": "f568f05e7911d64f9b57e991092f1cbc9d029bdeac0ffb28d4961e26cacaa4bc"
+        }
+      }
+    },
+    {
+      "case": "c16",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 22,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 368,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c16/D6_d01.json",
+            "sha256": "8c9765edaccb1ea044dce38ebe08ba0acca051c12f8eb232538dc48b0aae662f"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "25c7367f5b4b70eda632f38142f2c94032d2fea415d6f96762d7ca306e7423d9",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d5a779064660d0566c9a6a67464325ff78ddc2ad9e00cecefe9d75ddaa7200f4",
+      "original_cpu_outputs_manifest_sha256": "b7cdef90af9d7a5ee91b7caf13dd7ca84f069f0dc9663d17a4c45a680842cca7",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c16/gpu_run.json",
+        "sha256": "e88de1e31b2af49acbe5f21fc092c6312326195dc707a32438f9229524b510ae"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c16/QUALIFICATION.json",
+          "sha256": "27480937301f44a7adaad8a82c8b36e3cb990756e2d037a60a5caebeac26fdb9"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c16/gpu_launch.json",
+          "sha256": "9ebb29de93c2c87be2708cc0701f5dde7943e93c819d63183a4677d40a3a4fa9"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c16/D6_d01.json",
+          "sha256": "8c9765edaccb1ea044dce38ebe08ba0acca051c12f8eb232538dc48b0aae662f"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c16/e41/wave_gate.json",
+          "sha256": "6d98a21af28238a467cb031ffc5dc06d556ab992cefd25c85a5e862c1fd3da6c"
+        }
+      }
+    },
+    {
+      "case": "c17",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 24,
+        "cu_physics": 93,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 360,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c17/D6_d01.json",
+            "sha256": "73d0bc811edacc4ab6598206f0a3abd51860c3539f5dd2de2a70ead4e7704ed1"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "a612718961b3e070546a038594e6871fac53f390e2b418a15be45a4355109058",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "72c99394f8f9e8fb038de29e650f1b01a40b3d0afdca4c38d463067b0ff7ed02",
+      "original_cpu_outputs_manifest_sha256": "53bccabebb5e94c12a221c2d490bcd5d1b5162b9d606a51def8896e29bb1eb21",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c17/gpu_run.json",
+        "sha256": "5bc972578ddb96315ec37c3aecc49d4b24c65fefab238c2087033c89316aa619"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c17/QUALIFICATION.json",
+          "sha256": "a46935b33f391c8c43435c2fb3e1b91bfdc7f69ba2e6ead2149b9c18ad84cf02"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c17/gpu_launch.json",
+          "sha256": "fd6468536938a974fa48f56045d24992be3e10d5b814d7734db03bbc000dc3ab"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c17/D6_d01.json",
+          "sha256": "73d0bc811edacc4ab6598206f0a3abd51860c3539f5dd2de2a70ead4e7704ed1"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c17/e41/wave_gate.json",
+          "sha256": "7de5832ba7d025e517182a97efc763608440ce52f39d71a78010a0168a6f7fed"
+        }
+      }
+    },
+    {
+      "case": "c18",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 26,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 363,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c18/D6_d01.json",
+            "sha256": "dd8810d7ab674660b727532daecd8fc249aecbca6dd6bbf1aeca29f9a8e5774b"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "3e300a78757829bcb3d0a1c923398253b6d8ac40d35cd15d21534cef8aad2d8c",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "5ee483f7978f14b566c55ace6d6460679b9ca5ff1eff3f9505c8eae001844fc8",
+      "original_cpu_outputs_manifest_sha256": "ef17a6685c578e17459ab92b2987231dcefb0263815a46a04dc0ba540f8482b4",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c18/gpu_run.json",
+        "sha256": "4f09f1fef2fe4c28efd97250c600c373dcc357071dd4a3e14ca11eeef0d0a7ff"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c18/QUALIFICATION.json",
+          "sha256": "2f857ce76b017f57202f9d6c03e6fdd935e8c6a09730ae7806d14c54370b76a3"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c18/gpu_launch.json",
+          "sha256": "d95d3e58ad84ff771d4af1fab014ebcf9166964fd36aed3df2174fb44f1e8192"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c18/D6_d01.json",
+          "sha256": "dd8810d7ab674660b727532daecd8fc249aecbca6dd6bbf1aeca29f9a8e5774b"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c18/e41/wave_gate.json",
+          "sha256": "69bb2e2f6150351c61437f625cd8493547050686a83855b8bc695da962d477ad"
+        }
+      }
+    },
+    {
+      "case": "c19",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 28,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 368,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c19/D6_d01.json",
+            "sha256": "7605fd15a70d87214881329ebfb2ac28567a447f568a371643bab302793435f7"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "d6cbcf79717b53db975666b583e4cc3997648de919b66bbf8cc9d413309f2fd9",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "806e7f576b9ac44e1c9579ff8e38f0ab7a270b06b9402dfbc677ad1c69ab826d",
+      "original_cpu_outputs_manifest_sha256": "8dd57efdcf9a1ed4a8e1819c3fd6bb4a27b4e913509be7f7442f13b1f4490bb1",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c19/gpu_run.json",
+        "sha256": "d5fbc60cd1405b015c2e664a00ba8fc339ad7a686f6a042c7db3a1b8b59f279c"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c19/QUALIFICATION.json",
+          "sha256": "10f614981e93a0b5de588a82897ad784d18839697eb4e6a1010c976004fb9b52"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c19/gpu_launch.json",
+          "sha256": "c28dbce0e4b6fe5e768a71fe42b966e57b2e81e289f9648e6131ec627fcd266e"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c19/D6_d01.json",
+          "sha256": "7605fd15a70d87214881329ebfb2ac28567a447f568a371643bab302793435f7"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c19/e41/wave_gate.json",
+          "sha256": "013e3dabe57fccb6535fe2fa48a3283ca0817a53da2082562a05c1f322887766"
+        }
+      }
+    },
+    {
+      "case": "c20",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 40,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 376,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c20/D6_d01.json",
+            "sha256": "78399068b898c7e443d844a109cd76f98c13541b9ba1df76892611c32379cb18"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "b721a4770c6bb804f42553697cbc75398ccf781f0247b15bf50d417cdaa3e6c4",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d36242545a0d677cc4d13afe86403f8c85a144779e4379cb73dcbf2e55f04259",
+      "original_cpu_outputs_manifest_sha256": "20eaa06a63c7be32567ee515ff9d5428425236b1e2c329113753e620f4a41f08",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c20/gpu_run.json",
+        "sha256": "81e402c28066c9c371560516ea13c8bbcfa005ef935e354283f578ddfc3da57a"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c20/QUALIFICATION.json",
+          "sha256": "66c4a4ad4b2ec57156746d1e233d33ec0a4a47d576dc82da4f9f61f5fed2c654"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c20/gpu_launch.json",
+          "sha256": "e7cfeba00fcf0c6e65a2d551aa08129d11411390ba731333f3575e7885049da5"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c20/D6_d01.json",
+          "sha256": "78399068b898c7e443d844a109cd76f98c13541b9ba1df76892611c32379cb18"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c20/e41/wave_gate.json",
+          "sha256": "5e38fe19e1bedfa39bc98939500989fc6a446105dae552010aee3bb56e9c9540"
+        }
+      }
+    },
+    {
+      "case": "c21",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 50,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 365,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c21/D6_d01.json",
+            "sha256": "346b58d8034d945a62f647adaf3ac05d09106ccbacfc9712e362d19913ed1c83"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "56a62bf73ac529a965de63641dc21d1c4d4283f95e2c899debb9468df636c526",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "367dbc77c8ab2f63cf0a504fbba49aa13c14bd8bd2207b15b3bac80bf20bc3fb",
+      "original_cpu_outputs_manifest_sha256": "d7311a8d40f51d2c583299d5a6fbf4b3f8afe1a3a9f4cc4ef13483a6ca932e7a",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c21/gpu_run.json",
+        "sha256": "04f5a1c44c14c6f7a10b81bddbcc7d626d31639e6d7495c7ab642810df697bb6"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c21/QUALIFICATION.json",
+          "sha256": "27b7d0fb298264e721f7ea01899b2430b4dd6c9e13c2e225d7151277e0074832"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c21/gpu_launch.json",
+          "sha256": "22eaa2f9003ee92de17dc9a8e867dac83a883a70337215f5623eee4a41d7d011"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c21/D6_d01.json",
+          "sha256": "346b58d8034d945a62f647adaf3ac05d09106ccbacfc9712e362d19913ed1c83"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c21/e41/wave_gate.json",
+          "sha256": "9562786473cadc919ce27510b1a32116ba08edeb891544156e8b01786f5efebc"
+        }
+      }
+    },
+    {
+      "case": "c22",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 51,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 366,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c22/D6_d01.json",
+            "sha256": "426843cdb262c7630fb97de3df8334981d7862b9fb616bbf0b3fa228d160eedd"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "4e24cbe8d5d84020792b48addd5e8eb10849eb13fc3c2b406b6bec37aff183ea",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "c06f324a16b5a259ec0683a2199d3871f399949b0ffbffdfc066f96efea37395",
+      "original_cpu_outputs_manifest_sha256": "4fc753734299c01b5acab748523512332f65efa2f78a891d8d290938d6859f0f",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c22/gpu_run.json",
+        "sha256": "559f06df51c905f8899b4c02029199ea3c09938ea8b1451c056dad53624c91c4"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c22/QUALIFICATION.json",
+          "sha256": "93b35d6453d60a81b0b64600bd57395f208c0271fcf75901a2a0879b2422ddd9"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c22/gpu_launch.json",
+          "sha256": "97caeddb735082643af7d00bcf36e8cc9397ece28e8875b017a4fe564c99f28c"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c22/D6_d01.json",
+          "sha256": "426843cdb262c7630fb97de3df8334981d7862b9fb616bbf0b3fa228d160eedd"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c22/e41/wave_gate.json",
+          "sha256": "b992e6cbf3d768786e8b579839141dc4c2f99d4509ff24784a4c351c5d4b39a0"
+        }
+      }
+    },
+    {
+      "case": "c23",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 52,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 373,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c23/D6_d01.json",
+            "sha256": "c7b2bbce53568d0823fd2c5b066588d249e2c8afc12b55b2b81ddcbc2d68ed31"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "eacf6e199629309e80161ff541d5d4532ad87c419ce2fc4013d14092f6c1eb6b",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d3ef6eed9fec36341e78498d5748090af20ff55bf80790bed03750cc9194c3d8",
+      "original_cpu_outputs_manifest_sha256": "4496b1c7b995428d50837393f6d49ad531f098324413afd619e6a7dcb7baca19",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c23/gpu_run.json",
+        "sha256": "9ab11cd62ac24ce47e51074dc913aacbc36b6b3d5cf60ada94564725f7a333ca"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c23/QUALIFICATION.json",
+          "sha256": "4cfb00ef92d7b3bffeb83e7be6b062a3992adeae3775698e52d9f357d869e14c"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c23/gpu_launch.json",
+          "sha256": "ea9694eda1619166b00e107f9ec79a036eb47d0801d9acfbbd08ca144efe8fd4"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c23/D6_d01.json",
+          "sha256": "c7b2bbce53568d0823fd2c5b066588d249e2c8afc12b55b2b81ddcbc2d68ed31"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c23/e41/wave_gate.json",
+          "sha256": "6e22d90c2af056280a42f409c7195d68bcdb4bd62676d5531d09a127b60aff56"
+        }
+      }
+    },
+    {
+      "case": "c24",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 53,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 367,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c24/D6_d01.json",
+            "sha256": "7e857dcc885c40d134078d3c0d6356bebd05a4ab0f7030ada47db81b08074cd1"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "0369f3d1f3564bba9ddee0bad34c2259444b490bc15e595d85a23631fe340073",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "593237c6ece466f789c5de8b7a4886369b85d5f4baa3a6b78876c0f2597b83eb",
+      "original_cpu_outputs_manifest_sha256": "105e45d29e779848854078225832e1c6a54144594b97e26aabf2723def656eda",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c24/gpu_run.json",
+        "sha256": "96b4f20073aeb3b6c24a72065e34c75b71f9fb87c3ef20aef133e0bd0bc643b0"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c24/QUALIFICATION.json",
+          "sha256": "6e91d292f99e2a7125a46b3f31e72a48bd15c3a63df6a576643fd998b7a377d2"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c24/gpu_launch.json",
+          "sha256": "2f997e38ef2df834d2a5f15c916c2eb9617aae59c97c1e2a0980b11778ea9453"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c24/D6_d01.json",
+          "sha256": "7e857dcc885c40d134078d3c0d6356bebd05a4ab0f7030ada47db81b08074cd1"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c24/e41/wave_gate.json",
+          "sha256": "8b255bd784d3445f65f9059ab524ecabdd1ccfbf555816fe1705af7beb34005a"
+        }
+      }
+    },
+    {
+      "case": "c26",
+      "source_commit": "2ed8c04c26e6066d0bce51e4466dcb14f556e5db",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 4,
+        "sf_sfclay_physics": 4,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 359,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c26/D6_d01.json",
+            "sha256": "ac497457e8a32b3009d7e1926b161a735269d07448744685a35d1253c0b5b49a"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "24112fb3dc0675bdad092e16600d12afcfb843cd456b8e2617465e581e216937",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "c3d57e628c4ab823859edabcd752e8be48f86ecc901d0e2ef02e7a8a231c302a",
+      "original_cpu_outputs_manifest_sha256": "dcf816fd8a578bca45abf08872475bb2f2548370d6733b4fc3c23298fe973388",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c26/gpu_run.json",
+        "sha256": "55681cc639324d8c28acc813a4f4a63d8e64ac9625667fab3e497d3f95e35839"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c26/QUALIFICATION.json",
+          "sha256": "0c1bd304b37d0320bbd35a5975364ca33a8dddcff9908ff5dcf9043f6b77e574"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c26/gpu_launch.json",
+          "sha256": "91be140ac5cad3bbadda3792fad7f8c6319438ee78da49705d16aaa6beb1ef74"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c26/D6_d01.json",
+          "sha256": "ac497457e8a32b3009d7e1926b161a735269d07448744685a35d1253c0b5b49a"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c26/e41/wave_gate.json",
+          "sha256": "fa6a6a750861bb6b2ca7cf785d5f2bb14b250cc6785b287ce0c05be4f0d54493"
+        }
+      }
+    },
+    {
+      "case": "c27",
+      "source_commit": "2ed8c04c26e6066d0bce51e4466dcb14f556e5db",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 10,
+        "sf_sfclay_physics": 10,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 373,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c27/D6_d01.json",
+            "sha256": "1a6c0685e077549034973e9838a5147a795e5b11ee98ae042cb7f3bd3e50ba39"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "c4be17b86ac2b150f8e171c04450d6ec61d41c8a44f8dc85c08aae14f41440af",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "e38589a4dabf5fc63d0bb8bc62a5f3e776628a7bf8dc27ae3d1efacddb2c1464",
+      "original_cpu_outputs_manifest_sha256": "a653a4dc6bbb9a257d7bffa84bb6380319b0c7e4ba9e1c4f08c7f5610c83981a",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c27/gpu_run.json",
+        "sha256": "e75da5d58ada1f68903b81389b2eb379361c3c50f6cfc3963e59fc200ebc06fe"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c27/QUALIFICATION.json",
+          "sha256": "82d3f476acf26eb0ac6c6b968407055b5ca242a2777b079fd7e3eb6b5bc478d2"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c27/gpu_launch.json",
+          "sha256": "60fcf5011e605e5427ffd2f4a923b053cb9fb9065499246e565598764789ed77"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c27/D6_d01.json",
+          "sha256": "1a6c0685e077549034973e9838a5147a795e5b11ee98ae042cb7f3bd3e50ba39"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c27/e41/wave_gate.json",
+          "sha256": "6852697aae59d61188205a210e4fbd9444b76cb4c3764f4b4f0ca81d13bf8278"
+        }
+      }
+    },
+    {
+      "case": "c30",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 10,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c30/D6_d01.json",
+            "sha256": "9409ef0ce7ec30d079934d6e8d3f946d00b26d75544824c2379e1d230a261bf2"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "4e68c293b210ad4c6b6fe39d84ab71a0a6fae79ce690e48e101a5d55bed64f1b",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "f79530f67eb4eb46a1950acaf1a1eb04baa8d5a87ebecd334a04ac0c75616224",
+      "original_cpu_outputs_manifest_sha256": "6022bfd772b84d6207b20fc21da99cfcd9eca76d9ac8ec67cbee180b06da23b3",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c30/gpu_run.json",
+        "sha256": "6ab28b7cd329e9e29891532cc2934b6d88c4587a640a728e1ba9144087c172f5"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c30/QUALIFICATION.json",
+          "sha256": "500e6d5325bb04ce01c326c70729ae7c19e206ac9a99a49bc511c6535f246137"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c30/gpu_launch.json",
+          "sha256": "98b9995c345a5e856bee7f532ca63cb7ed2f8a4db419d9bac06bfa4aa44c7e58"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c30/D6_d01.json",
+          "sha256": "9409ef0ce7ec30d079934d6e8d3f946d00b26d75544824c2379e1d230a261bf2"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c30/e41/wave_gate.json",
+          "sha256": "3fc8a14bdc785d7c493524e5116827b599e50cbb4c1a2db64776c198604e0e6a"
+        }
+      }
+    },
+    {
+      "case": "c31",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 11,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c31/D6_d01.json",
+            "sha256": "b0875fdce1ac8f24b5299f46590e888cc65558b52c5a94b98fe6750c77e50810"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "a71a8c1c731d196c0acf6748ac753f738c1fcb40d8bca3fe901a56f0ae98e2c3",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "301808f9c1fa71169629ed521bf2eca84a431f3b4f3c5c1989972eaa811839c6",
+      "original_cpu_outputs_manifest_sha256": "6356101bc9353cad34268a2fae8c016a2d27ef576f8775c2f4c2fceac31c7ea7",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c31/gpu_run.json",
+        "sha256": "438670afd28c014acdb956fd9acb239c786dc1d3e9c9968a35edb4d9ce0dce47"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c31/QUALIFICATION.json",
+          "sha256": "08468a063a8384dfddbaa7d7164c045fd5c909e57ccdeceb89b7abb6ca0d3575"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c31/gpu_launch.json",
+          "sha256": "e311bfd4a930603a584bd8825219aef9e8f3b5b5202c161d13d92f2e5e381ea6"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c31/D6_d01.json",
+          "sha256": "b0875fdce1ac8f24b5299f46590e888cc65558b52c5a94b98fe6750c77e50810"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c31/e41/wave_gate.json",
+          "sha256": "b8cae33e66b7dd1d424d8eed44d5a1229c8167f78b6bef40eb04e7d571ecd9c5"
+        }
+      }
+    },
+    {
+      "case": "c33",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 3,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 208,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c33/D6_d01.json",
+            "sha256": "f56b52a8679dd215d8a703540af7005a58ea705dcc668663c5254b190ab201e2"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "7a11b3939a4d0721351bfa0032db657787cbdbb7936288cd4e2635c09fcfc178",
+        "wrfbdy_d01": "d39bc091c6f47dcd7ed0e7187930b80f1a52998d05ce8c8dae395e1d83456612",
+        "wrfinput_d01": "5f2b3c505eb807de410bb0366aae72f06b4637d3e5595c2cb97aecc6f2fc75cf"
+      },
+      "original_cpu_receipt_sha256": "dd07d4fd1a867cc4be5860d188e335b885d01f6a1ddb3760f95003f7c67d948e",
+      "original_cpu_outputs_manifest_sha256": "6af403a6c51d174f54651f6740feb0b536c532b13d0e8cf41522addf020801f7",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c33/gpu_run.json",
+        "sha256": "551fa63bc5e75317d7e700140e698088d5254aa29f4d0bf056be91114b77870b"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c33/QUALIFICATION.json",
+          "sha256": "504aa1641dc7f9ea2f8b603facb923d3973fddd8fc88087131bfcba9520b9489"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c33/gpu_launch.json",
+          "sha256": "2f407dc03e53aa64176ad795c0363e856a509fe8e05bea49ffd4add730376bd8"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c33/D6_d01.json",
+          "sha256": "f56b52a8679dd215d8a703540af7005a58ea705dcc668663c5254b190ab201e2"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c33/e41/wave_gate.json",
+          "sha256": "42ae1d0b0311e5298bc818191250950a0d051881a2b4773a29b77d86aeaa47e0"
+        }
+      }
+    },
+    {
+      "case": "c36",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 1,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c36/D6_d01.json",
+            "sha256": "2aa0ee8650029029e1fe25e316eae8a21799240fe6d292e5f72b7a6e7a657004"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "ee4d16544cb6c6eb4e86e0b417817ba5f81a9bfa4f88c52b29f1d773489350f9",
+        "wrfbdy_d01": "160ebc35531483073d9f5e1cf09265459aaf8e915679fdc8f83ac94a1fdae41b",
+        "wrfinput_d01": "ff8c9abdd09ff228ba115d5a60256ad390a7d49ec2de643c897eb7e34d934c59"
+      },
+      "original_cpu_receipt_sha256": "876f2ccf9d6e8cc5dad9ed6ab411368c05a809e00cd87bcd11e6cb9003572027",
+      "original_cpu_outputs_manifest_sha256": "580639974909cc7a8bcd3b0aa3153d0acdf89cd83eb0d877f1d17738fa164ed3",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c36/gpu_run.json",
+        "sha256": "a7e3afb34a02d2447f609e0efe8047fadc11f10c69392d473d03df0d8832ec07"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c36/QUALIFICATION.json",
+          "sha256": "3d473693d77a13fe50bbcc19e0e041e9819ab069b1cb968818669dea77d238bc"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c36/gpu_launch.json",
+          "sha256": "43388aafde375b9a5f06e4ad5f4140d969074c042c6bb5893ba3a65b9231696a"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c36/D6_d01.json",
+          "sha256": "2aa0ee8650029029e1fe25e316eae8a21799240fe6d292e5f72b7a6e7a657004"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c36/e41/wave_gate.json",
+          "sha256": "17c76a42bbfe9c77011b3ff7921f68d5c94f47ab5d5b30175a0ec93374f122c5"
+        }
+      }
+    },
+    {
+      "case": "c39",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 0,
+        "cu_physics": 0,
+        "bl_pbl_physics": 0,
+        "sf_sfclay_physics": 0,
+        "sf_surface_physics": 0,
+        "ra_lw_physics": 31,
+        "ra_sw_physics": 0
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 159,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c39/D6_d01.json",
+            "sha256": "9f0a33f097dea94359c3b9179c1f9a3031095d2e799b1136e2276179664fcacd"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "0e5a65bcfe9cee5b9985db14d9b00d7cc86602a9bd1e5c20306fe23f476902ae",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "460f9943e5e6443cba32395e54ca0d998e997c2415bf41a79de94d43723f4c27",
+      "original_cpu_outputs_manifest_sha256": "fad651e1fa69a35c0b86b6ee266af546157f30cae6a2a025fb40016c17abc496",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c39/gpu_run.json",
+        "sha256": "32b5e0e36342e53332fc7602a9e12d010c42f962b78267f0a8d2e9dfa6b93e38"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c39/QUALIFICATION.json",
+          "sha256": "e95921ccc7386c4e69258448a47895a08cadf3d17b14232b84015cbef5ddcef5"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c39/gpu_launch.json",
+          "sha256": "86ce8c65e85028ae1c22ee9de3d0582dced67ddd89cdb8f7ec1b2612f60d76b9"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c39/D6_d01.json",
+          "sha256": "9f0a33f097dea94359c3b9179c1f9a3031095d2e799b1136e2276179664fcacd"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c39/e41/wave_gate.json",
+          "sha256": "94d1dd1adf03730817cd99361996c34bd34b30d0c127853f3859e441c70467e0"
+        }
+      }
+    },
+    {
+      "case": "c40",
+      "source_commit": "36fcfaa64d42f10e22ea7f24bfdba402a69fced2",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 1,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 8,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 1
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 197,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c40/D6_d01.json",
+            "sha256": "a757a987f0d6db9d5ef63ae59473d38b78203072386c08e15952d4a602f783a3"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "c65eac590d38007c94695984b18842efaf52f9a5b373aa476048cef4119b2531",
+        "wrfbdy_d01": "6e221d03b8611c38dd44ee3e231927730a50a5acf4d9afb2839365bee448a621",
+        "wrfinput_d01": "5d7cb92333e3a23cdd2e000a8163eb33a2285c32da48fb3e87f330c4a36979a1"
+      },
+      "original_cpu_receipt_sha256": "5554f31e2402be7f3a59b6f08e7dfebe50d6b8476397cc380fc40678cd897b08",
+      "original_cpu_outputs_manifest_sha256": "0664762a72fed9fe921b1635fd39a034b2264faddad722a27379ab2ea0281b7d",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c40/gpu_run.json",
+        "sha256": "ef501c167bb9a3ab8d633da53945c95de34f22d7a649c6f943c47df0173e8df3"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c40/QUALIFICATION.json",
+          "sha256": "4a38bc40aa41733a278378ba31a96e52c68454ea837761aeb61272e2cad33b07"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c40/gpu_launch.json",
+          "sha256": "0bf3421872fddba668f5414aaede9f200112e501325da528387e1f7d02c6b313"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c40/D6_d01.json",
+          "sha256": "a757a987f0d6db9d5ef63ae59473d38b78203072386c08e15952d4a602f783a3"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c40/e41/wave_gate.json",
+          "sha256": "36d3997dd739030e370f88dcd3270c751f103bbacc2fe1b84b5897ddecc582fd"
+        }
+      }
+    },
+    {
+      "case": "c42",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c42/D6_d01.json",
+            "sha256": "3bc25c8efd8c6f9d70489fd5730991aebe6bbdd3d59c2ff45d7d4ac41d2a7fb8"
+          }
+        },
+        "d02": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c42/D6_d02.json",
+            "sha256": "a2fb9f0cb50a6e9cbaf5f0bf0c81a24f831c834423b46ed217429e08f8f4b8d5"
+          }
+        }
+      },
+      "input_sha256": {
+        "wrfinput_d02": "6914cb70242ac62bb9a430426caa0bcd344483e996339886b8a5465754a08f3f",
+        "namelist.input": "1660733fabc5761d56c104ee184d3fe8bdddf594365682d3c5e116d3f59f3a47",
+        "wrfbdy_d01": "c683a23ebe5946995b71c75f0b86b0b07badfc010cf3762b2149fa91cd344b37",
+        "wrfinput_d01": "b7f75a6bad092cdacd2a2d4b47a4c28994b6727b372f23b1f22bb424a83987d8"
+      },
+      "original_cpu_receipt_sha256": "22f4c607672e06a247df8c01cf73747f4e86e5a4e0c5399bca013c6894e91028",
+      "original_cpu_outputs_manifest_sha256": "984732f10839c81d18e2c9e98888511daadba639d4690dfb3782d4fddd63a561",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c42/gpu_run.json",
+        "sha256": "792d05d1d8282a1cca218306cf7052cd761f00fd606eed4db31e4e4afe1a713b"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c42/QUALIFICATION.json",
+          "sha256": "e8249adbfd05ed36754d5f40ff0bd1f20a1d4d08b75452437b0ae7406f4065b7"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c42/gpu_launch.json",
+          "sha256": "0377cc7633dd94270fe43c876b9429ec6b2d43f73efc20c5f8458bc6184f149c"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c42/D6_d01.json",
+          "sha256": "3bc25c8efd8c6f9d70489fd5730991aebe6bbdd3d59c2ff45d7d4ac41d2a7fb8"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c42/e41/wave_gate.json",
+          "sha256": "d448bbd6ebd109e89f6cb15c78508afc41d67078e179d9cf9bb13892553b521b"
+        }
+      }
+    },
+    {
+      "case": "c43",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 0,
+        "sf_sfclay_physics": 7,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 355,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c43/D6_d01.json",
+            "sha256": "d0392cf8866f0bf7565d5709c0f135af323e973a4df728e4d9745dd1e28a75ea"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "7a23a81b214f586a1a1f6c538c7e9c5f0d877996be9d02334066f94dbf6239f2",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "13e701c64969dc87f4e40196d26d6a1a66bcef1973e7f1161756774aa59e1f3b",
+      "original_cpu_outputs_manifest_sha256": "21739a8ca12840277e8f925c615024cf2114205e4a99376b8e8d679e8e685744",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c43/gpu_run.json",
+        "sha256": "a0e121553c690d2a784f127c99a40a3c8ace04f49babc9341c2b8b0d02f894ca"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c43/QUALIFICATION.json",
+          "sha256": "26bb7c974346b0404b24452760d0d72fc3d22cdcc4efb63804cb2d2d6a321a25"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c43/gpu_launch.json",
+          "sha256": "e7dbc69f9f5da876984a302565070f07ca3d9f170cf62e8cc1f39c811bd7392c"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c43/D6_d01.json",
+          "sha256": "d0392cf8866f0bf7565d5709c0f135af323e973a4df728e4d9745dd1e28a75ea"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c43/e41/wave_gate.json",
+          "sha256": "5d2d5612b54170d6d0b706ee42172fdafed8f5564d2c1b02a509a4a09fa411ab"
+        }
+      }
+    },
+    {
+      "case": "c45",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 5,
+        "ra_sw_physics": 5
+      },
+      "gate_hours": 6,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 7,
+          "CPU_field_inventory_count": 345,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c45/D6_d01.json",
+            "sha256": "a7338b695b458da1f979b274fa2361f95370b5147093366babe100357e18d065"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "cb07a7e410e47a38d20670451b329fb6d25019264bd8d2c6d9bebc64b8d9e718",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "ae1097320c66242f55c62bb89f74e4a60a97e6948758ab52d7771bcbb5291871",
+      "original_cpu_outputs_manifest_sha256": "0f7bf3c0025cef30707f5caf67377edd3f40e7fcc9917b811f9fc98e6d2c97c0",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c45/gpu_run.json",
+        "sha256": "06bebd9d6e2a30a7e4cd7ea6e21f3ef998bd00dd9c61213ba4a671c43e84847a"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c45/QUALIFICATION.json",
+          "sha256": "dc6542cc98b2c419ee67b215e2a31320126f2a7fd0bc96371a857db930b479ed"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c45/gpu_launch.json",
+          "sha256": "c8d841956a811dd418fe7a7dec3118dbb00044f7ed4c12a657607a19c4b5ceee"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c45/D6_d01.json",
+          "sha256": "a7338b695b458da1f979b274fa2361f95370b5147093366babe100357e18d065"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c45/e41/wave_gate.json",
+          "sha256": "af3dd290db8f23a1f50ce27da22cadc95ba418dc00a59036f4d84d812c76fb0e"
+        }
+      }
+    },
+    {
+      "case": "c46",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 1,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 400,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c46/D6_d01.json",
+            "sha256": "36c8d40c7729c78c73378854393e760e8ef24cb927379ce02bb881e22aa7aa62"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "ebc9a996996db127af06748c6e0f8fe5fd7878b5cd87b25db7b26fbd95d5b901",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "gpuwrf.streams.json": "74589952e73cdeb507f9cd90ac67d7a40426ed56912723d5194fe61d01119905",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781",
+        "windturbines-ij.txt": "67fe32ba513e41acc33c7a43c5c1571d2d23a44600a8f3c46333c41c79a1f4ee",
+        "tslist": "f2fe1d3cb472b7ea4453ff1684ea05f9fa8532dac4e96bafe127137b8c4ada99",
+        "wind-turbine-1.tbl": "2f09f73bd6da4f5d6e80fd24d68a39e0d656c1928888a7093eadb71b148bdf54"
+      },
+      "original_cpu_receipt_sha256": "8ed7b6e015a6bd6756e2464b078897e242836ef896da080335cbf81822723476",
+      "original_cpu_outputs_manifest_sha256": "3eed2f3d8e5f8fb03e5a778882340d9c4f7d10545d3cd1081d49480081fe18ab",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c46/gpu_run.json",
+        "sha256": "909250ccf3340b02fb9d4c85d37785aec7b1a17d9b080dfbdc5bd6ad30b4d823"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c46/QUALIFICATION.json",
+          "sha256": "774f1006cd81565865bcb5730d0f916f549bf6be54458756965a6bcebfe6be98"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c46/gpu_launch.json",
+          "sha256": "40e9213c21c34b8455fcb2acc7907a66087810e699b635c34eb7494f9133b6b5"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c46/D6_d01.json",
+          "sha256": "36c8d40c7729c78c73378854393e760e8ef24cb927379ce02bb881e22aa7aa62"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c46/e41/wave_gate.json",
+          "sha256": "e9b81c23e73636882523b0b90e3a1ec4971ae01728ea653881acd5be58d214a3"
+        }
+      }
+    },
+    {
+      "case": "c47",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c47/D6_d01.json",
+            "sha256": "54a3f991d73d71d33925ee5edd72fed293f73a7325f00ea93982d54f69ae732f"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "0afe89e881fa6e2ea538a5414ac42485afec7bd38f507220b10cd2283fa7d77f",
+        "wrfbdy_d01": "e2816326138c7b9e22c4a66d9f8656c6e1ad7b8857ed2d92b6c44b6efde8c6d8",
+        "wrfinput_d01": "5078ea446305d8d932f1ae0f956d7ea970d6448a148e73f6854d5390db302163"
+      },
+      "original_cpu_receipt_sha256": "0eed2b2f9f314584568356d1674e0d39ccf6bdd2c2924927fcd349cd0bb62248",
+      "original_cpu_outputs_manifest_sha256": "303ef48f8bcb7df790c6cdf2f7c16643eff7a265771be5b4d2689d0dfa644445",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c47/gpu_run.json",
+        "sha256": "54771fda432dc8b0f18f4ae3f7c11587a0e4c13f48b689173f6da641604433f4"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c47/QUALIFICATION.json",
+          "sha256": "2b67208f702c61e93d8d4a8e70b53f649ac03ffe1baf386a143569c75a3b43ef"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c47/gpu_launch.json",
+          "sha256": "175fc4cecad46b31849ac08cfc3023566a304dad2ce35c0df2678ccfb84a21f7"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c47/D6_d01.json",
+          "sha256": "54a3f991d73d71d33925ee5edd72fed293f73a7325f00ea93982d54f69ae732f"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c47/e41/wave_gate.json",
+          "sha256": "bb825f1b5d7e3179c754cf8c4f140efa11ffad7b393ae385eb653ea2c24c6aa9"
+        }
+      }
+    },
+    {
+      "case": "c49",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 24,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c49/D6_d01.json",
+            "sha256": "464e709203b7b0c44ec1c929eeada8e19abe84f7355b6184ee314c00199d1921"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "fcddf24ce592a0af29b7729bef4a98b2ed37f11fbb47ed8cb26bef3cb9ce22b7",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "950f1e926772ea51ce19c2a84b823f43207a63ed0de393968dee99b6e278adac",
+      "original_cpu_outputs_manifest_sha256": "d1a73e94a45115f0cf13f8ffeb200ffb847c6a3c9fe22bab14a66d61c9d502c0",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c49/gpu_run.json",
+        "sha256": "bb74d715b6a467346bc609d15b0cdfb259d00bf0c579603ae0fd654b07897359"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c49/QUALIFICATION.json",
+          "sha256": "1c616590cc15259a8fdde71715b3f3168a95d0faf040b98a4c8add8a4767acc1"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c49/gpu_launch.json",
+          "sha256": "833225f8afcc0d39c82e313399ea2df9d77a66ef126f6e9a75b63c3b71c55fe0"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c49/D6_d01.json",
+          "sha256": "464e709203b7b0c44ec1c929eeada8e19abe84f7355b6184ee314c00199d1921"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c49/e41/wave_gate.json",
+          "sha256": "445b35c6b69a112e89adcbdfc400f5cf7823d3e04318aa77ec639e0f24472d77"
+        }
+      }
+    },
+    {
+      "case": "c50",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c50/D6_d01.json",
+            "sha256": "7d2b1fbf75b8ddcfa81abeb413c58fb62ac687949c712289bd872282c3f73fcc"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "fc4eefaca5cdf60022312c10209ace5a5783a19640d08c298030b2c412285f66",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "b174511bdffc29cff201b148a60958a94747b22582bf29c40b5c64a0a24bcb86",
+      "original_cpu_outputs_manifest_sha256": "876d01e53aacc50312ab5972acdb7ba99d6c2558b83fcd3842ef4684d48494ae",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c50/gpu_run.json",
+        "sha256": "6733d2f95a83f6419280bd6d4e41b7c1cf6afbce4307016bfe09c235c78c90b1"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c50/QUALIFICATION.json",
+          "sha256": "891a61a375581d3eda22cf7cd05d01cd6d570e2f4e5b33566890673d59522abc"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c50/gpu_launch.json",
+          "sha256": "f75d4792b49366dd91236e850addea6f459cbad8686ae9c38e7b288b04bc62d5"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c50/D6_d01.json",
+          "sha256": "7d2b1fbf75b8ddcfa81abeb413c58fb62ac687949c712289bd872282c3f73fcc"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c50/e41/wave_gate.json",
+          "sha256": "fed58c460845929e66444531faa87fad5468dd8829ee6b1a792c66ac8ae119e2"
+        }
+      }
+    },
+    {
+      "case": "c51",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c51/D6_d01.json",
+            "sha256": "a5bb380dbee0a976c1d36792b83ada3021348a0c1aa452084d6601a6a6a32fb7"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "1ce11243731e7257f3caf3a1d0c7d63151bbe448ac9598b37d4eb1adc4cb8260",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "16172a954c7948c6e8b5fc2bf58cab2cd1d808f835cb4dff8de20c05dbc297bd",
+      "original_cpu_outputs_manifest_sha256": "1c72ffad85f2123c9b0690104cb266b05be5f600901e613ed5ea1211996c7283",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c51/gpu_run.json",
+        "sha256": "b3a3555082c30351d854eddac3dd97a30a94aa84ba3676fab76afd5c25b274e6"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c51/QUALIFICATION.json",
+          "sha256": "57e7ed34da300cbbb908a6f5cfdfdc50474f776d80e824a4f92095f3268d3a4f"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c51/gpu_launch.json",
+          "sha256": "34181e1a1050b1b3d31a60d61bf2b94fda21440926edeb93da96f47533bd4352"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c51/D6_d01.json",
+          "sha256": "a5bb380dbee0a976c1d36792b83ada3021348a0c1aa452084d6601a6a6a32fb7"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c51/e41/wave_gate.json",
+          "sha256": "750b6fac0c9a03be30e6f5f9f0eb05ff538af0e31a0a3978eecf944445fdb128"
+        }
+      }
+    },
+    {
+      "case": "c55",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c55/D6_d01.json",
+            "sha256": "3de9cece90ef3b2fe7adc76ce4f63072fc90f35067ebc08423b7c2af2a91e4cc"
+          }
+        }
+      },
+      "input_sha256": {
+        "OBS_DOMAIN101": "b271dadde08310b49e248acb1b56271ecaad0e3d862b46b2a0de3d15feecaeb1",
+        "namelist.input": "c857e6cef0a4755220527857bf58d7aef041b5a29531e2555dac1b01ab76f2a1",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "7a335ef6c28cd4575d5fa0b061f93417f3be546fd85db39fc2b1278fd83f1bac",
+      "original_cpu_outputs_manifest_sha256": "8ea8c7ea57d812dbbd551cba623e8f6b51856e94762d1b62d6bc57b984a7d3d3",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c55/gpu_run.json",
+        "sha256": "af46261d0e6879ef8025f96dfefab9034ced908b257472b80d0f6f54f0f1e0af"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c55/QUALIFICATION.json",
+          "sha256": "078a67eb4ccc24f9777300252e89156a2300a7206f4c3880d74a1ac567f3f3db"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c55/gpu_launch.json",
+          "sha256": "ce6be1f1ec6339189210a0dc65332b37538abc2e07a668a15a50fa7760952d67"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c55/D6_d01.json",
+          "sha256": "3de9cece90ef3b2fe7adc76ce4f63072fc90f35067ebc08423b7c2af2a91e4cc"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c55/e41/wave_gate.json",
+          "sha256": "9bf3ea1f03244fb6d5608748b8d284442104f7d52fdd03726ea91dde4e01cae8"
+        }
+      }
+    },
+    {
+      "case": "c56",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 1,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 355,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c56/D6_d01.json",
+            "sha256": "fd096845a031214c8b341f31447dc36c845f6156cf43af27b11848e27d52c0ca"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "b97bef2b9583c33a82a4a12c5acf99bf8926563704f932e2be795aeb5b4b7d34",
+        "wrfbdy_d01": "7a9082bd868e148bef84d69e6c54d36b0c4f7562ac6f5a02c9ec7555ef9f186a",
+        "wrfinput_d01": "0a98e799cfbe43a762d4e9da382e3a7f38cb997b6a81ad05597188ba99152b70"
+      },
+      "original_cpu_receipt_sha256": "03e3c8fdd79096ec99fb61e861deb3cbec34fa9ddf010aed0914bc4457428c00",
+      "original_cpu_outputs_manifest_sha256": "79d197abc2234fc8a33215bef0ff7baf567c5aafb16d5dd2c664c6d75d05b26f",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c56/gpu_run.json",
+        "sha256": "37b6fda4b4e3f735ccb4e1b5800d4f5e14a594befdd6f3fabbb787a72d97fce2"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c56/QUALIFICATION.json",
+          "sha256": "117124ab3b90c778c2cfa6957fbcba3fcb1f8ed835ef298271ccb017ffce83ec"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c56/gpu_launch.json",
+          "sha256": "20ea59564d8bdbc140cabf6e9dd9e0e4ce244cc7a622b2b686838c39e2c72346"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c56/D6_d01.json",
+          "sha256": "fd096845a031214c8b341f31447dc36c845f6156cf43af27b11848e27d52c0ca"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c56/e41/wave_gate.json",
+          "sha256": "127e8f58fd16020f5b4c708f327b1438c0719fbad0efc981dfe91555f068c840"
+        }
+      }
+    },
+    {
+      "case": "c57",
+      "source_commit": "2ed8c04c26e6066d0bce51e4466dcb14f556e5db",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 8,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c57/D6_d01.json",
+            "sha256": "bb84d398ea41237d2ee9ed4c50b8825ef8b8138f613a33b64358fda0c9f61e1a"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "244be3e18d06fa37be614901e30062dc4a046f86365e729aa3f95d216e3eede9",
+        "wrfbdy_d01": "0331ad06db4967302c2180da63588fe7dfda0a8aa79970b2549eabd4dc5d2d63",
+        "wrfinput_d01": "f29db0b9458e92bcbd37cac6c8f9341236cb6f81dc01fabc4e4c2a6af104e248"
+      },
+      "original_cpu_receipt_sha256": "01bb719db8776277f2b0c9e30863696bff4bcbb26ec45d1186c467aac2ac0620",
+      "original_cpu_outputs_manifest_sha256": "925b6d490b319ab3736adc5637748d3e0ffa4f08a2a31b510cddedcd44487d33",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c57/gpu_run.json",
+        "sha256": "8f1ee09b5a5d17a69afe34d3034582b27b0659955f6434145d149cb1c3d80a82"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c57/QUALIFICATION.json",
+          "sha256": "f9b6fd16f304e8abcc665cc568be63773ead6ac7f319789332fbfff76f027de3"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c57/gpu_launch.json",
+          "sha256": "ecc5b56ebf8d0a2df9b2d9249347bcef9763451854b5a6369830f5263ef67a1e"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c57/D6_d01.json",
+          "sha256": "bb84d398ea41237d2ee9ed4c50b8825ef8b8138f613a33b64358fda0c9f61e1a"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c57/e41/wave_gate.json",
+          "sha256": "c98573f3c86b3f71240da46c22c4c97595787279aa33478ca88cdbff3ec11576"
+        }
+      }
+    },
+    {
+      "case": "c60",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 374,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c60/D6_d01.json",
+            "sha256": "b76ab6d6f3267c03d8f9da82a055108d9fd0fbc5f7eb7b3edf716c13ed6520b8"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "03ff2e6fb0ab77a3c8afd088addb2424e98cb6824173e2b10cb40edbc6184ca5",
+        "wrfbdy_d01": "c683a23ebe5946995b71c75f0b86b0b07badfc010cf3762b2149fa91cd344b37",
+        "wrflowinp_d01": "480658449a06aff1043122653f7c489fb5cbaa1c18f7b47831df51141fc2e775",
+        "wrfinput_d01": "b7f75a6bad092cdacd2a2d4b47a4c28994b6727b372f23b1f22bb424a83987d8"
+      },
+      "original_cpu_receipt_sha256": "cbccba6cdc09042753d5e85b4e48df514ec690a9a667003e46e9fd011642236d",
+      "original_cpu_outputs_manifest_sha256": "44dca48db4d538e371296ad3c28c3a1c5c040d03d546f1e10e9f2d2a466d3d9f",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c60/gpu_run.json",
+        "sha256": "68006a73fdafc738b4a035324c9dc77b0d6d593fc07274ff8f9f8147569dd50f"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c60/QUALIFICATION.json",
+          "sha256": "47c7d8e5948ccbdb36e3dc90fa4748d1a90be356f05cd06075d8963be641c0fd"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c60/gpu_launch.json",
+          "sha256": "766dad464521236518dc104792ebaa40011f205260c1d173c87ac6156e1c401b"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c60/D6_d01.json",
+          "sha256": "b76ab6d6f3267c03d8f9da82a055108d9fd0fbc5f7eb7b3edf716c13ed6520b8"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c60/e41/wave_gate.json",
+          "sha256": "5e1ac71fa291ab11c5f06eb5bd81983cae398286ff47e39529d92ee4a8986598"
+        }
+      }
+    },
+    {
+      "case": "c61",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 97,
+        "cu_physics": 0,
+        "bl_pbl_physics": 0,
+        "sf_sfclay_physics": 91,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 353,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c61/D6_d01.json",
+            "sha256": "31d67a92ca5cb099ef7140130850b40a85875e82c097a5f60c5c9d2f1c1807c8"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "2703e0628da932c4bb22e1d52584088af85c95f6ff2276ae1808ee2222b11ee4",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "67b91191fc171d426775cd7f61cad4bfb04b14bd186261eabf146b362dff1f04",
+      "original_cpu_outputs_manifest_sha256": "40cc68f7a08816181891249bf006d8fa9a0ad271421074028550e2c4695dd2d0",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c61/gpu_run.json",
+        "sha256": "ed432944b48e7080473cad6eb6acd0da4af3375987917bc09d732c387c1c4904"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c61/QUALIFICATION.json",
+          "sha256": "5b85a7e469aa281db7e03aae0752dc5323e47a2192de7f8e4baeae5e10f733d0"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c61/gpu_launch.json",
+          "sha256": "3ac3e7a678d85143d7b42dd126c1dddbf7267405f9d5e1ed50c440c8f5f6ffd2"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c61/D6_d01.json",
+          "sha256": "31d67a92ca5cb099ef7140130850b40a85875e82c097a5f60c5c9d2f1c1807c8"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c61/e41/wave_gate.json",
+          "sha256": "f5d4d551ad08ee0e40b96301c96e530b4b0b3fee00708f332ca230348542dabf"
+        }
+      }
+    },
+    {
+      "case": "c62",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 5,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c62/D6_d01.json",
+            "sha256": "03c073c2959020c65b3bdad4813a3e4c0e8e76c8d687c6a4e369567fb574077b"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "b5feb706cdf4f95e077c2cd55fd45a3967372a207b257ed1fb5e1eb1f1a928b0",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "2c88099deef1f7d11b689d4494c0ff14d984ac423483064a1ea06b37996e13e6",
+      "original_cpu_outputs_manifest_sha256": "4ad357a77e5f9e20a1ecc33609e22c3a4b704fb85c1dbe3e9f75c717c87a0b27",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c62/gpu_run.json",
+        "sha256": "7939dfd82239eb29f7d367437fb30a4433c11a8b02633eefa5ba08b181954179"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c62/QUALIFICATION.json",
+          "sha256": "7ee3f9475d55cead715743b08956fd26afa5f6876e7de729a974bc7ade9d7ffe"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c62/gpu_launch.json",
+          "sha256": "acce77e7c87c98df081cca3defeeea13612078787f7507d442d3e40391672a9a"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c62/D6_d01.json",
+          "sha256": "03c073c2959020c65b3bdad4813a3e4c0e8e76c8d687c6a4e369567fb574077b"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c62/e41/wave_gate.json",
+          "sha256": "ae9a338812a756379f8b4e5c8b1eb2b7d5d3b57a08fade8348c8d3b0565ed6df"
+        }
+      }
+    },
+    {
+      "case": "c64",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 7,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 367,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c64/D6_d01.json",
+            "sha256": "095e0b82b1df27745d362fa242ddfbd6c9a10e8980ab1934283070a945bb3dea"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "2b1c2cea897202c7b224eabc0e11f4cac3f42ba93ddc080723d39f984ad68cb3",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "aa63abc17b3e49f523acf284fd61b25df898e602041487e0ece956e76c86784e",
+      "original_cpu_outputs_manifest_sha256": "67ac07ad75821e3b416c5e83d4ac4faface5f2ff011cfce892b50c825a449bfd",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c64/gpu_run.json",
+        "sha256": "d6333afda048f52217f8e831752c4944fc2636cbfc6be15f22a9b742b2b52549"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c64/QUALIFICATION.json",
+          "sha256": "26f353fe1a9159b8d40072fa72a7036cb345d85676854dbb722f1d0bf1475b0e"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c64/gpu_launch.json",
+          "sha256": "fa50212492de69b2ecace52b28ce9a4cd7d6803a0fd5995df6e1262f2f9df755"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c64/D6_d01.json",
+          "sha256": "095e0b82b1df27745d362fa242ddfbd6c9a10e8980ab1934283070a945bb3dea"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c64/e41/wave_gate.json",
+          "sha256": "0878451efcc3db147d0ab3eb0cf895c2ddd062ca706fefbf1dc2d14f80cc0fa1"
+        }
+      }
+    },
+    {
+      "case": "c65",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 38,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 370,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c65/D6_d01.json",
+            "sha256": "5ddb9675732fabe2ccf81742be20d8f8116d5e162697e788251af444a5db602a"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "3ed81e8b49285f6b7f572dbf1812224be9ab0dc652a81d492aedeabaca9f2475",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "a95c79b698648ea9b647372cd4045c6e6794e8a4b308f9b06c3bc4a9598869b0",
+      "original_cpu_outputs_manifest_sha256": "9723bb4fff25868213aa75f921efbc53233d00bcf5dd14fc7c29d808f14bb7ae",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c65/gpu_run.json",
+        "sha256": "37e92eb7a6fdf3de1cfddd5df04eb6c9b96a8f9e020bdfeff8247bb8ca5f59f4"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c65/QUALIFICATION.json",
+          "sha256": "d25203b93b65fabac4f0695cf01e6ef9cb2b3fa1bd635cd04d8f4cb16b58237e"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c65/gpu_launch.json",
+          "sha256": "e3b414eaf1dd6b53fdc607ae40fe026ec3706e00ec36ec76b41a573e53deaf50"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c65/D6_d01.json",
+          "sha256": "5ddb9675732fabe2ccf81742be20d8f8116d5e162697e788251af444a5db602a"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c65/e41/wave_gate.json",
+          "sha256": "2f2a768e9329bf2ec5bb62357846489b1d06fdeb1203111f32e81e591acc764a"
+        }
+      }
+    },
+    {
+      "case": "c68",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c68/D6_d01.json",
+            "sha256": "1bd880ec373dd46711997f76ca8c49154adb44b8cd7fb5ac3f43baebc2882a79"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "6804410330fb8ac52373c78246bb980e6fc3528acb2a60c629c56dd1f5606fd3",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d76c2db21f56a8d8fc1ba92738d4e3839a8504e606eb0ed2610b196815bb040e",
+      "original_cpu_outputs_manifest_sha256": "af8d3a5d072141f55303d8d095e5c558147974e9a40ecaf05def8d6ef151d241",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c68/gpu_run.json",
+        "sha256": "73193941d01683f64b5fd1e8148bd1c9469cb4ecf71bd542ca1fefa08cd6481f"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c68/QUALIFICATION.json",
+          "sha256": "2c5308944f4f2f19824a0a895a878ce239fa5e3875139a95f5c5d125a0bd9ec6"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c68/gpu_launch.json",
+          "sha256": "feade2f6dfa7c2328bd761c8c9b2fa68a562b116a06e666d04d33f17eb7504a9"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c68/D6_d01.json",
+          "sha256": "1bd880ec373dd46711997f76ca8c49154adb44b8cd7fb5ac3f43baebc2882a79"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c68/e41/wave_gate.json",
+          "sha256": "82bb546d8eb303e7791c99fc8e80bfdce1466918961b56bca94521e084093209"
+        }
+      }
+    },
+    {
+      "case": "c69",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c69/D6_d01.json",
+            "sha256": "07df099f8f2197462862be374c0fbf53231918cfef83814bcf3d680fe572cfc8"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "226b5ed26834ddf454b54e89de82a4d0ac7a559db26dbb62efd903ccdabd670d",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d0bbb3a9f851d4afd5f02ecd4ce7c5141cbb7c9ec3e0d795a85de86c5afbb4c7",
+      "original_cpu_outputs_manifest_sha256": "d813da73878d2a4e31a44c51417cf056e774fd70875ee7a757221ab28f4a45a3",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c69/gpu_run.json",
+        "sha256": "9d93d1a37fede62826abc3d3e67b93509f9070c2deff88e1004ba979a3a76581"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c69/QUALIFICATION.json",
+          "sha256": "9a8b7238d78523e38b6a9859d42f226424ba2253b72173d4c851a06bd36a7515"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c69/gpu_launch.json",
+          "sha256": "2e70c0fe00f3f403f5fc7904110923c4a6301646bb7eec4c013cf5ef3f5274b4"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c69/D6_d01.json",
+          "sha256": "07df099f8f2197462862be374c0fbf53231918cfef83814bcf3d680fe572cfc8"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c69/e41/wave_gate.json",
+          "sha256": "8837d93f08c569959c7bb2372dbd2a21a273fe8c43631489d4e5b7c4e9859c44"
+        }
+      }
+    },
+    {
+      "case": "c70",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c70/D6_d01.json",
+            "sha256": "0cce6621646e703679038d5203633686c86336d2f6550cd134a350501f5c04c1"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "500ed9b2320dfcd394f6d290ffeb5a18e01d8d92e8dbefb349875db54fd8bf27",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "acf0d3ec73d9c7931748396db9e506543c8e828237f42afbaff9d57ed6bc3b25",
+      "original_cpu_outputs_manifest_sha256": "ca124cfed2a62adf3ea906f0d3c5c39232104baea3ed889a1610f0d83be2540b",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c70/gpu_run.json",
+        "sha256": "77d3304f62bb853c2f8b57ce072ebadbeda0f492e3ff910c65275ef6ec150f20"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c70/QUALIFICATION.json",
+          "sha256": "12ebf83de15a1849552de4933fabba894dcd5e966020b2dbfbe69a349f6d09fa"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c70/gpu_launch.json",
+          "sha256": "d9e7d7b0f8c0a9d521e0c90552e01754a222599be2c40e0b498d1bbe9657315b"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c70/D6_d01.json",
+          "sha256": "0cce6621646e703679038d5203633686c86336d2f6550cd134a350501f5c04c1"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c70/e41/wave_gate.json",
+          "sha256": "4d43ca0e6c3f4de54314be2cdc694213c5cdc02f418db6bed38acb7d72806631"
+        }
+      }
+    },
+    {
+      "case": "c71",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 1,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c71/D6_d01.json",
+            "sha256": "e5c496153ae8aa2f37be3deabc605441919ef7296394b4328aafdd47a8692481"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "c4aabca56fdfde2f1d2d529ffdc52b72dc0dd6d65ba1cc87c856d18ef869eaf2",
+        "wrfbdy_d01": "69831179eab806d4fcaf7171710f8179d252103812f25399eea624736a5c59b7",
+        "wrfinput_d01": "0492d62fc3aa8fd8c3f6cc03e9c2f80353ab48d741293693058b16c96c52b552"
+      },
+      "original_cpu_receipt_sha256": "415338e2abb3a507ddaad6a2868dd03536225c1fa14daa3d4d7cb3b5fa3e3bf1",
+      "original_cpu_outputs_manifest_sha256": "45cf7ba7f7ceb45bbebd7fecbc661b9e349c010de3090203c965e07159e4673a",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c71/gpu_run.json",
+        "sha256": "e380a4061b2ee4401ae7b67f2baeea45e11aa247c8e1719deb231cbebe9a09a1"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c71/QUALIFICATION.json",
+          "sha256": "4377cf5e0ce9bad050fac3b75b2cf603fe65b0dd321707d66c0a21671afbbf54"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c71/gpu_launch.json",
+          "sha256": "aa5fd00f5ef904a693d9e7f03bceaac9eaf02cfdb7f7611eeb42a805895464fc"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c71/D6_d01.json",
+          "sha256": "e5c496153ae8aa2f37be3deabc605441919ef7296394b4328aafdd47a8692481"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c71/e41/wave_gate.json",
+          "sha256": "5e7b409cf2b37fffa35cfc078180de94d0cc9534b722b049b7499bac6ccaee32"
+        }
+      }
+    },
+    {
+      "case": "c72",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 1,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c72/D6_d01.json",
+            "sha256": "5a71f7b4728d07ccd27643405912eb2fc746a5b4d9f0447b3eea8fa383cdb405"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "8003d92a019d90d849d18dba9ba3138c23cf8ad9e62897fa91f12008e06ea24d",
+        "wrfbdy_d01": "69831179eab806d4fcaf7171710f8179d252103812f25399eea624736a5c59b7",
+        "wrfinput_d01": "0492d62fc3aa8fd8c3f6cc03e9c2f80353ab48d741293693058b16c96c52b552"
+      },
+      "original_cpu_receipt_sha256": "c546f397e87d70018b0995f6883b3998e61692eb55b1af8023875716cad7406f",
+      "original_cpu_outputs_manifest_sha256": "1d4e49106242a6f5ab2c9f029bf9bb9f1d3c263dfa1af0d950dabfc3afe7e754",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c72/gpu_run.json",
+        "sha256": "8aaa71573dd57f949b24116dc7153479be95f45b8c5c57b58266e8543807cbbe"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c72/QUALIFICATION.json",
+          "sha256": "416fdd1b0a3fbbde8078bdf3e10a59d41c694c2bdb82a3a4c66aac80f98a8542"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c72/gpu_launch.json",
+          "sha256": "58a19987d2246351b6ff17e6fcb8416ad44830a3970d03fc7c879ad78a801bf8"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c72/D6_d01.json",
+          "sha256": "5a71f7b4728d07ccd27643405912eb2fc746a5b4d9f0447b3eea8fa383cdb405"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c72/e41/wave_gate.json",
+          "sha256": "27e9017ac5977c333b6b1b99432cfa931eac576f55e7bda4fca25f1367f4984b"
+        }
+      }
+    },
+    {
+      "case": "c73",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 1,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c73/D6_d01.json",
+            "sha256": "702e652946ad1bda331270040819119c04f2aa04f77f91db040ea2836c67f485"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "569f1d3fac7897d725890da8d4c35d533db8b2f373b7ec752a390d9ca0e9e421",
+        "wrfbdy_d01": "69831179eab806d4fcaf7171710f8179d252103812f25399eea624736a5c59b7",
+        "wrfinput_d01": "0492d62fc3aa8fd8c3f6cc03e9c2f80353ab48d741293693058b16c96c52b552"
+      },
+      "original_cpu_receipt_sha256": "0167d15f8b6a1ed8fcf94f62f63772e88b65fcaf7c8b8ba60f1d1c947e5b6831",
+      "original_cpu_outputs_manifest_sha256": "c53fab1b6b3022287eed25b014f422136fead2a86a7d8ef8a0345782f2adc541",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c73/gpu_run.json",
+        "sha256": "5dbc94a2caa4ffac35df76cd6644c7d9d1a074d27c9067fa83c2378878cab878"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c73/QUALIFICATION.json",
+          "sha256": "fd2aef9d4b277a2070730dd047ad9243bfa4bb808c717add89e774ffc3549b04"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c73/gpu_launch.json",
+          "sha256": "81e2356277366af2b92604d86d3bd9fe087e778c42fa2b2c61a484d9dbc935e7"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c73/D6_d01.json",
+          "sha256": "702e652946ad1bda331270040819119c04f2aa04f77f91db040ea2836c67f485"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c73/e41/wave_gate.json",
+          "sha256": "4de8bcb19db33c76d2c22594341ddbc69958d1a7de617b06e64e24fb7efdc400"
+        }
+      }
+    },
+    {
+      "case": "c77",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 362,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c77/D6_d01.json",
+            "sha256": "06a9313f3c07ec2499f91133906257553f6b49d2ea6625580603ded4d0f68566"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "bcfd1d3a0358d56cad34904a3830e94bd169fa96e3e78e3c30a1af9ef0e159b6",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrffdda_d01": "62e6a687bf88a44efe053dc556b49cfbef1b143d62a3d35476adb5ddf88c5f39",
+        "wrfsfdda_d01": "ccd8d4f67cb4f4717e81bc2a62df8f0c5fdae4d6ff7fa5c582091f5aaa05f2fc",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "d2e43e66dadfa56dcbebf205dda6187b5db0ba582d57be1d8a6ae352a32e1912",
+      "original_cpu_outputs_manifest_sha256": "123c03a5a1c5b589abfa3a2d3a8d065b82b0ba038c0616cdcdda76c1fd2aaa66",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c77/gpu_run.json",
+        "sha256": "81771a5507f9ec7202bc4169df30d8f5dc744b25eb653abba8d3de041234bb30"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c77/QUALIFICATION.json",
+          "sha256": "97052f4b7dc7b27268bc441b0802f6106a7b309d768d416f35cfc7c667c5f612"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c77/gpu_launch.json",
+          "sha256": "39f30454a3a5f520aebbaf6c79413dc076ff336460cec30c347b9124e0830c7a"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c77/D6_d01.json",
+          "sha256": "06a9313f3c07ec2499f91133906257553f6b49d2ea6625580603ded4d0f68566"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c77/e41/wave_gate.json",
+          "sha256": "8ca551176c0bbfa0075339f9c1dec60246dc57ab13e32225c14417abc811462f"
+        }
+      }
+    },
+    {
+      "case": "c78",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 364,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c78/D6_d01.json",
+            "sha256": "b1304ffbfc41a1cb95807e34034b95f71c6a46cef3796e6eae7abe338330b2ce"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "a909d2771c445eeee4034e772ffa5479b31ddd3b6d48b19e18a53919942e633e",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrffdda_d01": "62e6a687bf88a44efe053dc556b49cfbef1b143d62a3d35476adb5ddf88c5f39",
+        "wrfsfdda_d01": "ccd8d4f67cb4f4717e81bc2a62df8f0c5fdae4d6ff7fa5c582091f5aaa05f2fc",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "0e0cf107fd9513293184cd84a73d3e48b179d9df278089a75e95fff58bdaf01c",
+      "original_cpu_outputs_manifest_sha256": "2f8152f77fc7e9f2ca7ecbc88367f4f1117031dcf30738238af58eead96e4d39",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c78/gpu_run.json",
+        "sha256": "cb0a594ff7bdb871884b8ab21ea7748b4cf41fc8de75b6244f44d659df07795e"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c78/QUALIFICATION.json",
+          "sha256": "2bedd21645e4d644456593e012b63ad28653f0f5ef5b5f739d66f4b528042844"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c78/gpu_launch.json",
+          "sha256": "133ec4fb15b3f2433ebfaff953b2b9f167dc58b126c54121cdf7729daae53523"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c78/D6_d01.json",
+          "sha256": "b1304ffbfc41a1cb95807e34034b95f71c6a46cef3796e6eae7abe338330b2ce"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c78/e41/wave_gate.json",
+          "sha256": "b2fee7944e4c38880a588df2bb1c3689c5a9cdc769be91092876b5830ed96c1a"
+        }
+      }
+    },
+    {
+      "case": "c79",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c79/D6_d01.json",
+            "sha256": "54d337c0601b3f88929b07c5d9309cbbedd99e26aa8848ebc066bf6e63804ec4"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "c9bbca0ef479a6aa599ac947e5c5e28814fd4f316993736fa0f4c76e55d1f4b6",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrffdda_d01": "62e6a687bf88a44efe053dc556b49cfbef1b143d62a3d35476adb5ddf88c5f39",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "8839158e7452769da6c1e197cb0cc961a66c0b7b1b1821bf07f6f92077a3a9ff",
+      "original_cpu_outputs_manifest_sha256": "79f58eb13f96494d8dc27f52eb188c069bd821214b6ff9cb4b24a6b079a5eac8",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c79/gpu_run.json",
+        "sha256": "55c5a91c45740c5a1297a6a8277043cd51b8875319b4f2e6cfbbb2a47f6b4dee"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c79/QUALIFICATION.json",
+          "sha256": "834090a0a90f2beabe87ebdb492d91c028c5b808de291f28756e93bf824a82d4"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c79/gpu_launch.json",
+          "sha256": "090cd6cc78e8c54665409d4e32a3c61f3f4d292de367093babe8a2f3a61608e9"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c79/D6_d01.json",
+          "sha256": "54d337c0601b3f88929b07c5d9309cbbedd99e26aa8848ebc066bf6e63804ec4"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c79/e41/wave_gate.json",
+          "sha256": "ca105ea79f06264ad56d3a377fe5a9411b00b944d89267d12f73ccdd73b9005c"
+        }
+      }
+    },
+    {
+      "case": "c83",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 383,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c83/D6_d01.json",
+            "sha256": "919bbc96c5c0d2befe014592c8f1e237cf8810d914c51058f60877377a7b50d7"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "e161eebae83f64599ba7599e3c7233e90b122d2fe0193982b0c7ced3ff107432",
+        "wrfbdy_d01": "e2816326138c7b9e22c4a66d9f8656c6e1ad7b8857ed2d92b6c44b6efde8c6d8",
+        "wrfinput_d01": "5078ea446305d8d932f1ae0f956d7ea970d6448a148e73f6854d5390db302163"
+      },
+      "original_cpu_receipt_sha256": "65e1532c83ba691d772a48500da9ebc5e24a82742d75fccb49ce62af4965d058",
+      "original_cpu_outputs_manifest_sha256": "914196093b6b1c0ec9ab2187d2b254c357572f373b3ac58356f8cca26f6fe1b9",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c83/gpu_run.json",
+        "sha256": "81f170a334e5308e0d070c58a5eccace73391b391c46d564b262234e8c2e1e67"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c83/QUALIFICATION.json",
+          "sha256": "33e1091bd477170ce35b7fa914121651b6a777042bc9e1af02c4f188d3810f73"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c83/gpu_launch.json",
+          "sha256": "5ccdae435b2ffe0202f0e04748d1a61e45a5ac368ac1f0f30ef8c3af764c54d4"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c83/D6_d01.json",
+          "sha256": "919bbc96c5c0d2befe014592c8f1e237cf8810d914c51058f60877377a7b50d7"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c83/e41/wave_gate.json",
+          "sha256": "c0844455d30a7cee53c0b5f541bd8019226045731db96c3ae72302f117341330"
+        }
+      }
+    },
+    {
+      "case": "c84",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 368,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c84/D6_d01.json",
+            "sha256": "282452852c91d275b5507d7899eaff12da5a3e2ee968e2a6f6c6aa8c483a2529"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "a44c41734767fa95c4c4fd7c5f6a4fd39fc3202deca5f869ca722f36581b52d0",
+        "wrfbdy_d01": "ed1c1f60ed7c4f5d195b3d957a2cb1dac3f499c73b4fefc5b6ba3350a2da6f60",
+        "wrfinput_d01": "8fb4812d71f02cceee396e8ef3386da9f0833ad26c825793d2e7dddc74777103"
+      },
+      "original_cpu_receipt_sha256": "fd4d2977057453f8c329e4340498957fa6e109f8eabdd4b9e7354a0bb2d90b63",
+      "original_cpu_outputs_manifest_sha256": "b0c3c1f348925a1908d1887474668a7bf029d89322481dbef57acf86fe1d048e",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c84/gpu_run.json",
+        "sha256": "c800cfdd34810637219805a41226ca73b6e4f0d42acd968003589a9c3f6c9961"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c84/QUALIFICATION.json",
+          "sha256": "24126dd6110eb5049543a468c581c8097446a563cfce56f830e54d855f183147"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c84/gpu_launch.json",
+          "sha256": "97bd9d2560b0bb753a6519e543d1ad6bbcd11738751ce83fc2f385c062f643c3"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c84/D6_d01.json",
+          "sha256": "282452852c91d275b5507d7899eaff12da5a3e2ee968e2a6f6c6aa8c483a2529"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c84/e41/wave_gate.json",
+          "sha256": "83dbff768b5f5026ae78ac78f66d9d097758a36e7e5805ececf4a8a64d7c8d01"
+        }
+      }
+    },
+    {
+      "case": "c85",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 1,
+        "sf_sfclay_physics": 1,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 362,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c85/D6_d01.json",
+            "sha256": "4f7caffcf56175d050d3403187236b745692775b26f053b70835a03f2e65608b"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "8eb48f889515b04c82f480538e0115942547649d0b0e1638c1d1358e547c6fe3",
+        "wrfbdy_d01": "ed1c1f60ed7c4f5d195b3d957a2cb1dac3f499c73b4fefc5b6ba3350a2da6f60",
+        "wrfinput_d01": "8fb4812d71f02cceee396e8ef3386da9f0833ad26c825793d2e7dddc74777103"
+      },
+      "original_cpu_receipt_sha256": "996296c2021e36bb65cfe7be21a098d6c37bc4320ef98cf2012795da20ad7078",
+      "original_cpu_outputs_manifest_sha256": "fea73b4cd545dfb707173ad7d58c5212148c26ef507e1e881e9864163e823835",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c85/gpu_run.json",
+        "sha256": "b97ebe68f85015222ca2130cca6b676a19b64a452c47c1409185d238f2a6aa45"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c85/QUALIFICATION.json",
+          "sha256": "7df3c1ca58f27732dc8ba6baaf7b9eb1650d1689c8ae2fdece2fb3ee85f68950"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c85/gpu_launch.json",
+          "sha256": "92ee8359f9bff2613c120965be19f9ff7f5ae9cef828b04f3e3d5d419fa2578e"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c85/D6_d01.json",
+          "sha256": "4f7caffcf56175d050d3403187236b745692775b26f053b70835a03f2e65608b"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c85/e41/wave_gate.json",
+          "sha256": "dde88dbdfddc86683d8c7ebcdee5eab653bc6a0ea52c670e3b6e68813ec168fa"
+        }
+      }
+    },
+    {
+      "case": "c86",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 361,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c86/D6_d01.json",
+            "sha256": "8c49a56e985a99f1f63f4e30a520790cb1b75a9900ba4498cce55215fd0e3b4a"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "a8343a85bf13746da0eafceb7b0e4244b81eb9335f8ed8d6eeb576b29d497dff",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "fcb2132f1ad9ed467c03a6b6e035ed8e7e20d918b6339b5cf94a454f64690901",
+      "original_cpu_outputs_manifest_sha256": "92aa6d79b2333c137ea3402ea267d1277aa5652fbde1ed5d8979a29ee83dc36a",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c86/gpu_run.json",
+        "sha256": "2bc30f52c3adb3338d24c37f9ddd3933d6f3542d63e56d065acdbf8709fa573d"
+      },
+      "E41": "PASS",
+      "raw_combined_verdict": "PASS",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c86/QUALIFICATION.json",
+          "sha256": "262eeb8ca9a77bf5d0f6c5d0b3494fd8a3a94087c683de4bab3c6cbcaea633f0"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c86/gpu_launch.json",
+          "sha256": "8dc13ec444fa3675d6fd7820978273f7b1e6829a2c7cdd6d0a5165d5b14866eb"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c86/D6_d01.json",
+          "sha256": "8c49a56e985a99f1f63f4e30a520790cb1b75a9900ba4498cce55215fd0e3b4a"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c86/e41/wave_gate.json",
+          "sha256": "b6c35c47cf3924cbc3b21bd125708ced461971e3d8d5948519414ea3b373baae"
+        }
+      }
+    },
+    {
+      "case": "c87",
+      "source_commit": "04cb09f816d1284e72c515eca64a94909f40e071",
+      "options": {
+        "mp_physics": 55,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 385,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c87/D6_d01.json",
+            "sha256": "f32860d6828a6df24d793bbefcb7da8ef343d7f48d6d60bc20b3bba90ee81773"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "b250a20c48f4163b6903ed8868868fa750121aa05a4c654306e995d9db749003",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "bfb92ba261257dea3e2ae3cd1c6a5615202748839befda0d1f61ea3d5ad7f7c5",
+      "original_cpu_outputs_manifest_sha256": "78de2913575a8449dc27a1bb5465fbb96b876d645cd8b6393b15bf46b309df3c",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c87/gpu_run.json",
+        "sha256": "0158113f083f8a6889e9e4dc99c576fb1c5448cc2e5f563f460270d4d402c2f3"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c87/QUALIFICATION.json",
+          "sha256": "501a62f5e527e7a0f97cecbbb7956a3c82397810ebf49c324ca59753a2e77921"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c87/gpu_launch.json",
+          "sha256": "a0be151f03fa4071da6b34eccfb9254f48d06164bff36708f1a14d84dc60641e"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c87/D6_d01.json",
+          "sha256": "f32860d6828a6df24d793bbefcb7da8ef343d7f48d6d60bc20b3bba90ee81773"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c87/e41/wave_gate.json",
+          "sha256": "8562ddc6942a104d7a5d83c305e62d61de829c43c026cc8f70388fe140b94c5d"
+        }
+      }
+    },
+    {
+      "case": "c88",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 56,
+        "cu_physics": 0,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 381,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c88/D6_d01.json",
+            "sha256": "0fbfd2d5949e6f61a7d236c0c47d26882fbece78c73b1c7af0ae48250b8363b3"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "e6eb41913140cc79a3106b41d37feb93105c5b9513c5b4ac50e26b705fee08ec",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "8ea5cd6fb60a363a7bdec6060fb95077c8f66d857bcd08fe8f7133e6a7c79961",
+      "original_cpu_outputs_manifest_sha256": "976d02b8b8f3e2556c82bbc7f1837700a66c7ea647442626de0949b34fcd53bb",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c88/gpu_run.json",
+        "sha256": "ce9535ca4bf9e76e0c76dda11437638a0e67665190e7527f8b17a994943a31d5"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c88/QUALIFICATION.json",
+          "sha256": "099ffe99ba3572ad3b79ae4386dc322851326559167443616510b044c0a7bfc3"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c88/gpu_launch.json",
+          "sha256": "6eacd6fe729f53006460d8a9bff15ba6f3e50aceb1c5d388b3e8340d77265c12"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c88/D6_d01.json",
+          "sha256": "0fbfd2d5949e6f61a7d236c0c47d26882fbece78c73b1c7af0ae48250b8363b3"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c88/e41/wave_gate.json",
+          "sha256": "6e9133974430d9cc6344d19b2e531af5789a3024334f6390cbd5830d49ef4d2a"
+        }
+      }
+    },
+    {
+      "case": "c89",
+      "source_commit": "2ed8c04c26e6066d0bce51e4466dcb14f556e5db",
+      "options": {
+        "mp_physics": 11,
+        "cu_physics": 0,
+        "bl_pbl_physics": 9,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 365,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c89/D6_d01.json",
+            "sha256": "8bfaabd9f938de99b7ffadc79680a7f332ca75f3e69ee8443ddb5630b10e6bd6"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "ae8e1824be0425302987f941cb9f801b3ab18d489c5cc3bf8645a1391a0afa57",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "wrfinput_d01": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781"
+      },
+      "original_cpu_receipt_sha256": "b8d45e0ad2e33d5dde1af9f58f3f50d4158357f7e69f850a2712be9f6a3ba005",
+      "original_cpu_outputs_manifest_sha256": "8b512e36c6ef41020a77753e23e93667bc4b67d41ea99623f3d216d4cefa873c",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c89/gpu_run.json",
+        "sha256": "8d690d04d544ef491b131727fc9d721956c3d19bca2e70cb0e275e8374b9ba28"
+      },
+      "E41": "UNKNOWN",
+      "raw_combined_verdict": "INCOMPLETE",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c89/QUALIFICATION.json",
+          "sha256": "edaa074d2236a811e9395f8ead93893d18ce7a20279c0d11a1930b3f58b7fbb4"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c89/gpu_launch.json",
+          "sha256": "5eefbad2869ea9a44bd50f7396bde02398eed53ac396a8ecb6cf9e8284d12bbe"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c89/D6_d01.json",
+          "sha256": "8bfaabd9f938de99b7ffadc79680a7f332ca75f3e69ee8443ddb5630b10e6bd6"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c89/e41/wave_gate.json",
+          "sha256": "0f4bed813af7496f13b57c48fb1d580c88c9478a2ad4d7b8488c96f233edc6c9"
+        }
+      }
+    },
+    {
+      "case": "c90",
+      "source_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+      "options": {
+        "mp_physics": 8,
+        "cu_physics": 1,
+        "bl_pbl_physics": 5,
+        "sf_sfclay_physics": 5,
+        "sf_surface_physics": 4,
+        "ra_lw_physics": 4,
+        "ra_sw_physics": 4
+      },
+      "gate_hours": 24,
+      "D6": "PASS",
+      "full_inventory": true,
+      "bounded_misses": 0,
+      "raw_nonfinite": 0,
+      "domains": {
+        "d01": {
+          "paired_frames": 25,
+          "CPU_field_inventory_count": 400,
+          "D6": {
+            "path": "producer:evidence-689a1c6733/c90/D6_d01.json",
+            "sha256": "8a3c139ea2a927ffe3ffc770079c1d3b709832fefaafa8595cd4eb7c992df157"
+          }
+        }
+      },
+      "input_sha256": {
+        "namelist.input": "ebc9a996996db127af06748c6e0f8fe5fd7878b5cd87b25db7b26fbd95d5b901",
+        "wrfbdy_d01": "f3e556670e4768326997bdfa1dd8b0f77eb6d5da07d9c4dbf900bf8ff9e30230",
+        "gpuwrf.streams.json": "74589952e73cdeb507f9cd90ac67d7a40426ed56912723d5194fe61d01119905",
+        "wrfinput_d01": "75e2a34ff37e3b51c2f71bfceb9de6a67ef3e7ffde3559d6e0d88ad6eee50673",
+        "windturbines-ij.txt": "67fe32ba513e41acc33c7a43c5c1571d2d23a44600a8f3c46333c41c79a1f4ee",
+        "tslist": "f2fe1d3cb472b7ea4453ff1684ea05f9fa8532dac4e96bafe127137b8c4ada99",
+        "wind-turbine-1.tbl": "2f09f73bd6da4f5d6e80fd24d68a39e0d656c1928888a7093eadb71b148bdf54"
+      },
+      "original_cpu_receipt_sha256": "777375a97700821c3ed91e34f5583245c93a1bc6c2ccf60b1cae6d42785e4dc0",
+      "original_cpu_outputs_manifest_sha256": "c8258849450ae337d6091c88cbdc859ff9d95cdd2a6d1d158a15520ed93b14ac",
+      "gpu_run": {
+        "path": "producer:evidence-689a1c6733/c90/gpu_run.json",
+        "sha256": "b5d9e1ffd39c7ba91abe191677bd0178495a9f9f2796a926f07091e4b1bafd41"
+      },
+      "E41": "FAIL",
+      "raw_combined_verdict": "FAIL",
+      "qualification_receipts": {
+        "QUALIFICATION.json": {
+          "path": "producer:evidence-689a1c6733/c90/QUALIFICATION.json",
+          "sha256": "b049a3c9e1cc45bd463d240ec483f4eea9a21c941ab7f3f5e02b80236cb6f103"
+        },
+        "gpu_launch.json": {
+          "path": "producer:evidence-689a1c6733/c90/gpu_launch.json",
+          "sha256": "b4ad09fbce637579fae8c8be9bcb444249bf403dda99c41a70e2820545c204e9"
+        },
+        "D6_d01.json": {
+          "path": "producer:evidence-689a1c6733/c90/D6_d01.json",
+          "sha256": "8a3c139ea2a927ffe3ffc770079c1d3b709832fefaafa8595cd4eb7c992df157"
+        },
+        "e41/wave_gate.json": {
+          "path": "producer:evidence-689a1c6733/c90/e41/wave_gate.json",
+          "sha256": "f0db569e2ca964ff45d61a57a86dd7925270e67e5d7d49537c0b9dce730d9eda"
+        }
+      }
+    }
+  ],
+  "scope": "Per-case registered immutable measured sources, original CPU-WRF. Frozen D6 bounds for bounded classes; unbounded fields report-only, all CPU fields inventoried. Raw E41 FAIL/UNKNOWN not relabelled PASS; opt-in accepted permanager. Full operational F2 remainsOPEN; no S1/speed-maximum claim. This ledger closes validation only, not release packaging/publication.",
+  "documentation_binding": {
+    "raw_sha256": "8a5aaf76518d866176cad1b543b96250c81f28468ad40915e31e8fb3cb424edf",
+    "raw_locator": "producer:evidence-689a1c6733-tree/proofs/v040/final_validation/FINAL_RELEASE_LEDGER.json",
+    "projection": "Only workstation path strings normalized; all original values/verdicts/bindings retained."
+  }
+}

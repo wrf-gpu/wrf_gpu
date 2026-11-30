@@ -25,7 +25,7 @@ from gpuwrf.validation.forecast_vs_obs import (
 
 
 DEFAULT_WRF_ROOT = Path("<DATA_ROOT>/canairy_meteo/runs/wrf_l3")
-DEFAULT_SPRINT_DIR = Path(".agent/sprints/2026-05-27-m7-forecast-vs-obs-scaffold")
+DEFAULT_SPRINT_DIR = Path("evidence-0b9194ba6baa")
 
 
 def _choose_run(root: Path, requested_run_id: str | None) -> dict[str, Any]:

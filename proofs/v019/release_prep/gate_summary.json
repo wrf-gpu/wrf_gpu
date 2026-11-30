@@ -66,7 +66,7 @@
     "one_time_compile_note": "The first fused run pays a large one-time XLA compile; subsequent runs use the persistent compilation cache."
   },
   "status": "PASS",
-  "tested_branch": "worker/gpt/field-fix-blend-terrain",
+  "tested_branch": "review-ref-488673d8a295",
   "tested_commit": "7a84e5198777acdf14168bbdc0e9850c0405b5c6",
   "version": "0.19.0"
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""wz1080 GPU capability probe (one process per call; run under wz-gpu-lock).
+"""remote_worker GPU capability probe (one process per call; run under wz-gpu-lock).
 
 python gpu_caps.py --section env|bench|tridiag|pallas|cmdbuf [--out result.json]
 

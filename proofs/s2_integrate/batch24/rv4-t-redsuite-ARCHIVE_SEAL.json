@@ -1,9 +1,0 @@
-{
-  "commit": "4077abc6226de197faa1002094b6dbf56580cdcc",
-  "sealed_file_checks": 41,
-  "raw_archive_checks": 16,
-  "clean": true,
-  "verdict_sha256": "5a223d7f7da49969f5d00331f6d005d9d58e781eb19d287a996278442032bf3f",
-  "tar_sha256": "fab26a73ce171f7ec6368673bf18244422c9215234dcce10cfe2b0b1cc118286",
-  "no_production_diff": true
-}

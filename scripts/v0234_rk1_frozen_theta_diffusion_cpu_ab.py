@@ -34,7 +34,7 @@ RELEASED_PARENT_HLO_SHA256 = "f5042ec46e3d596a08ad1b0af5dc1a4953c7bd86a5199bfacf
 DISCARDED_CONSTANT_BASE_HLO_SHA256 = "9720369c826a2dc4628bbd8721fc2a28888ff4d0dc6371b003261aae9a02eb71"
 OUT = (
     Path(__file__).resolve().parents[1]
-    / ".agent/sprints/2026-07-14-v0234-final-ni-fable5/"
+    / "evidence-7d7d27f705c8"
     "nested-diffopt1-rk1-forward-bundle-cpu-ab-proof.json"
 )
 
@@ -217,9 +217,9 @@ def main() -> int:
         clock = runtime.build_clock_base(namelist)
         parent_namelist = dataclass_replace(namelist, diff_opt=0, km_opt=0)
 
-        print("CPU_AB parent lower/compile/dispatch", flush=True)
+        print("CPU_AB parent lower/compile and dispatch", flush=True)
         parent, parent_audit = _run_arm(runtime, jax, jnp, carry, parent_namelist, clock)
-        print("CPU_AB candidate lower/compile/dispatch", flush=True)
+        print("CPU_AB candidate lower/compile and dispatch", flush=True)
         candidate, candidate_audit = _run_arm(runtime, jax, jnp, carry, namelist, clock)
 
         parent_manifest = _manifest(jax, np, parent)

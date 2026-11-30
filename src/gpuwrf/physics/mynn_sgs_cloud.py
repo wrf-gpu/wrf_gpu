@@ -25,7 +25,7 @@ Scope notes (operational-config dead code intentionally omitted, with anchors):
 * SPP stochastic perturbations off (``spp_pbl=0``): ``qw_pert = qw``.
 
 WRF file:line anchors are cited inline against
-/home/user/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.F.
+WRF/phys/module_bl_mynnedmf.F.
 """
 
 from __future__ import annotations
@@ -84,7 +84,7 @@ RHMAX = 1.10
 CF_THRESH = 0.5
 
 
-# WRF REAL folds (module_bl_mynnedmf.F90 xl_blend :7688/:7693, mym_condensation q1_rh :3669/:3677), w44-constfold.
+# WRF REAL folds (module_bl_mynnedmf.F90 xl_blend :7688/:7693, mym_condensation q1_rh :3669/:3677), evidence-59c80ecaa4.
 # cpv = 4.*r_v and t0c = svpt0 come from module_model_constants / module_bl_mynnedmf_common (REAL PARAMETERs).
 _CPV_M_CICE_REAL = R4(4.0) * R4(R_V) - R4(CICE)
 _T0C_M_TICE_REAL = R4(T0C) - R4(TICE)

@@ -22,7 +22,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-17-v0234-thompson-ice-ownership-audit"
+SPRINT = ROOT / "evidence-a8b8ecaca1b9"
 FIRST_ICE_OUT = SPRINT / "first-ice-columns.json"
 OWNERSHIP_OUT = SPRINT / "thompson-first-ice-ownership.json"
 BLOCKER_OUT = SPRINT / "audit-blocker.json"

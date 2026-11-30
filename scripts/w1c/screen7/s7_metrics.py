@@ -10,7 +10,7 @@ import hashlib
 import json
 from pathlib import Path
 
-R = Path('<DATA_ROOT>/alisios/state/manager/runs/mgr_wave_20261009/re-wave-optimizer-v1')
+R = Path('<DATA_ROOT>/alisios/state/review-ref-b0ccda452594')
 DRIVER = (R / 'screen6_A_eval/analyse_compact.py', '36abc15fbcde2d734ce1c7220007d21d07f9780a272f81047c4378fb24259224')
 BINDING = (R / 'close6/SCIENCE_OPERATOR_BINDING_PENDING.json', 'bec74fe3d93f67b7adf055b5b5066b496c6470c26816f77a9b4b309dacf151ff')
 MASKS = (R / 'screen4_eval/MASKS_SEAL.json', 'd1e99270ed234cbb53a3cc3aac3c342056c29a89ff1e8abb817baeb822700090')

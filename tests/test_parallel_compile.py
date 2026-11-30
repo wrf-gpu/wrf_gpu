@@ -65,7 +65,7 @@ def _spawn_compile(cache_dir, whichs):
 
 
 # --------------------------------------------------------------------------- #
-# (1) N spawn workers compile N distinct graphs -> N distinct entries + warm hit
+# (1) N spawn workers release operator N distinct graphs -> N distinct entries + warm hit
 # --------------------------------------------------------------------------- #
 def test_spawn_workers_write_distinct_entries_and_main_warm_hits(_isolate_cache):
     cache_dir = _isolate_cache

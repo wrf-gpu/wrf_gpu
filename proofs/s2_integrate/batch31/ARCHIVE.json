@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "commit": "78785613b01e6e3bd199cbf4f39759c209e8ab40",
-  "files": 13,
-  "proof_SHA": 12,
-  "elapsed_s": 0.4600687440033653,
-  "RSS_KiB": 59056,
-  "new_JAX_GPU_runs": 0
-}

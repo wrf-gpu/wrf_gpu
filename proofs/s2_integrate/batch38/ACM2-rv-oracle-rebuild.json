@@ -1,6 +1,0 @@
-{
-  "module_bl_acm.F": true,
-  "acm2_moist_oracle_driver.f90": true,
-  "case7_exact": true,
-  "case8_exact": true
-}

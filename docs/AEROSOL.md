@@ -81,7 +81,7 @@ the pristine source).
 
 ## Evidence
 
-The pristine oracle (proofs/w41_aerosol/) is unchanged WRF V4.7.1 built from
+The pristine oracle (proofs/evidence_b19f705e0d/) is unchanged WRF V4.7.1 built from
 `libwrflib.a`:
 
 * **Units**: `aerosol_in` on 2,703 points (table nodes and both periodic edges);
@@ -95,7 +95,7 @@ The pristine oracle (proofs/w41_aerosol/) is unchanged WRF V4.7.1 built from
   * an aerod × 10 stress arm.
 * **Result**: the release path stays inside the frozen tier-1 RRTMG bounds on every
   aer_opt=1 arm, for surface/TOA/direct, clear-sky fluxes, interface profiles and heating.
-  The tests are tests/v025/w41_aerosol/ and include genuine mutants of each wiring step.
+  The tests are tests/v025/evidence_b19f705e0d/ and include genuine mutants of each wiring step.
 * **aer_opt=3 oracle** (the same 186 columns, 6 arms: own date, mid-May, mid-July; QNWFA/QNIFA ×0.1, ×1, ×10):
   * `gt_aod` is bitwise; the band optics agree to ≤ 3e-6 relative;
   * the release path stays inside the frozen tier-1 bounds for every output, with one exception, explained next.

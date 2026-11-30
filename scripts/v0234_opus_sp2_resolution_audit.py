@@ -29,7 +29,7 @@ import subprocess
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+SPRINT = REPO / "evidence-c2730c848085"
 WRF = pathlib.Path("<USER_HOME>/src/wrf_pristine/WRF")
 
 

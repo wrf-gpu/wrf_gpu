@@ -143,10 +143,10 @@ def test_interfaces_self_check_and_scheme_specs_cover_v060_options() -> None:
     assert alias.reads_state == nssl.reads_state
     assert alias.writes_state == nssl.writes_state
     assert alias.returns_accumulators == nssl.returns_accumulators
-    assert "proofs/s2_mpmore/normalization.json" in alias.oracle
+    assert "proofs/evidence_96c1ce07ed/normalization.json" in alias.oracle
     no_hail = scheme_step_spec("microphysics", 22)
     assert no_hail.owner_module.endswith("nssl2mom/adapter.py")
-    assert "proofs/s2_mpmore/nssl22/STATUS22.json" in no_hail.oracle
+    assert "proofs/evidence_96c1ce07ed/nssl22/STATUS22.json" in no_hail.oracle
     assert "CPU-oracle-qualified" in no_hail.oracle
     assert set(no_hail.writes_state) == {"theta", "qv", "qc", "qr", "qi", "qs", "qg",
                                         "Nc", "Nr", "Ni", "Ns", "Ng", "Nn", "qvolg"}
@@ -157,7 +157,7 @@ def test_interfaces_self_check_and_scheme_specs_cover_v060_options() -> None:
     assert set(one_bulk.writes_state)=={"theta","qv","qc","qr","qi","qs","qg"}
     assert "hail_acc" in one_hail.returns_accumulators and "hail_acc" not in one_bulk.returns_accumulators
     assert scheme_step_spec("microphysics", 16).writes_state[-3:] == ("Nn", "Nc", "Nr")
-    # t-cfix-sfc F12: MYJPBL also reads/writes this step's MYJSFC memory (Janjic-family qnse carry).
+    # evidence-5ce7d7ceeb F12: MYJPBL also reads/writes this step's MYJSFC memory (Janjic-family qnse carry).
     assert scheme_step_spec("pbl", 2).writes_carry == ("tke_pbl", "el_pbl", "qnse")
     # v0.17 GFS PBL + v0.18 Shin-Hong/GBM PBL operational specs present.
     assert scheme_step_spec("pbl", 3).owner_module.endswith("bl_gfs.py")
@@ -170,11 +170,11 @@ def test_interfaces_self_check_and_scheme_specs_cover_v060_options() -> None:
         assert spec.owner_module.endswith(module)
         assert 'EXPERIMENTAL' in spec.notes and 'CPU-oracle-qualified' in spec.notes
         assert 'qualification pending' in spec.notes
-        assert 'proofs/s2_keps/full_zero.json' in spec.oracle
+        assert 'proofs/evidence_831a5270ed/full_zero.json' in spec.oracle
     temf = scheme_step_spec("pbl", 10)
     assert temf.owner_module.endswith("bl_temf.py")
     assert "CPU-oracle-qualified" in temf.notes and "qualification pending" in temf.notes
-    assert "proofs/s2_temf/pbl_oracle.npz" in temf.oracle
+    assert "proofs/evidence_6c0e108d78/pbl_oracle.npz" in temf.oracle
     assert scheme_step_spec("surface_layer", 10).owner_module.endswith("sf_temf.py")
     assert scheme_step_spec("surface_layer", 2).owner_module.endswith("sfclay_janjic.py")
     ocean = scheme_step_spec("ocean", 1)
@@ -204,7 +204,7 @@ def test_qnse_specs_describe_the_paired_operational_adapters() -> None:
     assert {"hfx", "qfx", "qsfc", "roughness_m"} <= set(surface.writes_state)
     for spec in (pbl, surface):
         assert spec.reads_carry == spec.writes_carry == ("qnse",)
-        assert "proofs/s2_qnse/oracle.json" in spec.oracle
+        assert "proofs/evidence_0dea03428e/oracle.json" in spec.oracle
         assert "CPU-oracle-qualified" in spec.notes
         assert "qualification pending" in spec.notes
     assert "compiler_rounding.json" in pbl.oracle
@@ -234,7 +234,7 @@ def test_radiation_specs_are_held_rate_theta_tendencies() -> None:
     assert dudhia.owner_module == "src/gpuwrf/physics/ra_sw_dudhia.py"
 
     for spec in (scheme_step_spec("radiation", 3, "lw"), scheme_step_spec("radiation", 3, "sw")):
-        # v0.3.4 (lane o1-camrad): CAM graduated; pristine camrad true-caller oracle, honest qualification.
+        # v0.3.4 (lane evidence-8d4abd7d4f): CAM graduated; pristine camrad true-caller oracle, honest qualification.
         assert spec.writes_state == ("theta",)
         assert spec.wrf_slot == "first_rk_radiation_driver"
         assert "STATUS: IMPLEMENTED" in spec.notes and "qualification pending" in spec.notes
@@ -259,7 +259,7 @@ def test_radiation_specs_are_held_rate_theta_tendencies() -> None:
             assert "STATUS: IMPLEMENTED" in spec.notes
             assert "EXPERIMENTAL CPU-ONLY" in spec.notes
             assert "native GPU column kernel pending" in spec.notes
-            assert "proofs/s2_flggfdl/receipts" in spec.oracle
+            assert "proofs/evidence_8aac11ee8f/receipts" in spec.oracle
             assert "pristine WRF REAL4" in spec.oracle
             assert "independent native routine reference" in spec.oracle
             assert "REFERENCE-ONLY / RED" not in spec.notes
@@ -294,7 +294,7 @@ def test_p3_step_specs_include_conditional_history_particles_and_radii(mp) -> No
     assert spec.reads_carry == spec.writes_carry == ()
     assert spec.returns_accumulators == ("rain_acc", "snow_acc")
     assert spec.diagnostics == ("re_cloud", "re_ice", *ice_diagnostic_leaves(mp))
-    assert "savepoints" in spec.oracle and "proofs/s2_p3/COMPILED_BOUND.md" in spec.oracle
+    assert "savepoints" in spec.oracle and "proofs/evidence_4081f2790a/COMPILED_BOUND.md" in spec.oracle
     assert "qualification pending" in spec.notes and "Experimental root" in spec.notes
     PhysicsTendency(state_replacements={key: object() for key in spec.writes_state}).validate_keys()
 

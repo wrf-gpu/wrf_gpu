@@ -3,7 +3,7 @@
 - **Tag:** `v0.10.0`
 - **Release commit:** resolve with `git rev-parse v0.10.0^{commit}` after the annotated tag is created. Source-freeze basis reviewed by the gap-critic: `246a3dc` (Wave-B3 complete revert; source frozen). Mandatory gap-critic record is committed at `563599e`.
 - **Tag date:** 2026-06-05.
-- **Release gate:** mandatory cross-model pre-release **gap-analysis critic** (GPT-5.5 xhigh) -> **verdict SHIP, 0 fix-now source blockers** ([`.agent/reviews/2026-06-05-gpt-v0100-gapcritic.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.10.0/.agent/reviews/2026-06-05-gpt-v0100-gapcritic.md)).
+- **Release gate:** mandatory cross-model pre-release **gap-analysis critic** (GPT-5.5 xhigh) -> **verdict SHIP, 0 fix-now source blockers** (`evidence-2f2248e9c778`).
 - **Binding numbers:** every performance or fidelity figure below traces to committed proof objects under [`proofs/v0100/`](../proofs/v0100) and the v0.9.0 baseline proofs. Nothing is rounded upward, invented, or relaxed to manufacture a pass.
 
 ## What v0.10.0 is

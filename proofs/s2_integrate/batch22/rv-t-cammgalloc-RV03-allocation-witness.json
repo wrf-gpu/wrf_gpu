@@ -1,9 +1,0 @@
-{
-  "status": "KILLED_ASSERTION",
-  "mode": "allocation",
-  "failed_test": "test_scan_does_not_allocate_inactive_cammg[8]",
-  "failures": 1,
-  "healthy_controls": 1,
-  "setup_errors": 0,
-  "platform": "cpu"
-}

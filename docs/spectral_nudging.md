@@ -66,7 +66,7 @@ behavior.
 
 Default forecasts (`grid_fdda=0`) and PSU grid FDDA (`grid_fdda=1`) keep their existing
 paths. Reference fixtures, the reference build and reproducible probes are in
-`proofs/s1_specnudge/`; REAL64 fixtures are double-precision diagnostics, while
+`proofs/evidence_b89fa86e57/`; REAL64 fixtures are double-precision diagnostics, while
 REAL32 fixtures use the original WRF/FFTPACK precisions.
 
 An early short CPU check on a Swiss case ran three 18 s steps with zero

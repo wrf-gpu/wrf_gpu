@@ -25,12 +25,12 @@ OUTSIDE_POOL = 1.0*GIB
 HOST_COLD_GB = 16.0   # launcher default host need when nothing was measured
 
 
-# Measured GPU members (lane w41-optimize GPU smoke 2026-10-17, RTX 5090, release-default physics, cu 0 and 1):
+# Measured GPU members (lane evidence-8c474d75e0 GPU smoke 2026-10-17, RTX 5090, release-default physics, cu 0 and 1):
 # WN3 d01 grid (c60 input, 3 h, two members in parallel, 1.0 GiB pool): per-process nvidia-smi peak 1,712 / 1,744 MiB,
 # host VmHWM 6.4 GB while compiling. Swiss d01: cold KF member 6.0 GB host, warm (bundle AOT) member 2.8 GB host,
 # per-process peak 2,214-2,216 MiB at a 1.5 GiB pool (pool-bound). A measured grid uses 1.25x the pool that sufficed.
 MEASURED = {(120, 70, 44): {"pool_sufficed_gib": 1.0, "per_process_peak_mib": 1744, "host_cold_gb": 6.4,
-                            "source": "proofs/w41_optimize GPU smoke arm B (WN3 0227 d01, cu0/cu1 parallel)"}}
+                            "source": "proofs/evidence_8c474d75e0 GPU smoke arm B (WN3 0227 d01, cu0/cu1 parallel)"}}
 
 
 def member_pool(geometry):

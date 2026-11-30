@@ -1,4 +1,4 @@
-"""scripts/off_identity_probe.py + off_identity_compare.py (critic cr-o5-port-probe F1-F4).
+"""scripts/off_identity_probe.py + off_identity_compare.py (critic evidence-11dc7709e6 F1-F4).
 
 Light tests (seconds, CPU): the E161 mechanism on a toy program (old canon-first order BLIND, native-first and
 clear_caches COMPLETE), the constant-value blindness of ``as_hlo_text()`` and its full-constant fix, the name

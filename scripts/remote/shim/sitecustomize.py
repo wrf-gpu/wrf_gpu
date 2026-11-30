@@ -1,4 +1,4 @@
-"""wz1080 box-only Pallas portability shim (EXPERIMENT; not product code).
+"""remote_worker box-only Pallas portability shim (EXPERIMENT; not product code).
 
 XLA refuses Triton below compute capability 8.0, so on the GTX 1080 Ti (sm_61) every Pallas kernel of the
 release defaults fails to compile. With ``WZ_PALLAS_PORTABLE=1`` this module (on PYTHONPATH via the box's
@@ -48,7 +48,7 @@ if os.environ.get("WZ_PALLAS_PORTABLE") == "1":
         pallas_call.__wrapped__ = original
         pallas_call.__doc__ = original.__doc__
         pallas_module.pallas_call = pallas_call
-        sys.stderr.write("[wz1080 shim] Pallas portable mode armed (interpret on cc<8.0 GPUs)\n")
+        sys.stderr.write("[remote_worker shim] Pallas portable mode armed (interpret on cc<8.0 GPUs)\n")
 
     def _patch_platform(platform_module) -> None:
         # gpuwrf's own portable route (used on non-CUDA GPUs): kernels take their pure-JAX arithmetic branch instead

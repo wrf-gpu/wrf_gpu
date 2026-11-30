@@ -6,7 +6,7 @@ with a ``ConfigError`` that names the offending key. Relative paths are resolved
 of the configuration file. ``validate`` returns a :class:`DaConfig` whose ``data`` is the normalised
 JSON-able dict (defaults filled in) and whose ``sha256`` identifies it in every receipt.
 
-Sections and owners (lanes w41-da-core / -ens / -cycle):
+Sections and owners (lanes evidence-c4d0ae21de / -ens / -cycle):
 
 ``schema, description, t_a, domain, template_wrfinput, control_file, obs, params, moisture,
 governance, localisation, experiments``  core (this module);

@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent" / "sprints" / "2026-05-25-m6-perf-design-acceptance"
+SPRINT = ROOT / 'validation_records' / 'historical' / 'evidence-370f7c41bcf0'
 
 
 def _load(name: str):
@@ -59,8 +59,8 @@ def test_solver_bakeoff_v2_has_cusparse_reference():
 
 
 def test_adr_026_promoted_to_proposed():
-    proposed = ROOT / ".agent/decisions/ADR-026-operational-mode-design-PROPOSED.md"
-    draft = ROOT / ".agent/decisions/ADR-026-operational-mode-design-DRAFT.md"
+    proposed = ROOT / 'tests/fixtures/historical_validation/operational_mode_proposed.md'
+    draft = ROOT / 'tests/fixtures/historical_validation/operational_mode_draft.md'
     assert proposed.exists()
     assert not draft.exists()
     text = proposed.read_text(encoding="utf-8")

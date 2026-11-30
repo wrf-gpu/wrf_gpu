@@ -1,6 +1,6 @@
 """Deep-halo horizontal decomposition of ONE domain: partition spec, tile slicing, exchange plan, gather.
 
-Design (ADR-O2-MULTIGPU-DECOMPOSITION): every tile runs the UNMODIFIED single-domain step program on its
+Design (ADR-EVIDENCE-A480DA131E-DECOMPOSITION): every tile runs the UNMODIFIED single-domain step program on its
 owned columns plus a halo of width ``halo`` on each internal side (columns stay intact). The step treats
 every array edge as a domain edge (specified/relaxation zones, edge padding, degraded advection), so the
 outer rows of an internal halo are contaminated each step. Admission needs the dependency cone of ALL

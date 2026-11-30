@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def matrix(name,tbot=2,stc=1,engine=jnp,literal=False):
     from gpuwrf.physics.noahmp.soil_thermo import _hrt,noahmp_soil_thermo
     from gpuwrf.physics.noahmp.surface_options import supercooled_water_koren
-    fx=json.loads((ROOT/"proofs/u2_land/thermal_oracle.json").read_text())["groups"][name]
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/thermal_oracle.json").read_text())["groups"][name]
     cases=fx["cases"]
     if name=="freezing":
         values=engine.asarray([[c[k] for k in ("temperature","smc","sh2o","bexp","smcmax","psisat")] for c in cases],engine.float32)

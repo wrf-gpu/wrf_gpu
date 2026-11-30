@@ -2,10 +2,10 @@
 
 ## Source-bound opt-in E41 disclosure (00:26Z final)
 
-This table is generated from v-prep's final `FINAL_E41_DISCLOSURES.json`
+This table is generated from evidence-689a1c6733's final `FINAL_E41_DISCLOSURES.json`
 at `2026-10-17T00:30:45.643194+00:00`: **32 FINAL resource FAILs**, with
 33 PASS and c89 UNKNOWN counted separately. The [portable exact-content
-projection](../../proofs/r_docs040/FINAL_E41_DISCLOSURES.json) retains every actual STACK site, kInput fusion,
+projection](../../proofs/evidence_de26a73ba4/FINAL_E41_DISCLOSURES.json) retains every actual STACK site, kInput fusion,
 non-leaf/recompute callee, ELF/JIT/AOT origin and receipt SHA. All rows below
 are measured registered FINAL sources (F); the three historical-only failures
 in the earlier provisional inventory do not enter the final counts. Raw
@@ -76,7 +76,7 @@ The 2026-10-16 04:36Z decision keeps E41 release-blocking for default WN3/PROD/S
 
 Options are MP/CU/PBL/SFCLAY/LSM/LW/SW. Raw D6, full inventory and E41 are separate. PASS-with-disclosure does not turn raw INCOMPLETE into fullD6PASS. F2 remainsOPEN. Runtime spill cost is UNKNOWN without matched profiles.
 
-All source/producer E41/PIN locators and SHA bindings are in the [portable snapshot](../../proofs/r_docs040/EVIDENCE_SNAPSHOT.json). The [older attribution supplement](E41_OPT_IN_v0.4.md) preserves exact historical kernel details; its counts do not represent the entire current ledger.
+All source/producer E41/PIN locators and SHA bindings are in the [portable snapshot](../../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json). The [older attribution supplement](E41_OPT_IN_v0.4.md) preserves exact historical kernel details; its counts do not represent the entire current ledger.
 
 | Case | Options | Paid source | Raw D6 / frames | E41 |
 | --- | --- | --- | --- | --- |

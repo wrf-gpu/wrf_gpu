@@ -5,7 +5,7 @@ Date: 2026-06-27
 ## Integration Branch
 
 - Base: `7f219f94 release(v0.22): package base and corrected canary gate`
-- Integration branch: `integration/v022-feature-push-gpt`
+- Integration branch: `evidence-6ce30a2b4a27`
 - Worktree: `/tmp/claude-1000/-home-user-src-wrf-gpu2/5a8a44d1-6d87-4194-9587-0d0c3c635b20/scratchpad/wt_v022_integration_gpt`
 - Push/tag: not performed
 

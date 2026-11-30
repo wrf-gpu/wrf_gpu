@@ -1,4 +1,4 @@
-"""Independent literal contract for the three reviewed v0.3.1 b-core selections (A1-SL + #14)."""
+"""Independent literal contract for the three reviewed v0.3.1 dynamics-core selections (A1-SL + #14)."""
 import os
 import pytest
 from gpuwrf import _fast_defaults as defaults

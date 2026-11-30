@@ -13,7 +13,7 @@ from gpuwrf.assimilation.fdda_surface import (
 )
 
 jax.config.update('jax_enable_x64', True)
-ROOT=Path(__file__).resolve().parents[3]/'proofs/s2_sfdda/savepoints'
+ROOT=Path(__file__).resolve().parents[3]/'proofs/evidence_c1e79d53f8/savepoints'
 MANIFEST=json.loads((ROOT/'MANIFEST.json').read_text()) if (ROOT/'MANIFEST.json').exists() else {'cases':{}}
 
 

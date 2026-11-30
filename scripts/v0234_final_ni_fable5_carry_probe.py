@@ -44,7 +44,7 @@ STEP0_SHA = "224aa04ece14b31abfb602613e3e0b1d77968ecd0b59ce318775a0cfa6bef58d"
 STEP200_SHA = "3f439a40d6467d00d2acc5f719696da6a4cf5392572a704f864366cdbfcc0f55"
 
 OUT_DIR = Path(__file__).resolve().parents[1] / (
-    ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+    "evidence-fde4583d795e"
 )
 
 

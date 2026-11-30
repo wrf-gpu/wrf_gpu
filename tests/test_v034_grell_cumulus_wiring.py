@@ -1,4 +1,4 @@
-"""v0.3.4 o1-grell: operational wiring of cu=5 (Grell-3D) / cu=93 (Grell-Devenyi).
+"""v0.3.4 evidence-066e507dc1: operational wiring of cu=5 (Grell-3D) / cu=93 (Grell-Devenyi).
 
 Coupled smoke through the real operational physics step (``_physics_step_forcing``)
 on a 12x12 convective grid (G3/GD act only >= 4 points from a non-periodic
@@ -88,7 +88,7 @@ def test_grell_operational_step_triggers_and_rains(cu):
     _grid, state, nml = _setup(cu)
     _resolve_operational_suite(nml)
     from gpuwrf.coupling.cu_forcing import initial_cu_forcing
-    # itimestep 1: WRF's held RTHFTEN/RQVFTEN are zero (t-cfix-cu F7 carry leaf).
+    # itimestep 1: WRF's held RTHFTEN/RQVFTEN are zero (evidence-9810c01210 F7 carry leaf).
     carry = initial_operational_carry(state).replace(cu_forcing=initial_cu_forcing(state.theta))
     after = _physics_step_forcing(carry, nml, 0.0, run_radiation=False).state
     assert smoke._all_finite(after), f"cu={cu} produced a non-finite field"

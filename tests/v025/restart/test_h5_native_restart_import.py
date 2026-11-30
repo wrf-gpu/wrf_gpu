@@ -26,7 +26,7 @@ from gpuwrf.validation import wrf_restart_hydration as hydration
 
 
 MANIFEST = Path(__file__).with_name('fixtures') / 'h5_native_restart_fields.json'
-DEFAULT_CASE = '<DATA_ROOT>/wrf_gpu2/scratch/turbrestart/h5-0604-pdf0/seed'
+DEFAULT_CASE = '<DATA_ROOT>/wrf_gpu2/scratch/evidence-20600ac103/h5-0604-pdf0/seed'
 GROUPS = {
     'state': 'state', 'base': 'base_state', 'land': 'noahmp_land',
     'rad': 'radiation_diagnostics', 'history': 'history_diagnostics',

@@ -18,7 +18,7 @@ pilot-phase item, not run here. Results are diagnostics: no release promotion, n
 
 Iteration k (0 .. iterations-1) runs ``members`` forecasts per training case; theta (log multipliers) is updated
 from the stacked station predictions; afterwards the posterior-mean and the prior (multiplier 1) parameter sets run
-on every training and held-out case. Design notes: lane w41-optcont (.agent/kernel/lanes/w41-optcont.notes.md).
+on every training and held-out case. Design notes: lane evidence-484e43aa11 (evidence-440ca8330d3d).
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}")
 
 def read_admitted(path):
     """(resolved path, text) of a study file, read only after the ALISIOS preflight admitted its real path (a link
-    into a protected root is refused before one byte is read; critic cr-w41-optcont 00:24Z)."""
+    into a protected root is refused before one byte is read; critic evidence-01315495e8 00:24Z)."""
     from gpuwrf.assimilation.letkf.member_driver import refuse_protected_inputs
 
     refuse_protected_inputs("gpuwrf optimize", [path])

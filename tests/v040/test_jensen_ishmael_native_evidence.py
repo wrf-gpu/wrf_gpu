@@ -8,14 +8,14 @@ import hashlib,json
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[2]
-DATA=ROOT/'proofs/s2_mpmore/jensen55'
+DATA=ROOT/'proofs/evidence_96c1ce07ed/jensen55'
 
 
 TYPED=b'from gpuwrf.kernels._column_memory import load as _load, store as _store\n'
 
 
 def _without_typed_memory(source):
-    # t-ntucompile: Triton-only typed global memory (tests/v040/
+    # evidence-05d4ef6786: Triton-only typed global memory (tests/v040/
     # test_column_typed_memory.py proves identical interpretation). Accept ONLY
     # this exact, reversible substitution of the measured source.
     if TYPED not in source:return source
@@ -30,7 +30,7 @@ def test_exact_source_native_observations_and_independent_bound_inventory():
     for path,sha in receipt['source_sha256'].items():
         source=(ROOT/path).read_bytes()
         if path=='src/gpuwrf/kernels/phys_jensen.py':
-            # t-mainreds portability migration: retain the immutable measured
+            # evidence-1ae650a2e4 portability migration: retain the immutable measured
             # receipt and accept ONLY this import substitution, with no other
             # source/line changes. CUDA dispatch is the original Pallas object.
             old=b'from jax.experimental import pallas as pl\n'
@@ -46,7 +46,7 @@ def test_exact_source_native_observations_and_independent_bound_inventory():
             source=_without_typed_memory(source)
         assert hashlib.sha256(source).hexdigest()==sha,path
     for path,h in receipt['source_sha256_history'].items():
-        # r-pkg040: a re-pinned source must carry its identity proof (same table bytes, same lowered program)
+        # evidence-3c357cd615: a re-pinned source must carry its identity proof (same table bytes, same lowered program)
         proof=json.loads((ROOT/h['proof']).read_text())
         assert receipt['source_sha256'][path]==h['current_sha256']==proof['source']['current_sha256']
         assert proof['verdict']=='IDENTICAL' and proof['source']['measured_sha256']==h['measured_sha256']

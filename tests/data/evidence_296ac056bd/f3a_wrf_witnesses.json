@@ -1,0 +1,989 @@
+{
+ "schema": 1,
+ "generator": "tests/data/evidence_296ac056bd/generate_f3a_witnesses.py",
+ "generator_sha256": "d941f9558dc40ad9221ba4303c9c6b9c1c5d3954af0574aa18f5e04e1a188195",
+ "npz": "f3a_wrf_witnesses.npz",
+ "npz_sha256": "ca8682eafef276dd623a5693289bb540a0a2f0ee9719d3240b7c1b4f07b438cb",
+ "rebalance": {
+  "wrf_source": "dyn_em/start_em.F rebalance_cycl (body extracted unchanged)",
+  "original_path": "<USER_HOME>/src/wrf_pristine/WRF/dyn_em/start_em.F",
+  "original_sha256": "4b6c98a06fb2b2c4472af73415099e311502747dc5543d9e9b1323497d83ddb4",
+  "extracted_body_sha256": "56f5607845a785d9335b67fb882dcb68b9bec37e90c2824d5f45e60cc7f309fc",
+  "adapter_sha256": "4244b13e8175d9966119d13f815d65940ec4843f558a7d70a8920fabdd328280",
+  "command": [
+   "<USER_HOME>/miniconda3/envs/wrfbuild/bin/gfortran",
+   "-shared",
+   "-fPIC",
+   "-O0",
+   "-ffp-contract=off",
+   "-fcheck=all",
+   "-ffree-line-length-none",
+   "<USER_HOME>/wrf_validation/evidence-296ac056bd/F3A/gen2/rebalance_build/rebalance.f90",
+   "-o",
+   "<USER_HOME>/wrf_validation/evidence-296ac056bd/F3A/gen2/rebalance_build/rebalance.so"
+  ],
+  "oracle_script": "proofs/evidence_296ac056bd/rebalance_oracle.py",
+  "oracle_script_sha256": "757756a0f6986d1723cf06846f8bb902b43f2e797a3434b88c32a84c8f9d033a",
+  "tolerances": {
+   "P": {
+    "atol": 0.2,
+    "rtol": 0.0
+   },
+   "AL": {
+    "atol": 2e-07,
+    "rtol": 2e-06
+   },
+   "ALT": {
+    "atol": 2e-07,
+    "rtol": 2e-06
+   },
+   "P_HYD": {
+    "atol": 0.2,
+    "rtol": 0.0
+   },
+   "PH": {
+    "atol": 0.2,
+    "rtol": 0.0
+   },
+   "PSFC": {
+    "atol": 0.2,
+    "rtol": 0.0
+   }
+  },
+  "moist": [
+   "QVAPOR",
+   "QCLOUD",
+   "QRAIN",
+   "QICE",
+   "QSNOW",
+   "QGRAUP"
+  ],
+  "cases": {
+   "may_d01": {
+    "source": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-296ac056bd/native_may04_00_newforcing/wrfinput_d01",
+    "source_sha256": "e2970fc89ca0c5b8deaa58b9970e4b81f1af611edde7832d0a515cf66206a343",
+    "columns_jdx_idx": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      24,
+      108
+     ],
+     [
+      24,
+      109
+     ],
+     [
+      24,
+      110
+     ],
+     [
+      25,
+      109
+     ],
+     [
+      25,
+      110
+     ],
+     [
+      25,
+      111
+     ],
+     [
+      25,
+      112
+     ],
+     [
+      26,
+      111
+     ],
+     [
+      27,
+      102
+     ],
+     [
+      27,
+      103
+     ],
+     [
+      29,
+      107
+     ],
+     [
+      30,
+      107
+     ],
+     [
+      33,
+      110
+     ],
+     [
+      34,
+      110
+     ],
+     [
+      34,
+      111
+     ],
+     [
+      35,
+      112
+     ],
+     [
+      61,
+      14
+     ],
+     [
+      61,
+      15
+     ],
+     [
+      62,
+      14
+     ],
+     [
+      62,
+      15
+     ],
+     [
+      62,
+      16
+     ],
+     [
+      62,
+      17
+     ],
+     [
+      63,
+      15
+     ],
+     [
+      63,
+      16
+     ],
+     [
+      63,
+      17
+     ],
+     [
+      66,
+      20
+     ],
+     [
+      66,
+      21
+     ],
+     [
+      66,
+      22
+     ],
+     [
+      66,
+      23
+     ],
+     [
+      66,
+      24
+     ],
+     [
+      66,
+      25
+     ],
+     [
+      66,
+      26
+     ],
+     [
+      69,
+      25
+     ],
+     [
+      69,
+      26
+     ],
+     [
+      69,
+      27
+     ],
+     [
+      69,
+      28
+     ],
+     [
+      69,
+      29
+     ],
+     [
+      69,
+      30
+     ],
+     [
+      69,
+      31
+     ],
+     [
+      69,
+      32
+     ],
+     [
+      69,
+      33
+     ],
+     [
+      69,
+      34
+     ],
+     [
+      69,
+      35
+     ],
+     [
+      69,
+      36
+     ],
+     [
+      69,
+      37
+     ],
+     [
+      69,
+      38
+     ]
+    ],
+    "n_columns": 54,
+    "layout": "(nz, 1, n_columns) gathered whole columns",
+    "species_max": {
+     "QVAPOR": 0.013231485150754452,
+     "QCLOUD": 0.0004468094848562032,
+     "QRAIN": 7.806543180777226e-06,
+     "QICE": 1.2287557068419025e-18,
+     "QSNOW": 2.022225648865128e-17,
+     "QGRAUP": 0.0
+    },
+    "species_nonzero_columns": {
+     "QVAPOR": 54,
+     "QCLOUD": 46,
+     "QRAIN": 46,
+     "QICE": 14,
+     "QSNOW": 14,
+     "QGRAUP": 0
+    },
+    "oracle_vs_port": {
+     "use_theta_m=0": {
+      "P": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.4385986328125,
+       "qv_only_sum_rule_pass": false
+      },
+      "AL": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 2.7418136596679688e-06,
+       "qv_only_sum_rule_pass": false
+      },
+      "ALT": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 2.7418136596679688e-06,
+       "qv_only_sum_rule_pass": false
+      },
+      "P_HYD": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.4375,
+       "qv_only_sum_rule_pass": false
+      },
+      "PH": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.015625,
+       "qv_only_sum_rule_pass": true
+      },
+      "PSFC": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.546875,
+       "qv_only_sum_rule_pass": false
+      }
+     },
+     "use_theta_m=1": {
+      "P": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.4385986328125,
+       "qv_only_sum_rule_pass": false
+      },
+      "AL": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 2.7418136596679688e-06,
+       "qv_only_sum_rule_pass": false
+      },
+      "ALT": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 2.7418136596679688e-06,
+       "qv_only_sum_rule_pass": false
+      },
+      "P_HYD": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.4375,
+       "qv_only_sum_rule_pass": false
+      },
+      "PH": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.015625,
+       "qv_only_sum_rule_pass": true
+      },
+      "PSFC": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.546875,
+       "qv_only_sum_rule_pass": false
+      }
+     }
+    }
+   },
+   "swiss_d01_12z": {
+    "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_12:00:00",
+    "source_sha256": "63cfbbea7d73a6af2008df5cec5a34baeb26fe375dc01c9dc7aab2e7c00d898b",
+    "columns_jdx_idx": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      5
+     ],
+     [
+      0,
+      6
+     ],
+     [
+      0,
+      7
+     ],
+     [
+      14,
+      37
+     ],
+     [
+      15,
+      37
+     ],
+     [
+      15,
+      38
+     ],
+     [
+      16,
+      6
+     ],
+     [
+      17,
+      6
+     ],
+     [
+      17,
+      7
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      17,
+      9
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      6
+     ],
+     [
+      18,
+      7
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      18,
+      10
+     ],
+     [
+      19,
+      7
+     ],
+     [
+      19,
+      8
+     ],
+     [
+      19,
+      10
+     ],
+     [
+      20,
+      11
+     ],
+     [
+      21,
+      10
+     ],
+     [
+      21,
+      11
+     ],
+     [
+      22,
+      9
+     ],
+     [
+      22,
+      10
+     ],
+     [
+      22,
+      11
+     ],
+     [
+      23,
+      10
+     ],
+     [
+      23,
+      11
+     ],
+     [
+      24,
+      10
+     ],
+     [
+      24,
+      15
+     ],
+     [
+      26,
+      13
+     ],
+     [
+      26,
+      19
+     ],
+     [
+      27,
+      19
+     ],
+     [
+      27,
+      20
+     ],
+     [
+      28,
+      18
+     ],
+     [
+      28,
+      19
+     ],
+     [
+      28,
+      20
+     ],
+     [
+      28,
+      21
+     ],
+     [
+      28,
+      22
+     ],
+     [
+      28,
+      23
+     ],
+     [
+      28,
+      24
+     ],
+     [
+      29,
+      17
+     ],
+     [
+      29,
+      18
+     ],
+     [
+      29,
+      19
+     ],
+     [
+      29,
+      20
+     ],
+     [
+      29,
+      21
+     ],
+     [
+      29,
+      22
+     ],
+     [
+      29,
+      23
+     ],
+     [
+      29,
+      24
+     ],
+     [
+      29,
+      25
+     ],
+     [
+      30,
+      17
+     ],
+     [
+      30,
+      18
+     ],
+     [
+      30,
+      19
+     ],
+     [
+      30,
+      20
+     ],
+     [
+      30,
+      21
+     ],
+     [
+      30,
+      24
+     ],
+     [
+      30,
+      25
+     ],
+     [
+      30,
+      26
+     ],
+     [
+      31,
+      18
+     ],
+     [
+      31,
+      19
+     ],
+     [
+      31,
+      20
+     ],
+     [
+      32,
+      19
+     ],
+     [
+      36,
+      33
+     ],
+     [
+      36,
+      34
+     ],
+     [
+      36,
+      35
+     ],
+     [
+      37,
+      33
+     ],
+     [
+      37,
+      34
+     ],
+     [
+      37,
+      35
+     ],
+     [
+      37,
+      36
+     ],
+     [
+      38,
+      33
+     ],
+     [
+      38,
+      34
+     ],
+     [
+      38,
+      35
+     ],
+     [
+      39,
+      33
+     ],
+     [
+      39,
+      34
+     ],
+     [
+      39,
+      35
+     ]
+    ],
+    "n_columns": 79,
+    "layout": "(nz, 1, n_columns) gathered whole columns",
+    "species_max": {
+     "QVAPOR": 0.005158198531717062,
+     "QCLOUD": 0.0013027145760133862,
+     "QRAIN": 0.00011147068289574236,
+     "QICE": 8.963647815107834e-06,
+     "QSNOW": 0.000509631063323468,
+     "QGRAUP": 0.0002089329354930669
+    },
+    "species_nonzero_columns": {
+     "QVAPOR": 79,
+     "QCLOUD": 71,
+     "QRAIN": 71,
+     "QICE": 71,
+     "QSNOW": 71,
+     "QGRAUP": 68
+    },
+    "ALB_source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfinput_d01",
+    "ALB_source_sha256": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781",
+    "oracle_vs_port": {
+     "use_theta_m=0": {
+      "P": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 29.43890380859375,
+       "qv_only_sum_rule_pass": false
+      },
+      "AL": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.0002275705337524414,
+       "qv_only_sum_rule_pass": false
+      },
+      "ALT": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.0002275705337524414,
+       "qv_only_sum_rule_pass": false
+      },
+      "P_HYD": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 29.4375,
+       "qv_only_sum_rule_pass": false
+      },
+      "PH": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 4.75,
+       "qv_only_sum_rule_pass": false
+      },
+      "PSFC": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 29.5703125,
+       "qv_only_sum_rule_pass": false
+      }
+     },
+     "use_theta_m=1": {
+      "P": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 29.43890380859375,
+       "qv_only_sum_rule_pass": false
+      },
+      "AL": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.0002275705337524414,
+       "qv_only_sum_rule_pass": false
+      },
+      "ALT": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 0.0002275705337524414,
+       "qv_only_sum_rule_pass": false
+      },
+      "P_HYD": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 29.4375,
+       "qv_only_sum_rule_pass": false
+      },
+      "PH": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 4.75,
+       "qv_only_sum_rule_pass": false
+      },
+      "PSFC": {
+       "byte_equal": true,
+       "max_abs_error": 0.0,
+       "rule_pass": true,
+       "qv_only_sum_max_abs_error": 29.5703125,
+       "qv_only_sum_rule_pass": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "mynn_init": {
+  "slots": [
+   "u",
+   "v",
+   "w",
+   "theta",
+   "qv",
+   "tke",
+   "p",
+   "rho",
+   "dz",
+   "qc",
+   "qi",
+   "qs",
+   "qsq",
+   "exner"
+  ],
+  "scalars": [
+   "ustar",
+   "theta_flux",
+   "qv_flux",
+   "fltv",
+   "xland",
+   "t_skin",
+   "rhosfc",
+   "dx"
+  ],
+  "truth": [
+   "QKE",
+   "QSQ",
+   "EL"
+  ],
+  "wrf_source_lines": "phys/module_bl_mynnedmf.F driver init 618-747 (thl/thlv resolved-only, snow excluded :675-686) + mym_initialize",
+  "limits_source": "proofs/evidence_296ac056bd/compare_mynn_init.py LIMITS (frozen WS11 gate)",
+  "sets": {
+   "ws11": {
+    "oracle_dir": "<USER_HOME>/wrf_validation/evidence-296ac056bd/WS11_mynn",
+    "cases": 40,
+    "cold_cases": 20,
+    "input_txt_sha256": "bd7ea14c1a82ece10fee200cb43353428ae97010451df7c90577370a091ae3a2",
+    "expected_npz_sha256": "f4b6b2ce8e0ddfffdb01b5cbca5bcde57cdc2c8d75d7aac40931d33d49a2a661",
+    "report_json_sha256": "fcdbaf036740cf03c89fd696dbf9d64d94948c519251968b0bc057e4d0045870",
+    "source_fixture": "<USER_HOME>/wrf_validation/evidence-296ac056bd/WS11_snapshot/tests/v025/physics_kernels/fixtures/mynn_closure_carries_wrf.json",
+    "source_fixture_sha256": "93ec6b15956a6a2e6d3f60cc787f8209a313677821ffc1c0fe229dfb5b5e32d1",
+    "wrf_source": "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.F",
+    "wrf_source_sha256": "6e4a7d5b35ce46f01591f2c1d58e545380d546e654b4a59ee1bcf99cfbce2d72",
+    "selection_clear_source_sha256": "2965d2d544eb7cc34d76ca6801215e44cf5e429fa97d592bcf021c2f38370009",
+    "pristine_objects": {
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.o": "a01c44ae8dd3d67b27fff6d5e078cdba4bfd23a49294aa36986ac1aad395df0d",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf_common.o": "928c55a8783eb2304d3f06ae72d1fda078704d9e42cfe9b9c720ca95e8f692b2",
+     "<USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.o": "b41ed92ac0ef3ee277e10d6268a3ac1d8a4ec02f1e838284467bf6e757b87595",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/ccpp_kind_types.o": "b717c81e2d68339655492c8855ce83141759dd56ce4ba6f2a6cd447dde8aa7d5"
+    },
+    "compile_command": [
+     "<USER_HOME>/miniconda3/envs/wrfbuild/bin/gfortran",
+     "-I<USER_HOME>/src/wrf_pristine/WRF/phys",
+     "-ffree-line-length-none",
+     "oracle.f90",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.o",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf_common.o",
+     "<USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.o",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/ccpp_kind_types.o",
+     "-o",
+     "oracle"
+    ],
+    "qi_max": 0.0,
+    "qs_max": 0.0,
+    "qc_max": 0.000159975461428985,
+    "cases_with_qi_and_qs": 0
+   },
+   "swiss_ice_snow": {
+    "oracle_dir": "<USER_HOME>/wrf_validation/evidence-296ac056bd/F3A/gen2/mynn_swiss_oracle",
+    "cases": 24,
+    "cold_cases": 12,
+    "input_txt_sha256": "afbd6ff5c33dc8ef66506215dea7a3f7dd94ee72f94183fe2a4b80aeb71fec82",
+    "expected_npz_sha256": "06ab702855452799f39be03993b7273b152954e24e50354272c0769cae0a3f73",
+    "report_json_sha256": "5deac1b53d74b1101ba380642f679d9d3ae77573325a71abe8c218e7101c71b4",
+    "source_fixture": "<USER_HOME>/wrf_validation/evidence-296ac056bd/F3A/gen2/mynn_private_root/tests/v025/physics_kernels/fixtures/mynn_closure_carries_wrf.json",
+    "source_fixture_sha256": "46937924f8cefe50bdb21aee1cfedba35521413562da3fc0aa6c200345c348e4",
+    "wrf_source": "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.F",
+    "wrf_source_sha256": "6e4a7d5b35ce46f01591f2c1d58e545380d546e654b4a59ee1bcf99cfbce2d72",
+    "selection_clear_source_sha256": "2965d2d544eb7cc34d76ca6801215e44cf5e429fa97d592bcf021c2f38370009",
+    "pristine_objects": {
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.o": "a01c44ae8dd3d67b27fff6d5e078cdba4bfd23a49294aa36986ac1aad395df0d",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf_common.o": "928c55a8783eb2304d3f06ae72d1fda078704d9e42cfe9b9c720ca95e8f692b2",
+     "<USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.o": "b41ed92ac0ef3ee277e10d6268a3ac1d8a4ec02f1e838284467bf6e757b87595",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/ccpp_kind_types.o": "b717c81e2d68339655492c8855ce83141759dd56ce4ba6f2a6cd447dde8aa7d5"
+    },
+    "compile_command": [
+     "<USER_HOME>/miniconda3/envs/wrfbuild/bin/gfortran",
+     "-I<USER_HOME>/src/wrf_pristine/WRF/phys",
+     "-ffree-line-length-none",
+     "oracle.f90",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.o",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/module_bl_mynnedmf_common.o",
+     "<USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.o",
+     "<USER_HOME>/src/wrf_pristine/WRF/phys/ccpp_kind_types.o",
+     "-o",
+     "oracle"
+    ],
+    "qi_max": 4.379566598800011e-05,
+    "qs_max": 0.0006807760219089687,
+    "qc_max": 0.00027132529066875577,
+    "cases_with_qi_and_qs": 24,
+    "columns_jdx_idx": [
+     [
+      38,
+      32
+     ],
+     [
+      39,
+      32
+     ],
+     [
+      39,
+      33
+     ],
+     [
+      20,
+      14
+     ],
+     [
+      37,
+      32
+     ],
+     [
+      19,
+      14
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      21,
+      16
+     ],
+     [
+      23,
+      17
+     ],
+     [
+      22,
+      17
+     ],
+     [
+      38,
+      33
+     ],
+     [
+      19,
+      13
+     ]
+    ],
+    "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_15:00:00",
+    "source_sha256": "4a86e3d80930dc42597772b8e425431ff02ced3a88136e296e002cf80c75f837",
+    "oracle_script_sha256_in_private_root": "26f9735408a3c97f14f7391b5b2e988c6cebe0b84b1ff75fbc6e7d5d9188e263",
+    "oracle_script_sha256_repo": "26f9735408a3c97f14f7391b5b2e988c6cebe0b84b1ff75fbc6e7d5d9188e263",
+    "wrapper_sha256": "de918348fbbc509f5735e2f51f8d8b8fb2715f7978367950424460fb2971efd0"
+   }
+  }
+ },
+ "jax_imported_by_generator": true
+}

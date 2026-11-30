@@ -6,7 +6,7 @@ import numpy as np
 
 def test_native_inout_stream_is_not_replaced_by_output(tmp_path,monkeypatch):
     root=Path(__file__).resolve().parents[3]
-    monkeypatch.syspath_prepend(str(root/'proofs/s2_flggfdl'))
+    monkeypatch.syspath_prepend(str(root/'proofs/evidence_8aac11ee8f'))
     from capture_gfdl_lw import read
     from qualify_gfdl_sw import arguments
     meta=dict(inputs=['counter'],outputs=['counter'],co2_tables=[],

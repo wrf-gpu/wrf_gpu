@@ -1,8 +1,0 @@
-{
-  "mode": "seed",
-  "rc": 1,
-  "failures": 6,
-  "errors": 0,
-  "assertion_kills": 6,
-  "scope": "actual caller/surface kernel inputs, in-memory mutation; source bytes unchanged"
-}

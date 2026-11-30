@@ -40,13 +40,13 @@ STATUS = "CPU_C1_C2_GREEN_GPU_WINDOWS_MISSING"
 SCHEMA = "wrf_gpu2.v025.m0.autotune0_three_window_plan.v1"
 DRY_SCHEMA = "wrf_gpu2.v025.m0.autotune0_three_window_dry_run.v1"
 WINDOW_DEADLINE_SECONDS = 1500.0
-SPRINT = ".agent/sprints/2026-07-27-v0250-m0-setup"
+SPRINT = "evidence-24a6d07db384"
 PROOF_ROOT = "proofs/v025/m0/autotune0_three_window_r5"
 RAW_ROOT = "<DATA_ROOT>/wrf_gpu2/v025/m0/raw/autotune0-three-window-r5"
 PAIR_CACHE_ROOT = (
     "<DATA_ROOT>/wrf_gpu2/v025/m0/raw/autotune0-qualified-pair-cache-r5"
 )
-R5_SPRINT = ".agent/sprints/2026-08-09-v0250-m0-r5-kernel-lock-authority"
+R5_SPRINT = "evidence-a4577a06715d"
 # The fixed R5 receipt *template* path: absent today, written only when fresh
 # coordination is granted.  The authoritative object stays the fingerprint-keyed
 # global spend ledger; this pathname carries no authority by itself.
@@ -66,7 +66,7 @@ def _normalize_command(command: Sequence[str]) -> list[str]:
     normalized: list[str] = []
     repo_prefix = f"{REPO.resolve()}{os.sep}"
     portable_repo_markers = (
-        "/.agent/",
+        "evidence-c1084b4121e8",
         "/proofs/",
         "/scripts/v025/",
         "/scripts/with_gpu_lock.sh",
@@ -2626,7 +2626,7 @@ def build_plan() -> dict[str, Any]:
             "xla_flag": "--xla_gpu_autotune_level=0",
         },
         "amendment": (
-            ".agent/patches/2026-07-28-v025-m0-exact-executable-boundary.md"
+            "evidence-c8965d9a5b31"
         ),
         "mechanical_order": [
             "SESSION_IDENTITY_PREFLIGHT",

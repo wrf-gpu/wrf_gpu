@@ -19,7 +19,7 @@ physics memory:
 * ``noahmp_land`` — the prognostic Noah-MP land carry (soil/snow/canopy memory),
   and ``noahmp_rad`` — the held SOLDN/LWDN/COSZ surface-radiation forcing.
 
-This module is the I/O-lane restart schema that serializes that COMPLETE carry so a
+This module is the I/O-lane release operator schema that serializes that COMPLETE carry so a
 resumed forecast bit-continues. It does NOT touch ``runtime/checkpoint.py``
 (runtime lane owns that); it is a strict superset built on the same fail-closed,
 host-numpy, schema-versioned discipline.
@@ -78,7 +78,7 @@ FORMAT = "gpuwrf-operational-restart"
 # v3: resident full-history accumulators. v4: held GWDO stress diagnostics;
 # pre-GWDO-schema checkpoints fail closed (including old inactive domains).
 # v5: held Noah-MP precipitation. v6: held precipitation SR channel for Noah-classic FFROZP
-# (pre-v6 Noah-classic checkpoints fail closed; t-calleraudit F24).
+# (pre-v6 Noah-classic checkpoints fail closed; evidence-530847055e F24).
 FORMAT_VERSION = 6
 SUPPORTED_FORMAT_VERSIONS = (1, 2, 3, 4, 5, 6)
 # E78: a populated pre-cloud-fraction diagnostics tuple must not acquire None
@@ -149,9 +149,12 @@ def _hostify_namelist(namelist: Any, grid: Any) -> Any:
 
     # mp38 bound tables (~0.97 GB) are stored as a content reference only.
     namelist, hail_ref = checkpoint_split(namelist)
+    namelist, table_ref = _table_operands_split(namelist)
     host = _hostify_tree(namelist)
     if is_dataclass(host) and hasattr(host, "grid"):
         host = replace(host, grid=grid)
+    if table_ref is not None:  # GPUWRF_THOMPSON_TABLE_ARGS: source digest only, re-bound on restore
+        host = replace(host, thompson_table_operands=table_ref)
     return host if hail_ref is None else replace(host, thompson_hail_tables=hail_ref)
 
 
@@ -159,10 +162,21 @@ def _restore_namelist(namelist: Any, grid: Any) -> Any:
     from gpuwrf.physics.thompson_hail.tables import checkpoint_restore, checkpoint_split
 
     namelist, hail_ref = checkpoint_split(namelist)
+    namelist, table_ref = _table_operands_split(namelist)
     device = _device_tree(namelist)
     if is_dataclass(device) and hasattr(device, "grid"):
         device = replace(device, grid=grid)
-    return checkpoint_restore(device, hail_ref)
+    return _table_operands_restore(checkpoint_restore(device, hail_ref), table_ref)
+
+
+def _table_operands_split(namelist):
+    from gpuwrf.physics.thompson_table_operands import checkpoint_split as split
+    return split(namelist)
+
+
+def _table_operands_restore(namelist, ref):
+    from gpuwrf.physics.thompson_table_operands import checkpoint_restore as restore
+    return restore(namelist, ref)
 
 
 def _state_fields(state: State) -> dict[str, np.ndarray]:
@@ -812,7 +826,7 @@ def read_restart(path: str | Path, *, namelist=None, feedback_schema=None) -> tu
 def read_restart_metadata(path: str | Path) -> dict[str, Any]:
     """Read only the (host) provenance/metadata block + schema header.
 
-    Lets a manager/inspector check a restart's step index, version and carry
+    Lets a evidence-1c0047fedb5d check a restart's step index, version and carry
     coverage WITHOUT materializing arrays on a device (GPU-free).
     """
     payload = _read_payload(path)

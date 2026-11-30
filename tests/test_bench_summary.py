@@ -99,7 +99,7 @@ def test_bench_prod_print_src_snapshots_rev(tmp_path):
     assert kv["SRC_TREE"] == tree
     assert Path(kv["SNAP"]) == (tmp_path / "snap" / rev[:12]) and Path(kv["SNAP"]).is_dir()
     assert kv["PYTHONPATH"] == str(Path(kv["SNAP"]) / "src")  # imports only from the snapshot
-    assert "wrf_gpu2_lanes" in kv["CACHE"]                   # disk lane root, not /tmp
+    assert "wrf_validation" in kv["CACHE"]                   # disk lane root, not /tmp
     assert kv["DIRTY"] == "0"
     assert Path(kv["HARNESS"]).is_file() and kv["HARNESS"].endswith("bench/s0_nested_harness.py")
 
@@ -417,7 +417,7 @@ def _warm_pair(tmp_path, alloc2):
 
 @pytest.mark.parametrize("alloc2", [{"mode": "demand", "preallocate": "false"}, {"mode": "explicit"}, None])
 def test_headline_rejected_without_c_auto_pool(tmp_path, alloc2):
-    # w42-harness: a warm arm on demand/explicit allocation (or a receipt that cannot attest its pool) is not S1
+    # evidence-7dffe4a7a7: a warm arm on demand/explicit allocation (or a receipt that cannot attest its pool) is not S1
     a, b = _warm_pair(tmp_path, alloc2)
     out = tmp_path / "bench.json"
     rc = bs.main(["--out", str(out), "--tag", "T", f"warm1={a}", f"warm2={b}"])

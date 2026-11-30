@@ -247,7 +247,7 @@ def _walk(h: "hashlib._Hash", obj: Any, depth: int) -> None:
     if cls_name == "_StochasticConfigHolder" and type(obj).__module__ == "gpuwrf.runtime.operational_mode":
         # Value-blind like the holder's own hash/eq: seeds, nens, pattern scales and the host-only
         # nest_init_rounds live in device carry / initial values, never in the traced step. Only the
-        # static switch layout selects the program (critic FIX v50-stoch finding 10).
+        # static switch layout selects the program (critic FIX evidence-2270df6687 finding 10).
         _upd(h, b"HSTOCH")
         _walk(h, obj.value._layout(), depth + 1)
         return
@@ -742,6 +742,7 @@ def source_fingerprint_hash() -> str:
 IMPORT_TIME_ENV_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("gpuwrf.physics.rrtmg_mp_re", "_MP_RE"),
     ("gpuwrf.physics.rrtmg_constants", "_RRTMG_REAL_CONSTANTS"),
+    ("gpuwrf.physics.rrtmg_constants", "CLIP_COEFFICIENT_ROWS"),
     ("gpuwrf.coupling.physics_couplers", "_SOLAR_JULIAN_WRF"),
     ("gpuwrf.physics.surface_layer", "_MYNN_PSIQ_FLUX_WRF"),
     ("gpuwrf.physics.surface_layer", "_MYNN_SFC_PBLH_WRF"),
@@ -749,14 +750,19 @@ IMPORT_TIME_ENV_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("gpuwrf.physics.mynn_sgs_cloud", "_DMP_KTOP_BOUND"),
     ("gpuwrf.coupling.boundary_apply", "NORMAL_BDY_RELAX_STRENGTH"),
     ("gpuwrf.coupling.boundary_apply", "_NATIVE_BOUNDARY_FP32"),
+    ("gpuwrf.kernels.dyn_boundary_fp32", "RETILE_KT"),  # GPUWRF_BOUNDARY_RETILE (evidence-09c1cd10e1 S1)
     ("gpuwrf.dynamics.core.rk_addtend_dry", "_NATIVE_RK_FP32"),
     ("gpuwrf.dynamics.core.small_step_finish", "_NATIVE_RK_FP32"),
     ("gpuwrf.dynamics.core.small_step_prep", "_NATIVE_RK_FP32"),
+    ("gpuwrf.dynamics.core.small_step_prep", "_HYPSOMETRIC_FIX"),
     ("gpuwrf.dynamics.explicit_diffusion", "_NATIVE_DIFFUSION_FP32"),
+    ("gpuwrf.kernels.acoustic_stage", "ENABLED"),
     ("gpuwrf.kernels.dyn_acoustic_fp32", "_EOS_PRUNE"),
     ("gpuwrf.kernels.dyn_acoustic_fp32", "_NO_MU_FLOOR"),
     ("gpuwrf.kernels.rad_mcica", "_LEGACY_FP64"),
     ("gpuwrf.kernels.rad_mcica", "_MAXRAND"),
+    ("gpuwrf.kernels.rad_mcica", "_FUSED_MASK"),
+    ("gpuwrf.physics.thompson_table_operands", "TABLE_ARGS"),
     ("gpuwrf.physics.fp32.surface_layer_real", "_NATIVE_REAL"),
     ("gpuwrf.physics.mynn_pbl", "_MYNN_COLUMN_TILING"),
     ("gpuwrf.physics.mynn_pbl", "_MYNN_COLUMN_TILE_COLS"),
@@ -781,10 +787,17 @@ IMPORT_TIME_ENV_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("gpuwrf.physics.thompson_column", "NSED_MAX"),
     ("gpuwrf.physics.thompson_column", "_MP_COLUMN_TILING"),
     ("gpuwrf.physics.thompson_column", "_MP_COLUMN_TILE_COLS"),
+    ("gpuwrf.runtime.operational_mode", "_RRTMG_FIRST_CLDFRA_WRF"),
     ("gpuwrf.runtime.operational_mode", "_CARRY_DONATE"),
     ("gpuwrf.runtime.operational_mode", "_STEP_CMDBUF"),
+    ("gpuwrf.runtime.operational_mode", "_STACKED_SCALAR_UPDATE"),
     ("gpuwrf.runtime.operational_mode", "_HISTORY_SWDOWN_HORIZONTAL"),
+    ("gpuwrf.kernels.phys_thompson_full", "_NO_MICRO_EXIT"),
     ("gpuwrf.kernels.layout_pin", "PARTS"),
+    ("gpuwrf.kernels.layout_pin", "ROOT_NOAH_SEAM"),
+    ("gpuwrf.kernels.layout_pin", "PIN_ROOT_INVARIANTS"),
+    ("gpuwrf.kernels.layout_pin", "SMALL_GRID_SURFACE_LAYOUT"),
+    ("gpuwrf.kernels.gemini_cleanups", "PARTS"),
     ("gpuwrf.coupling.cam_radiation", "CAM_TILE_COLS"),
     # Reached through host input-preparation imports after the feature wave.
     # Also capture the resolved writer precision flag (live env can normalize).
@@ -792,7 +805,7 @@ IMPORT_TIME_ENV_CONSTANTS: tuple[tuple[str, str], ...] = (
     ("gpuwrf.dynamics.core.w_surface_reset", "ENABLED"),
     ("gpuwrf.dynamics.core.acoustic", "_SPEC_W_WORK_COPY"),
     ("gpuwrf.dynamics.core.advance_w", "W_DAMP_STAGE"),
-    ("gpuwrf.contracts.real_constfold", "ENABLED"),  # w44-constfold WRF REAL constant folds
+    ("gpuwrf.contracts.real_constfold", "ENABLED"),  # evidence-59c80ecaa4 WRF REAL constant folds
 )
 
 def module_const_env_hash() -> str:
@@ -872,13 +885,15 @@ def program_config_hash() -> str:
     return canonical_digest({"jax_config": _jax_config_values(_PROGRAM_JAX_CONFIG_FLAGS)})
 
 
-def exec_env_hash(dev: Any | None = None) -> str:
+def exec_env_hash(dev: Any | None = None, *, for_lookup: bool = False) -> str:
     """TARGET + compile-option fingerprint = the serialized-executable identity.
 
     Folds :func:`aot_executable.target_fingerprint` (jaxlib/jax/device/CC/driver/
     x64 + XLA_FLAGS) and :func:`compile_cache.version_cache_tag`
-    (gpuwrf+jax+jaxlib+backend) with the EXACT raw compile-option env vars and the
-    JAX compile-option config subset. Same StableHLO can serialize to a DIFFERENT
+    (gpuwrf+jax+jaxlib+backend) with compile-option env vars and the JAX config
+    subset. By default the digest includes the current autotune decisions.
+    The precompile lookup address omits a mutable UPDATE pool's entries.
+    Same StableHLO can serialize to a DIFFERENT
     executable under different XLA flags / PGLE / optimization effort, so these are
     exec-key (blob-address) determinants, NOT program-key determinants. Captured
     explicitly because ``version_cache_tag`` avoids backend init (cannot see
@@ -886,10 +901,16 @@ def exec_env_hash(dev: Any | None = None) -> str:
     from gpuwrf.runtime import aot_executable as _aotx
     from gpuwrf.runtime.compile_cache import version_cache_tag
 
+    # A directory is populated during cold compilation. Its entries cannot
+    # address the lookup made *before* compilation. The blob fingerprint pins
+    # the producer's decision bytes at export and verifies them on load.
+    target = _aotx.target_fingerprint(dev, snapshot_autotune=not for_lookup)
+    env = {name: os.environ.get(name, "") for name in _EXEC_ENV_FLAGS}
+    env["XLA_FLAGS"] = target["xla_flags"]
     payload: dict[str, Any] = {
-        "target": _aotx.target_fingerprint(dev),
+        "target": target,
         "version_tag": version_cache_tag(),
-        "exec_env": {name: os.environ.get(name, "") for name in _EXEC_ENV_FLAGS},
+        "exec_env": env,
         "exec_jax_config": _jax_config_values(_EXEC_JAX_CONFIG_FLAGS),
     }
     return canonical_digest(payload)
@@ -906,7 +927,8 @@ def version_fingerprint_hash(dev: Any | None = None) -> str:
     return canonical_digest(
         {
             "program_config": program_config_hash(),
-            "exec_env": exec_env_hash(dev),
+            # This case identity must survive additions during a cold run.
+            "exec_env": exec_env_hash(dev, for_lookup=True),
         }
     )
 
@@ -1202,9 +1224,7 @@ PROCESS_INFRA_ENV: frozenset[str] = frozenset(
         "GPUWRF_TABLES_DIR",
         "GPUWRF_TABLES_URL",
         "GPUWRF_TABLES_OFFLINE",
-        # Runner bookkeeping label (scripts/remote/wz1080_run.sh exports the lane
-        # name); no reader in gpuwrf. Keyed, identical runs under two labels never
-        # hit each other's AOT blobs (o5-port, three misses on the 1080 Ti).
+        # Runner label retained in key identity for cache isolation.
         "GPUWRF_LANE",
     }
 )
@@ -1214,10 +1234,16 @@ HLO_AFFECTING_ENV_DENYLIST: frozenset[str] = frozenset(
         # Compile-cache / AOT location + behaviour (location, not HLO content).
         "GPUWRF_JAX_CACHE",
         "GPUWRF_JAX_CACHE_DIR",
+        "GPUWRF_AOT_RELOCATE",  # ON has a versioned executable fingerprint
         "GPUWRF_JAX_CACHE_LOCK",
         "GPUWRF_NESTED_AOT",
         "GPUWRF_NESTED_AOT_PREWARM",
         "GPUWRF_AOT_VERIFY",
+        # Zero seed instead of the t=0 init radiation solve (evidence-810bd468e1cf):
+        # read by the loader only; the seed has the solve's exact avals, so no traced program
+        # changes. Deliberately NOT process infra: init device use changes, so the C-auto
+        # memory-plan key keeps it.
+        "GPUWRF_SKIP_INIT_RADIATION",
         # Content-addressed AOT store (aot_hlo_store): a location, never a program.
         "GPUWRF_AOT_HLO_STORE",
         "GPUWRF_AOT_HLO_SEEDS",
@@ -1292,6 +1318,9 @@ def trace_env_is_inert(name: str) -> bool:
     The single rule behind :func:`global_trace_env_hash`; other keys over the
     environment (e.g. the C-auto memory-plan case key) reuse it so they cannot
     drift apart."""
+    if name in ("GPUWRF_CACHE", "GPUWRF_XLA_AUTOTUNE_CACHE_DIR", "GPUWRF_XLA_AUTOTUNE_RESULTS_FILE"):
+        from gpuwrf.runtime.aot_autotune import portable
+        return portable()
     return name in HLO_AFFECTING_ENV_DENYLIST or name.startswith(HLO_INERT_ENV_PREFIXES)
 
 
@@ -1396,7 +1425,7 @@ def exec_key(
             KEY_SCHEMA,
             "exec",
             program_key(fn, args, kwargs, namelist),
-            exec_env_hash(dev),
+            exec_env_hash(dev, for_lookup=True),
         )
     )
 

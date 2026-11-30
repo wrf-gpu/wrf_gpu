@@ -37,7 +37,7 @@ def inversion_base(theta, z, *, zmin=INV_ZMIN, zmax=INV_ZMAX, min_grad=INV_MIN_G
 
 
 # liquid_ice_mass: verbatim teacher_extract_v2.py lines 339-342 (sha256 75f02a61b5830cce9a2f624a067a5214bdde8b3011a0411439ef2837a14c3a5d,
-# <DATA_ROOT>/alisios/state/manager/runs/v32_sprints_20261002/R32-13/; copied because the test suite guards <DATA_ROOT>/alisios reads).
+# <DATA_ROOT>/alisios/state/review-ref-d7eb809b9acd/; copied because the test suite guards <DATA_ROOT>/alisios reads).
 TEACHER_V2_LINES = (339, 342)
 
 

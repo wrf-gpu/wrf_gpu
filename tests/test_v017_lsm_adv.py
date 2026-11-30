@@ -1,7 +1,7 @@
 """Historical SSiB oracle integrity plus graduation metadata.
 
 SSiB now has an experimental JAX kernel and requires explicit prepared bundles.
-Literal original-WRF arithmetic, snow/caller/restart gates live in test_s2_ssib*.
+Literal original-WRF arithmetic, snow/caller/restart gates live in test_evidence_3dbe242892*.
 The historical fp64 savepoints remain independent provenance evidence.
 """
 

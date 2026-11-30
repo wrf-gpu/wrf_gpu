@@ -21,6 +21,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from gpuwrf.contracts.grid import DycoreMetrics, GridSpec
+from gpuwrf.kernels import layout_pin
 from gpuwrf.kernels.layout_pin import pin as _layout_pin, small_grid_firewall as _small_grid_firewall
 from gpuwrf.dynamics.core.w_surface_reset import ENABLED as _W_SURFACE_RESET, reset_surface_w as _reset_surface_w
 from gpuwrf.dynamics.core.advance_w import W_DAMP_STAGE as _W_DAMP_STAGE, w_damp_rw_tend_wrf as _w_damp_rw_tend_wrf
@@ -1092,7 +1093,7 @@ class OperationalNamelist:
     # ``scalar_adv_opt``; canonical ``moist_adv_opt``): 0 = ORIGINAL plain h5/v3
     # transport (no limiter, no rk_update_scalar_pd), 1 = positive-definite
     # (WRF Registry default, bound for an omitted CLI key), 2 = monotonic.
-    # (<= v0.3.4 treated 0 as "no moisture transport" -- not WRF; o2-moistadv.)
+    # (<= v0.3.4 treated 0 as "no moisture transport" -- not WRF; evidence-1bcf1d7e28.)
     # Whenever ``use_flux_advection`` is set, every moisture species is
     # flux-advected in the RK3 LARGE step exactly as WRF
     # (``solve_em.F:2282-2408`` ``moist_variable_loop`` -> ``rk_scalar_tend(...,
@@ -1231,7 +1232,7 @@ class OperationalNamelist:
     px_land: object = None
     px_rad: object = None
     # Explicit RUC LSM (sf_surface_physics=3) operational inputs (v0.3.4, lane
-    # o1-ruc): a RucStaticBundle (RucConfig + WRF RUC tables + IVGTYP/ISLTYP/XLAND/
+    # evidence-bf4f97b13d): a RucStaticBundle (RucConfig + WRF RUC tables + IVGTYP/ISLTYP/XLAND/
     # XICE/TMN/SHDMIN/SHDMAX/ALBBCK) and the seeded RucLandState (RUC soil levels from
     # wrfinput). If either is absent the scan rejects sf_surface_physics=3.
     ruc_static: object = None
@@ -1301,7 +1302,7 @@ class OperationalNamelist:
     accum_mode: float = 1.e9
     aitken_mode: float = 3.e8
     coarse_mode: float = 2.e5
-    # sf_urban_physics=1 SLUCM (lane o2-urban): coupling.urban_slucm_hook.UrbanBundle
+    # sf_urban_physics=1 SLUCM (lane evidence-3166974836): coupling.urban_slucm_hook.UrbanBundle
     # (URBPARM.TBL after urban_param_init). Rides the static aux only when set, so every
     # configuration without SLUCM keeps its namelist treedef/cheap key byte-identical.
     urban_bundle: object = None
@@ -1388,6 +1389,9 @@ class OperationalNamelist:
     # (physics/thompson_hail/tables.ThompsonHailTables) bound once as device-resident traced
     # operands instead of ~0.96 GB baked f64 HLO constants. None adds neither child nor aux.
     thompson_hail_tables: object = None
+    # GPUWRF_THOMPSON_TABLE_ARGS (physics/thompson_table_operands.py): mp_physics=8 Thompson DOUBLE
+    # tables as one shared device copy of traced operands. None adds neither child nor aux.
+    thompson_table_operands: object = None
     def __post_init__(self) -> None:
         if self.surface_controls is not None: from gpuwrf.surface_params.controls import refuse_unqualified_controls; refuse_unqualified_controls(self.surface_controls)
         if self.diffusion_parameters is not None or self.mynn_parameters is not None:
@@ -1433,7 +1437,7 @@ class OperationalNamelist:
         if (os.environ.get("GPUWRF_CARRY_REAL_ALL", "0") == "1"
                 and os.environ.get("GPUWRF_DYN_CARRY_FP32", "0") == "1"
                 and os.environ.get("GPUWRF_DYN_REAL_ALL", "0") != "1"):
-            # b-carry G10: the REAL carry without the REAL dycore operators splits the
+            # state-carry G10: the REAL carry without the REAL dycore operators splits the
             # Noah-MP fusion (+3 % ordinary root); the release runs the pair only.
             raise ValueError("GPUWRF_CARRY_REAL_ALL requires GPUWRF_DYN_REAL_ALL=1 (the v0.3 "
                              "release pairs them); set both, or GPUWRF_FAST_DEFAULTS=0")
@@ -1793,10 +1797,17 @@ class OperationalNamelist:
             aux += (("bl_mynn_cloudpdf", self.bl_mynn_cloudpdf),)
         if self.afwa_severe_opt:  # last in, first out; absent keeps the released treedef/key
             aux += (("afwa_severe", int(self.afwa_severe_opt), float(self.diagnostic_history_interval)),)
+        if self.thompson_table_operands is not None:  # last in, first out of tree_unflatten
+            children += (self.thompson_table_operands,)
+            aux += (("thompson_table_operands",),)
         return children, aux
 
     @classmethod
     def tree_unflatten(cls, aux, children):
+        thompson_table_operands = None
+        if aux and aux[-1] == ("thompson_table_operands",):
+            thompson_table_operands = children[-1]
+            children, aux = children[:-1], aux[:-1]
         afwa_severe_opt, afwa_history_interval = 0, None
         if aux and isinstance(aux[-1], tuple) and aux[-1][0] == "afwa_severe":
             _, afwa_severe_opt, afwa_history_interval = aux[-1]
@@ -2153,6 +2164,7 @@ class OperationalNamelist:
             aer_opt=aer_opt, tegen_aerosol=tegen_aerosol,
             record_windows=record_windows,
             thompson_hail_tables=thompson_hail_tables,
+            thompson_table_operands=thompson_table_operands,
             mp_physics=mp_physics,
             ferrier_gid=ferrier_gid,
             bl_pbl_physics=bl_pbl_physics,
@@ -2428,6 +2440,15 @@ def _theta_base_offset(theta: jax.Array) -> jax.Array:
     """Return the WRF perturbation-theta offset for operational Gen2 states."""
 
     return jnp.asarray(300.0, dtype=theta.dtype)
+
+
+def _use_root_noah_seam(namelist: OperationalNamelist) -> bool:
+    if not layout_pin.ROOT_NOAH_SEAM:
+        return False
+    grid = namelist.grid.projection
+    return (grid.dx_m == grid.dy_m == 9000.0
+            and grid.ny * grid.nx > layout_pin.SMALL_GRID_COLUMNS
+            and _acoustic_lateral_bc_flags(namelist)[1])
 
 
 def _acoustic_lateral_bc_flags(namelist: OperationalNamelist) -> tuple[bool, bool, bool]:
@@ -2746,7 +2767,7 @@ def _limit_guarded_dynamics_state_with_diagnostics(candidate: State, origin: Sta
     guards-off path that the v0.1.0 D02_VALIDATED proof used (and that matches
     CPU-WRF).  Root cause + isolation experiment: PERHOUR(guards-on) warm-drifts
     +3.3 K; PH_GUARDOFF (only difference = guards) collapses to the validated
-    -0.1 K; see ``.agent/reviews/2026-06-01-opus-operational-path-divergence.md`` and
+    -0.1 K; see ``evidence-aee5334dc298`` and
     ``proofs/v010_validation/path_divergence_case3.json``.
 
     The fix drops the tight per-level monotonic bounds so the limiter uses ONLY the
@@ -3006,7 +3027,7 @@ def _acoustic_core_state_from_prep(
     else:
         glue_metrics = namelist.metrics
     # REAL grid%p / ph' operands for pg_buoy_w and rhs_ph under either REAL flag
-    # (b-diff's GPUWRF_DYN_REAL_ALL owns those operators; it composes with this one).
+    # (diffusion-kernels's GPUWRF_DYN_REAL_ALL owns those operators; it composes with this one).
     operator_dtype = (
         jnp.float32 if real_glue or os.environ.get("GPUWRF_DYN_REAL_ALL", "0") == "1" else jnp.float64
     )
@@ -3190,7 +3211,7 @@ def _acoustic_core_state_from_prep(
     # idealized / replay / bare-core paths on the unmodified PGF advance.
     u_work_bdy = None
     v_work_bdy = None
-    # o5-coast: exact WRF spec_bdyupdate walk on a specified root (GPUWRF_ROOT_SPEC_STAGE_CLOCK=walk):
+    # evidence-816023abb4: exact WRF spec_bdyupdate walk on a specified root (GPUWRF_ROOT_SPEC_STAGE_CLOCK=walk):
     # coupled wrfbdy record tendencies, added to the pre-substep ring like the live-nest walk.
     walk_rates = None
     if lead_seconds is not None and _root_spec_walk_active(namelist):
@@ -3688,8 +3709,11 @@ def _carry_from_finished_stage(
     acoustic: AcousticCoreState,
     namelist: OperationalNamelist | None = None,
     stage: "_RKStageDescriptor | None" = None,
+    *, finished_state: State | None = None,
 ) -> OperationalCarry:
-    if (
+    if finished_state is not None:
+        next_state = finished_state
+    elif (
         carry.h_diabatic is not None
         and stage is not None
         and namelist is not None
@@ -3974,7 +3998,7 @@ def _acoustic_scan(
             nested_frozen_wrf_boundary_bundle=_nested_frozen_wrf_boundary_active(
                 namelist
             ),
-            # o5-coast: exact WRF spec_bdyupdate walk on a specified root (rates staged above).
+            # evidence-816023abb4: exact WRF spec_bdyupdate walk on a specified root (rates staged above).
             root_spec_walk=bool(lead_seconds is not None and _root_spec_walk_active(namelist)),
             periodic_x=periodic_x,
             specified=specified,
@@ -3997,15 +4021,14 @@ def _acoustic_scan(
             )
             native_coefficients = _layout_pin("ac", calc_coef_fp32(acoustic,stage_cfg,apply_boundary_forcing=True))
 
-        # v0.10.0 Wave-A (Opus#1 unroll):
-        # NOTE on the reverted carry-split (Opus#2): threading only the ~19
-        # evolving leaves through the scan and closing over the ~50 stage-constant
-        # leaves was bit-identical, but the warmed A/B was confounded by a one-off
-        # cache-miss/recompile artifact and was not cleanly revalidated. The
-        # simple full-pytree carry below is the proven non-regressing path; retest
-        # any carry split with the corrected cache-hit timing protocol before
-        # changing it.
-        # See proofs/v0100/inefficiency_ledger.md (Opus#2 = REVERTED).
+        from gpuwrf.kernels import acoustic_stage
+        from gpuwrf.dynamics.core import small_step_prep as prep_module
+        b4 = (acoustic_stage.ENABLED and native_fp32 and prep_module._NATIVE_RK_FP32
+              and prep_module._SHARDED_HALO_CONTEXT is None and int(stage.number_of_small_timesteps) in (1, 2, 4))
+        fuse_uv = (b4 and acoustic.u_spec_tan_target is None and acoustic.v_spec_tan_target is None
+                   and ((acoustic.u_work_bdy is None and acoustic.v_work_bdy is None)
+                        or (acoustic.u_work_bdy is not None and acoustic.v_work_bdy is not None
+                            and (stage_cfg.root_spec_walk or stage_cfg.nested_frozen_wrf_boundary_bundle))))
         counted = carry.census is not None
         native_template = _layout_pin("ac", acoustic)  # scan constants (loop-invariant while operands)
         def encode_acoustic(value):
@@ -4015,13 +4038,14 @@ def _acoustic_scan(
         seed_value = _layout_pin("ac", encode_acoustic(acoustic))
         scan_seed = (seed_value, carry.census) if counted else seed_value
 
-        def body(scan_value, _):
+        def body(scan_value, _, *, first=False):
             encoded, census = scan_value if counted else (scan_value, None)
             scan_acoustic = decode_acoustic(_layout_pin("ac", encoded))
             if native_fp32:
                 native_result = acoustic_substep_fp32(
                     scan_acoustic,coefficients=native_coefficients,cfg=stage_cfg,
                     apply_boundary_forcing=True,return_guard_events=counted,
+                    fuse_uv=fuse_uv, first_prep=prep if first and fuse_uv else None,
                 )
                 if counted:
                     from gpuwrf.diagnostics.census import count_native_mass_guard_events
@@ -4086,6 +4110,9 @@ def _acoustic_scan(
                 length=int(stage.number_of_small_timesteps),
                 unroll=_acoustic_unroll(),
             )
+        elif b4:
+            for trip in range(int(stage.number_of_small_timesteps)):
+                scan_seed, _ = body(scan_seed, None, first=trip == 0)
         else:
             scan_seed, _ = jax.lax.scan(
                 body,
@@ -4100,16 +4127,29 @@ def _acoustic_scan(
             carry = carry.replace(census=census)
         else:
             acoustic = decode_acoustic(scan_seed)
-        scalar_mass_fluxes = (
-            _finalize_time_averaged_scalar_mass_fluxes(
-                acoustic,
-                prep,
-                number_of_small_timesteps=int(stage.number_of_small_timesteps),
+        if b4:
+            from gpuwrf.dynamics.core.small_step_finish import restore_finished_state
+            trips = int(stage.number_of_small_timesteps)
+            heat = carry.h_diabatic if int(stage.rk_step) == int(namelist.rk_order) else None
+            u, v, w, theta, *fluxes = acoustic_stage.finish(
+                prep, acoustic, heat, float(stage.dts_rk) * trips, trips, return_scalar_transport)
+            # Match the REAL work-array casts of small_step_finish_wrf.
+            base = prep.replace(ph_save=prep.ph_save.astype(jnp.float32), pb=prep.pb.astype(jnp.float32),
+                                phb=prep.phb.astype(jnp.float32), mub=prep.mub.astype(jnp.float32))
+            finished = restore_finished_state(base, u, v, w, theta, acoustic.ph, acoustic.p, acoustic.mu)
+            scalar_mass_fluxes = _TimeAveragedScalarMassFluxes(*fluxes) if return_scalar_transport else None
+            next_carry = _carry_from_finished_stage(carry, prep, acoustic, namelist, stage, finished_state=finished)
+        else:
+            scalar_mass_fluxes = (
+                _finalize_time_averaged_scalar_mass_fluxes(
+                    acoustic,
+                    prep,
+                    number_of_small_timesteps=int(stage.number_of_small_timesteps),
+                )
+                if bool(return_scalar_transport)
+                else None
             )
-            if bool(return_scalar_transport)
-            else None
-        )
-        next_carry = _carry_from_finished_stage(carry, prep, acoustic, namelist, stage)
+            next_carry = _carry_from_finished_stage(carry, prep, acoustic, namelist, stage)
         if native_fp32:
             # The native recurrence is fp32; its retained outer-loop interface
             # must match the declared carry types (including mixed storage).
@@ -4255,7 +4295,7 @@ def _specified_bdy_cadence_active(namelist: OperationalNamelist) -> bool:
 
 
 def _root_spec_walk_active(namelist: OperationalNamelist) -> bool:
-    """Static gate: exact WRF spec_bdyupdate ring walk on a specified (wrfbdy) root (o5-coast)."""
+    """Static gate: exact WRF spec_bdyupdate ring walk on a specified (wrfbdy) root (evidence-816023abb4)."""
 
     return (
         _specified_bdy_cadence_active(namelist)
@@ -5146,7 +5186,7 @@ def _augment_large_step_tendencies(
     # scalar flux divergence on each staggered field; the deformation-stress
     # momentum tensor is the remaining parity item called out in the proof report.
     if int(namelist.diff_opt) == 2 and int(namelist.km_opt) in (2, 3, 5):
-        # o1-smag3d: literal WRF km_opt=3/2 (gpuwrf.dynamics.les3d_smagorinsky, pristine-oracle
+        # evidence-d984f1a8eb: literal WRF km_opt=3/2 (gpuwrf.dynamics.les3d_smagorinsky, pristine-oracle
         # parity): RK1-frozen ru/rv/rw/t_tendf already folded as rk_addtend_dry consumes them.
         if frozen_les3d_km3 is None:
             from gpuwrf.runtime.les3d_km3 import les3d_km3_forward_tendencies
@@ -5345,6 +5385,7 @@ def _augment_large_step_tendencies(
 # step, in this Registry order (``moist_variable_loop`` over the moist array,
 # solve_em.F:2282-2408).  The condensates that exist as State leaves in this port
 # are qc/qr/qi/qs/qg; qv is index P_QV.
+_STACKED_SCALAR_UPDATE = os.environ.get("GPUWRF_STACKED_SCALAR_UPDATE", "1") == "1"
 _MOISTURE_SPECIES = ("qv", "qc", "qr", "qi", "qs", "qg")
 
 # A mapped species lane is beneficial only in the small-grid regime. Key the
@@ -6028,7 +6069,7 @@ def _root_flow_dep(state: State, names: tuple[str, ...], ru_m, rv_m, config: Bou
     """B43 flow_dep_bdy on the root flow species, fenced from the next stage's species stack.
 
     Unfenced, XLA merged the seven ring copy/selects into the stacked scalar-update transpose
-    fusion that packs the next stage's f32[8,44,70,120] (review-b 03:05Z: input_transpose_fusion_76,
+    fusion that packs the next stage's f32[8,44,70,120] (evidence-7b6f111491 03:05Z: input_transpose_fusion_76,
     255 regs, 30 spills, STACK 216 B; the A19/E38 pattern).  One barrier on the OUTPUTS stops that
     consumer-side merge; an extra barrier on the inputs (species, ru_m, rv_m) perturbed layout
     assignment into a new 11-input transposing Triton fusion (STACK 528 B, BD92 fence r1), so it is
@@ -6178,19 +6219,19 @@ def _rk_scan_step(
     # host/device transfer is introduced.
     # The same RK1 Smagorinsky ``xkhh`` drives rk_scalar_tend's moist/other-
     # scalar horizontal_diffusion (module_em.F:1380); keep it beside the bundle.
-    rk1_diffopt1_bundle = (
-        _diffopt1_dry_forward_tendencies(
-            rk1_reference,
-            namelist,
-            base_state=carry.base_state,
+    rk1_diffopt1_bundle = None
+    if int(namelist.diff_opt) == 1 and int(namelist.km_opt) == 4:
+        diff_reference, diff_namelist, diff_base = layout_pin.step_diffusion_firewall(
+            rk1_reference, namelist, carry.base_state)
+        rk1_diffopt1_bundle = _diffopt1_dry_forward_tendencies(
+            diff_reference,
+            diff_namelist,
+            base_state=diff_base,
             return_scalar_xkhh=True,
         )
-        if int(namelist.diff_opt) == 1 and int(namelist.km_opt) == 4
-        else None
-    )
     rk1_forward_diffopt1 = None if rk1_diffopt1_bundle is None else rk1_diffopt1_bundle[:4]
     rk1_scalar_xkhh = None if rk1_diffopt1_bundle is None else rk1_diffopt1_bundle[4]
-    # o1-smag3d: WRF diff_opt=2/km_opt=3 forms its whole diffusion bundle (dry *_tendf and
+    # evidence-d984f1a8eb: WRF diff_opt=2/km_opt=3 forms its whole diffusion bundle (dry *_tendf and
     # moist/scalar sc_tend) once in first_rk_step_part2 from the time-t fields.
     rk1_les3d_km3 = None
     if int(namelist.diff_opt) == 2 and int(namelist.km_opt) in (2, 3, 5):
@@ -6336,6 +6377,22 @@ def _rk_scan_step(
     # solve_em.F builds scalar relax/spec tendencies only at RK1 and leaves the
     # resulting sc_tend resident for RK2/RK3.  Hoist the candidate bundle beside
     # the dry tendf bundle so every stage consumes identical boundary forcing.
+    stacked_scalar = (
+        _STACKED_SCALAR_UPDATE and nested_frozen_bundle and lead_seconds is not None
+        # Wider specified zones retain horizontal mixing inside their prescribed ring.
+        and int(namelist.boundary_config.spec_zone) == 1
+        and f2_pd_out is None and bool(namelist.use_flux_advection)
+        and int(namelist.mp_physics) == 8 and int(namelist.rk_order) == 3
+        and int(namelist.moist_adv_opt) == int(namelist.scalar_adv_opt) == 1
+        and rk1_scalar_xkhh is not None and int(namelist.diff_6th_opt) in (1, 2)
+        and nested_scalar_species == NESTED_BOUNDARY_SCALAR_SPECIES
+        and _advected_scalar_species(namelist) + _nested_number_scalar_species(namelist) == nested_scalar_species
+        and rk1_reference.mu_total.dtype == namelist.metrics.c1h.dtype == jnp.float32
+        and all(getattr(rk1_reference, n).dtype == jnp.float32 and
+                getattr(rk1_reference, f"{n}_bdy", None) is not None for n in nested_scalar_species)
+        and os.environ.get("GPUWRF_DYN_ADVECTION_FP32") == "1"
+        and os.environ.get("GPUWRF_DYN_PD_FP32") == "1"
+    )
     nested_frozen_scalar = (
         nested_scalar_boundary_tendencies(
             rk1_reference,
@@ -6344,7 +6401,7 @@ def _rk_scan_step(
             float(namelist.dt_s),
             namelist.boundary_config,
         )
-        if nested_frozen_bundle and lead_seconds is not None
+        if nested_frozen_bundle and lead_seconds is not None and not stacked_scalar
         else None
     )
     # WRF's moist/other-scalar sixth-order lane shares the same step-persistent
@@ -6480,7 +6537,7 @@ def _rk_scan_step(
         # moist_adv_opt only selects the stencil/limiter: WRF's moist_variable_loop
         # runs rk_scalar_tend + rk_update_scalar for EVERY option, ORIGINAL (0)
         # included (plain advect_scalar on all stages, no rk_update_scalar_pd;
-        # solve_em.F:1934, :2282-2420, module_em.F:1265-1331).  Lane o2-moistadv:
+        # solve_em.F:1934, :2282-2420, module_em.F:1265-1331).  Lane evidence-1bcf1d7e28:
         # <= v0.3.4 gated on moist_adv_opt != 0 and left moisture untransported.
         moisture_advected = bool(namelist.use_flux_advection)
         if nested_frozen_bundle and getattr(namelist, "mp_physics", None) in _ROOT_FLOW_ONLY_EXTRAS:
@@ -6628,6 +6685,7 @@ def _rk_scan_step(
             reference_state=rk1_reference,
             ww=ww_stage,
             base_state=stage_carry.base_state,
+            hypsometric_opt=int(namelist.hypsometric_opt),
         )
         pressure = calc_p_rho_wrf(prep, step=0, non_hydrostatic=True)
         acoustic_result = _acoustic_scan(
@@ -6684,7 +6742,38 @@ def _rk_scan_step(
             raise NotImplementedError(
                 "GPUWRF_PHYS_TEND_RK_WRF needs the post-acoustic scalar transport path")
         pd_stage = phys_moist_sc is not None and int(stage.rk_step) == int(namelist.rk_order)
-        if post_acoustic_scalar_transport:
+        if stacked_scalar:
+            from gpuwrf.runtime.nested_scalar_update import apply_stage, stage_inputs
+
+            names = nested_scalar_species
+            inputs = _rk1_cached("stacked_inputs", stage, stage_carry.state.mu_total,
+                lambda mu: stage_inputs(rk1_reference, namelist, names, lead_seconds,
+                                        rk1_scalar_xkhh, mu, phys_moist_sc,
+                                        _diffusion_value(namelist, "diff_6th_factor")))
+            limited_adv = None
+            preload = None
+            if int(stage.rk_step) == int(namelist.rk_order):
+                if pd_stage:
+                    preload = rk1_scalar_cache["stacked_pd_origin"]
+                    scalar_origin = rk1_reference.replace(**{n: preload[i] for i, n in enumerate(names)})
+                # Keep the native FCT passes and the original species grouping.
+                width = _nested_scalar_species_batch_width(stage_carry.state.qv, use_limiter=True)
+                groups = (names,) if width > 1 else (moist_species, _nested_number_scalar_species(namelist))
+                limited_adv = tuple(
+                    t for group in groups for t in _scalar_transport_coupled_tendencies(
+                        stage_carry.state, namelist, rk_step=int(stage.rk_step), step_origin=scalar_origin,
+                        species=group, advection_opt=1, transport_velocities=scalar_transport_velocities,
+                        species_batch_width=width))
+                if cu_capture:
+                    cu_qv_adv = limited_adv[names.index("qv")]
+            state, next_pd = apply_stage(
+                stage_carry.state, rk1_reference, names, namelist, stage, inputs,
+                scalar_transport_velocities, limited_adv, preload,
+                make_preload=(int(stage.rk_step) == 2 and phys_moist_sc is not None))
+            if next_pd:
+                rk1_scalar_cache["stacked_pd_origin"] = next_pd[0]
+            stage_carry = stage_carry.replace(state=state)
+        elif post_acoustic_scalar_transport:
             if nested_frozen_bundle:
                 advected_species = moist_species + (
                     _nested_number_scalar_species(namelist) if number_scalars_advected else ()
@@ -6877,7 +6966,7 @@ def _rk_scan_step(
                     sc_tendencies=root_sc,
                 )
                 q_tendencies = _with_physics_sc(q_species, q_tendencies, stage_phys_sc, pd_sc_species)
-        if moisture_advected or number_scalars_advected or nested_frozen_bundle:
+        if not stacked_scalar and (moisture_advected or number_scalars_advected or nested_frozen_bundle):
             stage_carry = stage_carry.replace(
                 state=_apply_moisture_large_step(
                     stage_carry.state,
@@ -7364,7 +7453,10 @@ def _rad_clock_base(clock_base):
     )
 
 
-def _rrtmg_pbl_cloud_kwargs(namelist):
+_RRTMG_FIRST_CLDFRA_WRF = os.environ.get("GPUWRF_RRTMG_FIRST_CLDFRA_WRF", "1") == "1"
+
+
+def _rrtmg_pbl_cloud_kwargs(namelist, *, first_timestep=None):
     """WRF check_a_mundo disables icloud_bl for non-MYNN PBL selections."""
     icloud = int(getattr(namelist, "icloud", 1))
     if icloud != 1:
@@ -7376,9 +7468,13 @@ def _rrtmg_pbl_cloud_kwargs(namelist):
         if errors:
             raise ValueError("; ".join(errors))
         return {"use_mynn_sgs_cloud": False, "cloud_mp_physics": int(namelist.mp_physics), "icloud": icloud}
-    return {} if (int(namelist.bl_pbl_physics) == DEFAULT_BL_PBL_PHYSICS
-                  and int(getattr(namelist, "icloud_bl", 1)) > 0) else {
-        "use_mynn_sgs_cloud": False, "cloud_mp_physics": int(namelist.mp_physics)}
+    if int(namelist.bl_pbl_physics) != DEFAULT_BL_PBL_PHYSICS or int(getattr(namelist, "icloud_bl", 1)) == 0:
+        return {"use_mynn_sgs_cloud": False, "cloud_mp_physics": int(namelist.mp_physics)}
+    if (_RRTMG_FIRST_CLDFRA_WRF and first_timestep is not None and int(namelist.mp_physics) == 8
+            and int(namelist.ra_sw_physics) == 4 and int(namelist.ra_lw_physics) == 4
+            and int(getattr(namelist, "cu_physics", 0)) in (0, 1)):
+        return {"first_mynn_cloud_step": first_timestep}
+    return {}
 
 
 def noahmp_initial_rad(
@@ -7443,7 +7539,7 @@ def noahmp_initial_rad(
            and namelist.tegen_aerosol is not None else {}),
         **({'thompson_aerosol': True} if int(getattr(namelist, 'aer_opt', 0) or 0) == 3 else {}),
 
-        **_rrtmg_pbl_cloud_kwargs(namelist),
+        **_rrtmg_pbl_cloud_kwargs(namelist, first_timestep=True),
     )
     soldn = jnp.maximum(jnp.asarray(rad.swnorm, dtype=jnp.float64), 0.0)
     lwdn = jnp.asarray(rad.glw, dtype=jnp.float64)
@@ -7490,7 +7586,7 @@ _SCAN_WIRED_OPTIONS = {
     # coupling.scan_adapters.{wsm7_adapter,wdm7_adapter}).
     # mp=40 Morrison-aerosol at WRF's stand-alone point aercu_opt=0 (v0.3.4 O1,
     # coupling.scan_adapters.morrison_aero_adapter; aercu_opt>0 needs cu=11).
-    # mp=18 NSSL 2-moment (v0.3.4 o1-nssl: physics.nssl2mom JAX port, CPU-oracle-qualified vs
+    # mp=18 NSSL 2-moment (v0.3.4 evidence-73fc107bfb: physics.nssl2mom JAX port, CPU-oracle-qualified vs
     # proofs/v034/f2_oracles/nssl_2mom; root-domain transport of Nc/Ns/Ng/Nh/Nn, nested fail-closed).
     "mp_physics": (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 26, 28, 38, 40, 50, 51, 52, 53, 55, 56, 97, 11),
 
@@ -7516,10 +7612,10 @@ _SCAN_WIRED_OPTIONS = {
     # scan-wired via coupling.scan_adapters.ntiedtke_adapter; same flux-form
     # moisture-advection requirement as cu=6). SAS 95/96 are reference-only /
     # not wired. 94 GFS SAS includes deep + ARW shallow and held STEPCU rates.
-    # 5 Grell-3D + 93 Grell-Devenyi: v0.3.4 o1-grell
+    # 5 Grell-3D + 93 Grell-Devenyi: v0.3.4 evidence-066e507dc1
     # line-faithful JAX ports (coupling.scan_adapters.grell_cumulus_adapter),
     # CPU-oracle-qualified vs pristine WRF (proofs/v034); GPU qualification pending.
-    # 4 scale-aware GFS SAS (v0.3.4 o1-sas: bitwise vs the pristine WRF REAL build,
+    # 4 scale-aware GFS SAS (v0.3.4 evidence-34c5621e3b: bitwise vs the pristine WRF REAL build,
     # held-rate cadence via coupling.scalesas_adapter) -- Python-API only: WRF ARW refuses
     # cu=4 (check_a_mundo.F:671) and so does the CLI (io.namelist_binding, scheme_catalog).
     "cu_physics": (0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 14, 16, 93, 94, 95, 96, 99),
@@ -7527,7 +7623,7 @@ _SCAN_WIRED_OPTIONS = {
     # theta tendency via dudhia_sw_theta_tendency), 2 GSFC/Chou-Suarez SW
     # (multi-band delta-Eddington, scan-wired held-rate theta tendency via
     # gsfc_sw_theta_tendency). Any other recognized SW scheme is fail-closed
-    # (no GPU scan adapter). 3 CAM SW (v0.3.4 o1-camrad: physics.ra_cam/ra_cam_sw port of phys/module_ra_cam.F,
+    # (no GPU scan adapter). 3 CAM SW (v0.3.4 evidence-8d4abd7d4f: physics.ra_cam/ra_cam_sw port of phys/module_ra_cam.F,
     # held-rate theta tendency via coupling.cam_radiation.cam_sw_theta_tendency; CPU-oracle-qualified).
     "ra_sw_physics": (0, 1, 2, 3, 4, 5, 7, 99),
     # ra_lw=0 disabled, 4 RRTMG LW (default), 1 classic AER RRTM LW (16-band k-distribution,
@@ -7536,7 +7632,7 @@ _SCAN_WIRED_OPTIONS = {
     # LW+SW Newtonian relaxation, phys/module_ra_hs.F:HSRAD, scan-wired held-rate
     # theta tendency via held_suarez_theta_tendency; requires ra_sw_physics=0 since
     # HSRAD is the only radiative call). SW/LW are otherwise selected independently.
-    # 3 CAM LW (v0.3.4 o1-camrad: physics.ra_cam port of phys/module_ra_cam.F, held-rate theta tendency via
+    # 3 CAM LW (v0.3.4 evidence-8d4abd7d4f: physics.ra_cam port of phys/module_ra_cam.F, held-rate theta tendency via
     # coupling.cam_radiation.cam_lw_theta_tendency; CPU-oracle-qualified, GPU/coupled qualification pending).
     "ra_lw_physics": (0, 1, 3, 4, 5, 7, 31, 99),
 }
@@ -7563,7 +7659,7 @@ _SCAN_UNWIRED_REASON = {
     # carry-overs (the ~7.5k-LOC RUC soil/snow solver and the ~6.6k-LOC SSiB SiB
     # canopy/soil/snow solver), so both fail-close here.
     "sf_surface_physics=3": "RUC LSM (physics/ruclsm.py, CPU-oracle-qualified vs proofs/v034/oracle/ruclsm) requires an explicit ruc_static (RucStaticBundle: RucConfig + WRF RUC tables + IVGTYP/ISLTYP/XLAND/XICE/TMN/SHDMIN/SHDMAX/ALBBCK) and a seeded ruc_land (RucLandState on the wrfinput RUC soil levels), sf_sfclay_physics=5 (MYNN-SL supplies FLHC/FLQC) and use_noahmp=False; sea-ice/lake points fail closed",
-    "sf_surface_physics=8": "SSiB requires explicit prepared three-layer ssib_static/ssib_land, revised-MM5/YSU, mp8, SW1/LW4; see proofs/s2_ssib",
+    "sf_surface_physics=8": "SSiB requires explicit prepared three-layer ssib_static/ssib_land, revised-MM5/YSU, mp8, SW1/LW4; see proofs/evidence_3dbe242892",
     "sf_urban_physics=1": "single-layer UCM (physics/urban_slucm.py, CPU-oracle-qualified vs proofs/v040/urban_slucm) runs only with sf_surface_physics=4 Noah-MP and the UrbanBundle + urban_slucm carry the CLI pipelines seed from URBPARM.TBL/wrfinput",
     "sf_urban_physics=2": "BEP requires Noah-MP4, seeded UrbanMultilayerBundle + urban_bep carry, YSU1/BouLac8, revised-MM5 SF1 and RRTMG4/4 held radiation; MYJ2 requires absent MYJURB",
     "sf_urban_physics=3": "BEP+BEM requires Noah-MP4, seeded UrbanMultilayerBundle + urban_bep carry, YSU1/BouLac8, revised-MM5 SF1 and RRTMG4/4 held radiation; MYJ2 requires absent MYJURB; LCZ/NUDAPT refused; rooftop PV/green roofs from URBPARM.TBL (GR_FRAC_ROOF without GR_FLAG=1 refused)",
@@ -7719,7 +7815,7 @@ def _resolve_operational_suite(namelist: OperationalNamelist):
         reason = _SCAN_UNWIRED_REASON.get(tag, "lake model is not operationally wired")
         not_wired.append(f"{tag} ({reason})")
     # RQVFTEN is the RK1 (plain-stencil) qv advection, identical for every
-    # moist_adv_opt (o2-moistadv: option 0 now transports moisture like WRF).
+    # moist_adv_opt (evidence-1bcf1d7e28: option 0 now transports moisture like WRF).
     tiedtke_lacks_rqvften = (
         int(getattr(namelist, "cu_physics", 0)) in (6, 16)
         and not bool(namelist.use_flux_advection)
@@ -7782,7 +7878,7 @@ def _resolve_operational_suite(namelist: OperationalNamelist):
     # SSiB requires its explicit bundle/pair checks below before admission.
     if land_opt == 8:
         not_wired.append(f"sf_surface_physics={land_opt} ({_SCAN_UNWIRED_REASON[f'sf_surface_physics={land_opt}']})")
-    # ruc=3 (v0.3.4, lane o1-ruc): opt-in RUC LSM via coupling.ruc_surface_hook; needs the
+    # ruc=3 (v0.3.4, lane evidence-bf4f97b13d): opt-in RUC LSM via coupling.ruc_surface_hook; needs the
     # explicit WRF-derived bundles, the MYNN surface layer (exact FLHC/FLQC) and no
     # Noah-MP; columns the port cannot run (sea ice, WRF nroot OOB) fail closed.
     if land_opt == 3:
@@ -7793,7 +7889,7 @@ def _resolve_operational_suite(namelist: OperationalNamelist):
             and not bool(getattr(namelist, "use_noahmp", False))
         )
         # The previous-step precipitation (RAINBL/RAINNCV/SNOWNCV/GRAUPELNCV/SR) reaches the hook only
-        # through the Thompson precipitation carry; any other MP would silently feed zeros (rv-ruc #4).
+        # through the Thompson precipitation carry; any other MP would silently feed zeros (evidence-1426f28047 #4).
         # myj=.true. (MYJ PBL) selects LSMRUC's chs-based qkms/tkms path that the hook does not wire (A5).
         if ruc_ok and int(getattr(namelist, "mp_physics", DEFAULT_MP_PHYSICS)) != DEFAULT_MP_PHYSICS:
             not_wired.append(
@@ -7958,7 +8054,7 @@ def _initial_carry_for_run(state: State, namelist: OperationalNamelist) -> Opera
             for name in GWDO_DIAGNOSTIC_LEAVES if getattr(enforced, name) is None
         })
     if les_tke_active(namelist) and enforced.tke is None:
-        # o1-smag3d: WRF km_opt=2 prognostic LES TKE (grid%tke_2), REAL, Registry init 0
+        # evidence-d984f1a8eb: WRF km_opt=2 prognostic LES TKE (grid%tke_2), REAL, Registry init 0
         # (not in wrfinput, no nest interpolation). Seeded before the first scan.
         enforced = enforced.replace(tke=jnp.zeros_like(enforced.theta, dtype=jnp.float32))
     missing_cloudpdf = [name for name in mynn_cloudpdf_leaves(namelist) if getattr(enforced, name) is None]
@@ -8657,7 +8753,7 @@ def _refresh_rrtmg_driver(carry, namelist, lead_seconds, run_radiation, clock_ba
                 **({'with_urban': True} if int(namelist.sf_urban_physics) in (2, 3) else {}),
                 **o3_kwargs,
                 **aer_kwargs,
-                **_rrtmg_pbl_cloud_kwargs(namelist),
+                **_rrtmg_pbl_cloud_kwargs(namelist, first_timestep=first_timestep),
                 **cuplus_kwargs,
             )
         new_cup=None
@@ -8785,7 +8881,7 @@ def _refresh_noahmp_rad(state, namelist, lead_seconds, run_radiation, held_rad, 
             land_state=land_state,
             use_mp_re=int(mp_re_active(namelist)),
             mp_physics=int(namelist.mp_physics),
-            **_rrtmg_pbl_cloud_kwargs(namelist),
+            **_rrtmg_pbl_cloud_kwargs(namelist, first_timestep=lead_seconds == 0),
         )
         soldn = jnp.maximum(jnp.asarray(rad.swnorm, dtype=jnp.float64), 0.0)
         lwdn = jnp.asarray(rad.glw, dtype=jnp.float64)
@@ -8795,7 +8891,7 @@ def _refresh_noahmp_rad(state, namelist, lead_seconds, run_radiation, held_rad, 
         if int(namelist.ra_lw_physics) == 0:
             lwdn = jnp.zeros_like(lwdn)
         if 3 in (int(namelist.ra_lw_physics), int(namelist.ra_sw_physics)):
-            # CAM (o1-camrad): the land surface sees the selected CAM scheme's GLW / SWDOWN, as in WRF.
+            # CAM (evidence-8d4abd7d4f): the land surface sees the selected CAM scheme's GLW / SWDOWN, as in WRF.
             from gpuwrf.coupling.cam_radiation import cam_doabsems, cam_surface_forcing
 
             soldn, lwdn = cam_surface_forcing(
@@ -9463,14 +9559,14 @@ def _physics_step_forcing(
     solar_kwargs = {}
     if carry.solar_interpolation is not None:
         solar_coszen_loc = _solar_current_coszen(next_carry, namelist, lead_seconds, clock_base)
-        solar_kwargs = {"solar_coszen_loc": solar_coszen_loc, "first_timestep": first_timestep}
+        solar_kwargs = {"solar_coszen_loc": solar_coszen_loc}
     if int(namelist.ra_lw_physics)==5 or int(namelist.ra_sw_physics)==5:
         from gpuwrf.coupling.goddard_radiation import GoddardRadiationDiagnostics
         if not isinstance(carry.radiation_diagnostics,GoddardRadiationDiagnostics):
             raise ValueError('Goddard radiation requires its held diagnostics/counter (E78)')
     if carry.radiation_diagnostics is not None:
         next_carry = _refresh_rrtmg_driver(
-            next_carry, namelist, lead_seconds, run_radiation, clock_base, **solar_kwargs
+            next_carry, namelist, lead_seconds, run_radiation, clock_base, first_timestep=first_timestep, **solar_kwargs
         )
     if carry.solar_interpolation is not None:
         from gpuwrf.coupling.physics_couplers import _surface_radiation_properties
@@ -9722,6 +9818,7 @@ def _physics_step_forcing(
             noah_static,
             float(namelist.dt_s), radiation=radiation, clock=clock,
             energy_params=ep, rad_params=rp, first_timestep=first_timestep,
+            **({"root_noah_seam": True} if _use_root_noah_seam(namelist) else {}),
             **({'surface_diagnostics':epsilon_noah_surface} if epsilon_noah_surface is not None else {}),
             **({'surface_diagnostics':sf1_noah_surface} if sf1_noah_surface is not None else {}),
             **({'surface_diagnostics':selected_noah_surface} if selected_noah_surface is not None else {}),
@@ -9972,7 +10069,7 @@ def _physics_step_forcing(
             next_carry=next_carry.replace(ssib_land=ssib_land,ssib_rad=ssib_rad,
                 history_diagnostics=next_carry.history_diagnostics.write(ssib_history))
         elif _explicit_ruc(namelist):
-            # RUC LSM (sf_surface_physics=3, lane o1-ruc): MYNN surface layer + LSMRUC
+            # RUC LSM (sf_surface_physics=3, lane evidence-bf4f97b13d): MYNN surface layer + LSMRUC
             # (coupling.ruc_surface_hook). Native RRTMG: WRF GSW = SWDOWN-SWUP held in
             # radiation_diagnostics; legacy: held downward SW/LW -> GSW with the RUC albedo.
             from gpuwrf.coupling.ruc_surface_hook import (
@@ -10149,10 +10246,10 @@ def _physics_step_forcing(
                     land_state=land_for_rad,
                     use_mp_re=int(mp_re_active(namelist)),
                     mp_physics=int(namelist.mp_physics),
-                    **_rrtmg_pbl_cloud_kwargs(namelist),
+                    **_rrtmg_pbl_cloud_kwargs(namelist, first_timestep=first_timestep),
                 )
             if ra_lw == 3:
-                # CAM LW (o1-camrad): the held REAL absorptivities ride with the held rate (WRF cam_abs_freq_s).
+                # CAM LW (evidence-8d4abd7d4f): the held REAL absorptivities ride with the held rate (WRF cam_abs_freq_s).
                 from gpuwrf.coupling.cam_radiation import cam_doabsems, cam_lw_theta_tendency, initial_cam_held
 
                 cam_prev = carry.cam_abs if carry.cam_abs is not None else initial_cam_held(next_state)
@@ -10275,7 +10372,7 @@ def _physics_step_forcing(
         myj_kwargs = {}
         if myj_surface is not None:
             # CHKLOWQ: 1 after an LSM (surface_driver.F:3429); without one WRF leaves the i1
-            # field unset -> zero policy (proofs/t_cfix_sfc/UPSTREAM_WRF_BUGS.md).
+            # field unset -> zero policy (proofs/evidence_5ce7d7ceeb/UPSTREAM_WRF_BUGS.md).
             myj_kwargs = dict(surface=next_carry.qnse, chklowq=1. if bool(namelist.use_noahmp) else 0.,
                               snow=next_carry.noahmp_land.sneqv if bool(namelist.use_noahmp) else None)
         if cu_opt==7 or (source_leaf_mode and _phys_tend_rk_wrf_enabled()):
@@ -10621,7 +10718,7 @@ def _physics_step_forcing(
 
     def _stateless_cu(out):
         # F9 source-leaf ``(rates, RAINCV)`` -> RK sources; Euler: the State, with RAINCV when the land
-        # surface consumes one (t-calleraudit F2: module_surface_driver.F:1568/:3283 MP_RAINC).
+        # surface consumes one (evidence-530847055e F2: module_surface_driver.F:1568/:3283 MP_RAINC).
         if source_leaf_mode:
             state, scalars, momentum = _cu_rk_sources(next_state, out)
             return state, scalars, momentum, out[1] if want_raincv else None
@@ -10713,7 +10810,7 @@ def _physics_step_forcing(
         )
         next_state, kf_tendf, cuplus_momentum, convective_amount = _stateless_cu(grell)
     elif cu_opt == 3:
-        # Grell-Freitas GFDRV caller (t-cfix-cu F18): WRF's held RTHFTEN/RQVFTEN, RTHRATEN and
+        # Grell-Freitas GFDRV caller (evidence-9810c01210 F18): WRF's held RTHFTEN/RQVFTEN, RTHRATEN and
         # this step's PBL rates in the deep forced sounding (module_cu_gf_wrfdrv.F:412-417),
         # PSUR = p_hyd_w(1), staggered-w omega, PBL KPBL, outputs masked to WRF's interior band.
         periodic_x, _specified, _nested = _acoustic_lateral_bc_flags(namelist)
@@ -10732,7 +10829,7 @@ def _physics_step_forcing(
         )
         next_state, kf_tendf, cuplus_momentum, convective_amount = _stateless_cu(gf)
     elif cu_opt == 4:
-        # Scale-aware GFS SAS (v0.3.4 o1-sas): WRF cumulus_driver itimestep/STEPCU gate,
+        # Scale-aware GFS SAS (v0.3.4 evidence-34c5621e3b): WRF cumulus_driver itimestep/STEPCU gate,
         # inputs from the time-n physics entry, held REAL rates (coupling.scalesas_adapter).
         from gpuwrf.coupling.scalesas_adapter import scalesas_cadence_step
         euler_state, sas_rates = scalesas_cadence_step(
@@ -11092,11 +11189,12 @@ def _physics_boundary_step_in_window(
 
     lower_fields = None
     if namelist.lower_boundary is not None:
-        from gpuwrf.io.lower_boundary import lower_boundary_fields
+        from gpuwrf.io.lower_boundary import apply_lower_boundary_lai, lower_boundary_fields
         lower_boundary = getattr(clock_base, "lower_boundary", None)
         if lower_boundary is None:
             lower_boundary = namelist.lower_boundary
         lower_fields = lower_boundary_fields(lower_boundary, step_index - 1)
+        carry = apply_lower_boundary_lai(carry, lower_fields)
         if getattr(clock_base, "noahmp_tbot", None) is not None:
             # The batched lane's dynamic static-view takes precedence over the
             # namelist holder; refresh that view's VEGFRA operand too.
@@ -11853,7 +11951,7 @@ def compute_m9_diagnostics(
             _m9_flux_slices_only=True,
             use_mp_re=int(mp_re_active(namelist)),
             mp_physics=int(namelist.mp_physics),
-            **_rrtmg_pbl_cloud_kwargs(namelist),
+            **_rrtmg_pbl_cloud_kwargs(namelist, first_timestep=lead_seconds == 0),
         )
         # This output solve executed; return its count with the live diagnostics.
         radiation_calls += 1
@@ -12031,15 +12129,19 @@ def _advance_chunk_fori(
         from gpuwrf.kernels.dyn_rk_fp32 import real_metrics
         namelist = dataclass_replace(namelist, metrics=real_metrics(namelist.metrics))
 
+    pin_root = layout_pin.PIN_ROOT_INVARIANTS and _acoustic_lateral_bc_flags(namelist)[1]
+
     def body(offset, scan_carry: OperationalCarry):
+        step_namelist, step_clock = (layout_pin.pin_root_invariants(namelist, clock_base)
+                                     if pin_root else (namelist, clock_base))
         step_index = start_step + offset
         if run_physics:
             run_radiation = jnp.equal(jnp.mod(step_index - 1, cadence), 0)
         else:
             run_radiation = False
         return _layout_pin("carry", _physics_boundary_step(
-            _layout_pin("carry", scan_carry), namelist, step_index, run_radiation=run_radiation,
-            debug=False, clock_base=clock_base,
+            _layout_pin("carry", scan_carry), step_namelist, step_index, run_radiation=run_radiation,
+            debug=False, clock_base=step_clock,
         ))
 
     from gpuwrf.kernels.ring_select import nested_step

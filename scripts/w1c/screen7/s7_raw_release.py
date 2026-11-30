@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import w1c_rows  # noqa: E402
 import s7_metrics  # noqa: E402
 
-CROSS = Path('<DATA_ROOT>/alisios/state/manager/cross')
+CROSS = Path('<REVIEW_RECEIPT>')
 PREFIX = 'TO_WRF_GPU2_W1A_SCREEN6_RAW_DISPOSITION_'     # Addendum10: SCREEN6 watch name, W1c content
 JOURNAL = 'RAW_DELETE_JOURNAL_SCREEN7.jsonl'
 METRICS = 'S7_METRICS_BEFORE_UNLINK.json'
@@ -96,7 +96,7 @@ def standing_ok(path, digest, rows, now=None):
     s = pinned(path, digest, 'standing disposition')
     need((os.stat(path).st_mode & 0o222) == 0, 'standing disposition not read-only (0444)')
     need(s.get('schema') == 'alisios.screen7.standing_raw_disposition.v1' and s.get('status') == 'ISSUED' and
-         s.get('issued_by') == 'alisios_mgr', 'standing disposition not ISSUED by alisios_mgr')
+         s.get('issued_by') == 'release_operator', 'standing disposition not ISSUED by release_operator')
     try:
         lo, hi = _utc(s['issued_utc']), _utc(s['valid_until_utc'])
     except (KeyError, TypeError, ValueError):

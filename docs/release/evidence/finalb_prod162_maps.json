@@ -2,11 +2,11 @@
   "plot_commit": "07922ae116f673683d7abffaffec68a438f3ab8c",
   "args": [
     "<USER_HOME>/miniconda3/bin/python3",
-    "<USER_HOME>/wrf_gpu2_lanes/release-docs/FINALb/plot_tools/field_maps.py",
+    "<USER_HOME>/wrf_validation/release-evidence/FINALb/plot_tools/field_maps.py",
     "--cpu-dir",
     "<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/alisios_operational_d01_121x71_d02_268x118_oldgrid_v1/attempt_001/cpu_case",
     "--gpu-dir",
-    "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_r2_162h/extra162h/run/wrfout",
+    "<USER_HOME>/wrf_validation/run-evidence/FINALb/bench/finalb_r2_162h/extra162h/run/wrfout",
     "--domain",
     "d02",
     "--init",

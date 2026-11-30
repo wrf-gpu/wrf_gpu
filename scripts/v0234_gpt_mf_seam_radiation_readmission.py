@@ -20,8 +20,8 @@ from typing import Any
 
 
 REPO = Path(__file__).resolve().parent.parent
-OLD = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure"
+OLD = REPO / "evidence-c2730c848085"
+SPRINT = REPO / "evidence-98dacceeeb18"
 FILES = {
     "lw_interface_real_wrf": OLD / "rrtmg-interface-real-wrf-proof.json",
     "sw_interface_real_wrf": OLD / "rrtmg-sw-interface-real-wrf-proof.json",

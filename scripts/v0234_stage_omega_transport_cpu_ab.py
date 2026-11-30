@@ -14,7 +14,7 @@ from scripts import v0234_t2save_ownership_cpu_ab as common
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "stage-omega-transport-complete-cpu-ab-proof.json"
 FAILURE = SPRINT / "stage-omega-transport-complete-cpu-ab-blocker.json"
 REQUIRED_ENV = {**common.REQUIRED_ENV, "JAX_CPU_ENABLE_ASYNC_DISPATCH": "false"}
@@ -72,14 +72,14 @@ def main() -> int:
             original_selector = runtime._stage_transport_omega_ownership_enabled
             runtime._stage_transport_omega_ownership_enabled = lambda: False
             try:
-                print("STAGE_OMEGA_TRANSPORT retained A lower/compile/dispatch", flush=True)
+                print("STAGE_OMEGA_TRANSPORT retained A lower/compile and dispatch", flush=True)
                 retained, retained_audit = common._run_arm(
                     runtime, jax, jnp, carry, namelist, clock
                 )
             finally:
                 runtime._stage_transport_omega_ownership_enabled = original_selector
 
-            print("STAGE_OMEGA_TRANSPORT candidate B lower/compile/dispatch", flush=True)
+            print("STAGE_OMEGA_TRANSPORT candidate B lower/compile and dispatch", flush=True)
             candidate, candidate_audit = common._run_arm(
                 runtime, jax, jnp, carry, namelist, clock
             )

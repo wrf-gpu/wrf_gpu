@@ -1,7 +1,7 @@
 {
  "schema": "alisios.ic_variant_admission.v2",
  "status": "ISSUED",
- "issued_by": "alisios_mgr",
+ "issued_by": "release_operator",
  "policy": "A1_THETA_QV_REBALANCE_V1",
  "contract_sha256": "c466dd3415c42a1761f77a57b2b30065515fab1b8459e2bebfb4e3a54c17887f",
  "issued_utc": "<date -u, e.g. 2026-10-31T09:00:00Z>",
@@ -12,7 +12,7 @@
  "base_case": {
   "case_id": "20260530_18z",
   "case_admission": {
-   "path": "<DATA_ROOT>/alisios/state/manager/cross/TO_WRF_GPU2_ADMISSION_v45-waveops_20261030T102042.json",
+   "path": "<REVIEW_RECEIPT>",
    "sha256": "c6958ba81d2059e7f05d580e8813a385a5ef6a822a34ce6ea61c9c6257b78819"
   },
   "model_init_utc": "2026-05-31T00:00:00Z",

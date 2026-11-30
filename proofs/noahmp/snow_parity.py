@@ -284,7 +284,7 @@ def run():
         # TAUSS/ALBOLD: WRF writes them only in ENERGY's ALBEDO (SNOW_AGE :3151/:3162, ALBOLD :2945), before
         # WATER; the oracle runs SNOW_AGE/SNOWALB_CLASS AFTER SNOWWATER, which is not NOAHMP_SFLX's order. SNOWWATER
         # passes them through; the composed step is gated vs pristine NOAHMP_SFLX in
-        # tests/v025/b_noahmp/test_albedo_hold_oracle.py (every step, 24 h, real columns).
+        # tests/v025/noahmp_kernels/test_albedo_hold_oracle.py (every step, 24 h, real columns).
         ref = {
             "isnow": post["isnow"], "snowh": post["snowh"], "sneqv": post["sneqv"],
             "tauss": pre["tauss"], "albold": pre["albold"],

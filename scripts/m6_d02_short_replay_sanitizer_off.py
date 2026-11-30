@@ -23,7 +23,7 @@ from diagnostic_first_bad_step_tracer import (  # noqa: E402
 from gpuwrf.integration.d02_replay import DEFAULT_REPLAY_RUN_DIR, ReplayConfig  # noqa: E402
 
 
-DEFAULT_OUTPUT = ROOT / ".agent/sprints/2026-05-24-m6x-s3hunt-operator-bug-hunt/proof_first_bad_trace.json"
+DEFAULT_OUTPUT = ROOT / "evidence-a9f1be42be25"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-opus-late-ni-fix"
+SPRINT = ROOT / "evidence-5dd4fc64a8b8"
 CASE_ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z"

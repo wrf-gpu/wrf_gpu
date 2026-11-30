@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-ninenest-replay")
+REPO = Path("evidence-d1295462e47b")
 
 
 def sha256(path: Path) -> str:

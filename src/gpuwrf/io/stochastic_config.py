@@ -179,7 +179,7 @@ def bind_stochastic(wrf_namelist, domain):
 
 
 def restart_controls(config):
-    """JSON controls a stochastic restart is bound to (critic FIX v50-stoch finding 5).
+    """JSON controls a stochastic restart is bound to (critic FIX evidence-2270df6687 finding 5).
 
     The step program is value-blind (seeds, nens and scales live in carry), so restart identity must name
     them explicitly: a resume with another nens/seed/scale would silently continue the saved streams.
@@ -255,7 +255,7 @@ def _nest_refusals(namelist):
 
 
 def stochastic_nesting_refusals(namelist, names, *, feedback, batch_size):
-    """Stochastic + nesting combinations the port does not reproduce (critic FIX v50-stoch finding 4).
+    """Stochastic + nesting combinations the port does not reproduce (critic FIX evidence-2270df6687 finding 4).
 
     Original WRF feeds child stochastic-forced fields back only through the regular feedback of the
     forced state, and the port's stochastic carry is qualified for one-way nesting at B=1 only: the

@@ -1,6 +1,6 @@
 """Prognostic Noah-MP land-surface model (v0.2.0 P0-3) — INTERFACE FREEZE.
 
-Package layout (see ``.agent/decisions/ADR-NOAHMP-INTERFACES.md`` §3):
+Package layout (see ``evidence-03da7408e9c7`` §3):
   - ``types``         shared FROZEN NamedTuples (forcing, rad inputs, et, phenology, energy fluxes)
   - ``tables``        Noah-MP parameter table loader (Sprint 0b)
   - ``noahmp_driver`` top-level ``noah_mp_step`` orchestration (Sprint S6, serial-last)

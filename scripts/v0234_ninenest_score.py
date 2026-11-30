@@ -16,10 +16,10 @@ import numpy as np
 from netCDF4 import Dataset, chartostring
 
 
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-ninenest-replay")
+REPO = Path("evidence-d1295462e47b")
 COMPARATOR = REPO / "scripts/compare_wrfout_grid.py"
 TOLERANCES = REPO / "proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json"
-HARNESS_CORRECTION = REPO / ".agent/patches/2026-07-22-v0234-ninenest-terminal-harness-correction.md"
+HARNESS_CORRECTION = REPO / "evidence-e61876687217"
 DOMAINS = tuple(f"d{i:02d}" for i in range(1, 10))
 HARD_FIELDS = {"T2", "U10", "V10", "PSFC", "RAINNC", "T", "U", "V", "W", "QVAPOR"}
 BASE_FIELDS = {"HGT", "PB", "PHB", "MUB"}

@@ -1,6 +1,6 @@
 """Pre-import bindings for the v0234 first-interval momentum short GPU arm.
 
-Contract: .agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi/CONTRACT.md
+Contract: evidence-4944abb8013f
 
 One canonical lock-v2 production-preemptible diagnostic short arm over the
 first coupled d03 interval (steps 1..200, 00:00..00:20).  The arm reuses the
@@ -143,7 +143,7 @@ def apply_profile(runner: Any) -> None:
             "BASELINE_STATIC_AUDIT", repr(baseline_static_audit),
         )
 
-    sprint = runner.REPO_ROOT / ".agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi"
+    sprint = runner.REPO_ROOT / "evidence-0f53b9b1b120"
     launcher = sprint / "first-interval-momentum-exact-launch-command.sh"
     autotune_stage = (runner.LINEAGE_WORK_DIR / AUTOTUNE_STAGE_NAME).resolve()
     dump_pin = (autotune_stage / DUMP_PIN_NAME).resolve()
@@ -239,7 +239,7 @@ def apply_profile(runner: Any) -> None:
             MODEL_FILE,
         }
         allowed_prefix = (
-            ".agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi/"
+            "evidence-c4d5b304deff"
         )
         unexpected = sorted(
             path for path in delta

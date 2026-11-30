@@ -63,7 +63,7 @@ DIAGNOSTIC_METADATA = {
 }
 
 # WRF's own value in every admitted configuration is +0, written by
-# gpuwrf.io.producer_history under WRF's branch conditions (proofs/t_classd):
+# gpuwrf.io.producer_history under WRF's branch conditions (proofs/evidence_7a57fa3f6e):
 # mp_gt_driver zeroes QNBCA unless wif_input_opt=2; TAOD5502D is assigned only
 # under aer_opt=3 + RRTMG SW; MSKF_REFL_10CM only under do_radar_ref=1.
 WRF_CONSTANT_FIELDS = {

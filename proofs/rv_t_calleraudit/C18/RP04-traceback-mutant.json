@@ -1,8 +1,0 @@
-{
-  "mode": "traceback",
-  "rc": 1,
-  "failures": 1,
-  "errors": 0,
-  "assertion_kills": 1,
-  "scope": "in-memory deletion, production bytes unchanged"
-}

@@ -120,7 +120,7 @@ forecast comparison.
 The CPU-WRF references use an explicitly identified private build with guarded
 inactive-package bucket resets. Original WRF 4.7.1 writes inactive package
 dummies when cycling Noah-MP; the reference build and normal-start byte checks are
-documented in the [reference-build report](../proofs/w44_wrfdebug/WRFDEBUG.md).
+documented in the [reference-build report](../proofs/evidence_163a0562f6/WRFDEBUG.md).
 Do not treat its output as coming from an unmodified binary.
 
 Measured host file preparation is 8.192 s with 757 MiB process RSS on the
@@ -139,4 +139,4 @@ fields and the [land-cycle fields](cycling.md) are present in both outputs.
 History alone does not preserve every restart quantity. Null continuation,
 metadata-only changes and new forcing require separate comparisons.
 
-Evidence: the [warm-start report](../proofs/w44_warmstart/WARMSTART.md).
+Evidence: the [warm-start report](../proofs/evidence_296ac056bd/WARMSTART.md).

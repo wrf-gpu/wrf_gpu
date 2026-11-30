@@ -74,7 +74,7 @@ def namelist_text(config):
 
 
 def record_signature(directory, max_dom):
-    """Time-record counts of the boundary/lower-boundary inputs (program shapes until w41-bdyrec)."""
+    """Time-record counts of the boundary/lower-boundary inputs (program shapes until evidence-9da73978a9)."""
     from gpuwrf.io.netcdf_lock import Dataset
 
     signature = {}
@@ -319,7 +319,7 @@ def schedule(count, train_dates, test_dates, hours, budget, *, rungs=None):
 
 
 def record_count_independent():
-    """True once the step programs see only an active record window (v0.4.1 record windows, lane w41-bdyrec)."""
+    """True once the step programs see only an active record window (v0.4.1 record windows, lane evidence-9da73978a9)."""
     import importlib.util
     return importlib.util.find_spec("gpuwrf.integration.record_windows") is not None
 

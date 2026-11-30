@@ -1,4 +1,4 @@
-"""scripts/run_parallel_cases.sh --gpus (ensemble mode, lane o2-multigpu M1): per-GPU binding, sizing and admission,
+"""scripts/run_parallel_cases.sh --gpus (ensemble mode, lane evidence-a480da131e M1): per-GPU binding, sizing and admission,
 failure isolation, per-member checkpoint stores and retries. CPU only: fake devices, fake CLI, fake nvidia-smi."""
 from __future__ import annotations
 

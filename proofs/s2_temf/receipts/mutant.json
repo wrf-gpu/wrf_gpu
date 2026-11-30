@@ -1,8 +1,0 @@
-{
-  "mutant": "83f1e4c04",
-  "result": "KILLED",
-  "assertion_failures": 1,
-  "setup_errors": 0,
-  "numeric_failed_fields": 438,
-  "source": "<USER_HOME>/wrf_gpu2_lanes/s2-temf/mutant/src/gpuwrf/physics/bl_temf.py"
-}

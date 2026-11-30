@@ -141,7 +141,8 @@ def wrf_initial_emissivity(ds, table_dir: Path, *, field_overrides=None) -> np.n
     return _landuse_init(ds, table_dir, ivgtyp, snowc)[2]
 
 
-def land_history_diagnostics(land, initial, inputs, *, own_step: int, history=None, water_sst=None):
+def land_history_diagnostics(land, initial, inputs, *, own_step: int, history=None,
+                             water_sst=None, water_lai=None):
     """WRF land outputs on land; retain initialized fields on the water tile.
 
     Noah-MP is vectorized over the grid in the port, but WRF's driver writes only
@@ -153,7 +154,8 @@ def land_history_diagnostics(land, initial, inputs, *, own_step: int, history=No
     WRF's first Noah-MP call sets the lower ocean layers to 273.16 K
     (module_sf_noahmpdrv.F:697-705); lead-zero history precedes that call.
     """
-    land, initial, history, water_sst = jax.device_get((land, initial, history, water_sst))
+    land, initial, history, water_sst, water_lai = jax.device_get(
+        (land, initial, history, water_sst, water_lai))
     mask = np.asarray(inputs["LANDMASK"]) > .5
     fields = {name: inputs[name] for name in STATIC_FIELDS if name in inputs}
     fields.update({name: inputs[name] for name in CARBON_FIELDS if name in inputs})
@@ -172,6 +174,9 @@ def land_history_diagnostics(land, initial, inputs, *, own_step: int, history=No
             seed = inputs[name + "_INIT"]
             if own_step == 0:
                 value = seed
+        if name == "LAI" and water_lai is not None:
+            # Noah-MP skips open water. The Registry field keeps the aux4 value.
+            seed = np.asarray(water_lai)
         if name == "TSLB":
             seed = seed.copy()
             if own_step > 0:

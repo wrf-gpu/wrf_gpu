@@ -22,7 +22,7 @@ def case():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     fn = module.literal()
-    data = json.loads((ROOT/'proofs/t_c02nan/savepoints/goddard_c64_ssi.json').read_text())
+    data = json.loads((ROOT/'proofs/evidence_64dbec8c76/savepoints/goddard_c64_ssi.json').read_text())
     args = [np.asarray(data['columns'][key], np.float32) for key in INPUT]
     return fn, args, data
 

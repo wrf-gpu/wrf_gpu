@@ -27,7 +27,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-pristine-pbl-entry-closure-gpt"
+SPRINT = REPO / "evidence-f0a89f1e9b62"
 CONTRACT = SPRINT / "CONTRACT.md"
 CONTRACT_COMMIT = "5bbfe0416979eb41dd72bf80a8539191740f8eea"
 CONTRACT_SHA256 = "db445ed5ca18250c932651c4bf506799778895baf9390d692f65c9dfa21b6f35"
@@ -47,8 +47,8 @@ INPUT_DIR = AUTHORITY_ROOT / "capture-inputs"
 DUMP_ROOT = Path("<DATA_ROOT>/wrf_gpu2/v0234_mynn_sp2_d03_horizon55_gpt_fresh01/evidence-dumps-fresh-d03-runtime")
 DUMP_TREE_SHA256 = "88e94f6a7ded154bd2b51ba890a4efa17593fb908d5f48f070a508a4b2cb645b"
 DUMP_ADMISSION = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-mynn-sp2-input-provenance/"
-    ".agent/sprints/2026-07-19-v0234-offline-comparator-preparation-gpt/"
+    "evidence-181f1e395112"
+    "evidence-b9a077dbee56"
     "dump-identity-admission.json"
 )
 DUMP_ADMISSION_SHA256 = "e326a8881710dfec38bacd40c1af3ef55cbeec5679940358e8eb03c08f093e78"

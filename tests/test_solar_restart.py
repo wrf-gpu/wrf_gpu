@@ -26,7 +26,7 @@ CONFIG = "GPUWRF_SOLAR_INTERPOLATION_CONFIG"
 
 
 def _source_group():
-    fixture = json.loads((Path(__file__).resolve().parents[1] / "proofs/u2_diag/solar_oracle.json").read_text())
+    fixture = json.loads((Path(__file__).resolve().parents[1] / "proofs/evidence_5bea44a8e2/solar_oracle.json").read_text())
     # An active pristine-WRF update/interpolation snapshot, not port output.
     snapshot = next(np.asarray(values, np.float32) for case in fixture["cases"]
                     for values in case["expected"] if np.any(np.asarray(values[9]) > 0))

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-diff6-gpt-gpu-arm"
+SPRINT = REPO / "evidence-dc8d0dda08d9"
 OUTPUT = SPRINT / "proof.json"
 ZERO_SELF = "0" * 64
 
@@ -28,7 +28,7 @@ RUN = Path(
 AUTH_EXTERNAL = Path("/tmp/v0234-s1-diff6-gpu-authorization.json")
 AUTH_ARCHIVE = SPRINT / "chief-0-3-authorization.json"
 LOCK_HOLDER = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2/state/holder.json"
+    "evidence-94bab3a00198"
 )
 AUTOTUNE_STAGE = RUN.parent / ".v0234-s1-diff6-validation-autotune-v1"
 
@@ -310,7 +310,7 @@ def main() -> None:
         "prelaunch CPU audit authority failed",
     )
 
-    review_path = REPO / ".agent/sprints/2026-07-18-v0234-s1-diff6-gpt-review-arm-prep/proof.json"
+    review_path = REPO / "evidence-3553e73b9cd0"
     review = json.loads(review_path.read_text())
     review_body = {
         key: value for key, value in review.items()

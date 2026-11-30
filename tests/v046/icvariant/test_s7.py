@@ -17,9 +17,9 @@ import pytest
 
 REPO = Path(__file__).resolve().parents[3]
 S7 = REPO / 'scripts' / 'w1c' / 'screen7'
-SEALED = Path('<USER_HOME>/wrf_gpu2_lanes/v46-icvariant/S7_SEALED_01')
-BINDINGS = Path('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/SCREEN7_0530_MEMBER_BINDINGS_PROPOSED_FULL_20261031.json')
-LEDGER = Path('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/ALP1_WAVE_GPU_BUDGET_20261031.jsonl')
+SEALED = Path('<USER_HOME>/wrf_validation/evidence-be18207bc4/S7_SEALED_01')
+BINDINGS = Path('<USER_HOME>/wrf_validation/evidence-fd8a73b828/SCREEN7_0530_MEMBER_BINDINGS_PROPOSED_FULL_20261031.json')
+LEDGER = Path('<USER_HOME>/wrf_validation/evidence-fd8a73b828/ALP1_WAVE_GPU_BUDGET_20261031.jsonl')
 for p in (S7, REPO / 'scripts' / 'w1c' / 'launcher', REPO / 'scripts' / 'w1c'):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
@@ -68,7 +68,7 @@ def world(tmp_path, monkeypatch):
         p = w / n; p.write_bytes(os.urandom(32)); files.append({'path': str(p), 'bytes': 32, 'sha256': _sha(p)})
     _w(root / 'MEMBER_1_DONE.json', {'registry_run_id': 'optimize:' + oid, 'status': 'PASS', 'wrfout_files': files})
     standing = _w(tmp_path / 'STANDING.json', {
-        'schema': 'alisios.screen7.standing_raw_disposition.v1', 'status': 'ISSUED', 'issued_by': 'alisios_mgr',
+        'schema': 'alisios.screen7.standing_raw_disposition.v1', 'status': 'ISSUED', 'issued_by': 'release_operator',
         'issued_utc': '2026-01-01T00:00:00Z', 'valid_until_utc': '2099-01-01T00:00:00Z',
         'members': [{'our_id': r['our_id'], 'row_id': r['row_id']} for r in rows]})
     standing.chmod(0o444)
@@ -235,7 +235,7 @@ def test_w1c_standing_schema_refused(world, capsys):
 
 
 def test_F1_member_dir_swapped_after_validation_writes_nothing(world, monkeypatch):
-    """Critic control (cr-w44-launchers 09:02Z F1): member dir renamed + symlinked after plan(): no metrics write."""
+    """Critic control (evidence-89eeaefaf8 09:02Z F1): member dir renamed + symlinked after plan(): no metrics write."""
     directive = _directive(world); original = rr.plan
     member = world['root'] / world['row']['our_id']; held = world['tmp'] / 'held_member'
 

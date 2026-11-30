@@ -1,10 +1,10 @@
-"""Nested original-WRF stochastic initialization and nested admission (lane v50-stoch).
+"""Nested original-WRF stochastic initialization and nested admission (lane evidence-2270df6687).
 
 med_nest_initial (share/mediation_integrate.F:845) re-calls start_domain(d01) once per d01 child,
 after set_tiles. INITIALIZE_STOCH then re-seeds every stream and, unlike the first call from main,
 really spins RAND_PERT_UPDATE('R') ten times (module_stoch.F:242-270). The fixture is the original
-module_stoch.F/FFTPACK5 compiled by proofs/u2_stoch/build_oracle.py with
-proofs/v50_stoch/nest_spin_oracle.f90 (manifest tests/fixtures/v50_nest_spin_oracle.json).
+module_stoch.F/FFTPACK5 compiled by proofs/evidence_63791d3e12/build_oracle.py with
+proofs/evidence_2270df6687/nest_spin_oracle.f90 (manifest tests/fixtures/v50_nest_spin_oracle.json).
 """
 from dataclasses import replace
 from datetime import datetime

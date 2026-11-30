@@ -186,7 +186,7 @@ def test_gas_clock_refuses_extrapolation_and_missing_records(tmp_path: Path) -> 
 # Compiled WRF ``read_CAMgases`` on ``_SSP245_SLICE`` (v0.25 S3 calendar
 # amendment): WRF's preprocessed module_ra_clWRF_support.f90 (sha256 b8e02d7e...)
 # built with WRF's gfortran flags, julian = REAL(dayOfYear_r8) - 1.0.  Oracle and
-# build script: .agent/sprints/2026-09-23-v0250-s3-date-correct-ghg-cache/
+# build script: evidence-ede9090bdd60
 # wrf_clwrf_oracle.  Covers the leap day, both sides of the leap and ordinary
 # mid-June bracket switch, the year boundaries (incl. Dec 31 23:59:59, where WRF's
 # REAL julian rounds to 365.0) and the frozen production case valid times.

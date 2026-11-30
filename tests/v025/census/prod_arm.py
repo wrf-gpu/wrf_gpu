@@ -8,7 +8,7 @@ if os.environ.get("GPUWRF_GPU_LOCK_HELD") != "1":
     raise SystemExit("PROD arm requires scripts/with_gpu_lock.sh --label census")
 
 root = Path(__file__).resolve().parents[3]
-harness_path = root / ".agent/sprints/2026-09-23-v0250-endgame-frontrunner/tools/s0_nested_harness.py"
+harness_path = root / 'scripts/bench/s0_nested_harness.py'
 spec = importlib.util.spec_from_file_location("census_prod_harness", harness_path)
 harness = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(harness)

@@ -371,7 +371,7 @@ def test_h3_packet_binds_the_authorized_integration_line(tmp_path, monkeypatch):
     assert checkout["descends_from_authorized_head"] is True
     # The worker-worktree record is honest about whatever checkout ran.
     assert checkout["is_worker_worktree"] is (
-        packet["checkout"]["branch"].startswith("worker/")
+        packet["checkout"]["branch"].startswith('evidence-d5c2e7a9d6b8')
     )
     assert packet["session"]["label"] == "m0-core-w1-w2-w3-session"
     assert packet["session"]["stage_order"][0].startswith("W1")
@@ -469,9 +469,9 @@ def test_packet_policy_records_current_provenance_and_default_owner():
     assert provenance["manager_commit"] == (
         "e7d78373ebae2b530e496df01ed58f50a0158419"
     )
-    assert ".agent/skills/locking-gpu/SKILL.md" in provenance["encoded_authority"]
+    assert 'evidence-e21d4028229f' in provenance["encoded_authority"]
     assert (
-        ".agent/patches/2026-08-02-gpu-default-owner-server-preempt.md"
+        'evidence-fafce8232253'
         in provenance["encoded_authority"]
     )
     assert "c1e446bb" in provenance["replaces"]
@@ -549,13 +549,13 @@ def test_h4_retained_r3_r4_and_r5_evidence_is_stable_within_one_process():
     assert "proofs/v025/m0/autotune0_three_window" in before["roots"]
     assert "proofs/v025/m0/autotune0_three_window_r4" in before["roots"]
     assert (
-        ".agent/sprints/2026-08-01-v0250-m0-r4-final-readiness"
+        'evidence-06a78c9e5884'
         in before["roots"]
     )
     # The terminal R5 generation's evidence is retained alongside R3/R4.
     assert "proofs/v025/m0/autotune0_three_window_r5" in before["roots"]
     assert (
-        ".agent/sprints/2026-08-09-v0250-m0-r5-kernel-lock-authority"
+        'evidence-a4577a06715d'
         in before["roots"]
     )
 

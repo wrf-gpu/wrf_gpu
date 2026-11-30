@@ -1,0 +1,114 @@
+{
+  "fixture": "tests/v025/thompson_kernels/fixtures/mixed_phase_columns.npz",
+  "fixture_sha256": "f3978ef7f7992b7c3aa855ab1ce5206b04a239cf8048048972f1059dc6ba98f3",
+  "references": {
+    "tno": {
+      "npz": "tno.npz",
+      "npz_sha256": "afb5a18dac988a074671946041648088b98525c8a63afabce18364a467d31fea",
+      "receipt": "tno.json",
+      "receipt_sha256": "62b65a70fdfbf470f9b441033a7c83caf5b59c237699133f0ea440fdaa48ee07",
+      "values": {
+        "tno": 10
+      }
+    },
+    "ato": {
+      "npz": "ato.npz",
+      "npz_sha256": "5aa274846e1f5a14d2e31e57c601db133fe210a9b45f9fb88f4d6b73bc512e88",
+      "receipt": "ato.json",
+      "receipt_sha256": "86ff378fc5f8b8a50ae082dfba346b3c701327242ee91ee9bfbe959afd8b3ee9",
+      "values": {
+        "ato": 0.608
+      }
+    },
+    "av_c": {
+      "npz": "av_c.npz",
+      "npz_sha256": "ccb9fd8a46e0d5788b0e151421d515c561e3e6dd39999ee677d26d152dc55466",
+      "receipt": "av_c.json",
+      "receipt_sha256": "6564362c48a918ef338e86805fc3dd527ed4f61566fc86f8f16133c1b54182e0",
+      "values": {
+        "av_c": 63389200
+      }
+    },
+    "nt50": {
+      "npz": "nt50.npz",
+      "npz_sha256": "620570a06f0fe5467ff771e660152b35f67444f7b9f4f6ab244f1a0cd7a42491",
+      "receipt": "nt50.json",
+      "receipt_sha256": "30994a10501487a48f0600cf1465cf1e3c047eac5023e5b4dbeee07b1a3025b5",
+      "values": {
+        "nt_c": 50000000
+      }
+    },
+    "nt150": {
+      "npz": "nt150.npz",
+      "npz_sha256": "aed82ed0670d4e276fc94b44cc5bd3a22153fa775cc20ca2faa03bb50f8c68c8",
+      "receipt": "nt150.json",
+      "receipt_sha256": "c7dc6c990c26bcc29fb53f09774f523a587ebeaaaa35e092888eb34aebe66ef2",
+      "values": {
+        "nt_c": 150000000
+      }
+    },
+    "av_i": {
+      "npz": "av_i.npz",
+      "npz_sha256": "e93a97a5616d6889fd16186859ae17712cd15e8af819b29e939eedb89d1238b7",
+      "receipt": "av_i.json",
+      "receipt_sha256": "50aa19c66406977625f6b7d449d368e1a9bf23507b94816f11e4255f7035eb79",
+      "values": {
+        "av_i": 2987.8
+      }
+    },
+    "av_r": {
+      "npz": "av_r.npz",
+      "npz_sha256": "cbaa54e16ee074955e4004582c266ced4e15d2f10d74c322250afe24908d2ac2",
+      "receipt": "av_r.json",
+      "receipt_sha256": "ebd3f27187851e67e2af126f1762bb94b96a3fab84d4f44f4c650a2623457c79",
+      "values": {
+        "av_r": 9708
+      }
+    },
+    "autoconversion_threshold": {
+      "npz": "autoconversion_threshold.npz",
+      "npz_sha256": "154401b7f2f6ab724da37d550c833292e20739dbc6fb74d2df86e74aa04bf7d2",
+      "receipt": "autoconversion_threshold.json",
+      "receipt_sha256": "d45f31397a3856379e5704d4d10e0ff6d20e248a6431b5159e453bc1101687f8",
+      "values": {
+        "autoconversion_threshold": 0.001
+      }
+    },
+    "autoconversion_rate": {
+      "npz": "autoconversion_rate.npz",
+      "npz_sha256": "1d80c3e07754271ec6e205d6050d42aa900e1bf413acd9fce9061b282fd1dd48",
+      "receipt": "autoconversion_rate.json",
+      "receipt_sha256": "1f4efe514d1927f4a661cb7ae09397c5a72692a790504f0139c1ee668bd6fa44",
+      "values": {
+        "autoconversion_rate": 0.054
+      }
+    }
+  },
+  "scope": "Pristine WRF4.7.1 recompiles; each requested coefficient or source literal alone changed; source/table/caller provenance in individual receipts.",
+  "selected_columns": [
+    "wn3_0227_d02_18_bigg_y63_x98",
+    "wn3_0227_d02_00_bigg_y31_x169",
+    "swiss_20230115_d01_12_rime_y118_x68",
+    "swiss_20230115_d01_12_rime_y65_x59",
+    "swiss_20230115_d01_12_rci_y46_x33",
+    "wn3_0227_d02_18_bigg_y71_x116",
+    "wn3_0227_d02_18_bigg_y74_x121",
+    "wn3_0227_d02_00_bigg_y58_x241",
+    "wn3_0227_d02_00_bigg_y69_x266",
+    "swiss_20230115_d01_06_rime_y54_x65",
+    "swiss_20230115_d01_06_rime_y74_x82",
+    "swiss_20230115_d01_06_rime_y86_x91",
+    "swiss_20230115_d01_06_bigg_y122_x48",
+    "swiss_20230115_d01_06_bigg_y127_x31",
+    "swiss_20230115_d01_06_rci_y79_x101",
+    "swiss_20230115_d01_06_rci_y95_x94",
+    "swiss_20230115_d01_12_rime_y83_x83",
+    "swiss_20230115_d01_12_rime_y66_x102",
+    "swiss_20230115_d01_12_bigg_y31_x12",
+    "swiss_20230115_d01_12_bigg_y16_x14",
+    "swiss_20230115_d01_12_rci_y44_x21",
+    "swiss_20230115_d01_12_rci_y117_x112",
+    "swiss_20230115_d01_18_rime_y55_x41",
+    "swiss_20230115_d01_18_rime_y30_x115"
+  ]
+}

@@ -1,9 +1,0 @@
-{
-  "commit": "b68e46df6",
-  "clean_git_archive": true,
-  "full_component_npz": 8,
-  "original_pbl_json": 24,
-  "ROUND01_budget_generator_operand_SHA": true,
-  "cache": "NONE",
-  "scope": "clean extraction of tracked proof package, independent NumPy asset loading; external WRF source explicitly required for rebuilding"
-}

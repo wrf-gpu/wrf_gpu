@@ -1,7 +1,7 @@
 """Legacy NSSL one-moment (mp=19/21) REFL_10CM: pristine radardd02 ipconc=0 branch and its caller.
 
-Oracle: pristine WRF 4.7.1 module_mp_nssl_2mom.F (sha 29f42e76) column fixtures of s2-mpmore
-(proofs/s2_mpmore/nssl1mom/fixtures), stage S5 (``an`` after smallvalues) -> S6 ``dbz2d``
+Oracle: pristine WRF 4.7.1 module_mp_nssl_2mom.F (sha 29f42e76) column fixtures of evidence-96c1ce07ed
+(proofs/evidence_96c1ce07ed/nssl1mom/fixtures), stage S5 (``an`` after smallvalues) -> S6 ``dbz2d``
 (== DBZ_OUT).  fp32 is BYTE-exact; fp64 <= 1e-15 relative (XLA f64 log10 vs glibc, <= 1 ulp).
 """
 from dataclasses import replace
@@ -17,7 +17,7 @@ import pytest
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'proofs/s2_mpmore/nssl1mom/fixtures'
+DATA = ROOT / 'proofs/evidence_96c1ce07ed/nssl1mom/fixtures'
 CASES = range(1, 18)
 
 

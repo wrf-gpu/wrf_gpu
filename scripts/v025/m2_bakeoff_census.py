@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """M2 fused-module bake-off: static launch census (CPU-only).
 
-Sprint `.agent/sprints/2026-09-17-v0250-m2-fused-bakeoff` step 1.
+Sprint `evidence-9a70fa0f05d8` step 1.
 
 Ranks operator families of the operational FAST-shaped timestep by *launched
 kernels per timestep*, then picks the family for the ONE fused Pallas module.
@@ -32,7 +32,7 @@ bake-off harness's job (`m2_bakeoff_vertical_implicit.py`, manager-run).
 Usage (CPU):
     python scripts/v025/m2_bakeoff_census.py [--acoustic-substeps 10] \
         [--out <DATA_ROOT>/wrf_gpu2/v025/m2/census/m2_launch_census.json] \
-        [--md .agent/sprints/2026-09-17-v0250-m2-fused-bakeoff/CENSUS.md]
+        [--md evidence-73c343a775e9]
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ import cpu_guard  # noqa: E402,F401  MUST precede jax/gpuwrf imports
 SCHEMA = "wrf_gpu2.v025.m2.launch_census.v1"
 A6_CENSUS = REPO / "proofs/v025/m0/hlo_dtype_transfer_census.json"
 DEFAULT_OUT = Path("<DATA_ROOT>/wrf_gpu2/v025/m2/census/m2_launch_census.json")
-DEFAULT_MD = REPO / ".agent/sprints/2026-09-17-v0250-m2-fused-bakeoff/CENSUS.md"
+DEFAULT_MD = REPO / "evidence-73c343a775e9"
 
 # FAST d01 production geometry (proofs/v025/m0 census case_config).
 FAST_NZ, FAST_NY, FAST_NX = 44, 70, 120

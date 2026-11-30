@@ -1,6 +1,6 @@
-"""Parallel exact WRF/GNU Gaussian stream == the serial single-program kernel (lane w41-stoch).
+"""Parallel exact WRF/GNU Gaussian stream == the serial single-program kernel (lane evidence-5d1c6fbd23).
 
-The serial kernel is the u2-stoch reference qualified against original CPU-WRF seed words; the parallel
+The serial kernel is the evidence-63791d3e12 reference qualified against original CPU-WRF seed words; the parallel
 kernel must reproduce its innovations and resumed seed bit for bit, including the fallback path.
 """
 from datetime import datetime

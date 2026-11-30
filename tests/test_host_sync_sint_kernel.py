@@ -182,7 +182,7 @@ def _f64_eqns(jaxpr) -> int:
 
 @pytest.mark.parametrize(("xstag", "ystag"), ((False, False), (True, False), (False, True)))
 def test_sint_sides_on_real_fields_has_no_f64(xstag, ystag):
-    """S2 gate (review-s2small): a REAL force-down field leaves no f64 in sint_sides."""
+    """S2 gate (evidence-62079cc682): a REAL force-down field leaves no f64 in sint_sides."""
 
     import jax
 

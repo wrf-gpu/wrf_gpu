@@ -1,7 +1,0 @@
-{
-  "operational_glacier_dispatch": true,
-  "glacier_points": 22,
-  "TV_WRF_sentinel": true,
-  "SMOIS_all_ice": true,
-  "glacier_qsnow_dtype": "float32"
-}

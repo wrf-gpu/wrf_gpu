@@ -15,9 +15,9 @@ from typing import Any, Iterable, Mapping, Sequence
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = ROOT / ".agent/sprints/2026-05-27-m7-honest-speedup-skill-diff"
+SPRINT_DIR = ROOT / "evidence-d69770d2854f"
 DEFAULT_NAMELIST_GLOB = "<DATA_ROOT>/canairy_meteo/runs/wrf_l3/20260521_18z_l3_24h_*/namelist.output"
-DEFAULT_PIPELINE_RUN = ROOT / ".agent/sprints/2026-05-27-m7-daily-pipeline-integration/pipeline_run_20260521.json"
+DEFAULT_PIPELINE_RUN = ROOT / "evidence-93ae52046f91"
 DEFAULT_CPU_OUTPUT = SPRINT_DIR / "cpu_per_domain_wall_clock.json"
 DEFAULT_SPEEDUP_OUTPUT = SPRINT_DIR / "honest_speedup_table.json"
 DEFAULT_GPU_WALL_S = 324.77563990700037

@@ -1,3 +1,0 @@
-tests/v025/t_cfix_mynn/test_f20_mynn_caller.py :: 29 passed in 69.16s (0:01:09)
-tests/test_t_calleraudit_lower_error_traceback.py :: 2 passed in 1.43s
-tests/test_t_calleraudit_mynn_passive_native.py :: 9 passed, 1 warning in 464.93s (0:07:44)

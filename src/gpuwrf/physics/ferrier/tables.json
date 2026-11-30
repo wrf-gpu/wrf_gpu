@@ -2,9 +2,9 @@
   "source": "pristine WRF module_mp_fer_hires.F:GPVS/FPVSX/FPVSX0 + ETAMPNEW_DATA.expanded_rain",
   "source_commit": "7dfa32bc76996c5cbf4a24af8fd7a7ff3e1a477a",
   "source_hashes": {
-    "<USER_HOME>/src/wrf_pristine/WRF/phys/module_mp_etanew.F": "566a18b529a403f7f56bc9f8bcd94ea5a54521626398b6771d71139c11cfcefe",
-    "<USER_HOME>/src/wrf_pristine/WRF/phys/module_mp_fer_hires.F": "69e937f0f10b4964e3c6742cb852ef68df451dcdeb05ee82451c23a15bb72a57",
-    "<USER_HOME>/wrf_gpu2_lanes/s2-mpmisc/mp02-tree/proofs/v018/mp_oracles/ferrier_hires/oracle/ferrier_wrf_stubs.f90": "b08b56c3b39f295072f63e423f151bb56baf3158be4a7158ba83afe5da03d13e"
+    "WRF/phys/module_mp_etanew.F": "566a18b529a403f7f56bc9f8bcd94ea5a54521626398b6771d71139c11cfcefe",
+    "WRF/phys/module_mp_fer_hires.F": "69e937f0f10b4964e3c6742cb852ef68df451dcdeb05ee82451c23a15bb72a57",
+    "proofs/v018/mp_oracles/ferrier_hires/oracle/ferrier_wrf_stubs.f90": "b08b56c3b39f295072f63e423f151bb56baf3158be4a7158ba83afe5da03d13e"
   },
   "asset_sha256": "50b26be8d2ca01f157f88d5ac34e6d8105cf5812a26a9027c8a59eb1c6365ef0",
   "table_sha256": "28e60e6c83eb55889c4ab65eaa33e9fc3b557e5ab45c3dde7ee7153c2ef95a13",

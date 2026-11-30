@@ -63,7 +63,7 @@ def _seeded_case(kind, scene, tmp_path):
     if kind == "ruc":
         from gpuwrf.io.ruc_land_init import load_ruc_land
         from gpuwrf.coupling.ruc_surface_hook import RucRadiation
-        from test_o2_ruccli import _input
+        from test_evidence_f8c2f1fa05 import _input
         _input(tmp_path / "wrfinput_d01")
         static, land = load_ruc_land(tmp_path, "d01", num_soil_layers=6, dt=18.,
                                      p1=np.full((2, 3), 90000.))
@@ -97,7 +97,7 @@ def _seeded_case(kind, scene, tmp_path):
             else plane(i + 1.)) for i, key in enumerate(NoahMPLandState.__slots__)})
         nml = replace(nml, sf_surface_physics=4, use_noahmp=True, noahmp_land=land)
     elif kind == "lake":
-        from test_s1_lake_wiring import bundle_for
+        from test_evidence_eaf4fadc34_wiring import bundle_for
         nml = replace(nml, sf_lake_physics=1, lake_bundle=bundle_for((2, 3)))
     elif kind in ("grid_fdda", "spectral_fdda"):
         from gpuwrf.assimilation.fdda_grid import GridFddaInputs, GridFddaOptions

@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-DATA=ROOT/'proofs/s2_mpmore/jensen55'
+DATA=ROOT/'proofs/evidence_96c1ce07ed/jensen55'
 spec=importlib.util.spec_from_file_location('vapor_libm',DATA/'libm_numpy.py')
 libm=importlib.util.module_from_spec(spec);spec.loader.exec_module(libm)
 jax.config.update('jax_enable_x64',True)

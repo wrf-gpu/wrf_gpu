@@ -1,9 +1,0 @@
-{
-  "scope": "M5 producer-leak mutation; only the source-placement assertion omitted from the test",
-  "returncode": 1,
-  "failures": 3,
-  "errors": 0,
-  "tests": 3,
-  "numeric_operand_assertion": true,
-  "restored": true
-}

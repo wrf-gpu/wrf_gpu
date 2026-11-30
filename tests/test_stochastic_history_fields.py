@@ -1,4 +1,4 @@
-"""SPP history fields FIELD_CONV/FIELD_PBL/FIELD_SF with cu_physics=0 (lane w41-stoch).
+"""SPP history fields FIELD_CONV/FIELD_PBL/FIELD_SF with cu_physics=0 (lane evidence-5d1c6fbd23).
 
 Original CPU-WRF 24 h Swiss references st3 (spp=1) and st4 (all switches) write all three as +0 in every
 cell of all 25 frames; the GPU arms of the same namelists lacked them (writer gap). The writer now emits
@@ -16,7 +16,7 @@ from gpuwrf.io.producer_history import STOCH_FIELDS, inactive_names
 from gpuwrf.io.wrfout_writer import _lookup, prepare_wrfout_payload, write_prepared_wrfout
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 
-PROOF = json.loads((Path(__file__).resolve().parents[1]/"proofs/w41_stoch/FIELD_SPP_CPU_ALL_FRAMES.json").read_text())
+PROOF = json.loads((Path(__file__).resolve().parents[1]/"proofs/evidence_5d1c6fbd23/FIELD_SPP_CPU_ALL_FRAMES.json").read_text())
 SPP = SimpleNamespace(patterns=(None,)*4 + (object(),)*3)
 
 

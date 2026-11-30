@@ -1,4 +1,4 @@
-"""4D-LETKF observation equivalents over the cycle window from each member's own hourly frames (lane a1-obs).
+"""4D-LETKF observation equivalents over the cycle window from each member's own hourly frames (lane assimilation-obs).
 
 ``hx_4d(obs, member_run_dirs, t_a, window_h, geo)`` evaluates every observation valid in the window
 (t_a - window_h, t_a] on each member's OWN history frame nearest to the observation time (within

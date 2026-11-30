@@ -8,7 +8,7 @@
 - E41: HARD_PASS (HLO UNKNOWN, offengelegt).
 - FINAL_RW_VERDICT.json: overall MANAGER_DECISION, nur wegen der QGRAUP-Trace-Klasse.
 
-**QGRAUP d03 t72:** GPU 0 vs CPU 6,58e-12 kg/kg, identisch mit v0.4.4. Belege von v45-graupel (RC_TRAJECTORY_REPORT, Commit 340d8d8b56):
+**QGRAUP d03 t72:** GPU 0 vs CPU 6,58e-12 kg/kg, identisch mit v0.4.4. Belege von evidence-a5ca739eaa (RC_TRAJECTORY_REPORT, Commit 340d8d8b56):
 - Der Fix 720d8d2937 ist im tatsächlich geladenen GPU-Programm vorhanden und wird verwendet (PTX/SASS).
 - Pristine WRF auf den rekonstruierten RC-t72-Säulen liefert ebenfalls 0.
 - Die Trace-Spur bei h71 ist ein anderes Ereignis (46 Zellen, max. 6,4e-11).
@@ -20,4 +20,4 @@
 - Die Release-Notes nennen Belege und offene Ursache.
 - Die Ursachenanalyse (h70-Checkpoint plus CPU-Replay, R5G-18s-Daten) wird ein v0.4.6-Punkt.
 
-**Weiter:** Release-Docs final (Speed-Zeilen), final.sh, Wheel-Smoke, Release-Critic cr-w44-rc, dann Tag und Push.
+**Weiter:** release-evidence final (Speed-Zeilen), final.sh, Wheel-Smoke, Release-Critic evidence-d43c26d8aa, dann Tag und Push.

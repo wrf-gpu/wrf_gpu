@@ -1,7 +1,7 @@
 """Long-horizon divergence-GROWTH metric (ADR-031 S4 equivalence gate).
 
 Implements the reduced-precision EQUIVALENCE CRITERION from
-``.agent/decisions/REDUCED-PRECISION-EQUIVALENCE-AND-FP32-RIGOR.md §3``:
+``evidence-2eba7c975d65 §3``:
 
   > Long-horizon non-escalating divergence: over a long forecast (72 h+), the
   > fp32 solution must NOT escape / diverge from the fp64-and/or-CPU-WRF oracle

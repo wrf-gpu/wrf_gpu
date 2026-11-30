@@ -11,7 +11,7 @@ import numpy as np
 from scripts import v0234_corrected_ni_gain1_ab as gain1
 
 
-SPRINT_DIR = Path(".agent/sprints/2026-07-13-v0234-corrected-ni-gain1-ab")
+SPRINT_DIR = Path('validation_records/historical/evidence-73cdedae9026')
 
 
 def test_preimport_environment_has_exactly_one_numerical_difference() -> None:

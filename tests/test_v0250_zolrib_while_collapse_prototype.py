@@ -7,7 +7,7 @@ the acoustic while-condition (see the sprint WORKER_REPORT.md).  The prototype
 here unrolls that loop at trace time WITHOUT touching ``physics/**``.
 
 Pre-registered gates (declared in
-``.agent/sprints/2026-09-18-v0250-acoustic-while-collapse/zolrib_unroll_prototype.py``
+``evidence-69213b636ce4``
 BEFORE first run, per the E1/FMA precedent
 ``proofs/v025/econ/compare_e1_applied_anchor_VIOLATION.json``):
 

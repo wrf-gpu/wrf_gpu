@@ -24,7 +24,7 @@ from typing import Any
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure"
+SPRINT = REPO / "evidence-98dacceeeb18"
 PROMPT = Path("/tmp/v0234_gpt_mf_seam_prompt.txt")
 CONTRACT = SPRINT / "CONTRACT.md"
 QUESTION = SPRINT / "GPT_MANAGER_QUESTION.md"

@@ -1,6 +1,6 @@
 """E41 NO_KERNEL class: a JAX-cache executable without native CUDA ELF passes only with a pure buffer-move HLO.
 
-Fixtures are real cache files from the v50-gust G0 arm (GPU 2026-11-11 14:05Z, cache/g0/jax):
+Fixtures are real cache files from the evidence-7b146c20c6 G0 arm (GPU 2026-11-11 14:05Z, cache/g0/jax):
 - g0_identity_convert.jaxcache.zst = jit_convert_element_type-1f92d308...-cache (s32[14,12] parameter -> copy, 0 ELF)
 - g0_add.jaxcache.zst              = jit_add-a3b99082...-cache (one loop fusion, 1 ELF)
 """

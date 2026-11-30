@@ -605,7 +605,7 @@ def wdm6_adapter(state: State, dt: float, grid=None, *, return_precipitation=Fal
     slmsk_2d = jnp.where(jnp.asarray(state.xland) < 1.5, 1.0, 2.0)
     # One scalar land/sea mask per column, as in the WRF wdm6 wrapper.
     slmsk = jnp.asarray(slmsk_2d).reshape(ny * nx)
-    # e41-class (c11, Swiss 42x42): Nn reaches WDM6 column-major (root flow_dep fence), and its column-view
+    # evidence-68d1209290 (c11, Swiss 42x42): Nn reaches WDM6 column-major (root flow_dep fence), and its column-view
     # transpose became the hero of ONE kInput fusion that absorbed the WDM6 column body (1613 HLO instr,
     # 23 outputs, 102 cloned callees; ptxas > 57 min / 25.9 GiB). Fencing only that view keeps the transpose
     # its own small fusion. Identity op; grids above SMALL_GRID_COLUMNS trace nothing new.
@@ -1399,7 +1399,7 @@ def gf_adapter(state: State, dt: float, grid=None, *, ishallow_g3: int = 0,
     module_cumulus_driver.F:1305), Registry default 0: no CUP_gf_sh call and ``cutens=0``
     (module_cu_gf_wrfdrv.F:331, :504).  The namelist honour check refuses ishallow != 0.
 
-    WRF GFDRV caller inputs (t-cfix-cu F18): deep forced sounding with the held
+    WRF GFDRV caller inputs (evidence-9810c01210 F18): deep forced sounding with the held
     RTHFTEN/RQVFTEN, RTHRATEN and this step's RTHBLTEN/RQVBLTEN (gf_wrfdrv:412-417;
     ``forcing_entry_state`` turns an Euler-applied PBL increment into its rate);
     ``PSUR = p8w(1)*.01`` with P8W = p_hyd_w (:385); ``omeg = -g*rho*w`` on the
@@ -2603,10 +2603,10 @@ CU_SCAN_ADAPTERS = {
     6: tiedtke_adapter,
     # v0.23 F2: New-Tiedtke, machine-precision-proven column kernel.
     16: ntiedtke_adapter,
-    # v0.3.4 o1-grell: Grell-3D / Grell-Devenyi (proofs/v034, CPU-oracle-qualified).
+    # v0.3.4 evidence-066e507dc1: Grell-3D / Grell-Devenyi (proofs/v034, CPU-oracle-qualified).
     5: g3_adapter,
     93: gd_adapter,
-    # v0.3.4 o1-sas: scale-aware GFS SAS -- rates only; the held-rate cadence step is
+    # v0.3.4 evidence-34c5621e3b: scale-aware GFS SAS -- rates only; the held-rate cadence step is
     # routed explicitly in the cumulus slot (coupling.scalesas_adapter), like KF.
     4: scalesas_rates,
     94: sas94_rates,
@@ -2646,11 +2646,11 @@ PBL_SCAN_ADAPTERS = {
 
 
 # --------------------------------------------------------------------------- #
-# v0.3.4 (lane o1-nlbind): fp64 islands for MP/PBL adapters that cannot TRACE under the
+# v0.3.4 (lane evidence-d69ca80d5b): fp64 islands for MP/PBL adapters that cannot TRACE under the
 # release REAL32 carry.  Their column kernels are fp64-savepoint-parity ports; fed
 # mixed f32 State leaves and f64 metrics (dz from ph.astype(f64)) their internal
 # scan/cond/while carries change dtype and tracing fails (Swiss RD11 CLI probe,
-# proofs/o1_nlbind).  The island widens the State to f64 for the call and writes
+# proofs/evidence_d69ca80d5b).  The island widens the State to f64 for the call and writes
 # every leaf back at its carry dtype.  Without the REAL carry (theta not f32,
 # e.g. the legacy fp64 path) it calls the adapter unchanged.  Not WRF REAL arithmetic: a
 # documented opt-in precision island for non-release schemes.
@@ -2685,8 +2685,8 @@ def _fp64_island(adapter):
     return island
 
 
-# O2 (o2-rootbdy): + 24 WSM7 -- reached the same _nislfv carry-dtype failure once its root qh
-# boundary was routed (WSM6 sedimentation helpers; Swiss probe proofs/o2_rootbdy).
+# O2 (evidence-77e41db934): + 24 WSM7 -- reached the same _nislfv carry-dtype failure once its root qh
+# boundary was routed (WSM6 sedimentation helpers; Swiss probe proofs/evidence_77e41db934).
 FP64_ISLAND_MP_CODES: tuple[int, ...] = (1, 2, 3, 4, 6, 10, 13, 14, 16, 24, 26, 97)
 for _code in FP64_ISLAND_MP_CODES:
     MP_SCAN_ADAPTERS[_code] = _fp64_island(MP_SCAN_ADAPTERS[_code])

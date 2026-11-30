@@ -1,7 +1,7 @@
 """Morrison mp=10/40 REFL_10CM (and mp=40 MSKF_REFL_10CM) from WRF refl10cm_hm.
 
 Oracle: pristine WRF 4.7.1 module_mp_morr_two_moment[_aero].F refl10cm_hm after
-MORR_TWO_MOMENT_INIT[_AERO](0) (proofs/t_classd/morr_radar_oracle), REAL4 and REAL8 builds,
+MORR_TWO_MOMENT_INIT[_AERO](0) (proofs/evidence_7a57fa3f6e/morr_radar_oracle), REAL4 and REAL8 builds,
 304 columns (300 real c08/c20 history columns incl. 150 melting-layer columns, 4 synthetic).
 REAL4 BYTE on every level (incl. the DOUBLE melting integral); the radar permittivities follow
 WRF's literal kinds (single-precision csqrt for water).
@@ -17,7 +17,7 @@ import pytest
 
 jax.config.update('jax_enable_x64', True)
 ROOT = Path(__file__).resolve().parents[2]
-FIX = ROOT / 'proofs/t_classd/morr_radar_oracle/fixtures'
+FIX = ROOT / 'proofs/evidence_7a57fa3f6e/morr_radar_oracle/fixtures'
 
 
 def _data():
@@ -186,7 +186,7 @@ def test_operational_seed_and_post_rk_context(mp, monkeypatch):
     updated, precip, context = op._apply_post_rk_microphysics(st, nl, return_precipitation=True,
                                                               return_radar_context=True, step_index=jnp.int32(1))
     assert len(context) == 9
-    # Composition with the public precipitation carry (t-calleraudit F1): the radar call returns
+    # Composition with the public precipitation carry (evidence-530847055e F1): the radar call returns
     # the same RAINNCV/SNOWNCV/GRAUPELNCV slots as the radar-off call.
     plain, plain_precip = op._apply_post_rk_microphysics(st, nl, return_precipitation=True)
     assert set(precip) == set(plain_precip)
@@ -220,7 +220,7 @@ def test_nested_writer_mskf_reflectivity(tmp_path, radar):
 
 @pytest.mark.parametrize('mp', [10, 40])
 def test_changed_morrison_radar_constants_change_aot_keys(mp, tmp_path, monkeypatch):
-    """t-aotkey rule: refl10cm_hm constants are host globals baked into the program -> they key it."""
+    """evidence-d7924e632d rule: refl10cm_hm constants are host globals baked into the program -> they key it."""
     import gpuwrf.diagnostics.morrison_radar as M
     from gpuwrf.contracts.grid import GridSpec
     from gpuwrf.runtime import aot_cheap_key as ck, aot_executable as ax, aot_precompile as ap

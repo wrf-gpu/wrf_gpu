@@ -367,7 +367,7 @@
   "physics.ysu_topdown_pblmix": 1
  },
  "checkpoint": {
-  "path": "proofs/r_docs040/RELEASE_CHECKPOINT.json",
+  "path": "proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json",
   "sha256": "75f737e691e8fccb746f11b3622738c986838d8f564b898668d6ad9c16506857"
  },
  "configurations": [

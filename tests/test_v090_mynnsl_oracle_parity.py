@@ -47,7 +47,7 @@ def test_oracle_source_is_byte_identical_pristine():
 
 def test_production_mynnsl_matches_pristine_oracle(tmp_path):
     # The pristine oracle is REQUIRED: a missing compiler is a FAILURE, never a
-    # silent skip (B39: the old hard-coded /home/user path skipped on this host).
+    # silent skip (B39: the old hard-coded <USER_HOME> path skipped on this host).
     gf = _gfortran()
     assert gf is not None, "gfortran for the pristine MYNN-SL oracle not found (set FC)"
     # build the fp32 oracle (how WRF runs) into a private dir on lane cores

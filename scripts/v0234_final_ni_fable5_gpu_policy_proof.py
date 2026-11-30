@@ -28,7 +28,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT_DIR = REPO / "evidence-fde4583d795e"
 CASE_ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z"
@@ -48,8 +48,8 @@ INITIAL_GPU_FRAME_SHA = "95fa068b4712090254366b16ca01367c9b4cbab61b09ec621a5d1c4
 FROZEN_PAIR_STATE = TERMINAL1 / "incremental-pairs.json"
 FROZEN_PAIR_STATE_SHA = "57308a1a53bc6bd1442cb6c69c392fc1393b1b6556092fd02dd6137e6dafefb5"
 MANAGER_POLICY = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v024-real1km-perf/"
-    ".agent/decisions/V0234-CORRECTED-IDENTITY-POLICY.md"
+    "evidence-1e7d369dea80"
+    "evidence-794431aff75f"
 )
 MANAGER_POLICY_SHA = "c991f2c83d814eb0efb1d99071b39a0b2e636e92b70bd90268e066af60612df2"
 GPU_COMMIT = "66a5fbde1a1591cfadbcce74e481bbbc28f5057b"

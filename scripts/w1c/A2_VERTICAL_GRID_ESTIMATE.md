@@ -1,6 +1,6 @@
 # A2 — vertical-grid variant (60–70 eta levels, densified 300–2000 m): estimate only, nothing built
 
-wrf_gpu2 lane v46-icvariant, 2026-10-31. Labels: [M] measured, [I] inferred, [U] unknown.
+wrf_gpu2 lane evidence-be18207bc4, 2026-10-31. Labels: [M] measured, [I] inferred, [U] unknown.
 
 ## Today
 - W1a namelist `e_vert = 45` (44 mass levels), dt 27/9/3, `w_damping 1`, `damp_opt 3`, `epssm 0.5` [M].

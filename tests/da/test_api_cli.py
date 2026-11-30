@@ -271,7 +271,7 @@ def test_inflation_plugin_bias_corrected_obs_and_state_files_are_used(case, monk
     assert [e["path"] for e in plan["entries"] if e["role"] == "inflation_state"] == [str(state.resolve())]
 
 
-# --- critic cr-w41-da-core items 2-4 on the shipped case ------------------------------------------------------------
+# --- critic evidence-68f446b410 items 2-4 on the shipped case ------------------------------------------------------------
 
 def _copy_case(case, dest, *, width=None, experiments=None, params=None):
     shutil.copytree(case, dest, ignore=shutil.ignore_patterns("out*", "cycle_case*", "bad.json", "pytest*"))

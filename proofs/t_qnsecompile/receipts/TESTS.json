@@ -1,9 +1,0 @@
-{
-  "source": "3bf756cfe",
-  "tests": 10,
-  "failures": 0,
-  "errors": 0,
-  "skipped": 0,
-  "xml_path": "<USER_HOME>/wrf_gpu2_lanes/t-qnsecompile/QC04/tests.xml",
-  "xml_sha256": "9df4e8cb68669015971c70f500a6c6c8a17d2f2f6ec25f88fb4e93091a4583a9"
-}

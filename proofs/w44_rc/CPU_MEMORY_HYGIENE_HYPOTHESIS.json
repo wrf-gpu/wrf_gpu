@@ -1,7 +1,0 @@
-{
-  "hypothesis": "discarding unused init/d01 trace/compiler caches lowers d02 CPU compile peak below12G",
-  "change": "CPU-seq-smoke-only clear_caches+gc at runtime creation/domain boundaries; no model/flags/caps/GPU-path change",
-  "new_tools": "<DATA_ROOT>/wrf_gpu2/scratch/w44-rc/tools_v044_v2",
-  "old_failure_retained": true,
-  "one_necessary_retry": true
-}

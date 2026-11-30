@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,json,dataclasses
 import numpy as np
 
-gate=Path('<USER_HOME>/wrf_gpu2_lanes/host-sync/B36/gate.py').read_text()
+gate=Path('<USER_HOME>/wrf_validation/run-evidence/B36/gate.py').read_text()
 scope={'__name__':'__main__'}
 exec(compile(gate.split('\ndef error(')[0],'<B36-frozen-fixture-loader>','exec'),scope)
 jax,jnp=scope['jax'],scope['jnp']

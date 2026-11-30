@@ -19,7 +19,7 @@ jaxpr, raw HLO, Triton IR with locations) is byte-identical (FINDINGS E109/E134)
 This module only supplies the non-CUDA branches.
 
 ROCm native Triton is an unqualified capability tuple today: it runs interpreted
-(the S1-port correctness route) with a one-time warning unless
+(the evidence-18ed5b8e69 correctness route) with a one-time warning unless
 ``GPUWRF_ROCM_TRITON_NATIVE=1`` explicitly admits the experimental native route.
 The variable is read at trace time, so it enters the AOT trace-env hash.
 """

@@ -1,4 +1,16 @@
-# Known issues — v0.5.2
+# Known issues — v0.6.0
+
+## v0.6.0
+
+The release notes describe open differences in acoustic divergence memory,
+geopotential, pressure after microphysics and specified root boundaries.
+[Scope and measurements](release_notes/RELEASE_NOTES_v0.6.0.md#known-differences-from-cpu-wrf)
+
+- **RRTMG shortwave.** The default uses PIFM (`kmodts=2`), as in stock
+  WRF 4.7.1. With `GPUWRF_RRTMG_SW_REFTRA_WRF` or either SW/LW fusion
+  flag off, legacy and diagnostic runs use Eddington two-stream
+  (`kmodts=1`). This differs from stock WRF and can occur with
+  `GPUWRF_FAST_DEFAULTS=0`. A fix is planned for v0.6.1.
 
 ## v0.5.2
 
@@ -81,7 +93,7 @@ program. Pristine WRF on the tested reconstructed RC t72 columns also gives
 zero. These are reconstructed hourly inputs, not actual pre-microphysics
 savepoints. The trajectory and the process responsible between 71 and 72 h
 remain OPEN; a coupled “trajectory trace, not a port defect” conclusion has
-not been established. See v45-graupel report commit `340d8d8b56`.
+not been established. See evidence-a5ca739eaa report commit `340d8d8b56`.
 Closing that cause is a proposed v0.4.6 item. The raw integrity failure remains
 visible. The [manager decision](docs/release/evidence/v045/MANAGER_DECISION_V045_QGRAUP_20261029.md)
 explicitly accepts this disclosed trace disposition for v0.4.5. The
@@ -261,7 +273,7 @@ in the affected columns and is planned for a later release.
 
 `tests/test_v040_urban_slucm_wiring.py::test_catalog_and_validation_accept_slucm` checks for a
 phrase in the catalogue note of the BEP/BEM urban options that the note no longer contains, and
-`tests/a1_da/test_member_driver.py::test_process_aot_reuse_shares_only_blob_loaded_executables`
+`tests/letkf/test_member_driver.py::test_process_aot_reuse_shares_only_blob_loaded_executables`
 inspects an internal function closure that changed. Both fail identically on the v0.4.1 release
 and on v0.4.2; the model code they cover is unchanged. All other CPU tests of the release
 candidate pass or are skipped with a stated reason.
@@ -335,7 +347,7 @@ such a run carry the other date's water soil temperatures (never in wrfout).
 
 For a grid whose land `TMN` changes with the date, or to be safe with any v0.3.x shared cache, set
 `GPUWRF_AOT_VERIFY=1` (a mismatching nested program is quarantined and recompiled, about 6 minutes on
-v0.3.3), or upgrade. [Impact record](proofs/w41_v033impact/IMPACT.json).
+v0.3.3), or upgrade. [Impact record](proofs/evidence_9fcbe6063b/IMPACT.json).
 
 ## v0.4.1 opt-in features: limits
 
@@ -364,7 +376,7 @@ v0.3.3), or upgrade. [Impact record](proofs/w41_v033impact/IMPACT.json).
   domains ([upstream issues](docs/UPSTREAM_WRF_BUGS.md)).
 - **FLG radiation (`ra_lw/ra_sw_physics=7`, experimental, CPU-only)**: the 17 strict original-WRF
   band-bound tests are xfailed (strict), pre-existing since v0.4.0; each cites the per-band disposition
-  in [FG93](proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json) (max band error
+  in [FG93](proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json) (max band error
   0.0014 W/m²; 10 bands outside the native-compiler envelope, not independently source-bounded). They
   are known limitations, not passes.
 - **WDM5/WDM7 (`mp_physics=14/26`)**: the v0.4.1 compiler barrier leaves residual stack use above
@@ -391,7 +403,7 @@ hashes and source bindings are in the [support matrix](docs/release/SUPPORT_MATR
 F20 covers five24h default cases. C5′ reruns Swiss/PROD/WN3-0227 with150
 paired domain-frames, bounded D6/inventory/NF0 and actual E41 PASS3/3.
 Host transfers/synchronization/callback counts equal F20; matched nsys −1.4%
-is not S1 or ABAB. [Default closure](proofs/s2_integrate/batch62/gate_WN3_closed/GATE_CLOSURE.json).
+is not S1 or ABAB. [Default closure](proofs/evidence_374c5585c6/batch62/gate_WN3_closed/GATE_CLOSURE.json).
 
 [66/66 accepted-scope scientific D6 PASS](docs/release/FINAL_COMPOSITES_v0.4.0.md)
 are recorded at00:26Z on17October with their measured source. All66 scientific scopes pass:65 full24h plus c45 accepted6h. The [class-A/default fix list](docs/release/FIXES_v0.4.0.md)
@@ -409,18 +421,18 @@ This is not S1 or a new whole-run speedup claim.
 
 Residual actual E41 remains **FAIL**: maximum STACK512B and kInput1353
 optimized HLO instructions. Exact sites and SHA bindings are retained in the
-[E41 inventory](proofs/r_docs040/E41_OPTIN_DISCLOSURE.json). The old failed
+[E41 inventory](proofs/evidence_de26a73ba4/E41_OPTIN_DISCLOSURE.json). The old failed
 compile's host RSS/cgroup measurements are not a current minimum-RAM claim;
 the successful run used a48GiB host-memory cap, not a measured requirement.
-[Historical triage and final qualification](proofs/r_docs040/RELEASE_CHECKPOINT.json).
+[Historical triage and final qualification](proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json).
 
 ## v0.4.0 draft qualification limits
 
 These limits apply to the v0.4.0 release and the exact source-specific
 receipts below.
 The [support matrix](docs/release/SUPPORT_MATRIX_v0.4.0.md),
-[historical frozen snapshot](proofs/r_docs040/EVIDENCE_SNAPSHOT.json) and
-[post-merge reconciliation](proofs/r_docs040/RECONCILIATION.json) distinguish
+[historical frozen snapshot](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json) and
+[post-merge reconciliation](proofs/evidence_de26a73ba4/RECONCILIATION.json) distinguish
 bounded D6 results, field coverage, E41 resources and items that are not yet validated.
 The v0.3.4 statements retained below are dated historical records.
 
@@ -443,14 +455,14 @@ Goddard radiation 5/5 has an accepted six-hour scope: seven frames, complete
 346-field inventory, zero bounded misses/nonfinite output and E41 PASS [M].
 The 24-hour attempt has only h0–23; h24 was cut by the run cap. The tile-2048
 repair supersedes the old slowdown report. It is not a full 24-hour PASS.
-[Accepted receipt and source](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+[Accepted receipt and source](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 
 ### Source-bound opt-in E41 disclosure (00:26Z final)
 
-This table is generated from v-prep's final `FINAL_E41_DISCLOSURES.json`
+This table is generated from evidence-689a1c6733's final `FINAL_E41_DISCLOSURES.json`
 at `2026-10-17T00:30:45.643194+00:00`: **32 FINAL resource FAILs**, with
 33 PASS and c89 UNKNOWN counted separately. The [portable exact-content
-projection](proofs/r_docs040/FINAL_E41_DISCLOSURES.json) retains every actual STACK site, kInput fusion,
+projection](proofs/evidence_de26a73ba4/FINAL_E41_DISCLOSURES.json) retains every actual STACK site, kInput fusion,
 non-leaf/recompute callee, ELF/JIT/AOT origin and receipt SHA. All rows below
 are measured registered FINAL sources (F); the three historical-only failures
 in the earlier provisional inventory do not enter the final counts. Raw
@@ -523,13 +535,13 @@ and NF0, but raw D6 remains INCOMPLETE because DLF2 was missing. The merged
 DLF2 writer preserves WRF's initialized +0 while shallow convection is refused;
 registered-source c89 now passes full24h D6/inventory/NF0; native E41
 remains UNKNOWN while the separate offline STACK1240B scan is FAIL.
-[Current receipt](proofs/r_docs040/RELEASE_CHECKPOINT.json).
-[CAM-MG detail](docs/CAMMGMP.md), [raw receipt/decision](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+[Current receipt](proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json).
+[CAM-MG detail](docs/CAMMGMP.md), [raw receipt/decision](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 The localized defect is in jaxlib/XLA's bundled Triton pipeline: a minimal
 reproducer lost live input loads and wrote zeros, while stock Triton retained
 them and passed the small actual-GPU activity gate. This does not by itself
 qualify the full native CAM-MG forecast. The retained localization packet is
-[proofs/t_rainnc/LOCALIZATION.json](proofs/t_rainnc/LOCALIZATION.json).
+[proofs/evidence_8aed7e08f2/LOCALIZATION.json](proofs/evidence_8aed7e08f2/LOCALIZATION.json).
 
 
 `km_opt=3` is GPU-refused by the integrated pre-JAX/pre-device guard.
@@ -537,15 +549,15 @@ The Swiss GPU forecast became nonfinite in U at
 step200 (one hour); attempted original-CPU Swiss/Madrid references crashed.
 Both classes of failure remain preserved; column evidence is not a successful
 coupled reference. [Original failed pair](proofs/v040/gpuqual/km3/D6.json),
-[decision](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+[decision](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 
 The c05 WSM5/ACM2/Grell composite on de374a3c0 retains RAINNC RMSE1.108mm,
 above the frozen1mm bound at h16–24 [M]. The paid ACM2 condensate-caller successor5131ddffb now has a full24h
 original-CPU bounded D6/coverage PASS over25frames, with E41FAIL and F2OPEN.
 The earlier failed trajectory remains failed. The merged final-composition
 source04cb09f816 c05 also passes strict24h D6, full inventory and NF0, while
-E41 remains FAIL. [Composed-source receipt](proofs/r_docs040/RECONCILIATION.json),
-[earlier successor receipt](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+E41 remains FAIL. [Composed-source receipt](proofs/evidence_de26a73ba4/RECONCILIATION.json),
+[earlier successor receipt](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 Jensen c87 and final-source NTU c88 now pass full24h D6/inventory/NF0 with
 E41FAIL. Older QHAIL-incomplete output remains historical. The merged writers do not relabel old receipts.
 [Current registered-source table](docs/release/FINAL_COMPOSITES_v0.4.0.md).
@@ -570,7 +582,7 @@ every GPU amplitude or repair. Residual GPU/original extremum ratios are
 1.164901 for WDM Nr [M]. WDM snow/graupel visit-count differences also remain
 OPEN; counts are repeated phase-field visits, not unique events. No extra
 clip or new acceptance band was introduced.
-[Original-WRF comparison and disposition](proofs/t_f2neg/REPORT.md).
+[Original-WRF comparison and disposition](proofs/evidence_62a5836cf7/REPORT.md).
 
 The final hail quartet retains negative-event justification as OPEN. Its
 observed nonfinite counters are zero, but qh is absent from the counted field
@@ -588,8 +600,8 @@ depend materially on an undefined value. Designated comparisons use unchanged
 original bodies compiled under the documented ZERO convention; raw-original
 results and initialization spread remain preserved. Blanket compiler
 initialization can affect other undefined sites too. Frozen D6 bounds do not
-change. [Upstream source proof](proofs/t_p3fix/UPSTREAM_WRF_BUGS.md),
-[original/ZERO reference disposition](proofs/t_p3fix/DISPOSITION.md).
+change. [Upstream source proof](proofs/evidence_78145c3b73/UPSTREAM_WRF_BUGS.md),
+[original/ZERO reference disposition](proofs/evidence_78145c3b73/DISPOSITION.md).
 
 The retained P3 native column replay has 240 strict deviations; eight values
 remain outside the independently reproduced original 44-level FMA envelope
@@ -597,21 +609,21 @@ remain outside the independently reproduced original 44-level FMA envelope
 not relabelled as a strict column pass. MP52's compiler repair produced an original-CPU 24-hour bounded D6 PASS and
 actual E41 PASS at its measured source. Newer P3 50–53 receipts also close
 full history inventory; the earlier missing-field reports remain historical.
-Final composed-source approval is **TBD-VALIDATION**. [P3 numerical disposition](proofs/t_p3fix/DISPOSITION.md),
+Final composed-source approval is **TBD-VALIDATION**. [P3 numerical disposition](proofs/evidence_78145c3b73/DISPOSITION.md),
 [MP52 successor](proofs/t_p3compile/QUALIFICATION.json),
-[later radar retention](proofs/t_writer_p3_radar/QUALIFICATION.json).
+[later radar retention](proofs/evidence_940c5be611_p3_radar/QUALIFICATION.json).
 
 ### WDM5 and Jensen compiled residuals
 
 WDM5 Nn/Nc miss the canonical two-percent number band in the theta-handoff
 columns; original REAL4 versus REAL8 itself differs by 9.8852928e7 #/kg [M].
 The retained fp64 island is precision-sensitive. This is not a number-gate
-PASS or a new tolerance. [Two-call original-kind evidence](proofs/t_thetafix/README.md).
+PASS or a new tolerance. [Two-call original-kind evidence](proofs/evidence_4eb1506c8c/README.md).
 
 Jensen's existing compiled CPU column implementation has 335 values outside
 its independent enclosure across 17 finite columns [M]; those remain small
 experimental deviations, not strict enclosure passes.
-[Original column qualification](proofs/s2_mpmore/jensen55/STATUS55.json).
+[Original column qualification](proofs/evidence_96c1ce07ed/jensen55/STATUS55.json).
 Its expanded ice diagnostics preserve previous operational outputs,
 but 165 values across 17 original columns exceed the unchanged input-ULP/FMA
 enclosure, with maximum relative excess 1.43e-5 [M]. The small diagnostic
@@ -624,12 +636,12 @@ deviation is explicitly disclosed; full coupled GPU qualification remains
   coupled coverage because original CPU-WRF crashes on the attempted cases.
   They are not successful reference forecasts. Crop/tile/map-selected
   irrigation branches without geographically valid NCAR maps lack 3-D
-  validation. [Reference/exclusion receipts](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  validation. [Reference/exclusion receipts](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 - Class-D producers and WRF-constant fields are merged (batch40/41), with
   admitted initialized/held branches and active refusals listed below. CPU
   producer proofs do not qualify final GPU trajectories or repair old missing
-  inventories. [Composition](proofs/s2_integrate/batch40/QUALIFICATION.json),
-  [independent caller review](proofs/rv_t_classd/composition_review/VERDICT_COMPOSITION.md).
+  inventories. [Composition](proofs/evidence_374c5585c6/batch40/QUALIFICATION.json),
+  [independent caller review](proofs/evidence_af7f149441/composition_review/VERDICT_COMPOSITION.md).
 - The earlier Shin-Hong diagnostic deviation has a later caller/kernel
   correction with source44b7b226b c07 full24h D6/coverage PASS and E41FAIL;
   final-source identity and the disclosed native quantum residual remain separate.
@@ -642,20 +654,20 @@ deviation is explicitly disclosed; full coupled GPU qualification remains
   and GBM is still not written (needs a step-program change). GPU 24 h re-runs
   (MYJ, BouLac, Shin-Hong `shinhong_tke_diag=1`) and a 6 h CAM-UW run pass D6
   against original CPU-WRF; lead-0 `TKE_PBL` is byte-identical.
-  [Measurement and fix](proofs/w41_shinhongtke/README.md).
+  [Measurement and fix](proofs/evidence_59512bc6f1/README.md).
   GBM mixing diagnostics retain small strict residuals. Their investigation
   is separate from finite output or bounded forecast comparisons.
-  [CAM-MG/PBL caller audit](proofs/s2_cammg/README.md),
-  [GBM repair qualification](proofs/t_c02nan/NAN_REPAIRS_QUALIFICATION.json).
+  [CAM-MG/PBL caller audit](proofs/evidence_b13acb22c5/README.md),
+  [GBM repair qualification](proofs/evidence_64dbec8c76/NAN_REPAIRS_QUALIFICATION.json).
 - MP28's startup emission-height correction follows the measured mismatch
   between WRF interface height and the port's mass-averaged height. Its
   CPU producer evidence does not establish a new full GPU trajectory PASS.
   [Measured mismatch](proofs/v040/gpuqual_mp28_followup/summary.md),
-  [subsequent fix](proofs/t_writer_mp28_emission/QUALIFICATION.json).
+  [subsequent fix](proofs/evidence_940c5be611_mp28_emission/QUALIFICATION.json).
 - Final composed-candidate gates, station campaigns, full CPU-suite closure
   and real multi-GPU scaling remain **TBD-VALIDATION**. Heavy tests have a
   measured separate CI tier; the test/source/attempt list is bound as
-  `heavy_tests` in the [snapshot](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  `heavy_tests` in the [snapshot](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
   Historical v0.3.3 coastal-wind/rain/cirrus deviations below remain disclosed.
 
 ## v0.3.4 historical release status
@@ -686,15 +698,15 @@ The nine CPU-WRF history fields previously omitted here are now written. Every
 admitted configuration writes the value WRF computes; no field is "not computed"
 in an admitted branch. Only the WRF branches named in the last column remain
 unported and are **refused at load**, never run silently. Original CPU-WRF proofs
-cover every cell of all 25 frames ([proofs/t_classd](proofs/t_classd/)).
+cover every cell of all 25 frames ([proofs/evidence_7a57fa3f6e](proofs/evidence_7a57fa3f6e/)).
 
 | Fields | Configuration | Value written (WRF source) | Refused branch (fields it would change) |
 | --- | --- | --- | --- |
-| `QGR_URB4D`, `TGR_URB4D`, `DRAINGR_URB3D` | BEP+BEM `sf_urban_physics=3`; c57 | Without green roofs: held `QGR_URB3D` = Noah-MP top-layer `SMOIS` (`urban_var_init`), reset to 0 on BEP/BEM columns every call; `TGR`/`DRAINGR` +0. With `GR_FLAG=1` (v0.4.1): WRF's per-call green-roof sums from the ported soil/vegetation model ([proofs/w41_writergaps](proofs/w41_writergaps/README.md)) | `GR_FRAC_ROOF>0` with `GR_FLAG=0`, `GR_FLAG=1` without a class fraction, `GR_TYPE` other than 1/2 (all three fields) |
+| `QGR_URB4D`, `TGR_URB4D`, `DRAINGR_URB3D` | BEP+BEM `sf_urban_physics=3`; c57 | Without green roofs: held `QGR_URB3D` = Noah-MP top-layer `SMOIS` (`urban_var_init`), reset to 0 on BEP/BEM columns every call; `TGR`/`DRAINGR` +0. With `GR_FLAG=1` (v0.4.1): WRF's per-call green-roof sums from the ported soil/vegetation model ([proofs/evidence_03514a3b0d](proofs/evidence_03514a3b0d/README.md)) | `GR_FRAC_ROOF>0` with `GR_FLAG=0`, `GR_FLAG=1` without a class fraction, `GR_TYPE` other than 1/2 (all three fields) |
 | `EP_PV_URB3D` | BEP+BEM; c57 | +0 without PV; with `PV_FRAC_ROOF>0` (v0.4.1): WRF's panel production sum (`hsfluxpv`) | none |
 | `QNBCA` | Thompson aerosol-aware `mp_physics=28/38`; c19/c65 | +0: `mp_gt_driver` zeroes black carbon unless `wif_input_opt=2`; nonzero `QNBCA` input is refused | `wif_input_opt=2` black-carbon aerosol (`QNBCA`) |
 | `TAOD5502D` | `mp_physics=28/38`; c19/c65 | +0 unless `aer_opt=3` with RRTMG SW; under `aer_opt=3` (v0.4.1) the computed column AOD ([aerosol guide](docs/AEROSOL.md)) | none |
-| `MSKF_REFL_10CM` | Morrison aerosol `mp_physics=40`; c20 | +0 with `do_radar_ref=0` (WRF assigns it only under `do_radar_ref=1`). With `do_radar_ref=1` it equals the computed `REFL_10CM`: its MSKF cumulus hydrometeor arrays exist only for `aercu_opt>0` and are unallocated in WRF otherwise ([upstream note](proofs/t_classd/UPSTREAM_WRF_BUGS.md)) | `aercu_opt>0`, MSKF + CESM aerosol (`MSKF_REFL_10CM`) |
+| `MSKF_REFL_10CM` | Morrison aerosol `mp_physics=40`; c20 | +0 with `do_radar_ref=0` (WRF assigns it only under `do_radar_ref=1`). With `do_radar_ref=1` it equals the computed `REFL_10CM`: its MSKF cumulus hydrometeor arrays exist only for `aercu_opt>0` and are unallocated in WRF otherwise ([upstream note](proofs/evidence_7a57fa3f6e/UPSTREAM_WRF_BUGS.md)) | `aercu_opt>0`, MSKF + CESM aerosol (`MSKF_REFL_10CM`) |
 
 One-moment NSSL (`mp_physics=19/21`) `REFL_10CM` is computed with WRF's one-moment
 `radardd02` branch (byte-exact against pristine WRF REAL4 column output). Morrison
@@ -707,7 +719,7 @@ by up to15.45dBZ. Missing exact MP-exit operands is an attribution hypothesis,
 not a demonstrated cause or coupled PASS. The pristine oracle on the
 reconstructed operands equals the port byte for byte. Preserve this distinction
 from the routine-boundary oracle and final trajectory gate.
-[Class-D evidence and limits](proofs/t_classd/README.md).
+[Class-D evidence and limits](proofs/evidence_7a57fa3f6e/README.md).
 
 Jensen55 now retains its actual pre-sedimentation `REFL_10CM` every MP call;
 it is not reconstructed at output time. Its routine-boundary CPU oracle is
@@ -718,13 +730,13 @@ disclosed above. CAM-MG `DLF2` is WRF's initialized +0 only in the admitted
 shallow-off branch. NSSL/Jensen `REFD_MAX` is initialized +0 only under the
 documented inactive diagnostic controls. These repairs do not relabel old
 INCOMPLETE outputs or establish affected-source GPU cost/fidelity.
-[Jensen/NTU review](proofs/rv_t_classd/jensen_review/VERDICT_JENSEN.md),
-[DLF2 source/CPU proof](proofs/t_cammgws/README.md#dlf2-history-field-mp11-2026-10-16),
+[Jensen/NTU review](proofs/evidence_af7f149441/jensen_review/VERDICT_JENSEN.md),
+[DLF2 source/CPU proof](proofs/evidence_672e0b1147/README.md#dlf2-history-field-mp11-2026-10-16),
 [exact inactive branches](src/gpuwrf/io/producer_history.py).
 
 For Noah-MP (`sf_surface_physics=4`) with `grid_sfdda=2`, `HFX_BOTH` and
 `QFX_BOTH` retain WRF's initialized zeros: their flux calculation belongs to
-classic Noah. The [c78 original-CPU proof](proofs/t_writer_fields/FASDAS_NOAHMP_CPU_ALL_FRAMES.json)
+classic Noah. The [c78 original-CPU proof](proofs/evidence_940c5be611_fields/FASDAS_NOAHMP_CPU_ALL_FRAMES.json)
 covers every cell in all 25 frames. Composite c53 has only one CPU reference
 frame and remains **INCOMPLETE**; no 24-hour qualification is inferred for it.
 
@@ -754,9 +766,9 @@ c88 GPU run has25frames with zero bounded misses and NF0, but raw D6 remains
 INCOMPLETE for QHAIL and E41 FAIL (STACK3496B). The QHAIL writer and NTU
 performance repairs are now merged; final affected-source D6, resources and
 performance/VRAM qualification remain pending.
-[Final-source integration](proofs/s2_integrate/batch57/QUALIFICATION.json).
-See the [qualification and sealed replay inputs](proofs/s2_ntu/README.md)
-and [measured F2 ledger](proofs/s2_ntu/QUALIFICATION.json).
+[Final-source integration](proofs/evidence_374c5585c6/batch57/QUALIFICATION.json).
+See the [qualification and sealed replay inputs](proofs/evidence_d4647f4d81/README.md)
+and [measured F2 ledger](proofs/evidence_d4647f4d81/QUALIFICATION.json).
 
 ## Noah-MP glacier points in shipped versions through v0.3.4
 
@@ -773,7 +785,7 @@ restart state. It intentionally changes the Swiss program. Glacier CPU oracle
 and short coupled qualification are separate from the final Swiss 24-hour
 comparison against CPU-WRF. The new c00 source-specific 24-hour comparison
 now passes bounded D6, complete coverage and E41; final-RC carry-forward remains
-TBD-VALIDATION ([receipt](proofs/r_docs040/EVIDENCE_SNAPSHOT.json)). `opt_snf=5` on a glacier
+TBD-VALIDATION ([receipt](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json)). `opt_snf=5` on a glacier
 domain is refused because the pristine glacier precipitation partition has
 no branch for that choice.
 
@@ -833,7 +845,7 @@ v0.4.0 development.
   W m⁻² against original CPU-WRF; radius-coupled schemes ≈0). The WSM/WDM
   callers also passed the Thompson-formula density (R 287.04) instead of the
   post-RK dry `1/(al+alb)` and `DELZ` with g 9.80665 instead of WRF's 9.81.
-  The development fix (lane t-wsmdz) activates the WSM5/6 and WDM5/6/7 radii
+  The development fix (lane evidence-e3f6f736d7) activates the WSM5/6 and WDM5/6/7 radii
   and passes WRF's post-RK `DEN`/`DELZ` (WSM3 included); 24-hour GPU
   re-qualification of the affected composites is pending.
 - **NSSL (`mp_physics=17/18/19/21/22`), Ferrier (`5/15`) and Goddard 4-ice
@@ -844,7 +856,7 @@ v0.4.0 development.
   also clamped `DZ` at 1 m, which WRF does not). Recomputing original CPU-WRF
   NSSL `REFL_10CM` (composites c14/c15) from its own history reproduces WRF to
   7.6e-6 dBZ only with the dry density (0.043 dBZ off with the old one). The
-  development fix (lane t-classd) passes WRF's post-RK `RHO`/`DZ8W` for all
+  development fix (lane evidence-7a57fa3f6e) passes WRF's post-RK `RHO`/`DZ8W` for all
   three families; 24-hour GPU re-qualification of c12–c16 and c62–c64 is pending.
 - **WSM3 (`mp_physics=3`) reached RRTMG with its cold ice/snow staged as
   liquid.** WSM3 stores ice in `qc` and snow in `qr`; WRF's RRTMG LW/SW drivers
@@ -864,8 +876,8 @@ See the [current matrix](docs/release/SUPPORT_MATRIX_v0.4.0.md) and
 [quartet receipt](proofs/v040/gpuqual_qhmass/QUALIFICATION.json). Substantial negative
 moisture/number candidates are not justified as blanket roundoff; this CPU
 defect fix does not establish GPU forecast qualification or close F2. See the
-[CPU composition evidence](proofs/t_mprain/COMPOSITION.json) and
-[re-qualification plan](proofs/t_mprain/REQUALIFICATION.json).
+[CPU composition evidence](proofs/evidence_c2e6c4cbbf/COMPOSITION.json) and
+[re-qualification plan](proofs/evidence_c2e6c4cbbf/REQUALIFICATION.json).
 
 **Accumulations in checkpoints written by older affected versions are not
 repaired or migrated.** Resuming preserves the existing erroneous totals;
@@ -901,7 +913,7 @@ All eight original-CPU scoring readers are closed. The manager accepts the discl
 
 [All final plots](docs/release/evidence/v033/final_w3/index.html) · [Raw reports, scope and ledger](docs/release/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md#final-eight-arm-results).
 
-## ≤ v0.3.4: `moist_adv_opt = 0` or an omitted `moist_adv_opt` ran without moisture transport (fixed after v0.3.4, lane o2-moistadv)
+## ≤ v0.3.4: `moist_adv_opt = 0` or an omitted `moist_adv_opt` ran without moisture transport (fixed after v0.3.4, lane evidence-1bcf1d7e28)
 
 In wrf_gpu **0.3.0 – 0.3.4** (and the internal 0.23.4+ builds) the RK step transported water vapour and every
 condensate (`QVAPOR`, `QCLOUD`, `QRAIN`, `QICE`, `QSNOW`, `QGRAUP`, plus scheme extras) **only when
@@ -920,10 +932,10 @@ positive-definite one (on nests with both keys 0 also from stage-start operands)
 affected by that transport fix**; its historical pre-glacier Swiss identity
 was `2bf12cb8`. The pre-F20 candidate baseline has Swiss `f672a573` and PROD d01
 `6fc715a2`, with separate glacier/source qualification
-([identity and receipts](proofs/r_docs040/EVIDENCE_SNAPSHOT.json)).
+([identity and receipts](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json)).
 
 **Fix:** option 0 now runs WRF's plain transport on every RK stage (pristine `advect_scalar` parity on real
-Swiss operands, `tests/test_o2_moistadv_original.py`), an omitted key binds the Registry default 1 in both
+Swiss operands, `tests/test_evidence_1bcf1d7e28_original.py`), an omitted key binds the Registry default 1 in both
 drivers, and `cu_physics = 6/16` no longer needs `moist_adv_opt ≠ 0`. Omitted-key audit of every bound option:
 [`docs/namelist-compatibility.md`](docs/namelist-compatibility.md#cli-binding-v034). Besides the already-documented
 substitutions (omitted scheme selectors run the release suite with a warning, `sf_surface_physics` and the replay
@@ -1078,7 +1090,7 @@ W2 qualification update (2026-10-07 10:18Z, source471): the distinct ZR realizat
 
 ## Noah-MP nondefault controls: compiled precision and qualification
 
-The u2-land v0.4 development controls are opt-in and CPU original-source qualified; Whole-executable GPU resource/E41, performance and full coupled-forecast D6 remain pending. CPU deviceless component resource scans and short coupled integration/restart smokes are recorded separately. Literal REAL4 operation-order gates match pristine WRF byte for byte. Compiled differences are compared separately with independently frozen input-ULP envelopes, without widening nominal tolerances. The following small excesses are disclosed; final D6 decides forecast acceptance.
+The evidence-31f125b700 v0.4 development controls are opt-in and CPU original-source qualified; Whole-executable GPU resource/E41, performance and full coupled-forecast D6 remain pending. CPU deviceless component resource scans and short coupled evidence-b1af477001c3 smokes are recorded separately. Literal REAL4 operation-order gates match pristine WRF byte for byte. Compiled differences are compared separately with independently frozen input-ULP envelopes, without widening nominal tolerances. The following small excesses are disclosed; final D6 decides forecast acceptance.
 
 | Boundary | Compiled envelope excess | Practical scale |
 |---|---|---|
@@ -1095,8 +1107,8 @@ The u2-land v0.4 development controls are opt-in and CPU original-source qualifi
 | VIC/XAJ/dynamic VIC surface | 12/480 outside, maximum5.684e-14 excess | VIC/XAJ all within |
 | Full runoff/tile soil solver | 46/2496 outside, maximum8.2784e-7 excess | Maximum raw difference1.5423e-6; active Hooghoudt both permeability modes all within |
 
-Irrigation, SST skin, thermal/freezing, Liu crop and crop phenology gates are all within their independent compiled bounds. Receipts and source/input hashes are under `proofs/u2_land` and the lane's retained `LAND*_precision.json` artifacts. These are component and caller results, not GPU-vs-GPU fidelity claims.
+Irrigation, SST skin, thermal/freezing, Liu crop and crop phenology gates are all within their independent compiled bounds. Receipts and source/input hashes are under `proofs/evidence_31f125b700` and the lane's retained `LAND*_precision.json` artifacts. These are component and caller results, not GPU-vs-GPU fidelity claims.
 
-Dynamic VIC has a separate material upstream initialization sensitivity: original unassigned YD reads change52/480 outputs under NaN versus zero compiler initialization, maximum0.0026633055. The port mirrors the binding zero policy at those exact sites and labels run8 experimental. See [upstream defects](proofs/u2_land/UPSTREAM_WRF_BUGS.md). Liu crop requires valid active crop calendar/season-GDD geography; crop fractions in a crop-disabled wrfinput do not establish that those maps exist. Missing active maps are refused. The approved independent glacier model supports opt_gla1/2; glacier SNF5 is undefined in WRF and refused. MMF run5 is a separate lane, and GECROS2 retains main's scientific refusal.
+Dynamic VIC has a separate material upstream initialization sensitivity: original unassigned YD reads change52/480 outputs under NaN versus zero compiler initialization, maximum0.0026633055. The port mirrors the binding zero policy at those exact sites and labels run8 experimental. See [upstream defects](proofs/evidence_31f125b700/UPSTREAM_WRF_BUGS.md). Liu crop requires valid active crop calendar/season-GDD geography; crop fractions in a crop-disabled wrfinput do not establish that those maps exist. Missing active maps are refused. The approved independent glacier model supports opt_gla1/2; glacier SNF5 is undefined in WRF and refused. MMF run5 is a separate lane, and GECROS2 retains main's scientific refusal.
 
 Native RAD1 uses REAL4 source operations (source jaxpr fp64 outputs0). CUDA libdevice tanf/cosf emits6 fp64 conversion/multiply instructions in its generic slow range-reduction branch; finite canopy angles are bounded below π/2, so that branch is unreachable in the qualified regime. The original trig expressions are retained. Component resources:72registers,STACK32B,LOCAL0; runtime GPU execution remains pending. Other new native phases haveSTACK0/LOCAL0; RUN1 preserves the explicit WRF S_NODE DOUBLE island.

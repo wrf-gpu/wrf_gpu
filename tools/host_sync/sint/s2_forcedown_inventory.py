@@ -15,7 +15,7 @@ from jax._src import source_info_util
 from gpuwrf.runtime.domain_tree import DomainTree
 from gpuwrf.runtime.operational_mode import _initial_carry_for_run
 import gpuwrf.nesting.boundary_construction as bc
-with open("<USER_HOME>/wrf_gpu2_lanes/integrate/diagnose/common_inputs.pkl", "rb") as fh:
+with open("<USER_HOME>/wrf_validation/run-evidence/diagnose/common_inputs.pkl", "rb") as fh:
     h, b, _, _, _, _ = pickle.load(fh)
 edge = DomainTree.from_domains(h, b).edges["d01"][0]
 p = _initial_carry_for_run(b["d01"].state, b["d01"].namelist).state

@@ -20,8 +20,8 @@
   "hlo": "adc3743d4582c73505dab968c65e5a1278496f41002c4a6682fc8d569ddcb250",
   "input_and_hlo_equal": true,
   "flags": {
-    "baseline": "--xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/compile/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8 --xla_enable_command_buffers_during_profiling=true",
-    "conditional": "--xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/compile/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8 --xla_enable_command_buffers_during_profiling=true --xla_gpu_enable_command_buffer=+CONDITIONAL"
+    "baseline": "--xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8 --xla_enable_command_buffers_during_profiling=true",
+    "conditional": "--xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8 --xla_enable_command_buffers_during_profiling=true --xla_gpu_enable_command_buffer=+CONDITIONAL"
   },
   "compile_s": {
     "baseline": 537.674969508982,
@@ -171,6 +171,6 @@
   },
   "cpu_gates": "98 compile/cache policy tests PASS;6postdefault-on policy tests PASS",
   "limitations": "19DtoH remain;2HtoD control inputs at dispatch boundary;ordinary timingregression/no whole-wallgain claim;transferenabler 541radiationpredicates removed;notindependentWRFfidelity",
-  "artifact_root": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/conditional",
-  "cache_root": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/conditional/cache"
+  "artifact_root": "<USER_HOME>/wrf_validation/run-evidence/phase2/conditional",
+  "cache_root": "<USER_HOME>/wrf_validation/run-evidence/phase2/conditional/cache"
 }

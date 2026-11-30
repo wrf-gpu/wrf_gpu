@@ -57,7 +57,7 @@ PROOF_ROOT = REPO / "proofs/v025/m0/autotune0_three_window_r5"
 QUALIFICATION = PROOF_ROOT / "autotune0_qualification.json"
 LEDGER = (
     REPO
-    / ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_spent.json"
+    / "evidence-9e7a77859d14"
 )
 EVIDENCE_ENV = (
     "GPUWRF_M0_EVIDENCE",

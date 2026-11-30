@@ -14,7 +14,7 @@ from gpuwrf.assimilation import fdda_grid as fg
 from gpuwrf.io.fdda_namelist import fdda_namelist_errors
 from gpuwrf.io.wrffdda import load_grid_fdda
 from gpuwrf.runtime.aot_cheap_key import canonical_digest, carry_aval_hash, static_config_hash
-from test_o2_fdda_namelist_io import _write_wrffdda
+from test_evidence_d72b560b65_namelist_io import _write_wrffdda
 
 
 START = datetime(2026, 5, 17)

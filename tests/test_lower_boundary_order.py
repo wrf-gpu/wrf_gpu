@@ -131,7 +131,8 @@ def test_resumed_alarm_radiation_old_surface_new(monkeypatch, case, domain, dt, 
     assert observed == ["radiation", "sfclay", "noahmp"]
 
 
-def test_compiled_resumed_segment_retains_radiation_then_surface_order(monkeypatch):
+@pytest.mark.parametrize("initial_activation", (0, -1))
+def test_compiled_resumed_segment_retains_radiation_then_surface_order(monkeypatch, initial_activation):
     """Control regression only: actual fori scheduler, sentinel solver arithmetic."""
     import importlib.util
     from gpuwrf.io.lower_boundary import LowerBoundary
@@ -144,7 +145,7 @@ def test_compiled_resumed_segment_retains_radiation_then_surface_order(monkeypat
     state = fixture._state(grid).replace(t_skin=jnp.full((2, 2), 280.), xland=jnp.full((2, 2), 2.))
     state = op._enforce_operational_precision(state, force_fp64=True)
     sst = jnp.asarray([np.full((2, 2), 280.), np.full((2, 2), 285.)], jnp.float32)
-    boundary = LowerBoundary(jnp.asarray([0, 2], jnp.int32), sst,
+    boundary = LowerBoundary(jnp.asarray([initial_activation, 2], jnp.int32), sst,
         jnp.zeros_like(sst), jnp.zeros_like(sst), jnp.full_like(sst, .08))
     nml = replace(fixture._namelist(grid), lower_boundary=boundary, mp_physics=0,
         bl_pbl_physics=0, sf_sfclay_physics=999, cu_physics=0, use_noahmp=False,

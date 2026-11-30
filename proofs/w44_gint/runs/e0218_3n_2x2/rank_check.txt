@@ -1,4 +1,0 @@
-pid 1585223 cpus 8 libcuda_maps 0 nvidia_fds 0
-pid 1585224 cpus 9 libcuda_maps 0 nvidia_fds 0
-pid 1585225 cpus 12 libcuda_maps 0 nvidia_fds 0
-pid 1585226 cpus 13 libcuda_maps 0 nvidia_fds 0

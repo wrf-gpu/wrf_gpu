@@ -1,6 +1,6 @@
 """WRF NSSL 2-moment microphysics (``mp_physics=18``) -- public entry points.
 
-v0.3.4 (lane o1-nssl): JAX port of the UNMODIFIED ``phys/module_mp_nssl_2mom.F`` (sha256 29f42e76...)
+v0.3.4 (lane evidence-73fc107bfb): JAX port of the UNMODIFIED ``phys/module_mp_nssl_2mom.F`` (sha256 29f42e76...)
 default mp=18 configuration (2-moment + hail + predicted/activated CCN + graupel/hail volume, MM2013
 fall speeds) in :mod:`gpuwrf.physics.nssl2mom`:
 

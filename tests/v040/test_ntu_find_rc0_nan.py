@@ -1,4 +1,4 @@
-"""NTU FIND_RC0: NaN fractions skip the bounded Newton loop (t-ntucompile).
+"""NTU FIND_RC0: NaN fractions skip the bounded Newton loop (evidence-05d4ef6786).
 
 dcn/tcn = 0/0 on cloud-free levels gives a NaN fraction (also in WRF); its Newton
 residual is NaN, so the 50-trip loop can only return NaN. The port now returns

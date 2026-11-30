@@ -1,5 +1,0 @@
-# v45-rc v0.4.5 RW3 entry slot table, CUDA-MINI grid/length: Swiss 43x43x45 (single domain: --emit-initial-history is a
-# nested-only flag, so the base args drop it), 1 h; one N slot (N bundle = the CUDA-mini bundle) and one O slot (v0.4.4 bundle).
-CASE|SWISS|--domains-from-namelist
-N72|N|1|300|1|1
-O1|O|1|300|1|0

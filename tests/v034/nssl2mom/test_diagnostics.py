@@ -31,7 +31,7 @@ PREC = {"fp64": FP64, "fp32": FP32}
 RTOL_DBZ = {"fp64": 1e-12, "fp32": 4.8e-7}
 RE_NAMES = ("RE_CLOUD_OUT", "RE_ICE_OUT", "RE_SNOW_OUT")
 ADV_DIRS = (o.SAVEPOINTS, Path(os.environ.get("NSSL_O1_CLEANUP_ADV",
-                                               "<USER_HOME>/wrf_gpu2_lanes/o1-nssl/cleanup_dev/adv")))
+                                               "<USER_HOME>/wrf_validation/evidence-73fc107bfb/cleanup_dev/adv")))
 
 
 def _cast(x, mode):

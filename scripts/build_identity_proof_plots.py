@@ -129,7 +129,7 @@ BOUNDED_SLOPE_FRAC_MAX = 0.05
 # its cell-by-cell spatial correlation is only 0.32, so it is AMBER, not green. Setting
 # this True (conservation+bounded accepted as release-green for chaotic precip) is a
 # PRINCIPAL decision and must NOT be set by an agent without the user's explicit answer to
-# Hermes question AQ-20260615-085556 (still PENDING as of this writing). Do not flip it
+# external_review question AQ-20260615-085556 (still PENDING as of this writing). Do not flip it
 # on the basis of an unanswered/failed question.
 ACCUMULATOR_CONSERVATION_IS_GREEN = False
 

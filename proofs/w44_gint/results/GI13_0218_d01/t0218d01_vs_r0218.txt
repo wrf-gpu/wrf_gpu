@@ -1,1 +1,0 @@
-{"common_frames": 19, "only_a": 0, "only_b": 0, "frames_value_identical": 1, "first_diff": {"file": "wrfout_d01_2024-02-19_01:00:18", "n_vars": 97, "vars": ["ACGRDFLX", "ACHFX", "ACLHF", "ACLWDNB", "ACLWDNBC", "ACLWUPB", "ACLWUPBC", "ACLWUPT", "ACLWUPTC", "CH", "CHB", "CHB2", "CHLEAF", "CHUC", "CHV"]}, "attr_keys_differing": ["NTASKS_X", "NTASKS_Y"]}

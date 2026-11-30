@@ -16,7 +16,7 @@ import xml.etree.ElementTree as ET
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+SPRINT = REPO / "evidence-c2730c848085"
 BASELINE = "e653bdbf"
 TERMINAL_PROOF = SPRINT / "terminal-audit-proof.json"
 TERMINAL_PROOF_SHA256 = (
@@ -179,7 +179,7 @@ def tracked_changes() -> dict[str, Any]:
     records: dict[str, Any] = {}
     for relative in names:
         if not relative or relative.startswith(
-            ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance/"
+            "evidence-a6fb39adc04e"
         ):
             continue
         path = REPO / relative

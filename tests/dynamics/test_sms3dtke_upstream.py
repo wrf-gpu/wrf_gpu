@@ -5,7 +5,7 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
-from proofs.s1_km5 import upstream_oracle as ora
+from proofs.evidence_ca239e7e93 import upstream_oracle as ora
 
 
 @pytest.mark.parametrize('key',ora.CASES)

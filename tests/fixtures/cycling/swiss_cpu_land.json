@@ -2,7 +2,7 @@
   "source": "original pristine CPU-WRF Swiss hourly outputs",
   "sources": [
     {
-      "path": "<USER_HOME>/src/wrf_gpu2_wt/u2-cycling/examples/switzerland_d01/wrfinput_d01",
+      "path": "evidence-74d1a1e5a3b8",
       "sha256": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781",
       "prefix": "target",
       "attrs": {
@@ -457,7 +457,7 @@
       }
     },
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/u2-diag/cpu_reference_3h/wrfout_d01_2023-01-15_01:00:00",
+      "path": "<USER_HOME>/wrf_validation/evidence-5bea44a8e2/cpu_reference_3h/wrfout_d01_2023-01-15_01:00:00",
       "sha256": "1c0d61f4756caf2238dc45a4d0306bf4ab4566eebf8dcb0833b4ba1c2b02f2bc",
       "prefix": "source1",
       "attrs": {
@@ -948,7 +948,7 @@
       }
     },
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/u2-diag/cpu_reference_3h/wrfout_d01_2023-01-15_02:00:00",
+      "path": "<USER_HOME>/wrf_validation/evidence-5bea44a8e2/cpu_reference_3h/wrfout_d01_2023-01-15_02:00:00",
       "sha256": "4c7c28a9dde597c5077eefd515e906ada95d2999eb37a93ad217fcc190877317",
       "prefix": "source2",
       "attrs": {
@@ -1439,7 +1439,7 @@
       }
     },
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/u2-diag/cpu_reference_3h/wrfout_d01_2023-01-15_03:00:00",
+      "path": "<USER_HOME>/wrf_validation/evidence-5bea44a8e2/cpu_reference_3h/wrfout_d01_2023-01-15_03:00:00",
       "sha256": "d1ab058a9e5fa660e86e4f0b8b03e084d05bf7da3632bf0fe0ec2cf129f0edbf",
       "prefix": "source3",
       "attrs": {

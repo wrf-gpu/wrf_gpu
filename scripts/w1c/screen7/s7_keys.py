@@ -19,13 +19,13 @@ from datetime import datetime, timezone
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import icvariant as iv
 
-SCREEN6_V2 = ('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/W1A_SCREEN6_ADMISSION_v2_20261030.json',
+SCREEN6_V2 = ('<USER_HOME>/wrf_validation/evidence-fd8a73b828/W1A_SCREEN6_ADMISSION_v2_20261030.json',
               '37e2de3be3a68e1cb7264c776aa476961a886e306507f20704f1fea26cb5fd8c')
-PARAMS = {'C3_prime': ('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/ALP1_PARAMETERS_FULL_20261031/C3_prime.json',
+PARAMS = {'C3_prime': ('<USER_HOME>/wrf_validation/evidence-fd8a73b828/ALP1_PARAMETERS_FULL_20261031/C3_prime.json',
                        '8cfe39b8372216406066b2295a8b1b5c78e4ffab3bc6bccc8ae79ebe71d3d5d4'),
-          'J3a': ('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/ALP1_PARAMETERS_FULL_20261031/J3a.json',
+          'J3a': ('<USER_HOME>/wrf_validation/evidence-fd8a73b828/ALP1_PARAMETERS_FULL_20261031/J3a.json',
                   '9cfc929019ea6b805f64258b8ae0a4ff2ae86bb7449f0e02f9ec015d6bada4c0'),
-          'J3b': ('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/ALP1_PARAMETERS_FULL_20261031/J3b.json',
+          'J3b': ('<USER_HOME>/wrf_validation/evidence-fd8a73b828/ALP1_PARAMETERS_FULL_20261031/J3b.json',
                   'c914ab44efeb304cc25d8a907f209c6a6b5e2b65fbf7ce1d4e1d7e3cd173af80')}
 PLAN = {'20260530_18z': ('C3_prime', 'J3a', 'J3b'), '20260219_18z': ('C3_prime',)}
 SCHEMA_PART = 'wrf_gpu2.screen7.keys_part.v1'

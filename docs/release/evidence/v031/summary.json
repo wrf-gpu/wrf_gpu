@@ -28,7 +28,7 @@
     "receipts": [
       "artifact:VAL31b/bench/val31b_s1/bench.json",
       "artifact:VAL31b/bench/val31b_s1/extra24h/run/receipt.json",
-      "artifact:b-phys/BP82/"
+      "artifact:physics-kernels/BP82/"
     ]
   },
   "PROD_fidelity_RC2_M": {
@@ -120,7 +120,7 @@
     ]
   },
   "Swiss_2025_02_18_24h_RC2_M": {
-    "cpu_ref": "release-docs SN02 (verified_receipt complete_24h, inputs sha256-identical)",
+    "cpu_ref": "release-evidence SN02 (verified_receipt complete_24h, inputs sha256-identical)",
     "D6_failures": [
       0,
       0
@@ -165,7 +165,7 @@
     ]
   },
   "Swiss_2023_01_15": {
-    "cpu_ref": "release-docs SN04 (receipt complete_24h, inputs sha256-identical; SN03 killed by disk guard, restarted fresh)",
+    "cpu_ref": "release-evidence SN04 (receipt complete_24h, inputs sha256-identical; SN03 killed by disk guard, restarted fresh)",
     "D6_failures": [
       0,
       0

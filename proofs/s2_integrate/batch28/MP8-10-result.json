@@ -1,9 +1,0 @@
-{
-  "returncode": 0,
-  "elapsed_s": 4.001503749001131,
-  "unit": "run-p2592069-i2585955.scope",
-  "xml_exists": true,
-  "resource_cap": "6G/noSwap",
-  "elapsed_note": "includes RAM-slot queue wait; pytest XML carries test-process duration",
-  "scope_oom_kill": false
-}

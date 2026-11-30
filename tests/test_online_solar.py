@@ -15,7 +15,7 @@ from gpuwrf.diagnostics.solar import (
     reconstruct_swdown,seed_solar,solar_step,validate_restart_solar,
 )
 
-FIXTURE=Path(__file__).resolve().parents[1]/"proofs/u2_diag/solar_oracle.json"
+FIXTURE=Path(__file__).resolve().parents[1]/"proofs/evidence_5bea44a8e2/solar_oracle.json"
 SURFACE_NAMES=("SWDOWN","SWDDIR","SWDDNI","SWDDIF","GSW")
 PARAMETER_NAMES=("swddir_ref","bb","Bx","swdown_ref","gg","Gx","coszen_ref")
 

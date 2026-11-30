@@ -21,7 +21,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-theta-sixth-order-complete-cpu-ab-proof.json"
 STEP0 = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
@@ -183,14 +183,14 @@ def main() -> int:
 
         runtime._augment_large_step_tendencies = retained_parent_augment
         try:
-            print("THETA_SIXTH_CPU_AB retained A lower/compile/dispatch", flush=True)
+            print("THETA_SIXTH_CPU_AB retained A lower/compile and dispatch", flush=True)
             parent, parent_audit = _run_arm(
                 runtime, jax, jnp, carry, namelist, clock
             )
         finally:
             runtime._augment_large_step_tendencies = original_augment
 
-        print("THETA_SIXTH_CPU_AB candidate B lower/compile/dispatch", flush=True)
+        print("THETA_SIXTH_CPU_AB candidate B lower/compile and dispatch", flush=True)
         candidate, candidate_audit = _run_arm(
             runtime, jax, jnp, carry, namelist, clock
         )

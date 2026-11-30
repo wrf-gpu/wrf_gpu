@@ -11,7 +11,7 @@ from test_v022_camuw_pbl import _grid,_state
 
 def test_flags_are_the_original_cal_cldfra1_branch_flags():
     from gpuwrf.physics.cloud_fraction import wrf_resolved_cloud_fraction
-    path=Path(__file__).resolve().parents[3]/'proofs/t_camuw/cloud_oracle.json'
+    path=Path(__file__).resolve().parents[3]/'proofs/evidence_c5271c7d31/cloud_oracle.json'
     cases=[c for c in json.loads(path.read_text())['cases'] if c['input'][0]==8]
     a=np.asarray([c['input'][1:] for c in cases],np.float32)
     t,p,qv,qc,qi,qs=a.T

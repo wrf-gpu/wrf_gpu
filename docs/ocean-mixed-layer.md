@@ -36,7 +36,7 @@ NetCDF restart validates stored ocean, USTM and required LH precision and
 horizontal grid shape before JAX conversion, including when x64 is disabled.
 
 The code is also checked on the CPU against the original WRF routines.
-Reference sources and the active-column census are in `proofs/s2_oml/fixtures`;
+Reference sources and the active-column census are in `proofs/evidence_c771ae7c66/fixtures`;
 generation copies unmodified original WRF sources into a private build directory.
 The default zero options retain the released program. New paths carry REAL32,
 add seven OML and one USTM carry arrays (32 bytes/cell), up to seven traced initialization arrays retained by the namelist, and six held history arrays if history was previously disabled. Current surface_driver LH is held exactly; it is never reconstructed through QFX/rho conversions. They use elementwise

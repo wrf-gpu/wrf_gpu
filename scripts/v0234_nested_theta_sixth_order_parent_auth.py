@@ -21,7 +21,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-theta-sixth-order-actual-parent-auth.json"
 RED_AB = SPRINT / "nested-theta-sixth-order-complete-cpu-ab-proof.json"
 RED_AB_SHA256 = "643595907584e845efdf34c1443b1486078e6bdebd3f39261e7c2396684538d3"
@@ -128,7 +128,7 @@ def main() -> int:
             carry = pickle.load(stream)
         namelist = tree.domains["d03"].namelist
         clock = runtime.build_clock_base(namelist)
-        print("THETA_SIXTH_PARENT_AUTH lower/compile/dispatch", flush=True)
+        print("THETA_SIXTH_PARENT_AUTH lower/compile and dispatch", flush=True)
         result, audit = _run_arm(runtime, jax, jnp, carry, namelist, clock)
 
         import numpy as np

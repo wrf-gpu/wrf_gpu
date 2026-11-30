@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """OFF-identity probe of the real production step(s), native CUDA pass FIRST (CPU only, no GPU).
 
-Why (FINDINGS E161 + critic cr-o5-port-probe 2026-10-24): the established probes
-(proofs/o1_nlbind/probe.py via proofs/s1_port/release_identity.py and the w44 ``off_raw.py`` copies)
+Why (FINDINGS E161 + critic evidence-11dc7709e6 2026-10-24): the established probes
+(proofs/evidence_d69ca80d5b/probe.py via proofs/evidence_18ed5b8e69/release_identity.py and the w44 ``off_raw.py`` copies)
 (1) trace the canonical jaxpr FIRST on the CPU default backend, so inner jits keep interpreted traces and the
 native CUDA lowering omits the MYNN cloudmix/plume/tridiag2 and Noah snowwater kernels (PROD d01: 138 instead
 of 153 Triton calls); (2) leave ``gpuwrf.backends.platform`` on the CPU (drops the McICA KISS kernels);
@@ -50,7 +50,7 @@ from pathlib import Path
 
 
 def canon_text(jaxpr) -> str:
-    """Release-identity canonicalisation (proofs/o1_nlbind/probe.py, E151)."""
+    """Release-identity canonicalisation (proofs/evidence_d69ca80d5b/probe.py, E151)."""
     text = str(jaxpr)
     text = re.sub(r"name_and_src_info=[^\]\n]*", "", text)
     return re.sub(r"/[^ \n:]*\.py:\d+(:\d+)?", "", text)
@@ -217,7 +217,7 @@ def main(argv=None) -> int:
     t0 = time.time()
     code = 1
     try:
-        sys.path[:0] = [str(root / "src"), str(root / "proofs/o1_nlbind")]
+        sys.path[:0] = [str(root / "src"), str(root / "proofs/evidence_d69ca80d5b")]
         import jax
         import gpuwrf  # noqa: F401  release defaults (incl. JAX_PALLAS_USE_MOSAIC_GPU=false) BEFORE pallas
         from gpuwrf._fast_defaults import FAST_DEFAULTS_STATUS

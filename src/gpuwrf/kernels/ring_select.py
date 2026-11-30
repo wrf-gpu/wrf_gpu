@@ -19,7 +19,7 @@ _NESTED_STEP = contextvars.ContextVar("gpuwrf_ring_select_nested_step", default=
 
 def _pin_scope():
     """Row-major scatter pin scope: nested-child steps, and also the root step when GPUWRF_LAYOUT_PIN pins the
-    root (carry without the ``nested`` scope, e41-class) -- the root flip below cannot happen once its carry is pinned."""
+    root (carry without the ``nested`` scope, evidence-68d1209290) -- the root flip below cannot happen once its carry is pinned."""
     if _NESTED_STEP.get():
         return True
     from gpuwrf.kernels import layout_pin
@@ -64,7 +64,7 @@ def scatter_mask(field, target, mask):
     On nested-child steps operand and result are pinned to the row-major layout of the REAL carry: the
     z-window scatter otherwise pulls its operand, and through it the RK fields,
     to a z-fastest layout once nothing else anchors them (strict guards default,
-    F2C): d02 step 498 -> 233 transposes, legacy guards 230 (b-diff BD69/BD70). Root steps pin too when
+    F2C): d02 step 498 -> 233 transposes, legacy guards 230 (diffusion-kernels BD69/BD70). Root steps pin too when
     GPUWRF_LAYOUT_PIN pins the root (``_pin_scope``).
     """
     ys, xs = np.nonzero(np.asarray(mask))

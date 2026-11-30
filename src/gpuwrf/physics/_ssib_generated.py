@@ -1,8 +1,8 @@
-"""Generated literal WRF SSiB arithmetic. Regenerate with proofs/s2_ssib/translate.py.
+"""Generated literal WRF SSiB arithmetic. Regenerate with proofs/evidence_3dbe242892/translate.py.
 Pristine SHA256: 2b83b39640fd5d53859f1f281be59a9866baf97924e5d03d9964ec5d69bd5c73
 REAL assignment rounding, WRF local DOUBLE expressions, and operation order are retained.
 Small profiles use 1-based-to-0-based indexing. No runtime Fortran or host callback.
-UPDAT1 SNOWW(2) zero policy: manager 2026-10-13; see proofs/s2_ssib/UPSTREAM_WRF_BUGS.md.
+UPDAT1 SNOWW(2) zero policy: manager 2026-10-13; see proofs/evidence_3dbe242892/UPSTREAM_WRF_BUGS.md.
 GPU/coupled-forecast qualification pending; this opt-in substrate has local JAX loops.
 """
 from __future__ import annotations

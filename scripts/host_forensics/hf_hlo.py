@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 DUMP = "/tmp/hf_hlo"
-WORKTREE_SRC = "<USER_HOME>/src/wrf_gpu2_wt/hostforensic/src"
+WORKTREE_SRC = "evidence-bfed9a80be0a"
 os.environ["XLA_FLAGS"] = (
     os.environ.get("XLA_FLAGS", "") + f" --xla_dump_to={DUMP} --xla_dump_hlo_as_text"
 )

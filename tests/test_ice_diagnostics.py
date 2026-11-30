@@ -28,7 +28,7 @@ def helper(file):
 def original_outputs(mp, step=1):
     """Independent wrapper output names; never construct truth from product aliases."""
     if mp == 55:
-        original = json.loads((ROOT / 'proofs/s2_mpmore/jensen55/fixtures/fp32_10.json').read_text())
+        original = json.loads((ROOT / 'proofs/evidence_96c1ce07ed/jensen55/fixtures/fp32_10.json').read_text())
         out = {n: np.asarray(a, np.float32)[None, :] for n, a in original['output'].items()}
         expected = {}
         for cat in (1, 2, 3):
@@ -36,7 +36,7 @@ def original_outputs(mp, step=1):
             for source, target in (('di', 'd_ice'), ('rho', 'rho_ice'), ('vm', 'v_ice'), ('phi', 'phi_ice')):
                 expected[target + suffix] = out[source + str(cat)]
         return out, expected
-    with np.load(ROOT / f'proofs/s2_p3/fixtures/columns_mp{mp}.npz') as data:
+    with np.load(ROOT / f'proofs/evidence_4081f2790a/fixtures/columns_mp{mp}.npz') as data:
         out = {n: data[n][..., step].copy() for n in data.files if data[n].ndim == 3}
     expected = {}
     for suffix in (('', '2') if mp == 52 else ('',)):

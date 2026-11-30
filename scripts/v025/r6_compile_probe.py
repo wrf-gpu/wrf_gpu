@@ -15,7 +15,7 @@ One cold-compile / cached-load / warm measurement of ONE forecast entry:
 Refuses to run outside scripts/with_gpu_lock.sh (GPUWRF_GPU_LOCK_HELD).
 
 Roles: this file implements ONLY the ``run`` (parent) role; the child role
-lives in .agent/sprints/2026-09-17-v0250-r6-compile-recovery/r6_compile_probe_child.py
+lives in evidence-7e8a2103c94f
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[2]
-CHILD = (REPO / ".agent/sprints/2026-09-17-v0250-r6-compile-recovery/"
+CHILD = (REPO / "evidence-4d88117b5d46"
          "r6_compile_probe_child.py").resolve()
 FAST_RUN_DIR = Path("<DATA_ROOT>/wrf_gpu2/v025/m0/cpu_arms/fastbind_r1")
 DEFAULT_OUT_ROOT = Path("<DATA_ROOT>/wrf_gpu2/v025/r6")

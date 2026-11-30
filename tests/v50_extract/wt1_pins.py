@@ -15,7 +15,7 @@ import pyarrow as pa
 from scipy.spatial import cKDTree
 
 UTC = dt.timezone.utc
-TEACHER_DIR = "<DATA_ROOT>/alisios/state/manager/runs/v32_sprints_20261002/R32-13/"
+TEACHER_DIR = "<DATA_ROOT>/alisios/state/review-ref-d7eb809b9acd/"
 TEACHER_SHA = {"teacher_extract.py": "8f8120df84c7c4513f5bdd39f08216f9403a1e7aeee9544065415d9fb76464d1",
                "teacher_extract_v2.py": "75f02a61b5830cce9a2f624a067a5214bdde8b3011a0411439ef2837a14c3a5d"}
 # (file, first line, last line) of every verbatim block below, in order.

@@ -7,7 +7,7 @@ import numpy as np
 
 def test_goto_terminal_continues_next_fortran_iteration(tmp_path,monkeypatch):
     root=Path(__file__).resolve().parents[3]
-    monkeypatch.syspath_prepend(str(root/'proofs/s2_flggfdl'))
+    monkeypatch.syspath_prepend(str(root/'proofs/evidence_8aac11ee8f'))
     from transcribe_gfdl import read_routine,Emitter
     from literal import load,_wrap
     source=tmp_path/'loop.F90'

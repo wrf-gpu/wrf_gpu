@@ -1,7 +1,0 @@
-{
-  "scope": "failed setup controls, no numerical comparison",
-  "control0": "wrong cwd oldsnapshot caused before==after changed=[]",
-  "control1": "assumed onlyopmode; measured8files alsoinclude offlineoptimize CLI/package",
-  "fixed": "explicitly audited every changedfile and only normalized measured unreachable/ownership additions",
-  "model_changed_by_controls": false
-}

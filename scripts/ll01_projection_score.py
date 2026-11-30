@@ -25,7 +25,7 @@ def main():
     p.add_argument('--out', required=True, type=Path)
     p.add_argument('--leads', default='37,38,39,40,41,42,43,44,45,46,47,48')
     args = p.parse_args()
-    assert args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_gpu2_lanes/mass-sol'))
+    assert args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_validation/evidence-7811dd6211'))
     assert not args.out.exists()
     args.out.mkdir(parents=True)
     assert hashlib.sha256(SCORER.read_bytes()).hexdigest() == SCORER_SHA

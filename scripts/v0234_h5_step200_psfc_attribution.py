@@ -19,7 +19,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-rootcause"
+SPRINT = ROOT / "evidence-e88ef7b8d279"
 OUT = SPRINT / "H5_STEP200_PSFC_ATTRIBUTION.json"
 BLOCKER = SPRINT / "H5_STEP200_PSFC_ATTRIBUTION_BLOCKER.json"
 RESULT = SPRINT / "GPU_STEP200_RESULT_fbb2716e855e4fe5.json"

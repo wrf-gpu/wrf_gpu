@@ -16,7 +16,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-SOURCE = Path(os.environ.get('V05_REGISTRY_HELPER', Path(__file__).resolve().parents[1] / 'scripts/alisios_registry.py'))
+SOURCE = Path(os.environ.get('EVIDENCE_7216696A68_HELPER', Path(__file__).resolve().parents[1] / 'scripts/alisios_registry.py'))
 spec = importlib.util.spec_from_file_location('tested_alisios_registry', SOURCE)
 hooks = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = hooks
@@ -30,7 +30,7 @@ def digest(path):
 class RegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.root = Path(os.environ.get('V05_REGISTRY_TEST_ROOT', '<USER_HOME>/wrf_gpu2_lanes/v05-registry/test_tmp'))
+        cls.root = Path(os.environ.get('EVIDENCE_7216696A68_TEST_ROOT', '<USER_HOME>/wrf_validation/evidence-7216696a68/test_tmp'))
         cls.root.mkdir(parents=True, exist_ok=True)
         cls.sentinel = tempfile.TemporaryDirectory(dir=cls.root)
         cls.addClassCleanup(cls.sentinel.cleanup)
@@ -57,12 +57,12 @@ class RegistryTests(unittest.TestCase):
         self.base = Path(self.temp.name)
         self.atlas = self.base / 'atlas'
         self.reg = hooks.Registry(atlas_dir=self.atlas, smoke=True)
-        self.start = dict(run_id='v05-registry:test:20260227_18z', by='v05-registry',
-                          producer='v05-registry', purpose='Private hook integration; NO_SCORE',
+        self.start = dict(run_id='evidence-7216696a68:test:20260227_18z', by='evidence-7216696a68',
+                          producer='evidence-7216696a68', purpose='Private hook integration; NO_SCORE',
                           family='registry_unit', forcing='WN3', engine='GPU wrf_gpu test',
                           nests='9/3/1 km', lead_h=78, issue='20260227_18z',
                           run_dir=str(self.base / 'model'), retention='raw_delete_after_extract')
-        self.end = dict(run_id=self.start['run_id'], by='v05-registry', rc=0,
+        self.end = dict(run_id=self.start['run_id'], by='evidence-7216696a68', rc=0,
                         status='DONE_CLEAN', corpus='held', raw_deleted=True)
         self.output = io.StringIO()
         capture = contextlib.ExitStack()
@@ -239,7 +239,7 @@ class RegistryTests(unittest.TestCase):
         self.reg.start(self.start)
         self.reg.end(self.end)
         with self.assertRaises(hooks.RegistryError):
-            self.reg.update(dict(run_id=self.start['run_id'], by='v05-registry', status='RUNNING'),
+            self.reg.update(dict(run_id=self.start['run_id'], by='evidence-7216696a68', status='RUNNING'),
                             authorization='test owner decision')
         self.assertEqual(len(self.events()), 2)
 

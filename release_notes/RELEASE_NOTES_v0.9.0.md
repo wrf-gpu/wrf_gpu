@@ -3,7 +3,7 @@
 - **Tag:** `v0.9.0`
 - **Release commit:** resolve with `git rev-parse v0.9.0^{commit}` (branch `release/v0.9.0`, descends from `v0.1.0`).
 - **Tag date:** 2026-06-04 (annotated tag; `main` promoted to this commit so the org front page lands on the latest release).
-- **Release gate:** mandatory cross-model pre-release **gap-analysis critic** (GPT-5.5 xhigh) → **verdict SHIP, 0 fix-now, 8 carry-over** ([`.agent/reviews/2026-06-04-gpt-v090-gap-critic.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.9.0/.agent/reviews/2026-06-04-gpt-v090-gap-critic.md)).
+- **Release gate:** mandatory cross-model pre-release **gap-analysis critic** (GPT-5.5 xhigh) → **verdict SHIP, 0 fix-now, 8 carry-over** (`evidence-2bd719abd357`).
 - **Binding numbers:** every figure below traces to a committed proof under [`proofs/v090/`](../proofs/v090). Nothing is rounded, invented, or relaxed to manufacture a pass.
 
 ## What v0.9.0 is

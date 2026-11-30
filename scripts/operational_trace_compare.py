@@ -32,7 +32,7 @@ DEFAULT_DOMAIN = "d02"
 DEFAULT_RUN_ID = "20260521_18z_l3_24h_20260522T133443Z"
 DEFAULT_WRF_ROOT = Path("<DATA_ROOT>/canairy_meteo/runs/wrf_l3") / DEFAULT_RUN_ID
 DEFAULT_GPU_PIPELINE_RUN = (
-    ROOT / ".agent/sprints/2026-05-27-m7-skill-fix-iter2/pipeline_run_20260521.json"
+    ROOT / "evidence-e9a164f45502"
 )
 DEFAULT_OUTPUT = ROOT / "proofs/m9/operational_trace_hourly.json"
 TIME_RE = re.compile(r"^wrfout_(?P<domain>d\d{2})_(?P<stamp>\d{4}-\d{2}-\d{2}_\d{2}:\d{2}:\d{2})$")

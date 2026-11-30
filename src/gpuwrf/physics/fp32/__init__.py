@@ -1,1 +1,1 @@
-"""Native WRF-REAL (float32) physics paths (lane b-phys, option B)."""
+"""Native WRF-REAL (float32) physics paths (lane physics-kernels, option B)."""

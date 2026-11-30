@@ -1,7 +1,7 @@
 """mp11 native column must use the stock-Triton + triton_kernel_call route.
 
 XLA's bundled Triton miscompiles the CAM-MG column on sm_120 (zero
-RAINNCV/SNOWNCV; lane t-cammgws CG02-CG19). These CPU gates pin (a) that the
+RAINNCV/SNOWNCV; lane evidence-672e0b1147 CG02-CG19). These CPU gates pin (a) that the
 column selects KernelCallCompilerParams, (b) that the registered GPU rule emits
 `triton_kernel_call` with PTX produced by STOCK Triton (not XLA's bundled one), and
 (c) that the route refuses a lowering without a visible CUDA device instead of
@@ -77,7 +77,7 @@ def test_cammg_column_selects_kernel_call_route(monkeypatch):
     # pallas_call object, as on a CUDA host); on CPU it would interpret and drop compiler_params.
     monkeypatch.setattr(facade,'cuda_native',lambda:True)
     assert phys_cammg.pl is facade
-    with np.load(__import__('pathlib').Path(__file__).resolve().parents[2]/'proofs/s2_cammg/fixtures/public.npz') as z:
+    with np.load(__import__('pathlib').Path(__file__).resolve().parents[2]/'proofs/evidence_b13acb22c5/fixtures/public.npz') as z:
         fields={k.split('_input_',1)[1]:jnp.asarray(z[k]).reshape((1,) if k.split('_input_',1)[1] in phys_cammg.SURFACE_FIELDS else (1,25))
                 for k in z.files if k.startswith('c01_s1_input_')}
     with jax.enable_x64(False):
@@ -87,7 +87,7 @@ def test_cammg_column_selects_kernel_call_route(monkeypatch):
 
 
 def test_stock_compiler_identity_reaches_mp11_aot_key(monkeypatch):
-    # t-aotkey rule: the PTX generator baked into the mp11 executable must key it.
+    # evidence-d7924e632d rule: the PTX generator baked into the mp11 executable must key it.
     from gpuwrf.runtime.operational_mode import OperationalNamelist
     from gpuwrf.contracts.grid import GridSpec
     from gpuwrf.runtime.aot_baked_tables import baked_table_hash
@@ -101,7 +101,7 @@ def test_stock_compiler_identity_reaches_mp11_aot_key(monkeypatch):
 
 
 def _twin_trees(tmp_path):
-    # Same relative names, sizes and timestamps; one byte differs (critic rv-t-cammgws item 1).
+    # Same relative names, sizes and timestamps; one byte differs (critic evidence-f121e7c722 item 1).
     import os
     a,b=tmp_path/'a',tmp_path/'b'
     for root,byte in ((a,b'\x00'),(b,b'\x01')):

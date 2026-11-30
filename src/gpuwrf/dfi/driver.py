@@ -530,13 +530,18 @@ def apply_dfi_prepass(config) -> tuple[Any, dict | None]:
 
     src = Path(config.input_dir)
     namelist_path = src / "namelist.input"
-    if (src / MARKER).exists() or not namelist_path.exists():
+    selected = getattr(config, "namelist_input", None)
+    if (src / MARKER).exists() or (selected is None and not namelist_path.exists()):
         return _dfl_forecast_config(config, src), None
-    nml = _coerce_config(namelist_path)
+    nml = _coerce_config(namelist_path) if selected is None else selected.options
     ctl = dfi_control_from_namelist(nml)
     persisted = Path(config.output_dir) / "dfi_input"
     if not ctl.active:
         return config, None
+    if selected is not None:
+        if config.resume_checkpoint is not None:
+            return config, None
+        raise ValueError("DFI requires the native single-domain driver")
     if config.resume_checkpoint is not None:
         if (persisted / MARKER).exists():
             return _dfl_forecast_config(dc_replace(config, input_dir=persisted), persisted), None

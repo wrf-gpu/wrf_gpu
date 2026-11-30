@@ -15,7 +15,7 @@ from scripts import v0234_t2save_ownership_cpu_ab as common
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-rootcause"
+SPRINT = ROOT / "evidence-e88ef7b8d279"
 OUT = SPRINT / "ACTUAL_OPTS11_CURRENT_TREE_CPU_GATE.json"
 FAILURE = SPRINT / "ACTUAL_OPTS11_CURRENT_TREE_CPU_GATE_BLOCKER.json"
 EXPECTED_AFFINITY = [13, 14, 15, 29, 30, 31]

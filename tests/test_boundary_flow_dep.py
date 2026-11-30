@@ -4,7 +4,7 @@ Pristine solve_em spec+relaxes only QV on a specified root and applies
 flow_dep_bdy to the other moist species and the scalars (Ni, Nr) after every
 rk_update_scalar; the port's end-of-step pass must do the same when the root
 config carries have_bcs_* = False.  The pristine-operator gate is
-tests/v025/b_diff/probe_flow_dep.py (real d01 edge columns, bit-exact).
+tests/v025/diffusion_kernels/probe_flow_dep.py (real d01 edge columns, bit-exact).
 """
 from __future__ import annotations
 

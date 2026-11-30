@@ -1,8 +1,0 @@
-{
-  "schema": "v045-rc.reference-authority.v1",
-  "manager_utc": "2026-10-28T12:47:13Z",
-  "authority": "MAIN MAILBOX; carried ALISIOS-approved v0.4.4 guarded read-only in-place219-file adapter",
-  "in_place_read_only": true,
-  "reference_copy_bytes": 0,
-  "original_write_touch_chmod": false
-}

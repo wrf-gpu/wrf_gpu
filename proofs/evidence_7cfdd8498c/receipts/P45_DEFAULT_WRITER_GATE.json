@@ -1,0 +1,39 @@
+{
+  "verdict": "DEFAULT_WRITER_MAIN_EXACT",
+  "main_source": "d1db02bd6277abd9fb076b1921f8309c1055e624",
+  "candidate_source": "cc12b8d0c5421a633371a44345da9f1896404bda",
+  "schema_and_data_sha256": "98449dc212da5cf89aef07f20e4da8be0c884bed68c0bdc3b104029f4985cd98",
+  "scope": "same existing schema case, default minimum/full streams; regression only, no WRF physics claim",
+  "variables": {
+    "minimum": 51,
+    "full": 375
+  },
+  "compared": [
+    "variable set/order",
+    "dimension names/sizes/unlimited",
+    "all global/variable attributes",
+    "dtype",
+    "every variable data SHA256"
+  ],
+  "schema_tests": {
+    "P42": {
+      "source": "cc12b8d0c5",
+      "tests": 37,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "seconds": 5.837,
+      "passed": 34
+    },
+    "P43": {
+      "source": "d1db02bd62",
+      "tests": 36,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3,
+      "seconds": 4.879,
+      "passed": 33
+    }
+  },
+  "readme_diff_to_main": "none;proposal postedto evidence-6a2b88c24d 00:58:51Z"
+}

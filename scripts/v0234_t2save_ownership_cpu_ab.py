@@ -15,7 +15,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-t2save-ownership-complete-cpu-ab-proof.json"
 FAILURE = SPRINT / "nested-t2save-ownership-complete-cpu-ab-blocker.json"
 STEP0 = Path(
@@ -529,14 +529,14 @@ def main() -> int:
 
             acoustic._t_2save_for_advance_w = retained_selector
             try:
-                print("T2SAVE_CPU_AB retained A lower/compile/dispatch", flush=True)
+                print("T2SAVE_CPU_AB retained A lower/compile and dispatch", flush=True)
                 retained, retained_audit = _run_arm(
                     runtime, jax, jnp, carry, namelist, clock
                 )
             finally:
                 acoustic._t_2save_for_advance_w = original_selector
 
-            print("T2SAVE_CPU_AB candidate B lower/compile/dispatch", flush=True)
+            print("T2SAVE_CPU_AB candidate B lower/compile and dispatch", flush=True)
             candidate, candidate_audit = _run_arm(
                 runtime, jax, jnp, carry, namelist, clock
             )

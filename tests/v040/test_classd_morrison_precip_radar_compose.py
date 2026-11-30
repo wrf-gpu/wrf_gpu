@@ -3,7 +3,7 @@
 WRF microphysics_driver (MP_MORR_TWO_MOMENT[_AERO]) fills the public RAINNCV/SNOWNCV/GRAUPELNCV
 slots that force the NEXT land-surface call (module_surface_driver.F:1568/:3283) and, under
 ``diagflag .and. do_radar_ref==1``, REFL_10CM from refl10cm_hm on the same MP-exit columns.
-Composition of t-calleraudit F1 (public precipitation carry) with t-classd (Morrison radar).
+Composition of evidence-530847055e F1 (public precipitation carry) with evidence-7a57fa3f6e (Morrison radar).
 
 Compiled two-step seam (E85 pattern): the real operational dispatcher, carry seeds, MP adapter,
 precipitation_from_step and radar_from_context run under CPU JIT; only RK and the Noah-MP solver
@@ -65,7 +65,7 @@ def _case(mp, radar, monkeypatch):
         f._namelist(grid), dt_s=DT, mp_physics=mp, do_radar_ref=int(radar), diagnostic_history_interval=1.0,
         use_noahmp=True, run_physics=True, run_boundary=False, disable_guards=True,
         # sf_sfclay_physics=5 (MYNN-SL, solved inside the stubbed Noah-MP call): WRF surface_driver.F:1490
-        # returns before EVERY land call when sf_sfclay_physics=0 (t-cfix-sfc F21), so 0 cannot feed Noah-MP.
+        # returns before EVERY land call when sf_sfclay_physics=0 (evidence-5ce7d7ceeb F21), so 0 cannot feed Noah-MP.
         ra_sw_physics=0, ra_lw_physics=0, bl_pbl_physics=0, cu_physics=0, sf_sfclay_physics=5)
     carry = op._initial_carry_for_run(state, nl)
     # The daily/nested pipelines seed the land carry after this call; the solver is stubbed,

@@ -46,8 +46,8 @@ BRIEF_ROOT = Path("<DATA_ROOT>/wrf_gpu2/v0234_pristine_pbl_entry_closure_ac67121
 DUMP_ROOT = Path(
     "<DATA_ROOT>/wrf_gpu2/v0234_mynn_sp2_d03_horizon55_gpt_fresh01/evidence-dumps-fresh-d03-runtime"
 )
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-kimi-pbl-solve-discriminator")
-GPT_SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-pristine-pbl-entry-closure-gpt"
+REPO = Path("evidence-95f65b64d7c3")
+GPT_SPRINT = REPO / "evidence-f0a89f1e9b62"
 
 EXPECTED_SHAS = {
     str(GPT_SPRINT / "g3-corrected-capture-execution-receipt.json"):

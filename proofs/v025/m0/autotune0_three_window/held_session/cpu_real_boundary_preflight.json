@@ -14,7 +14,7 @@
       "resolved_path": "<USER_HOME>/src/wrf_pristine/WRF/phys/module_ra_rrtmg_lw.F",
       "sha256": "c7a5238612aa8a4213c8d3af6708ec6a5248e6701e19758a80e563905d306de3"
     },
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/wrf_source_authority.json",
+    "path": "evidence-1979c089185a",
     "root": "<USER_HOME>/src/wrf_pristine/WRF"
   },
   "boundary_sha256": "f35c28a524749d62568e621b97988938e1aaadf251d83c231bf9248730760546",
@@ -22,7 +22,7 @@
     "argument_builder": {
       "module": "m0_exact_boundary_child",
       "qualname": "load_fast_call_arguments",
-      "source_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py",
+      "source_path": "evidence-a8e2563fc257",
       "source_sha256": "ea50b8c06dbce27e5ebd859adbf4633d01f25867e88200da563abb66db505488",
       "unwrapped_module": "m0_exact_boundary_child",
       "unwrapped_qualname": "load_fast_call_arguments",
@@ -31,7 +31,7 @@
     "argument_preparation": {
       "module": "m0_exact_boundary_child",
       "qualname": "prepare_exact_call",
-      "source_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/scripts/v025/m0_exact_boundary_child.py",
+      "source_path": "evidence-a8e2563fc257",
       "source_sha256": "ea50b8c06dbce27e5ebd859adbf4633d01f25867e88200da563abb66db505488",
       "unwrapped_module": "m0_exact_boundary_child",
       "unwrapped_qualname": "prepare_exact_call",
@@ -46,7 +46,7 @@
     "native_loader": {
       "module": "gpuwrf.physics.rrtmg_lw",
       "qualname": "_native_lw_tables",
-      "source_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/src/gpuwrf/physics/rrtmg_lw.py",
+      "source_path": "evidence-2159442980a8",
       "source_sha256": "090ea05af5e5ffe1e2f3dba0c9c8b1680a5253044e4f4fd4440a41442fd4b1a9",
       "unwrapped_module": "gpuwrf.physics.rrtmg_lw",
       "unwrapped_qualname": "_native_lw_tables",

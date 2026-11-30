@@ -156,7 +156,7 @@ class BoundaryConfig:
     # 2.6 kPa low and the ring constraint stays small; our decoupled hourly
     # side-history replay has no such re-sync, so the child ph free-drifts and the
     # ring relax becomes a large sustained forcing that the implicit (w,ph) solve
-    # balances with spurious w.  See .agent/reviews/2026-06-01-opus-d03-phfix-
+    # balances with spurious w.  See evidence-3e15f64aee82
     # INLOOP-findings.md.  Left ON-able for the follow-up (true nested-init re-sync
     # or a mass-coupled child-prognostic-ph path), default OFF so the d03 replay
     # stays on the validated-stable free-drift baseline.
@@ -1281,7 +1281,7 @@ def apply_normal_bdy_work(
 #
 # WRF cadence for the perturbation geopotential ph_2 and (for nests) w_2 at a
 # nested lateral boundary, established from pristine WRF + the GPT-5.5 review
-# (.agent/reviews/2026-06-01-gpt-nest-ph-boundary-wrf-review.md):
+# (evidence-cec310ea3e4b):
 #
 #   * relax zone (b_dist = spec_zone .. relax_zone-1): WRF builds a relaxation
 #     tendency ONCE per RK stage in ``relax_bdy_dry`` (module_bc_em.F:274-344)
@@ -1666,7 +1666,7 @@ def _scalar_record_value_rate_real4(boundary, lead_seconds, cadence_s):
 
 
 def _ring_relax_spec_real4(field, value_leaf, rate_leaf, mu_total, metrics, dt_full, config):
-    """REAL4 nest-scalar relax+spec tendency in one kernel (b-diff ring stencil)."""
+    """REAL4 nest-scalar relax+spec tendency in one kernel (diffusion-kernels ring stencil)."""
     from gpuwrf.kernels.dyn_ring_relax_fp32 import ring_relax_tendency
 
     weights = [_wrf_relax_weights(b, dt_full, config) for b in range(config.spec_bdy_width)]
@@ -1790,7 +1790,7 @@ ROOT_SPEC_WALK = 3
 
 
 def root_spec_stage_clock_mode() -> int:
-    """GPUWRF_ROOT_SPEC_STAGE_CLOCK (o5-coast): ring-0 boundary clock of a specified root.
+    """GPUWRF_ROOT_SPEC_STAGE_CLOCK (evidence-816023abb4): ring-0 boundary clock of a specified root.
 
     The step clock ``lead_seconds = step_index*dt`` is the END of the step (WRF dtbc after solve_em.F:378).
     WRF walks the spec zone from t_n by dts_rk*btend after every acoustic substep (spec_bdyupdate), so after
@@ -1985,7 +1985,7 @@ def nested_ph_relax_tendency(ph_perturbation, ph_bdy_leaf, mut, msfty, c1f, c2f,
     if _NATIVE_BOUNDARY_FP32:
         # Fail closed: this non-bundle nest path interpolates PHYSICAL ph strips
         # before mass coupling (WRF couples first); in REAL that misses pristine
-        # relax_bdy_dry at the ~1e9 coupled-value cancellation level (b-diff BD41).
+        # relax_bdy_dry at the ~1e9 coupled-value cancellation level (diffusion-kernels BD41).
         raise NotImplementedError(
             "GPUWRF_BOUNDARY_FP32 covers specified domains and the nested frozen WRF "
             "boundary bundle only; the non-bundle nest ph relax stays legacy-only")

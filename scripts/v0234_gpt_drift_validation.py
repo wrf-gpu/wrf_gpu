@@ -58,11 +58,11 @@ ACCEPTED_POST_DELEGATION_COMMITS = {
     "frozen_boundary_default_fix": "8192d1b6fda7f247f4dc34ee056b39e0efb30ad9",
 }
 LOCK_AUTHORITY = {
-    "worktree": "<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2",
+    "worktree": "evidence-e3ab03d644f7",
     "commit": "8152309aff1e85e1052d44d549a5a5409e710bdd",
-    "wrapper": "<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2/scripts/with_gpu_lock.sh",
+    "wrapper": "evidence-1ec4a194eee1",
     "wrapper_sha256": "c75b3a4eda17e94df921986e1c15fcc71e182e01d51b6fe877e4c52533077e1a",
-    "implementation": "<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2/scripts/gpu_lock_v2.py",
+    "implementation": "evidence-a20aa5de78ff",
     "implementation_sha256": "ec911f565ee9d2c58dee81d8d1e17411ed677be500a57e73ded5f793e2c4187d",
 }
 
@@ -296,7 +296,7 @@ def _input_inventory(input_dir: Path) -> dict[str, Any]:
 
 
 def _fix_chain(repo: Path) -> dict[str, Any]:
-    manifest_path = repo / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure/PROOF_MANIFEST.json"
+    manifest_path = repo / "evidence-a5eb9407b1d5"
     manifest = json.loads(manifest_path.read_text())
     expected = manifest["implementation"]["production_and_test_sha256"]
     observed = {relative: sha256_file(repo / relative) for relative in expected}

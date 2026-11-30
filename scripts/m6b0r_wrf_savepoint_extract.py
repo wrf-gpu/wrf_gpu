@@ -24,7 +24,7 @@ from gpuwrf.validation.savepoint_io import write_savepoint
 from gpuwrf.validation.savepoint_schema import Savepoint, SavepointMetadata, VariableMetadata
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission"
+SPRINT = ROOT / "evidence-cdaf195bf5cc"
 SOURCE_WRFOUT = Path(
     "<DATA_ROOT>/canairy_meteo/runs/wrf_l3/20260521_18z_l3_24h_20260522T072630Z/"
     "wrfout_d02_2026-05-22_00:00:00"

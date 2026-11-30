@@ -11,7 +11,7 @@ precision_reference: fp64
 generation_command: python scripts/extract_canary_wrf_fixture.py
 external_uri: data/fixtures/canary-wrf-d01-20260518T18-tslice-v1/full.npz
 sample_slice_path: fixtures/samples/canary-wrf-d01-20260518T18-tslice-v1.npz
-git_commit: worker/gpt/m1-canary-wrf-derived-fixture
+git_commit: review-ref-4ee03758a0dd
 license_notes: Derived from local Gen2 WRF operational run for project validation;
   bulk payload remains under data/.
 variables:

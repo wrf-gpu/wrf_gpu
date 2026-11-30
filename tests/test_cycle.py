@@ -325,7 +325,7 @@ def test_real_swiss_consecutive_cpu_frames(tmp_path):
     Does not claim independently regenerated atmospheric initial conditions.
     """
     repo = Path(__file__).resolve().parents[1]
-    reference = Path("<USER_HOME>/wrf_gpu2_lanes/u2-diag/cpu_reference_3h")
+    reference = Path("<USER_HOME>/wrf_validation/evidence-5bea44a8e2/cpu_reference_3h")
     if not (reference / "wrfout_d01_2023-01-15_03:00:00").exists():
         pytest.skip("full original CPU-WRF Swiss savepoints not mounted; tracked crop tests remain mandatory")
     for hour in (1, 2, 3):
@@ -402,7 +402,7 @@ def column_pair(tmp_path, original_cpu):
         source, target = make_case(tmp_path, mp=True)
         return source, target, 1
     repo = Path(__file__).resolve().parents[1]
-    reference = Path("<USER_HOME>/wrf_gpu2_lanes/u2-diag/cpu_reference_3h/wrfout_d01_2023-01-15_01:00:00")
+    reference = Path("<USER_HOME>/wrf_validation/evidence-5bea44a8e2/cpu_reference_3h/wrfout_d01_2023-01-15_01:00:00")
     if not reference.exists():
         pytest.skip("original CPU-WRF Swiss frame not mounted; synthetic column checks remain mandatory")
     source, target = tmp_path / "source", tmp_path / "wrfinput_d01"

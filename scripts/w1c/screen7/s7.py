@@ -38,12 +38,12 @@ ALP1 = {'C_new': .23, 'alp1_low': .184, 'alp1_high': .276}
 PARAM_FILE = {'C_new': 'C3_prime', 'alp1_low': 'J3a', 'alp1_high': 'J3b'}
 TAG = 'W1A_TECH_ALP1_V1'
 BINDINGS_SHA = 'da1f13b8a788ac373df501c76dc946b34f950f76abd0ae811fca972ac488b701'
-CONFIRMATION = ('<DATA_ROOT>/alisios/state/manager/cross/TO_WRF_GPU2_FROM_ALISIOS_MGR_SCREEN7_0530_IDS_CONFIRMED_20261031T0031Z.md',
+CONFIRMATION = ('<REVIEW_RECEIPT>',
                 '71009a0dbf48752a6292dc70b1e5dd81739daeedce0f2fc680494e490aa5904c')
 BASE_ADMISSION_SHA = '37e2de3be3a68e1cb7264c776aa476961a886e306507f20704f1fea26cb5fd8c'   # SCREEN6 admission v2 (0530 entry)
-PRIME_PATH = '<DATA_ROOT>/wrf_gpu2/scratch/v45-waveops/W1A_ALP1_20261031/ALP1_NEW_PRIME.json'
-LANE = Path('<USER_HOME>/wrf_gpu2_lanes/v46-icvariant')
-DATA = Path('<DATA_ROOT>/wrf_gpu2/scratch/v46-icvariant')
+PRIME_PATH = '<DATA_ROOT>/wrf_gpu2/scratch/evidence-fd8a73b828/W1A_ALP1_20261031/ALP1_NEW_PRIME.json'
+LANE = Path('<USER_HOME>/wrf_validation/evidence-be18207bc4')
+DATA = Path('<DATA_ROOT>/wrf_gpu2/scratch/evidence-be18207bc4')
 OUTPUT_ROOT = DATA / 'SCREEN7_20261031'      # pinned layout (LAYOUT.json); raw = <OUTPUT_ROOT>/<our_id>/wrfout
 RAW_JOURNAL = 'RAW_DELETE_JOURNAL_SCREEN7.jsonl'
 PHASES = ['preflight', 'member1', 'member2', 'member3', 'halt']
@@ -143,7 +143,7 @@ def validate(admission, expected, *, gpu=False):
               'approved cache/environment namespace changed')
     a['keys_doc'] = keys_ok(a['keys'], base)
     q.require(isinstance(a.get('budget_ledger'), dict) and
-              a['budget_ledger'].get('path') == '<USER_HOME>/wrf_gpu2_lanes/v45-waveops/ALP1_WAVE_GPU_BUDGET_20261031.jsonl' and
+              a['budget_ledger'].get('path') == '<USER_HOME>/wrf_validation/evidence-fd8a73b828/ALP1_WAVE_GPU_BUDGET_20261031.jsonl' and
               re.fullmatch('[0-9a-f]{64}', a['budget_ledger'].get('sha256', '')), 'SCREEN7 wave ledger pin missing')
     for r in rows:
         r.setdefault('extract_output_dir', str(OUTPUT_ROOT / r['our_id'] / 'extract_not_requested'))

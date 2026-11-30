@@ -15,7 +15,7 @@ import sys
 import time
 from pathlib import Path
 
-WORKTREE_SRC = "<USER_HOME>/src/wrf_gpu2_wt/hostforensic/src"
+WORKTREE_SRC = "evidence-bfed9a80be0a"
 sys.path.insert(0, WORKTREE_SRC)
 
 import jax  # noqa: E402

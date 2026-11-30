@@ -13,7 +13,7 @@ from gpuwrf.dynamics.vertical_implicit_solver import build_epssm_column_coeffici
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / ".agent/sprints/2026-05-25-m6b-v3-localize-20260509-theta/proof_theta_explosion.json"
+PROOF = ROOT / 'validation_records/historical/evidence-6706d8b8767a/proof_theta_explosion.json'
 
 
 def _grid(nz: int = 44) -> GridSpec:

@@ -1,6 +1,6 @@
 # 9-nest Canary GATE (#127) — results log (2026-06-25, overnight)
 
-Case: `<DATA_ROOT>/wrf_downscale/runs/20240901/cpu`, max_dom=9, hours=1, branch `worker/opus/vnext-v021-integration @ b1164c0d` (0.21.0), dycore fix in.
+Case: `<DATA_ROOT>/wrf_downscale/runs/20240901/cpu`, max_dom=9, hours=1, branch `review-ref-366b794307c3 @ b1164c0d` (0.21.0), dycore fix in.
 
 ## Run 1 — DE-FUSE (GPUWRF_NESTED_DEFUSE_COMPILE=1)
 - **STABILITY DETERMINANT = FINITE ✓✓** — wrote finite first frames for **all 9 domains** (d01-d09 @ +20 sim-min);

@@ -6542,12 +6542,12 @@
   "wrf_source": "~/src/wrf_pristine/WRF/phys/module_sf_noahmplsm.F",
   "precipitation_oracle_provenance": {
     "pristine_hashes": {
-      "<USER_HOME>/wrf_gpu2_lanes/writer-land/WL11/oracle/noahmp_offline_driver.F90": "28dff38db45eb843e11a5ea3e5a0a96b019e13a089d609ce7cda116f66ace06a",
+      "<USER_HOME>/wrf_validation/run-evidence/WL11/oracle/noahmp_offline_driver.F90": "28dff38db45eb843e11a5ea3e5a0a96b019e13a089d609ce7cda116f66ace06a",
       "<USER_HOME>/src/wrf_pristine/WRF/phys/module_sf_noahmplsm.o": "39d9996fc5296957abe7c98acc607fa917025f36ccbfe856a56ee9a243b67d88",
       "<USER_HOME>/src/wrf_pristine/WRF/phys/module_sf_noahmpdrv.o": "c0a70f649590a7c85b34375e52db1154b93ca49fd7995428cea60c1dde2ea99f"
     },
     "wrapper": "Existing noahmp_offline_driver.F90 plus output-only CANOPY_FWET print immediately before ENDCOL; no physics changes.",
     "generation": "Six real Canary veg5/9/10 day/night columns from savepoints_all.json. Initially canliq/canice/fwet=0; nonconvective rate 0,0.0001,0.001,0.01 mm/s; convective rate=0.25*nonconvective; unchanged DT=90s.",
-    "artifacts": "<USER_HOME>/wrf_gpu2_lanes/writer-land/WL11/oracle/ (prepare_oracle.py, compiled wrapper, noahmp_columns.in, noahmp_savepoints.out, build_fwet.log)"
+    "artifacts": "<USER_HOME>/wrf_validation/run-evidence/WL11/oracle/ (prepare_oracle.py, compiled wrapper, noahmp_columns.in, noahmp_savepoints.out, build_fwet.log)"
   }
 }

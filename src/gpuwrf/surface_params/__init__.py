@@ -1,6 +1,6 @@
 """Track P: Noah-MP surface parameters as traced per-case controls (opt-in, default off).
 
-Design: ``.agent/decisions/DESIGN-SURFACE-PARAM-ESTIMATION.md`` (+ Astra critique, staged plan K1).
+Design: ``evidence-df70de183bf7`` (+ Astra critique, staged plan K1).
 A control is a per-cell VALUE field that replaces one gathered Noah-MP table parameter (MPTABLE Z0MVT,
 EG, VCMX25, MP, ALBSAT/ALBDRY, RHOL/RHOS, LAIM/SAIM) or the wrfinput FVGMAX field (SHDMAX) at the
 place where the land model reads it. The fields ride the TRACED per-domain clock base, so changing their

@@ -3,7 +3,7 @@
 v0.4.0 passed the root's WHOLE ``wrfbdy_d01`` (records + 1 synthesized end
 level) as ``State.*_bdy`` and EVERY ``wrflowinp`` record as the aux4
 ``LowerBoundary``, so the record count was a program shape: 48 h input files
-could never reuse programs primed on 72 h files (r-pkg040 bundle incident,
+could never reuse programs primed on 72 h files (evidence-3c357cd615 bundle incident,
 2026-10-17). Here the host owns the full records and the programs see fixed
 windows:
 
@@ -77,7 +77,7 @@ class RecordWindows:
         self._window_arrays: dict[int, jax.Array] = {}
         if lateral:
             self.adopt_lateral(lateral, interval_s=interval_s, sharding=sharding)
-        # Aux4 records: full host copy (activation steps + 4 fields).
+        # Aux4 records: full host copy (activation steps and surface fields).
         self._aux = None
         if lower_boundary is not None:
             self._aux = tuple(np.asarray(jax.device_get(value)) for value in lower_boundary)
@@ -292,7 +292,8 @@ class RecordWindows:
         index = self._aux_index(max(int(own_step) - 1, 0))
         if not self._aux_base <= index <= self._aux_base + self.window - 2:
             raise ValueError(f"aux4 history record {index} is not in the window at {self._aux_base}")
-        return lower_boundary_history(self._aux_window(self._aux_base), own_step)
+        return lower_boundary_history(self._aux_window(self._aux_base), own_step,
+                                      before_first_read=self._aux[0][index] < 0)
 
 
 def _host_records(state: Any, names: tuple[str, ...]) -> dict[str, np.ndarray]:

@@ -11,9 +11,9 @@ REUSED = ('screen4.py', 'screen4_member.py', 'screen4_inputs.py', 'w1a_cache.py'
           'w1a_meta.py', 'w1a_qualify.py', 'w1a_verify.py', 'gpu_gate.py', 'night_seq_v10.sh')
 NEW = ('w1c.py', 'w1c_inputs.py', 'w1c_disk.py', 'w1c_rows.py', 'w1c_cache.py', 'w1c_raw_release.py', 'icvariant.py', 'LAYOUT.json',
        'W1C_CACHE_INVENTORY.json')
-SCREEN6 = Path('<USER_HOME>/wrf_gpu2_lanes/v45-waveops/SCREEN6_SEALED_03/SEAL.json')
+SCREEN6 = Path('<USER_HOME>/wrf_validation/evidence-fd8a73b828/SCREEN6_SEALED_03/SEAL.json')
 PY = '<USER_HOME>/miniconda3/bin/python'
-BUNDLE_SRC = '<USER_HOME>/wrf_gpu2_lanes/v45-rc/runtime/bundle/src/src'
+BUNDLE_SRC = '<USER_HOME>/wrf_validation/evidence-e28d0cd072/runtime/bundle/src/src'
 
 
 def sha(p):
@@ -27,7 +27,7 @@ ulimit -c 0
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 py=@PY@
 base=(HOME=<USER_HOME> PATH=<USER_HOME>/miniconda3/bin:/usr/local/cuda/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8
-      JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=@SRC@ TMPDIR=<USER_HOME>/wrf_gpu2_lanes/v46-icvariant/tmp)
+      JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=@SRC@ TMPDIR=<USER_HOME>/wrf_validation/evidence-be18207bc4/tmp)
 if [[ ${WRF_GPU2_SEQ_SMOKE:-0} == 1 ]]; then
   exec env -i "${base[@]}" WRF_GPU2_SEQ_SMOKE=1 W1AQ_ADMISSION_SHA=@ASHA@ \
     WRF_GPU2_SMOKE_DIR="${WRF_GPU2_SMOKE_DIR:?}" WRF_GPU2_SMOKE_RECEIPT="${WRF_GPU2_SMOKE_RECEIPT:?}" \
@@ -59,7 +59,7 @@ for pair in 20260219_18z:C 20260219_18z:SIC_1L 20260530_18z:C 20260530_18z:SIC_1
   systemd-run --user --scope -p MemoryMax=8G -p MemorySwapMax=0 taskset -c @CORES@ nice -n 19 timeout 900 \
     env -i HOME=<USER_HOME> PATH=<USER_HOME>/miniconda3/bin:/usr/bin:/bin LANG=C.UTF-8 LC_ALL=C.UTF-8 \
     JAX_PLATFORMS=cpu GPUWRF_FAST_DEFAULTS=1 GPUWRF_JAX_CACHE=0 JAX_ENABLE_COMPILATION_CACHE=false \
-    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=@SRC@ TMPDIR=<USER_HOME>/wrf_gpu2_lanes/v46-icvariant/tmp \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=@SRC@ TMPDIR=<USER_HOME>/wrf_validation/evidence-be18207bc4/tmp \
     W1AQ_ADMISSION_SHA=@ASHA@ WRF_GPU2_SEQ_SMOKE="${WRF_GPU2_SEQ_SMOKE:-0}" \
     WRF_GPU2_SMOKE_RECEIPT="${WRF_GPU2_SMOKE_RECEIPT:-}" GA_START_UTC="${GA_START_UTC:?}" GA_END_UTC="${GA_END_UTC:?}" \
     @PY@ -P "$here/w1c_inputs.py" --seal-sha @SSHA@ --admission @ADM@ --case "${pair%%:*}" --arm "${pair##*:}"

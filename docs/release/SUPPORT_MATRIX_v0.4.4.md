@@ -23,10 +23,10 @@ contain the full gate and exception table.
 | Same-session72h old version | NOT RUN | O72 skipped for disk; no 72h N/O pair claimed |
 
 Default program identities differ from v0.4.3 for all five canonical compiler-input
-pairs. See [identity table](../../proofs/w44_rc/IDENTITY_TABLE.json),
-[CPU gate](../../proofs/w44_rc/FINAL_GATE_TABLE.json),
-[known issues](../../proofs/w44_rc/KNOWN_ISSUES_RC.md) and
-[release facts](../../proofs/w44_docs/receipts/V044_RELEASE_FACTS.json).
+pairs. See [identity table](../../proofs/evidence_e357e673af/IDENTITY_TABLE.json),
+[CPU gate](../../proofs/evidence_e357e673af/FINAL_GATE_TABLE.json),
+[known issues](../../proofs/evidence_e357e673af/KNOWN_ISSUES_RC.md) and
+[release facts](../../proofs/evidence_6a2b88c24d/receipts/V044_RELEASE_FACTS.json).
 
 ## Regional experiment tools
 
@@ -86,7 +86,7 @@ meeting the unchanged 75% floor rule. Leads67–72 remain raw D6 exceedances;
 the binding result is six FLOOR-LIMITED checks, not a raw-threshold pass.
 QGRAUP t72 is GPU0 versus CPUmax6.5775e-12 kg/kg, explicitly accepted as the
 same registered v0.4.2 exception class. See the
-[approved decision](../../proofs/w44_docs/receipts/MANAGER_DECISION_RW3_20261027.md).
+[approved decision](../../proofs/evidence_6a2b88c24d/receipts/MANAGER_DECISION_RW3_20261027.md).
 
 O72 was not run because of disk admission; speed and memory use three
 same-session 24h pairs only. Rounded N/O ratios are 0.998 speed,0.996 VRAM

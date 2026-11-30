@@ -22,6 +22,12 @@ from jax.experimental.pallas import triton as plt
 from gpuwrf.kernels.phys_thompson_prep import _fill_registers, _sed_registers
 from gpuwrf.kernels.phys_thompson_sedimentation import _gather, _load, _store
 
+# WRF mp_thompson's `if (no_micro) return` (module_mp_thompson.F:1646, :2020) as kernel control flow:
+# columns without hydrometeors above R1 and without ice supersaturation leave before any rate, adjustment or
+# sedimentation work. Default ON (GPUWRF_THOMPSON_NO_MICRO_EXIT=0 keeps the retained body alone, which
+# returns the same values through its value selects).
+_NO_MICRO_EXIT = os.environ.get("GPUWRF_THOMPSON_NO_MICRO_EXIT", "1") == "1"
+
 
 def _any(values, axis=None, keepdims=False):
     # Installed Triton lowering supports integer max/min, not reduce_or/and.
@@ -310,8 +316,8 @@ def full_column(state, dt, *, interpret=False, return_events=False, return_radar
     width = 1 << (nz - 1).bit_length()
     keys = tc.ThompsonColumnState.__slots__
     arrays = [getattr(state, key).reshape(ncol, nz) for key in keys]
-    table_arrays = list(tc.THOMPSON_TABLES)
-    cold_src = tc._mixed_phase_cold_tables() if tc._mixed_phase_wrf_enabled() else tc.COLD_COLLECTION_TABLES
+    operands = _active_table_operands()  # GPUWRF_THOMPSON_TABLE_ARGS: traced operands, else the baked constants
+    table_arrays, cold_src = (list(operands.tables), operands.cold) if operands is not None else (list(tc.THOMPSON_TABLES), tc._mixed_phase_cold_tables() if tc._mixed_phase_wrf_enabled() else tc.COLD_COLLECTION_TABLES)
     cold_arrays = _parameter_cold_arrays(cold_src, parameters)
     ntables, ncold = len(table_arrays), len(cold_arrays)
     precip_keys = ("rain", "snow", "graupel", "ice", "cloudw")
@@ -330,6 +336,10 @@ def full_column(state, dt, *, interpret=False, return_events=False, return_radar
         cold = type(cold_src)(*[_Table(ref, valid) for ref in refs[offset:offset+ncold]])
         offset += ncold
         env = _namespace(tc, tables, cold, nz, width) if not parameter_names else _parameter_namespace(tc, tables, cold, nz, width, parameter_names, refs[len(keys):len(keys)+len(parameter_names)])
+        # Only the native REAL mixed-phase body carries WRF's no_micro select; event counters live inside its
+        # final select. Every other configuration keeps the retained body alone.
+        if _NO_MICRO_EXIT and not return_events and tc._mixed_phase_wrf_enabled() and tc._native_real_enabled():
+            _no_micro_column_exit(env, tc, valid)
         events = {}
         if return_events:
             select = env["_select_state"]
@@ -474,3 +484,71 @@ class _CloudNumberTable(_Table):
 
     def astype(self, dtype):
         return _CloudNumberTable(self.ref, self.valid, self.index, dtype)
+
+
+def _no_micro_terms(tc, raw_entry, entry):
+    """Per-level terms that clear WRF's no_micro, plus the levels the retained body hands to its fallback.
+
+    The first six are mp_thompson :1828/:1852/:1879/:1907/:1916 and :1988-1990, written as in the retained
+    body (thompson_column._thompson_source_sink_body). The last is not WRF: a thermodynamically inadmissible
+    level keeps the body's clipped fallback state, so such a column stays on the retained path.
+    """
+    qvsi = jnp.where(entry.T <= tc.T_0, tc.saturation_mixing_ratio_ice(entry.p, entry.T),
+                     tc.saturation_mixing_ratio_liquid(entry.p, entry.T))
+    ssati = entry.qv / qvsi - 1.0
+    rho = tc.density_from_pressure_temperature(entry.p, entry.T, entry.qv)
+    checked = entry.replace(rho=jnp.where(raw_entry.qv < 1.0e-10, rho, entry.rho))   # body rho at its mask
+    return (entry.qc > tc.R1, entry.qr > tc.R1, entry.qi > tc.R1, entry.qs > tc.R1, entry.qg > tc.R1,
+            (ssati > 0.0) & (jnp.abs(ssati) >= tc.EPS), ~tc._thermodynamically_admissible(checked))
+
+
+def _no_micro_column_exit(env, tc, valid):
+    """Leave a no_micro column before the retained body; values equal the body's on such a column.
+
+    WRF has already zeroed every species at or below R1 and its number when it returns (:1843-1936), leaves
+    qv1d and t1d alone, and adds no precipitation. The retained body reaches the same state through zero
+    rates: species, Ni, Nr and the mp8 diagnostic Ng end at +0, Ns passes one zero-speed fall step
+    (MAX(Ns + 0, 0)), T/p/dz/w and the entry rho are returned unchanged and qv is the raw qv1d. The driver's
+    returned-negative vapor repair stays with the caller for both branches.
+    """
+    body, real_state, clip = env["_thompson_source_sink_body"], env["_real_state"], env["_clip_species"]
+    slots = tc.ThompsonColumnState.__slots__
+
+    def source_sink(state, dt, debug, *, sediment, raw_vapor=False, return_radar_context=False):
+        if debug or not (sediment and raw_vapor):
+            raise ValueError("the no_micro exit wraps only the native REAL mixed-phase full column")
+        storage = {name: getattr(state, name).dtype for name in slots}
+        work = tc._cast_state(state, env["_work_dtype"]())
+        raw_entry = real_state(work)
+        micro = jnp.zeros_like(valid)
+        for term in _no_micro_terms(tc, raw_entry, real_state(clip(work))):
+            micro = micro | term
+
+        # A branch result must be an SSA value in the Triton lowering (a literal is not), and the interpreter
+        # resolves the block id only outside branches: the zero precipitation is formed here.
+        none = (pl.program_id(0) * 0).astype(jnp.float64)
+
+        def skipped():
+            zero = jnp.zeros_like(raw_entry.qc)
+            out = tc._restore_state(raw_entry.replace(
+                qc=zero, qr=zero, qi=zero, qs=zero, qg=zero, Ni=zero, Nr=zero, Ng=zero,
+                Ns=jnp.where(raw_entry.Ns > 0.0, raw_entry.Ns, 0.0)), storage)
+            ppt = {key: none for key in ("rain", "snow", "graupel", "ice", "cloudw")}
+            if return_radar_context:
+                return out, ppt, (out.qv, jnp.zeros_like(raw_entry.qg, dtype=jnp.float32))
+            return out, ppt
+
+        return jax.lax.cond(_any(valid & micro), lambda: body(
+            state, dt, debug, sediment=sediment, raw_vapor=raw_vapor,
+            return_radar_context=return_radar_context), skipped)
+
+    env["_thompson_source_sink_body"] = source_sink
+
+
+def _active_table_operands():
+    """GPUWRF_THOMPSON_TABLE_ARGS scope (physics.thompson_table_operands); None with the flag off."""
+    from gpuwrf.physics.thompson_table_operands import active_operands, expected_cold_type
+    operands = active_operands()
+    if operands is not None and type(operands.cold) is not expected_cold_type():
+        raise ValueError("Thompson table operands were bound for another GPUWRF_THOMPSON_MIXED_PHASE_WRF mode")
+    return operands

@@ -2,7 +2,7 @@
 """M6 boundary/dynamics audit — read-only investigation driver.
 
 Per the sprint contract at
-``.agent/sprints/2026-05-26-m6-boundary-dynamics-audit/sprint-contract.md``,
+``evidence-0f080f792134``,
 we run the operational forecast on each of the 3 V3 ICs for 1h (360 steps at
 dt=10s) and capture per-step extrema (min, max, abs_max) for the fields the
 microphysics-feedback worker flagged as physically suspect:

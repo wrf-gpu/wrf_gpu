@@ -1,6 +1,0 @@
-{
-  "path": "<DATA_ROOT>/wrf_gpu2/scratch/v-run/round3/runtime/mp40_writer_reuse/gpu/wrfout_d01_2023-01-15_00:00:00",
-  "sha256": "0078942e9a7d26efa42f36be666e8d4429ac63355b39a688776087c1ecdebd28",
-  "classification": "Discarded own incomplete host-only candidate; originalGPUfile untouched",
-  "reason": "Old8afb SST_INPUT description notyetoverlaid fromcurrentproducttable"
-}

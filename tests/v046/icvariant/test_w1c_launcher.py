@@ -110,8 +110,8 @@ def test_layout_pins_output_root_everywhere():
     import ast
     lay = json.loads((LAUNCHER / 'LAYOUT.json').read_text())
     src = (LAUNCHER / 'w1c.py').read_text()
-    assert "OUTPUT_ROOT = DATA / 'W1C_1L_20261031'" in src and "DATA = Path('<DATA_ROOT>/wrf_gpu2/scratch/v46-icvariant')" in src
-    assert lay['output_root'] == '<DATA_ROOT>/wrf_gpu2/scratch/v46-icvariant/W1C_1L_20261031'
+    assert "OUTPUT_ROOT = DATA / 'W1C_1L_20261031'" in src and "DATA = Path('<DATA_ROOT>/wrf_gpu2/scratch/evidence-be18207bc4')" in src
+    assert lay['output_root'] == '<DATA_ROOT>/wrf_gpu2/scratch/evidence-be18207bc4/W1C_1L_20261031'
     assert lay['journal'] == lay['output_root'] + '/RAW_DELETE_JOURNAL_W1C_1L.jsonl'
     assert all(m['raw_wrfout_dir'] == f"{lay['output_root']}/{m['our_id']}/wrfout" for m in lay['members']) and len(lay['members']) == 4
     assert "'admission output_root != LAYOUT.json'" in (LAUNCHER / 'make_seal.py').read_text()

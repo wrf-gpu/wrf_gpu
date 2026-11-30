@@ -1,7 +1,7 @@
 """Real `gpuwrf run --branch-from` path with the DEFAULT scratch (<output-dir>/.scratch).
 
 The CLI creates its scratch directory before the driver re-checks that the branch output is empty. Before the
-v50-branch fix that re-check refused every public branch run without --scratch-dir (WN3 CPU arm G2, 2026-11-10).
+evidence-e4df6e653f fix that re-check refused every public branch run without --scratch-dir (WN3 CPU arm G2, 2026-11-10).
 The driver is stopped by a sentinel right after the path check; nothing is loaded or compiled.
 """
 import json

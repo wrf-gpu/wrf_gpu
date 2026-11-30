@@ -1,0 +1,196 @@
+{
+  "source_sha256": "2b83b39640fd5d53859f1f281be59a9866baf97924e5d03d9964ec5d69bd5c73",
+  "precision": "WRF REAL32; no -fdefault-real-8",
+  "reference": "unmodified pristine WRF; snow: -finit-real=zero per manager 2026-10-13",
+  "wrapper": "audit_oracle.py --snow --surface-caller; complete48snowcarry, T2<-TSK actual-argument writeback",
+  "inputs": [
+    {
+      "group": "ordinary",
+      "case": 1,
+      "raw_sha256": "74267be3ee2867867f157655ab40563f3ec18172c4fb55f35ba7d7a45e1f0d65",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS02_fp32/receipt.json"
+    },
+    {
+      "group": "ordinary",
+      "case": 2,
+      "raw_sha256": "1f88855e0a8af53f6957096e8efc8c5120787addfdea336ffa3b59d12624999f",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS02_fp32/receipt.json"
+    },
+    {
+      "group": "ordinary",
+      "case": 3,
+      "raw_sha256": "2c009d12f739fd672754b83794ed04d9ebfbe6f71992232de7bd6809a39c5f0e",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS02_fp32/receipt.json"
+    },
+    {
+      "group": "ordinary",
+      "case": 4,
+      "raw_sha256": "66b0737d433d6e18c735eb50f76e47fac2d1f7b36d2a79f941320353cb95c861",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS02_fp32/receipt.json"
+    },
+    {
+      "group": "ordinary",
+      "case": 5,
+      "raw_sha256": "28bc710bc6c6e1cba55ca7b1e9fe2c56957e4e28454a9cb1f670d026adfb216f",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS02_fp32/receipt.json"
+    },
+    {
+      "group": "snow",
+      "case": 1,
+      "raw_sha256": "caa90d70100689659b89dc068cc35eec8e8166f73890ec519689393a4577173e",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS13_snow_surface/receipt.json"
+    },
+    {
+      "group": "snow",
+      "case": 2,
+      "raw_sha256": "4edd880e299b910747c17c46e66422a11724409a45e5f8ef34deff37aaee5c74",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS13_snow_surface/receipt.json"
+    },
+    {
+      "group": "snow",
+      "case": 3,
+      "raw_sha256": "df501fc55601725133fc62e5503d867831524ce17f74a9494ad78e83758fdef4",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS13_snow_surface/receipt.json"
+    },
+    {
+      "group": "snow",
+      "case": 4,
+      "raw_sha256": "8408df2881875e5def2182b88e5bdf7af8cf17c1d8de26f046a27f7711cea3c9",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS13_snow_surface/receipt.json"
+    },
+    {
+      "group": "snow",
+      "case": 5,
+      "raw_sha256": "a4f4eac97f67cdd24f2db3c51ed95e1e09dac0759fdf6d1d6d35b034a84188cd",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS13_snow_surface/receipt.json"
+    },
+    {
+      "group": "melt",
+      "case": 1,
+      "raw_sha256": "554c69a45a593ca0eda8c202e1bf6f8be64f6291f8939a76b4cc90dd1c22bafb",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS22_melt/receipt.json"
+    },
+    {
+      "group": "melt",
+      "case": 2,
+      "raw_sha256": "8fd74514b961a137a5a8799130adaa4e2ed418f5279b696ff760c180c761f71b",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS22_melt/receipt.json"
+    },
+    {
+      "group": "melt",
+      "case": 3,
+      "raw_sha256": "ee4a2b86e910d306a6bf337de7e5446552894516007ca9b790e619f4a769b1fe",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS22_melt/receipt.json"
+    },
+    {
+      "group": "melt",
+      "case": 4,
+      "raw_sha256": "d4ab27cb005a07b7db662e938b5348dbc1d773508a9519f9f7efdb7252fa7e31",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS22_melt/receipt.json"
+    },
+    {
+      "group": "melt",
+      "case": 5,
+      "raw_sha256": "a32b7884cacfd433403ba0ebe835f1ee15fb972929a90aa7d23b42526a502c01",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS22_melt/receipt.json"
+    },
+    {
+      "group": "snowfall",
+      "case": 1,
+      "raw_sha256": "09fb48fcb91583ac7fbc1ad1907244c72232639ee7f74c167e3ff3b984f7289d",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS28_snowfall/receipt.json"
+    },
+    {
+      "group": "snowfall",
+      "case": 2,
+      "raw_sha256": "c3b6cee67a983658eb8c5201c76bde0ba7f1a888eaca8b69055aa30e677448cf",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS28_snowfall/receipt.json"
+    },
+    {
+      "group": "snowfall",
+      "case": 3,
+      "raw_sha256": "4cade492088329d083b735bd23d8e8b459efac9fc8715cc270fb8fc7f6970b57",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS28_snowfall/receipt.json"
+    },
+    {
+      "group": "snowfall",
+      "case": 4,
+      "raw_sha256": "fcf35cad793aabcb2ce71a08952edf8f6c1adc6aa42e905b3a81bb73f210878f",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS28_snowfall/receipt.json"
+    },
+    {
+      "group": "snowfall",
+      "case": 5,
+      "raw_sha256": "1a72a8433f95406c697384472cc1ad9aaeb2a498ac83a62dacd8bf995a12cbbb",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS28_snowfall/receipt.json"
+    },
+    {
+      "group": "rainonsnow",
+      "case": 1,
+      "raw_sha256": "7eece998ac79e2202d8562a1b3c865a3cdba6abc77ec97e8e65c2612c4fa1624",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS29_rainonsnow/receipt.json"
+    },
+    {
+      "group": "rainonsnow",
+      "case": 2,
+      "raw_sha256": "5298dd6a39bf3f8fd3541138602e414ab0d19a17202f06f31a3d5e0680987273",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS29_rainonsnow/receipt.json"
+    },
+    {
+      "group": "rainonsnow",
+      "case": 3,
+      "raw_sha256": "bf2ddaf4fbd3bb1d70d7b25622fb407b5f5db9b2e866e22b1a27594766a51e9a",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS29_rainonsnow/receipt.json"
+    },
+    {
+      "group": "rainonsnow",
+      "case": 4,
+      "raw_sha256": "d20fc4aedc0eab52b2fc3cd9f556ff2c3cfeab978a3426d503e5a39771fc2e28",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS29_rainonsnow/receipt.json"
+    },
+    {
+      "group": "rainonsnow",
+      "case": 5,
+      "raw_sha256": "78c1d0b9fd8c26e80d10842743319f05de1c8391ab6f177922f6042c4a09261f",
+      "receipt": "<USER_HOME>/wrf_validation/evidence-3dbe242892/SS29_rainonsnow/receipt.json"
+    }
+  ],
+  "fixture_sha256": "da2e4b8123e79c1e5a2ffb380e34a7294f887c39ac817028d92dc9b782882c4f",
+  "column_counts": {
+    "ordinary": 25,
+    "snow": 25,
+    "snow_steps": 3,
+    "melt": 25,
+    "melt_steps": 6,
+    "snowfall": 25,
+    "snowfall_steps": 3,
+    "rainonsnow": 25,
+    "rainonsnow_steps": 3
+  },
+  "tolerances": {
+    "temperature_atol_K": 0.0005,
+    "relative": 8e-06,
+    "flux_atol_Wm2": 0.002,
+    "water_atol": 3e-08,
+    "other_atol": 2e-07
+  },
+  "cache": "NONE",
+  "generation_backend": "Fortran CPU; never GPUvsGPU",
+  "contraction_policy": "Standing wave policy: literal no-FMA BYTE; compiled errors bounded by independently measured WRF FMA/no-FMA per-field spread plus registered baseline precision allowance. Explicit excesses remain disclosed and D6-governed.",
+  "fma_reference_spread_sha256": "2e7f27895d93bf813f64417ca3c311008ca0df317cf991ed0398710afbd3fef0",
+  "fma_flags": [
+    "-O2",
+    "-march=native",
+    "-ffp-contract=fast",
+    "-finit-real=zero",
+    "-finit-integer=0",
+    "-finit-logical=false"
+  ],
+  "rib_input_bound_sha256": "1b8ae6b7700cb4989978e52082937df785f640f20692c6734905f43953721edf",
+  "additional_massflux_gate": {
+    "field": "QFX",
+    "atol": 7.936507936507936e-10,
+    "units": "kg m-2 s-1",
+    "derivation": "original pre-registered latent-flux 0.002 W/m2 / original WRF HLAT=2.52e6 J/kg; tightening only"
+  }
+}

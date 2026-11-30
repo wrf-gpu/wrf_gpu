@@ -1,4 +1,4 @@
-"""Nested GPU-vs-CPU-WRF comparator verdicts (critic FIX v50-stoch finding 8).
+"""Nested GPU-vs-CPU-WRF comparator verdicts (critic FIX evidence-2270df6687 finding 8).
 
 w41 pattern_compare.py exited 0 for a FAIL and passed one OFF pair with zero pattern fields; the nested
 comparator needs hours+1 pairs per domain, the full stochastic inventory, zero-reference = zero, and
@@ -11,7 +11,7 @@ import netCDF4
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("nested_compare", REPO / "proofs/v50_stoch/nested_compare.py")
+spec = importlib.util.spec_from_file_location("nested_compare", REPO / "proofs/evidence_2270df6687/nested_compare.py")
 nc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(nc)
 

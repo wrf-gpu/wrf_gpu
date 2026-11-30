@@ -50,7 +50,7 @@ def world(tmp_path):
     _w(root / oid / 'MEMBER_RECEIPT.json', {})
     _w(root / 'MEMBER_1_DONE.json', {'registry_run_id': 'optimize:' + oid, 'status': 'PASS', 'wrfout_files': files})
     standing = _w(tmp_path / 'STANDING.json', {
-        'schema': 'alisios.w1c.standing_raw_disposition.v1', 'status': 'ISSUED', 'issued_by': 'alisios_mgr',
+        'schema': 'alisios.w1c.standing_raw_disposition.v1', 'status': 'ISSUED', 'issued_by': 'release_operator',
         'issued_utc': '2026-01-01T00:00:00Z', 'valid_until_utc': '2099-01-01T00:00:00Z',
         'members': [{'our_id': r['our_id'], 'row_id': r['row_id']} for r in rows]})
     standing.chmod(0o444)
@@ -315,7 +315,7 @@ def test_native_clock_names_match_real_screen4_receipt_and_release():
     assert sorted({n[-2:] for n in NAMES if n.startswith('wrfout_d01')}) == ['00', '09', '18']
     assert all(n.endswith(':00:00') for n in NAMES if not n.startswith('wrfout_d01'))
     assert all(rr.WRFOUT.match(n) for n in NAMES)
-    real = Path('<DATA_ROOT>/wrf_gpu2/scratch/v45-waveops/W1A_SCREEN4_20261030/MEMBER_2_DONE.json')
+    real = Path('<DATA_ROOT>/wrf_gpu2/scratch/evidence-fd8a73b828/W1A_SCREEN4_20261030/MEMBER_2_DONE.json')
     if not real.exists():
         pytest.skip('paid SCREEN4 receipt not on this host')
     names = sorted(Path(f['path']).name for f in json.loads(real.read_text())['wrfout_files'])

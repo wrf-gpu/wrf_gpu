@@ -1,7 +1,7 @@
 {
   "proof_id": "v0110-mynn-edmf-parity",
   "date": "2026-06-05",
-  "branch": "worker/gpt/v0110-mynn-edmf",
+  "branch": "review-ref-28311b0fe59b",
   "base_commit": "d054954",
   "environment": {
     "pythonpath": "src",

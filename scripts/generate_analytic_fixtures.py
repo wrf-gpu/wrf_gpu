@@ -175,7 +175,7 @@ def _upwind5_manifest(sample_path: Path, seed: int) -> dict[str, object]:
         "generation_command": f"python scripts/generate_analytic_fixtures.py --seed {seed} --out fixtures/samples/",
         "external_uri": None,
         "sample_slice_path": rel_sample,
-        "git_commit": "worker/gpt/m4-dycore-rk3-advection-acoustic",
+        "git_commit": "review-ref-a270e93999e3",
         "license_notes": "Analytic synthetic fixture generated in-repository; no external data license.",
         "variables": [
             {

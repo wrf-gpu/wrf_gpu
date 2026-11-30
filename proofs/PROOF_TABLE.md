@@ -1,6 +1,6 @@
 # v0.1.0 Proof Table (GPU rows EXECUTED on the HFX-fix HEAD)
 
-- **Commit:** HFX-fix source `d1c373b` (surface_layer MYNN z_t) + proofs on `worker/opus/final-verdict`
+- **Commit:** HFX-fix source `d1c373b` (surface_layer MYNN z_t) + proofs on `review-ref-6843786e555a`
 - **Generated (UTC):** 2026-06-01 (final-verdict GPU campaign, RTX 5090; row-3 theta-thread + row-11 counted-audit pass)
 - **GPU rows executed:** YES — run STRICTLY SERIAL (one job at a time) on a contended box
 - **Tally:** 9 PASS / 1 FAIL (comparator-harness, NOT a production defect) / 1 INCONCLUSIVE (of 11)

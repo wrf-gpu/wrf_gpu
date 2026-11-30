@@ -13,10 +13,10 @@ fi
 
 nonce=$1
 short_nonce=${nonce:0:16}
-repo=<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-drift-perf-bisect
+repo=evidence-e5dd19e483c4
 fixture=<DATA_ROOT>/canairy_meteo/runs/wrf_l2/20260501_18z_l2_72h_20260519T173026Z
 wrf_root=<USER_HOME>/src/wrf_pristine/WRF
-sprint_dir=${repo}/.agent/sprints/2026-07-20-v0234-gpt-drift-perf-bisect
+sprint_dir=${repo}/evidence-feba105129ed
 probe=${repo}/scripts/v0234_gpt_drift_perf_probe.py
 fix_commit=8192d1b6fda7f247f4dc34ee056b39e0efb30ad9
 accepted_proof=${sprint_dir}/FROZEN_BUNDLE_DISCRIMINATOR.json

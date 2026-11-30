@@ -7,7 +7,7 @@
   endpoint is visible in the values.
 * WRFDA mass/map-factor coupling and the start_em use_input_w W gate are
   compared byte-for-byte with frozen outputs of the ORIGINAL compiled WRF/WRFDA
-  Fortran (tests/data/w44_warmstart/f3b_generate.py, provenance in
+  Fortran (tests/data/evidence_296ac056bd/f3b_generate.py, provenance in
   f3b_provenance.json); never with the port's own helpers.
 """
 from pathlib import Path
@@ -23,7 +23,7 @@ from gpuwrf.io.netcdf_lock import Dataset
 from test_atmosphere_cycle import fixture_case, literal_coupled, literal_edge, make_boundary, run_cycle
 
 
-DATA = Path(__file__).resolve().parent / "data" / "w44_warmstart"
+DATA = Path(__file__).resolve().parent / "data" / "evidence_296ac056bd"
 WITNESS = DATA / "f3b_witness.npz"
 DT = 21600.
 

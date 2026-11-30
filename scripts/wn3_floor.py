@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/release/evidence/v033/w2/W2bR/metrics.json"
 REFERENCE = ROOT / "docs/release/evidence/rw3/wn3_0227_full_floor.json"
 SOURCE_SHA256 = "d3577c22d5800265589e6b6734dc42201194fa5f12320acf15ce4bc5e832ee02"
-# Original six frozen C values (4491e479), independently confirmed cr-w44-rc.
+# Original six frozen C values (4491e479), independently confirmed evidence-d43c26d8aa.
 ANCHORS = {
     ("d03", "RAINNC", 68): "3ff1301cddf34d3b",
     ("d03", "RAINNC", 69): "3ff8268cb9431a2f",

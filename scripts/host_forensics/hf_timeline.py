@@ -1,4 +1,4 @@
-"""HOST-TIMELINE FORENSICS (2026-09-18, worker/glm/hostforensic).
+"""HOST-TIMELINE FORENSICS (2026-09-18, review-ref-feb486c90a89).
 
 Measures the HOST side of the 77.4% launch gap on the warm FAST loop
 (matched-dt54, 67 steps, segment_steps=34 -- the fused_ab_diag.py A/B pattern).
@@ -30,8 +30,8 @@ import sys
 import time
 from pathlib import Path
 
-WORKTREE_SRC = "<USER_HOME>/src/wrf_gpu2_wt/hostforensic/src"
-ART = Path("<USER_HOME>/src/wrf_gpu2/.agent/sprints/2026-09-18-v0250-host-forensics/artifacts")
+WORKTREE_SRC = "evidence-bfed9a80be0a"
+ART = Path("evidence-2639522ee9c1")
 sys.path.insert(0, WORKTREE_SRC)
 
 import jax  # noqa: E402

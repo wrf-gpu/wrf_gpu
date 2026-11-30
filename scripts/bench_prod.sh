@@ -35,8 +35,8 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO_WT="$(dirname "$HERE")"
-SPRINT=".agent/sprints/2026-09-23-v0250-endgame-frontrunner/tools"
-BENCH_CPUS="${BENCH_CPUS:-10,11,26,27}"   # L4 (alisios_mgr): GPU holder exclusive 10,11,26,27
+SPRINT="evidence-96f5eaf73b48"
+BENCH_CPUS="${BENCH_CPUS:-10,11,26,27}"   # L4 (release_operator): GPU holder exclusive 10,11,26,27
 ARM_TIMEOUT_WARM="${ARM_TIMEOUT_WARM:-1800}"; ARM_TIMEOUT_COLD="${ARM_TIMEOUT_COLD:-3000}"
 HOURS=3; COLD=0; ARMS=2; NSYS=0; TAG=""; SRC_REPO="$REPO_WT"; REV="HEAD"; PRINT_SRC=0; EXTRA_HOURS=0; CENSUS_ARM=0; XLA_FLAGS_OPT=""; QUIET_LABEL=""; WARM1_ENV=""; WARM2_ENV=""; SINGLE_LOCK=0; QUEUE_BUDGET="${QUEUE_BUDGET:-3600}"
 declare -A ARM_ENV=()
@@ -58,7 +58,7 @@ REPO_DIRTY="$(git -C "$SRC_REPO" status --porcelain --untracked-files=all -- src
 # Immutable measurement: snapshot scripts/bench/<rev> into a detached worktree and import ONLY from it.
 SRC_REV="$(git -C "$SRC_REPO" rev-parse --verify "${REV}^{commit}" 2>/dev/null)" \
   || { echo "bench_prod: --rev '$REV' is not a commit in $SRC_REPO" >&2; exit 4; }
-SNAP_ROOT="${BENCH_SNAP_ROOT:-<USER_HOME>/wrf_gpu2_lanes/bench/src}"
+SNAP_ROOT="${BENCH_SNAP_ROOT:-<USER_HOME>/wrf_validation/run-evidence/src}"
 SNAP="$SNAP_ROOT/${SRC_REV:0:12}"
 if [[ -e "$SNAP/.git" ]]; then
   [[ "$(git -C "$SNAP" rev-parse HEAD 2>/dev/null)" == "$SRC_REV" ]] \
@@ -76,7 +76,7 @@ TOOLS="$SRC/$SPRINT"                          # exported as T (points at <snapsh
 HARNESS="$HERE/bench/s0_nested_harness.py"   # bench-owned copy; REPO comes from BENCH_SRC_REPO below
 CENSUS="$HERE/bench/s0_nsys_census.py"       # bench-owned census (per-class kernel/copy counts)
 ENVFILE="$REPO_WT/$SPRINT/s0_env.sh"         # guard/run helpers ship with this script's worktree
-export BENCH_ROOT="${BENCH_ROOT:-<USER_HOME>/wrf_gpu2_lanes/bench}"   # disk, never /tmp (RAM tmpfs)
+export BENCH_ROOT="${BENCH_ROOT:-<USER_HOME>/wrf_validation/run-evidence}"   # disk, never /tmp (RAM tmpfs)
 CACHE="$BENCH_ROOT/cache/${SRC_TREE:0:12}"
 preflight() {  # CPU-only checks; run before any GPU work and before --print-src reports success
   local f

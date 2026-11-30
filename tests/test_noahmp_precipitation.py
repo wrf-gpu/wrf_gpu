@@ -110,7 +110,7 @@ def test_precipitation_restart_is_exact_and_old_active_land_schema_fails_closed(
     for restored in (read_restart(pkl)[0], read_wrfrst_carry(nc)[0]):
         assert restored.noahmp_precipitation._fields == precipitation._fields
         for actual, expected in zip(restored.noahmp_precipitation, precipitation):
-            if expected is None:  # optional SR channel (Noah-classic only; t-calleraudit F24)
+            if expected is None:  # optional SR channel (Noah-classic only; evidence-530847055e F24)
                 assert actual is None
                 continue
             assert np.asarray(actual).dtype == np.float32

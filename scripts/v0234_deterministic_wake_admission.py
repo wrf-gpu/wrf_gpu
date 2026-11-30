@@ -19,11 +19,11 @@ from typing import Any, Mapping
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT = REPO_ROOT / ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt"
+SPRINT = REPO_ROOT / "evidence-9ba378a86e89"
 CONTRACT = SPRINT / "CONTRACT.md"
 CONTRACT_SHA256 = "d26ad781c615f6fdcd2310d65d933693ebf60bad10924746cab1eb2c62f9dcae"
 
-KIMI_SPRINT = REPO_ROOT / ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi"
+KIMI_SPRINT = REPO_ROOT / "evidence-01ad793d9de3"
 KIMI_PROOF = KIMI_SPRINT / "proof.json"
 KIMI_PROOF_FILE_SHA256 = "252f7a77647f8bcf485676fde99382e2e87e08b0c5942651008e392d2bd62015"
 KIMI_PROOF_CANONICAL_SHA256 = "a05e5bbd89bb61f40b18775985b5237fa01a0fd55a0285dae4cb0e692e9fadd8"

@@ -56,6 +56,11 @@ module walk; ``GPUWRF_AOT_SLIM_MODULE=0`` (or a profiler-rich export) keeps it.
 from __future__ import annotations
 
 import hashlib
+import threading
+from functools import wraps
+from contextvars import ContextVar
+from contextlib import contextmanager
+from collections import UserDict
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -595,7 +600,7 @@ class AotMeta:
     retained_module: str | None = None
 
 
-def target_fingerprint(dev: Any | None = None) -> dict[str, Any]:
+def target_fingerprint(dev: Any | None = None, *, snapshot_autotune: bool = True, _debug=None) -> dict[str, Any]:
     """Best-effort TARGET fingerprint for the active backend.
 
     Captures what makes a serialized PJRT blob target-specific: jaxlib version,
@@ -629,13 +634,16 @@ def target_fingerprint(dev: Any | None = None) -> dict[str, Any]:
     except Exception:  # noqa: BLE001
         x64 = None
 
-    import os as _os
+    import os
+    from gpuwrf.runtime import aot_autotune as tune
+
+    platform = _g(dev, "platform")
 
     return {
         "jaxlib_version": jaxlib_v,
         "jax_version": getattr(jax, "__version__", None),
         "device_kind": _g(dev, "device_kind"),
-        "platform": _g(dev, "platform"),
+        "platform": platform,
         "compute_capability": _g(dev, "compute_capability"),
         "cuda_driver": _g(client, "platform_version"),
         "x64": x64,
@@ -643,7 +651,9 @@ def target_fingerprint(dev: Any | None = None) -> dict[str, Any]:
         # by the autotune hook, so version_cache_tag (which avoids backend init)
         # cannot capture them. Pin them here so a blob compiled under one flag set
         # is never mis-targeted to another (also folded into cheap_key comp 1).
-        "xla_flags": _os.environ.get("XLA_FLAGS", ""),
+        "xla_flags": (tune.runtime_identity(platform, snapshot=snapshot_autotune, debug=_debug)
+                      if tune.portable() else os.environ.get("XLA_FLAGS", "")),
+        **({"autotune_provenance": tune.PROVENANCE} if tune.portable() else {}),
     }
 
 
@@ -882,6 +892,125 @@ def _check_call_contract(
     _check_selected_avals(flat, expected_avals, kept)
 
 
+_native_capture = ContextVar("gpuwrf_aot_native_capture", default=None)
+_capture_lock = threading.Lock()
+_capture_users = 0
+_capture_hook = None
+
+
+def _tracked_native_compile(original, client, *args, **kwargs):
+    records = _native_capture.get()
+    if records is None:
+        return original(client, *args, **kwargs)
+    from gpuwrf.runtime.aot_autotune import CompilerInputWatch
+    opts = kwargs.get("compile_options")
+    devices = kwargs.get("executable_devices")
+    if opts is None or devices is None:
+        return original(client, *args, **kwargs)
+    dev = devices[0]
+    debug = opts.executable_build_options.debug_options
+    # An overridden autotune input may not be reflected in DebugOptions.
+    overrides = any("autotune" in name for name, _ in opts.env_option_overrides)
+    def capture():
+        try:
+            return None if overrides else target_fingerprint(dev, _debug=debug)
+        except (OSError, ValueError, AttributeError):
+            return None
+    try:
+        watch = CompilerInputWatch(debug)
+    except (OSError, AttributeError):
+        return original(client, *args, **kwargs)  # export will lack a witness
+    try:
+        before = capture()
+        executable = original(client, *args, **kwargs)
+        after = capture()
+        flags = (before or {}).get("xla_flags")
+        initial = flags.get("decisions", {}) if isinstance(flags, dict) else {}
+        try:
+            stable = watch.append_only(initial)
+        except OSError:
+            stable = False
+        if before and after and stable and fingerprint_matches(before, after):
+            records.append((executable, after))
+    finally:
+        watch.close()
+    return executable
+
+
+@contextmanager
+def _observe_compile():
+    """Observe only this thread's native returns; restore enclosing launcher hooks."""
+    from jaxlib import _jax
+    global _capture_hook, _capture_users
+    with _capture_lock:
+        if _capture_users == 0:
+            original = _jax.Client.compile_and_load
+            @wraps(original)
+            def tracked(client, *args, **kwargs):
+                return _tracked_native_compile(original, client, *args, **kwargs)
+            _capture_hook = tracked
+            _jax.Client.compile_and_load = tracked
+        _capture_users += 1
+    records = []
+    token = _native_capture.set(records)
+    try:
+        yield records
+    finally:
+        _native_capture.reset(token)
+        with _capture_lock:
+            _capture_users -= 1
+            if not _capture_users and _jax.Client.compile_and_load is _capture_hook:
+                _jax.Client.compile_and_load = _capture_hook.__wrapped__
+
+
+def configure_portable_compilation():
+    """Arm explicit Lowered.compile exports before compiling in an opted-in process."""
+    from gpuwrf.runtime.aot_autotune import portable
+    if not portable():
+        return
+    with _capture_lock:
+        original = jax.stages.Lowered.compile
+        if getattr(original, "_gpuwrf_compile_observer", False):
+            return
+        @wraps(original)
+        def compile_stage(lowered, *args, **kwargs):
+            if not portable():
+                return original(lowered, *args, **kwargs)
+            with _observe_compile() as records:
+                compiled = original(lowered, *args, **kwargs)
+            native = compiled.runtime_executable()
+            for executable, fp in records:
+                if executable is native:
+                    compiled._gpuwrf_compile_proof = (native, fp)
+                    break
+            return compiled
+        compile_stage._gpuwrf_compile_observer = True
+        jax.stages.Lowered.compile = compile_stage
+
+
+class _PortableMemo(UserDict):
+    """A new tree inherits only calls compatible with that tree's current target."""
+    def items(self):
+        if not self.data:
+            return ()
+        try:
+            live = target_fingerprint()
+        except (OSError, ValueError):
+            return ()
+        return [(key, call) for key, call in self.data.copy().items()
+                if fingerprint_matches(getattr(getattr(call, "meta", None), "fingerprint", {}), live)]
+
+
+def _bind_portable_memo():
+    import sys
+    tree = sys.modules.get("gpuwrf.runtime.domain_tree")
+    memo = getattr(tree, "_PROCESS_AOT_MEMO", None)
+    if isinstance(memo, dict):
+        checked = _PortableMemo()
+        checked.data = memo  # earlier tree closures still publish to this dictionary
+        tree._PROCESS_AOT_MEMO = checked
+
+
 def serialize(
     compiled: Any,
     *,
@@ -932,6 +1061,15 @@ def serialize(
         raise AotSerializeError(
             "compiled._executable.xla_executable.serialize unavailable (jax API drift)"
         )
+    from gpuwrf.runtime.aot_autotune import portable
+    fp = None
+    if portable():
+        observed = getattr(compiled, "_gpuwrf_compile_proof", None)
+        if observed is None or observed[0] is not xla_exec:
+            raise AotSerializeError("portable export needs provenance of the native compile return")
+        fp = observed[1]
+        if not fingerprint_matches(fp, dev=dev):
+            raise AotSerializeError("autotune inputs changed after native compilation")
     try:
         blob = bytes(xla_exec.serialize())
         if dev is None:
@@ -940,7 +1078,7 @@ def serialize(
             _check_cpu_native_objects(blob, getattr(dev, "platform", None))
         except AotSerializeError as exc:
             status["aot_recovery_reason"] = str(exc)
-            if lowered is None:
+            if lowered is None or fp is not None:
                 status["aot_recovery"] = "refused:no-lowering"
                 raise
             import time
@@ -1012,7 +1150,7 @@ def serialize(
         kept_var_idx=_extract_kept_var_idx(compiled),
         in_avals=in_avals,
         hlo_sha256=persisted_hlo,
-        fingerprint=target_fingerprint(dev),
+        fingerprint=fp if fp is not None else target_fingerprint(dev),
         cheap_key=cheap_key,
         key_schema=key_schema,
         blob_sha256=blob_sha256(blob),
@@ -1038,6 +1176,8 @@ def fingerprint_matches(
     try:
         if live is None:
             live = target_fingerprint(dev)
+        if saved.get("autotune_provenance") != live.get("autotune_provenance"):
+            return False
         required = ("jaxlib_version", "jax_version", "device_kind", "platform",
                     "compute_capability", "cuda_driver", "x64", "xla_flags")
         if not allow_legacy_fingerprint:
@@ -1050,7 +1190,11 @@ def fingerprint_matches(
         for key, sval in saved.items():
             if key not in live:
                 continue
-            if sval != live.get(key):
+            if key == "xla_flags":
+                from gpuwrf.runtime.aot_autotune import compatible
+                if not compatible(sval, live[key]):
+                    return False
+            elif sval != live.get(key):
                 return False
         return True
     except Exception:  # noqa: BLE001 - fail-closed
@@ -1135,6 +1279,8 @@ def load(
     device_list = _jax.DeviceList((dev,))
     le = client.deserialize_executable(blob, device_list, None)
 
+    if "autotune_provenance" in meta.fingerprint:
+        _bind_portable_memo()
     return bind_loaded_executable(le, meta, dev)
 
 
@@ -1226,3 +1372,7 @@ def bind_loaded_executable(le: Any, meta: AotMeta, dev: Any) -> Callable:
     aot_call.meta = meta  # type: ignore[attr-defined]
     aot_call.put_cache = put_cache  # type: ignore[attr-defined]
     return aot_call
+
+
+# Switches are resolved before model import in the native forecast launchers.
+configure_portable_compilation()

@@ -18,7 +18,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[3]
 SAVEPOINTS = REPO / "proofs" / "v034" / "f2_oracles" / "nssl_2mom"
-ORACLE_WORK = Path(os.environ.get("NSSL_O1_ORACLE_WORK", "<USER_HOME>/wrf_gpu2_lanes/o1-nssl/oracle_v4"))
+ORACLE_WORK = Path(os.environ.get("NSSL_O1_ORACLE_WORK", "<USER_HOME>/wrf_validation/evidence-73fc107bfb/oracle_v4"))
 NA = 18
 CASES = tuple(range(1, 18))  # 1-14 + 15 supercooled rain, 16 graupel->hail wet growth, 17 dry-air depletion
 

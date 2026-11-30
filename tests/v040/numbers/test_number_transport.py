@@ -13,7 +13,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path[:0] = [str(ROOT/'proofs/s1_numbers'), str(ROOT/'tests/v025/b_core')]
+sys.path[:0] = [str(ROOT/'proofs/evidence_4dcf154f9b'), str(ROOT/'tests/v025/dynamics_core')]
 import qnn_oracle
 import scalar_oracle
 import pd_scalar_oracle
@@ -283,7 +283,7 @@ def test_wrfinput_number_fields_reach_native_state(tmp_path, monkeypatch, mp):
     import shutil
     from netCDF4 import Dataset
     from gpuwrf.integration import d02_replay as replay
-    source = Path('<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu')
+    source = Path('<USER_HOME>/wrf_validation/release-evidence/RD11/cpu')
     assert (source/'wrfinput_d01').exists(), 'retained Swiss reference required for input seam gate'
     case = tmp_path/'case'
     case.mkdir()

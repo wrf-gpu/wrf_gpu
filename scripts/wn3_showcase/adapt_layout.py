@@ -1,4 +1,4 @@
-"""Post-step for a run_parallel_cases.sh arm dir: write release-docs' layout next to the launcher receipts (CPU).
+"""Post-step for a run_parallel_cases.sh arm dir: write release-evidence' layout next to the launcher receipts (CPU).
 start.json (start_unix, cases, hours), analysis.json (per_case vram_peak_mib/wall/rc + arm wall), dmon.log -> gpu_dmon.log."""
 import json, sys
 from datetime import datetime

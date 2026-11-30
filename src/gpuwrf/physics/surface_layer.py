@@ -3,14 +3,14 @@
 Faithful, fully vectorized transcription of the genuine WRF MYNN surface-layer
 scheme as implemented in:
 
-  /home/user/src/wrf_pristine/WRF/phys/module_sf_mynn.F
+  WRF/phys/module_sf_mynn.F
 
 This is the surface layer paired with the MYNN PBL (the Canary DEFAULT
 ``sf_sfclay_physics=5``), routed here via
 ``coupling.physics_couplers.surface_adapter``. The surface-FLUX path is genuine
 MYNN -- NOT the revised-MM5 (``sfclayrev``) scheme. (Earlier revisions of THIS
 docstring mislabeled it "sfclayrev"; the algebra below was already MYNN. Fixed
-2026-06-13, worker/opus/v015-qvapor-green, no code change.) The MYNN-distinctive
+2026-06-13, review-ref-6e851b29efe7, no code change.) The MYNN-distinctive
 markers are all present and oracle-validated against the byte-identical pristine
 ``module_sf_mynn.F`` (``proofs/v090/mynnsl_parity.json``,
 ``proofs/b2/surface_mynn_parity_wrf.json``):
@@ -560,12 +560,13 @@ def surface_layer(state, *, first_timestep=False) -> SurfaceFluxes:
 
 
 def surface_layer_with_diagnostics(state, *, first_timestep=False, snowh=None,
-                                   with_chs=False, spp_pattern=None) -> SurfaceLayerDiagnostics:
+                                   with_chs=False, spp_pattern=None, root_noah_seam=False) -> SurfaceLayerDiagnostics:
     from gpuwrf.physics.fp32.surface_layer_real import native_real_enabled, surface_layer_with_diagnostics_real
-    if spp_pattern is not None:
+    if spp_pattern is not None or root_noah_seam:
         F = jnp.float32 if native_real_enabled() else jnp.float64
         return _surface_layer_impl(state, first_timestep, F, snowh=snowh,
-                                   _return_chs=with_chs, spp_pattern=spp_pattern)
+                                   _return_chs=with_chs, spp_pattern=spp_pattern,
+                                   _root_noah_seam=root_noah_seam)
     if with_chs:
         F = jnp.float32 if native_real_enabled() else jnp.float64
         return _surface_layer_impl(state, first_timestep, F, snowh=snowh, _return_chs=True)
@@ -620,7 +621,7 @@ _INV_27315_REAL = R4(1.0) / R4(273.15)
 
 def _surface_layer_impl(state, first_timestep, F, *, snowh=None, _return_exchange=False,
                         _return_chs=False, spp_pattern=None, isftcflx=0, ustm=None,
-                        _return_hurricane=False) -> SurfaceLayerDiagnostics:
+                        _return_hurricane=False, _root_noah_seam=False) -> SurfaceLayerDiagnostics:
     """Run one vectorized ``sf_sfclayrev_run`` solve over surface columns.
 
     ``state`` is a column-oriented view (trailing-z) carrying ``u, v, theta, qv,
@@ -710,7 +711,7 @@ def _surface_layer_impl(state, first_timestep, F, *, snowh=None, _return_exchang
     # surface humidities: QSFC = specific humidity = EP2*E1/(PSFC-ep_3*E1) (used in
     # THVGB and the q2 anchor) and QSFCMR = mixing ratio = EP2*E1/(PSFC-E1) (used in
     # the QFX flux). Over land both come from the carried-over QSFC when QSFC>0.
-    # module_sf_mynn.F:81 ep_3 = 1.-ep_2 and :525/:543 (1./273.15) are REAL folds in WRF (w44-constfold).
+    # module_sf_mynn.F:81 ep_3 = 1.-ep_2 and :525/:543 (1./273.15) are REAL folds in WRF (evidence-59c80ecaa4).
     ep_3 = real_constant(_EP_3_REAL, 1.0 - EP2, F)
     inv_t0 = real_constant(_INV_27315_REAL, 1.0 / 273.15, F)
     e1_g = jnp.where(
@@ -906,6 +907,9 @@ def _surface_layer_impl(state, first_timestep, F, *, snowh=None, _return_exchang
     psih10 = jnp.where(stable, psih10_s, jnp.where(unstable, psih10_u, zeros))
     psim2 = jnp.where(stable, psim2_s, jnp.where(unstable, psim2_u, zeros))
     psih2 = jnp.where(stable, psih2_s, jnp.where(unstable, psih2_u, zeros))
+    if _root_noah_seam:
+        # Separate the completed 2 m heat correction from the other PSI lookups.
+        psih2 = jax.lax.optimization_barrier(psih2)
 
     # thin-layer / high-roughness caps -- module_sf_mynn.F:931-935. NOTE the WRF
     # cap is applied ONLY in the unstable (BR<0) block; the stable block has no
@@ -924,8 +928,11 @@ def _surface_layer_impl(state, first_timestep, F, *, snowh=None, _return_exchang
     psih10 = jnp.where(unstable, psih10_capped, psih10)
 
     # Completed similarity corrections leave the z/L solve unchanged and bound the flux/diagnostic phase.
-    psim, psih, psim10, psih10, psih2 = jax.lax.optimization_barrier(
-        (psim, psih, psim10, psih10, psih2))
+    if _root_noah_seam:
+        psim, psih, psim10, psih10 = jax.lax.optimization_barrier((psim, psih, psim10, psih10))
+    else:
+        psim, psih, psim10, psih10, psih2 = jax.lax.optimization_barrier(
+            (psim, psih, psim10, psih10, psih2))
 
     # Regime class (module_sf_mynn.F:783-790, 855, 875): BR>0.2 -> 1 (nighttime
     # stable), 0<BR<=0.2 -> 2 (damped mechanical turbulence), BR==0 -> 3 (neutral),

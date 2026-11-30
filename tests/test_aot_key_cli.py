@@ -74,7 +74,7 @@ class _Carry:
 
 @pytest.mark.parametrize("env", [{"GPUWRF_NESTED_AOT": "0"}, {"GPUWRF_ADVANCE_CHUNK_LOOP": "scan"}])
 def test_probe_never_dispatches_a_model_step(monkeypatch, env):
-    """cr-w41-bundlekey P2: AOT off or a non-fori loop mode must not let the dry-run step the model."""
+    """evidence-ef8750655c P2: AOT off or a non-fori loop mode must not let the dry-run step the model."""
     for name, value in env.items():
         monkeypatch.setenv(name, value)
     nl = OperationalNamelist(GridSpec.canary_3km_template(), None, None, 18.0)
@@ -98,7 +98,7 @@ def test_probe_never_dispatches_a_model_step(monkeypatch, env):
 
 
 # --------------------------------------------------------------------------- #
-# aot-key never writes a persistent cache (w42-aotkey; incident 2026-10-18: a CPU aot-key after
+# aot-key never writes a persistent cache (evidence-431e3aacb7; incident 2026-10-18: a CPU aot-key after
 # `source <bundle>/bundle.env` wrote 1564 CPU cache entries into the sealed v0.4.1 bundle).
 # --------------------------------------------------------------------------- #
 import hashlib
@@ -287,7 +287,7 @@ def test_private_caches_redirect_only_key_inert_settings():
     for name in aot_key_cli._PRIVATE_CACHE_ENV:
         assert name not in ck._EXEC_ENV_FLAGS
         assert not name.startswith("GPUWRF_") or ck.trace_env_is_inert(name), name
-    # Keyed cache settings (E32: the autotune path is part of the cheap key) are never touched.
+    # Keep the product's effective autotune inputs when redirecting JIT writes.
     assert not ck.trace_env_is_inert("GPUWRF_XLA_AUTOTUNE_CACHE_DIR")
     assert not {"GPUWRF_CACHE", "GPUWRF_XLA_AUTOTUNE_CACHE_DIR", "XLA_FLAGS"} & set(aot_key_cli._PRIVATE_CACHE_ENV)
 
@@ -328,7 +328,7 @@ def test_sealed_bundle_detection(tmp_path):
     assert aot_key_cli.sealed_bundle_of(tmp_path / "elsewhere") is None
 
 
-# cr-w42-aotkey lifecycle probe: the private cache is removed however the command ends.
+# evidence-26de6c4a76 lifecycle probe: the private cache is removed however the command ends.
 _LIFECYCLE_RUNNER = r'''
 import os, signal, sys
 from pathlib import Path

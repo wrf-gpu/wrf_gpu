@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(opt_rad,engine=jnp):
     from gpuwrf.physics.noahmp.radiation_options import canopy_gaps
-    fx=json.loads((ROOT/"proofs/u2_land/gap_oracle.json").read_text())
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/gap_oracle.json").read_text())
     cases=[c for c in fx["cases"] if c["opt_rad"]==opt_rad]
     values=engine.asarray([[c[k] for k in ("cosz","vai","fveg","rc","hvt","hvb")] for c in cases],engine.float32)
     def compute(values):return engine.stack(canopy_gaps(*values.T,opt_rad=opt_rad),axis=-1)

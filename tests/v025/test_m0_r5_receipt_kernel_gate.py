@@ -24,8 +24,7 @@ import m0_three_window_executor as executor  # noqa: E402
 
 
 BUILDER_PATH = REPO / (
-    ".agent/sprints/2026-08-09-v0250-m0-r5-kernel-lock-authority/"
-    "build_fresh_r5_coordination_receipt.py"
+    'validation_records/historical/evidence-a4577a06715d/build_fresh_r5_coordination_receipt.py'
 )
 SPEC = importlib.util.spec_from_file_location("r5_receipt_builder", BUILDER_PATH)
 assert SPEC is not None and SPEC.loader is not None

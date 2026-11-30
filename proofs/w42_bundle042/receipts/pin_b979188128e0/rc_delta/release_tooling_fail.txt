@@ -1,7 +1,0 @@
-64:E       AssertionError: README.md changed after approval: re-review it and update scripts/release/README_APPROVED.sha256
-65:E       assert 'a1dcd86c81df...b0b3913002097' == '3831e21ebc3f...01227bc44f650'
-66:E
-67:E         - 3831e21ebc3f7985f87b8d3357b4dbdc2b76845b8fe7ae3298a01227bc44f650
-68:E         + a1dcd86c81df390e80a7bd672992272570faffc627f379ba80ab0b3913002097
-70:tests/test_release_tooling.py:914: AssertionError
-72:FAILED tests/test_release_tooling.py::test_public_readme_passes_lint_and_matches_the_approved_sha

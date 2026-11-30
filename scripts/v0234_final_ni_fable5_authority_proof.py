@@ -17,7 +17,7 @@ from typing import Any, Mapping
 
 SCHEMA = "gpuwrf.v0234.final-ni-fable5-authority.v1"
 REPO = Path(__file__).resolve().parents[1]
-OUT_DIR = REPO / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+OUT_DIR = REPO / "evidence-fde4583d795e"
 CASE_ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z"
@@ -83,18 +83,18 @@ def main() -> int:
     if checks["model_commit_tree"] != EXPECTED["model_tree"]:
         raise RuntimeError("model tree mismatch")
     checks["tooling_head"] = git(
-        Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-1500-science-terminal-tooling"),
+        Path("evidence-5763b6e9c68a"),
         "rev-parse", "HEAD",
     )
     checks["review_head"] = git(
-        Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-1500-science-critic"),
+        Path("evidence-a27cd1696529"),
         "rev-parse", "HEAD",
     )
     checks["lock_head"] = git(
-        Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2"), "rev-parse", "HEAD"
+        Path("evidence-e3ab03d644f7"), "rev-parse", "HEAD"
     )
     checks["lock_wrapper_sha256"] = sha256_file(
-        Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2/scripts/with_gpu_lock.sh")
+        Path("evidence-1ec4a194eee1")
     )
     for key, expected_key in (
         ("tooling_head", "tooling_commit"),
@@ -167,9 +167,9 @@ def main() -> int:
         "frozen_1500_rmse_maxima": FROZEN_1500_MAXIMA,
         "strict_identity_policy_limits": STRICT_RMSE_LIMITS,
         "sprint_contract": {
-            "path": ".agent/sprints/2026-07-14-v0234-1500-scientific-rca/sprint-contract.md",
+            "path": "evidence-d46bb8a9ec85",
             "sha256": sha256_file(
-                REPO / ".agent/sprints/2026-07-14-v0234-1500-scientific-rca/sprint-contract.md"
+                REPO / "evidence-d46bb8a9ec85"
             ),
         },
         "verdict": "AUTHORITY_GREEN",

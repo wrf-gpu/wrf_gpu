@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 PROOF = SPRINT / "proof.json"
 REPORT = SPRINT / "worker-report.md"
 MANIFEST = SPRINT / "retained-evidence-manifest.json"
@@ -123,7 +123,7 @@ def main() -> None:
     require(not git("status", "--porcelain"), "worktree must be clean before closeout generation")
     head = git("rev-parse", "HEAD")
     branch = git("branch", "--show-current")
-    require(branch == "worker/gpt/v0234-s1-residual-closure", "wrong branch")
+    require(branch == "review-ref-b75986b2201e", "wrong branch")
     require(
         subprocess.run(("git", "-C", str(REPO), "merge-base", "--is-ancestor", "d4b03077f2e8858163d1fbdf99c090fab902e0ac", head), check=False).returncode == 0,
         "source candidate is not ancestor",

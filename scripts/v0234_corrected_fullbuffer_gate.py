@@ -62,11 +62,11 @@ PRETIMESTEP_FAILURE_MANAGER_COMMIT = "50fafe7d1f0e3681f95bcf8516a057823809c3f0"
 PRETIMESTEP_FAILURE_JSON_SHA256 = "4a4b4a6ebe672c0b0d79eea1e8e5f052da5516e8ce08af9cc6b2b930dcf10201"
 PRETIMESTEP_FAILURE_LOG_SHA256 = "9e05b9b285a95cf4c906fe390a8f3c9185f1b80ad4405f394143e5905944cda7"
 PRETIMESTEP_FAILURE_JSON_RELATIVE = (
-    ".agent/sprints/2026-07-12-v0234-corrected-validation/"
+    "evidence-022e3bfe7d63"
     "pre-timestep-source-materialization-failure.json"
 )
 PRETIMESTEP_FAILURE_LOG_RELATIVE = (
-    ".agent/sprints/2026-07-12-v0234-corrected-validation/"
+    "evidence-022e3bfe7d63"
     "pre-timestep-source-materialization-failure.log"
 )
 CASE_ID = "20250228_18z"
@@ -134,23 +134,23 @@ TERMINAL_TEST_SOURCE_SHA256 = "b4e35aadfa0684399cec3a7b25f4fc84f9c7ba3bc8359f4f8
 TERMINAL_VERIFIER_COMMIT = "6fdefdc5f98a355f84294c0c86372a48061734a4"
 TERMINAL_VERIFIER_SHA256 = "4db2449b38b71d59f857e6122412bc4d9636a8840d2bee5a362d276d8df6ded9"
 
-MANAGER_REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v024-real1km-perf")
-MANAGER_POLICY_RELATIVE = ".agent/decisions/V0234-CORRECTED-IDENTITY-POLICY.md"
+MANAGER_REPO = Path("evidence-d80f2b2f4bcd")
+MANAGER_POLICY_RELATIVE = "evidence-794431aff75f"
 MANAGER_POLICY = MANAGER_REPO / MANAGER_POLICY_RELATIVE
 MANAGER_POLICY_COMMIT = "898201ade3cc63af99ae4d216a6bb0563bc0aa51"
 MANAGER_POLICY_SHA256 = "c991f2c83d814eb0efb1d99071b39a0b2e636e92b70bd90268e066af60612df2"
 RELEASE_POLICY = Path("proofs/v014/switzerland_validation_plan.md")
 RELEASE_POLICY_SHA256 = "60d68c04346d56c96d38be6507b6b6e801771ccde8734b7fd814e1ba258cb3c6"
-REVIEW_REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-corrected-validation-review")
-CODE_REVIEW_ACCEPTANCE_REF = "refs/v0234/corrected-validation/final-code-review-accepted"
+REVIEW_REPO = Path("evidence-9534e755ef2a")
+CODE_REVIEW_ACCEPTANCE_REF = "evidence-1bf156f67779"
 CODE_REVIEW_ACCEPTANCE_RELATIVE = (
-    ".agent/sprints/2026-07-12-v0234-corrected-validation/"
+    "evidence-022e3bfe7d63"
     "code-rereview-acceptance.json"
 )
 RUNTIME_ACCEPTANCE_PREFIX = (
-    ".agent/sprints/2026-07-12-v0234-corrected-validation/runtime-acceptance-"
+    "evidence-b27de11f287b"
 )
-MANAGER_RUNTIME_ACCEPTANCE_REF = "refs/v0234/corrected-validation/runtime-accepted-once"
+MANAGER_RUNTIME_ACCEPTANCE_REF = "evidence-0b3c67fb760b"
 RUNTIME_AUTHORITY_ROOT = CPU_RUN_ROOT.parent / "runtime_authority"
 
 MARKER_MAX_AGE_SECONDS = 120.0
@@ -202,13 +202,13 @@ WRF_SCHEME_DEPENDENCIES = {
     "ra_sw_physics=4": (),
 }
 
-LOCK_ROOT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2")
+LOCK_ROOT = Path("evidence-e3ab03d644f7")
 LOCK_COMMIT = "8152309aff1e85e1052d44d549a5a5409e710bdd"
 LOCK_WRAPPER = LOCK_ROOT / "scripts/with_gpu_lock.sh"
 LOCK_WRAPPER_SHA256 = "c75b3a4eda17e94df921986e1c15fcc71e182e01d51b6fe877e4c52533077e1a"
 LOCK_INTENT = "production-preemptible"
 
-RUN_REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0233-corrected-fullbuffer-run-bb2ffe33")
+RUN_REPO = Path("evidence-5a52d682e924")
 PYTHON_BIN = Path("<USER_HOME>/miniconda3/bin/python")
 CPU_LANE = tuple(range(12))
 VALIDATION_LANE = (12, 13, 14, 15)
@@ -4345,7 +4345,7 @@ def validate_pair_state_integrity(state: Mapping[str, Any], *, recompute: bool) 
         raise GateError("PAIR_FROZEN_GEOMETRY_POLICY", repr(frozen_geometry_policy))
     policy = validate_identity_policy_authority()
     if state.get("identity_policy") != policy:
-        raise GateError("PAIR_POLICY_AUTHORITY", "manager/release policy differs")
+        raise GateError("PAIR_POLICY_AUTHORITY", "evidence-28ab41f9e9b9 policy differs")
     rows = state.get("pairs")
     if not isinstance(rows, list) or state.get("matched_count") != len(rows):
         raise GateError("PAIR_STATE_COUNT", repr(state.get("matched_count")))
@@ -4979,7 +4979,7 @@ def final_verdict(
         "complete_field_inventory": state["complete_field_inventory"],
         "identity_policy": state["identity_policy"],
         "identity_plot_jpeg": plot,
-        "telegram_delivery_owner": "manager",
+        "notification_delivery_owner": "manager",
         "cpu_terminal_authority": cpu_terminal,
         "gpu_completion_authority": gpu_completion,
         "terminal_pair_source_authority": terminal_pair_sources,

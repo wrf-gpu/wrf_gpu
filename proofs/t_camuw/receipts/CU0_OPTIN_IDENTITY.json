@@ -1,9 +1,0 @@
-{
-  "measured_source": "bb14622a17ae73bcb3636021c0f51a14ff60c958",
-  "final_source": "c313f125e398fe3f2667f92295a8bd98a1510368",
-  "final_src_tree": "742cb861c4f11aead26439268554835013c6be86",
-  "cu0_jaxpr_identical": true,
-  "all61constants_identical": true,
-  "jaxpr_sha256": "9270203cbc35319b75b8e7d34a5eb1ac62990c9d84627f10f139f89f8ed0c5c0",
-  "scope": "managerrequested TP/KP optin leaves actualCPU cu0 program unchanged; carry TC15 numerical evidence forward"
-}

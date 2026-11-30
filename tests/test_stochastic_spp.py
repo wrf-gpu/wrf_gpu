@@ -80,7 +80,7 @@ def test_spp_entrainment_pristine_dmp(tmp_path,amplitude):
     import importlib.util
     import json
     import jax
-    helper = ROOT/"tests/v025/b_phys/plume_wrf_oracle.py"
+    helper = ROOT/"tests/v025/physics_kernels/plume_wrf_oracle.py"
     spec = importlib.util.spec_from_file_location("stochastic_dmp_reference",helper)
     reference = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(reference)
@@ -95,7 +95,7 @@ def test_spp_entrainment_pristine_dmp(tmp_path,amplitude):
         "    source = source.replace('spp_pbl = 0','spp_pbl = 1')\n"+needle)
     exec(compile(source,"<original DMP input driver>","exec"),namespace)
     exe = namespace["build_spp"](tmp_path/"build")
-    fixture = json.loads((ROOT/"tests/v025/b_phys/fixtures/limiter_active_wrf.json").read_text())
+    fixture = json.loads((ROOT/"tests/v025/physics_kernels/fixtures/limiter_active_wrf.json").read_text())
     inputs = {key:np.asarray(value,np.float32) for key,value in fixture["inputs"].items()}
     expected,_ = reference.run(exe,tmp_path/"run",inputs)
     pattern = np.float32(amplitude)*np.cos(np.float32(.31)*np.arange(inputs["thl"].shape[-1],dtype=np.float32))[None]
@@ -184,7 +184,7 @@ kts=1;kte=n;spp_pbl=1
 def test_spp_cloudpdf_pristine_real_drizzle(pbl_oracle,amplitude):
     import json
     from gpuwrf.physics.mynn_sgs_cloud import mym_condensation_cloudpdf2
-    data = json.loads((ROOT/"tests/v025/b_phys/fixtures/mynn_sgs_drizzle_wrf.json").read_text())
+    data = json.loads((ROOT/"tests/v025/physics_kernels/fixtures/mynn_sgs_drizzle_wrf.json").read_text())
     a = np.asarray(data["input_values"],np.float32)
     values = {name:np.ascontiguousarray(a[:,:,index]) for index,name in enumerate(data["input_fields"])}
     th,p,dz = values["theta"],values["p"],values["dz"]

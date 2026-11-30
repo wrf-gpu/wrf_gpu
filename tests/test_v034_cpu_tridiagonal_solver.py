@@ -1,4 +1,4 @@
-"""v0.3.4 CPU tridiagonal-solver deadlock fix (lane o1-tridiag).
+"""v0.3.4 CPU tridiagonal-solver deadlock fix (lane evidence-2c98258d41).
 
 Regression gate for kernel findings E105/E119: jaxlib's **CPU** LAPACK
 tridiagonal FFI (``lapack_*gtsv_ffi`` -> ``jax::TridiagonalSolver`` ->
@@ -18,7 +18,7 @@ Deletion sensitivity: :func:`test_cpu_lowering_avoids_lapack_gtsv_ffi` is red
 whenever the CPU routing is removed, because the unfixed CPU lowering contains
 the ``lapack_*gtsv_ffi`` custom call. The real Swiss d01 CPU step that
 deadlocked before the fix is re-run (time-boxed) by
-``proofs/o1_tridiag/run_repro.sh``.
+``proofs/evidence_2c98258d41/run_repro.sh``.
 """
 
 from __future__ import annotations

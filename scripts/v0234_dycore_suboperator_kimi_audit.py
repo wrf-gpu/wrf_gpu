@@ -44,9 +44,9 @@ from typing import Any
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
-GPT_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-conditioning-ensemble-gpt"
-KIMI_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi"
-MY_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi"
+GPT_SPRINT = REPO / "evidence-51262257cd2a"
+KIMI_SPRINT = REPO / "evidence-0f53b9b1b120"
+MY_SPRINT = REPO / "evidence-6008695ff781"
 
 KIMI_ROOT = Path("<DATA_ROOT>/wrf_gpu2/v0234_first_interval_momentum_kimi")
 BASE_RUN = KIMI_ROOT / "run/momsp_arm"
@@ -339,7 +339,7 @@ def audit_chronology(proof: dict) -> list[dict]:
                      "each admission precedes its monitor end", rows))
     # committed plan at prereg commit identical to evaluated plan
     committed = subprocess.run(
-        ["git", "show", f"{PREREG_COMMIT}:.agent/sprints/2026-07-18-v0234-conditioning-ensemble-gpt/ensemble-plan.json"],
+        ["git", "show", f"{PREREG_COMMIT}:evidence-359869e78144"],
         cwd=REPO, check=True, stdout=subprocess.PIPE).stdout
     out.append(check(hashlib.sha256(committed).hexdigest()
                      == "b6a5d3a05c40111dc47a8f8bc7339741019df2111a3974ae89235482b00d9fb7",

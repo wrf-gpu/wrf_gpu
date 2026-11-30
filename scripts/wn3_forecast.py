@@ -60,7 +60,7 @@ def observed_inputs(state, grid=None, **kwargs):
 
 
 def install_observers():
-    # nested_pipeline / physics_couplers initialize JAX at import: measured process only (w42-harness)
+    # nested_pipeline / physics_couplers initialize JAX at import: measured process only (evidence-7dffe4a7a7)
     from gpuwrf.integration import nested_pipeline as pipeline
     from gpuwrf.coupling import physics_couplers as pc
     _orig["load_domains"], _orig["column_inputs"] = pipeline._load_domains, pc._rrtmg_column_inputs

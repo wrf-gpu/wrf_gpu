@@ -1,10 +1,10 @@
-"""Per-member analysis wrfinputs + next-window cycle cases for real ensemble cycling (lane a1-io; CPU-WRF route).
+"""Per-member analysis wrfinputs + next-window cycle cases for real ensemble cycling (lane assimilation-io; CPU-WRF route).
 
 For member m: analysis wrfinput from ITS OWN background wrfout frame (passive fields and Noah-MP land from that frame,
 land marker via ``cycling.core.cycle``) with member m's analysed U/V/T/QVAPOR and rebalanced P/PH
 (``state_io.write_analysis_wrfinput``), then ``cycle_case.write_cycle_case`` (land='cycled'). The manifest has the
 ENSEMBLE_MANIFEST.json format of the 06Z IC set (``members`` dict → ``case``), consumed by the lead's
-``proofs/a1_da/cpuwrf/run_members.sh``. Host NumPy only; no model run.
+``proofs/letkf/cpuwrf/run_members.sh``. Host NumPy only; no model run.
 """
 from __future__ import annotations
 

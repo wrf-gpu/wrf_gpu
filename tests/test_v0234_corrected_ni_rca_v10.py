@@ -59,8 +59,7 @@ def test_rotation_and_distance_oracles() -> None:
 
 def test_bound_spatial_evidence_requires_separate_ni_and_v10_gates() -> None:
     proof_path = Path(
-        ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/"
-        "v10-spatial-causal-proof.json"
+        'validation_records/historical/evidence-b019dcf22514/v10-spatial-causal-proof.json'
     )
     proof = json.loads(proof_path.read_text())
     ni = proof["ni_spatial_binding"]

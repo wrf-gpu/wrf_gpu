@@ -1,5 +1,5 @@
 {
-  "schema": "release-docs.integrity_exception.v1",
+  "schema": "release-evidence.integrity_exception.v1",
   "model_commit": "1fece48dabe6805a624f86d169c036cd39f267a5",
   "raw_integrity_pass": false,
   "disposition": "manager-approved specific PROD trace exceptions; gate unchanged",
@@ -7,24 +7,24 @@
   "scope": "PROD 24h WN2 numerical illustration only; no automatic WN3/Swiss waiver",
   "source_reports": [
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINAL/scoring/final_prod_integrity_allframes.json",
+      "path": "<USER_HOME>/wrf_validation/run-evidence/FINAL/scoring/final_prod_integrity_allframes.json",
       "sha256": "57a14bc397b2a25ac07203d34acd6bbf8a8f9d3e7b1236d3cb711dba4a46df8d"
     },
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINAL/scoring/final_prod_integrity.json",
+      "path": "<USER_HOME>/wrf_validation/run-evidence/FINAL/scoring/final_prod_integrity.json",
       "sha256": "5f3d47d6245958489d99f2da5d7bd9ed6c769ba37e2980647242e1f804af502c"
     },
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/b-thompson/NF07/canopy_13z.txt",
+      "path": "<USER_HOME>/wrf_validation/thompson-kernels/NF07/canopy_13z.txt",
       "sha256": "a6a596030845bf5e77586a4180b6b6083f6c28a267c174d9070da0a465548a5f"
     },
     {
-      "path": "<USER_HOME>/wrf_gpu2_lanes/b-thompson/NF07/canopy_13z_cells.txt",
+      "path": "<USER_HOME>/wrf_validation/thompson-kernels/NF07/canopy_13z_cells.txt",
       "sha256": "a6a596030845bf5e77586a4180b6b6083f6c28a267c174d9070da0a465548a5f"
     }
   ],
   "cpu_dir": "<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/alisios_operational_d01_121x71_d02_268x118_oldgrid_v1/attempt_001/cpu_case",
-  "gpu_dir": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINAL/bench/final_s1/extra24h/run/wrfout",
+  "gpu_dir": "<USER_HOME>/wrf_validation/run-evidence/FINAL/bench/final_s1/extra24h/run/wrfout",
   "canopy_classification": "NF07: trace drizzle timing; snow45 terms inactive at audited cells; no writer omission",
   "initial_sample_coverage": {
     "d01": {

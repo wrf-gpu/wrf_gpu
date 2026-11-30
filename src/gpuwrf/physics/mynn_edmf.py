@@ -1,7 +1,7 @@
 """JAX port of the WRF MYNN-EDMF Dynamic Multi-Plume (DMP) mass-flux scheme.
 
 Faithful transcription of `phys/module_bl_mynnedmf.F90:DMP_mf` (WRF v4 pristine,
-`/home/user/src/wrf_pristine/WRF/phys/module_bl_mynnedmf.F`) restricted to the
+`WRF/phys/module_bl_mynnedmf.F`) restricted to the
 operational d03 configuration:
 
   bl_mynn_edmf      = 1   (mass-flux ON)
@@ -169,7 +169,7 @@ def _dmp_gtr(like):
     return GTR
 
 
-# WRF REAL fold of the qsat_blend chi denominator ((t0c-6.) - tice), module_bl_mynnedmf.F90:7664 (w44-constfold).
+# WRF REAL fold of the qsat_blend chi denominator ((t0c-6.) - tice), module_bl_mynnedmf.F90:7664 (evidence-59c80ecaa4).
 _QSAT_CHI_DEN_REAL = (R4(T0C) - R4(6.0)) - R4(TICE)
 
 

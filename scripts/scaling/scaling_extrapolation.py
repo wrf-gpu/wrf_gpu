@@ -13,7 +13,7 @@ import pathlib
 
 import numpy as np
 
-# --- shared look of the v0.3 release plots (palette from release-docs scripts/release_plots/style.py) ---
+# --- shared look of the v0.3 release plots (palette from release-evidence scripts/release_plots/style.py) ---
 THEMES = {
     "light": {"surface": "#fcfcfb", "text": "#0b0b0b", "text2": "#52514e", "muted": "#8a8984",
               "grid": "#e4e3df", "host": "#cde2fb",
@@ -282,7 +282,7 @@ def check_overlaps(d, theme="light", size=(1400, 800), base=15.0):
     """Build the real standalone figures and report out-of-canvas text or collisions."""
     rep = {}
     for kind in ("throughput", "energy"):
-        fig, t = _standalone(d, kind, theme, "/tmp/_scale_plot_check.png", size, base)
+        fig, t = _standalone(d, kind, theme, "/tmp/_evidence_1f0739ee8d_check.png", size, base)
         fig.canvas.draw(); r = fig.canvas.get_renderer(); W, H = fig.canvas.get_width_height()
         ax = fig.axes[0]
         issues = []

@@ -8,7 +8,7 @@ import pytest
 
 from gpuwrf.physics.ocean_mixed_layer import OceanCarry, initialize, step
 
-FIXTURES = Path(__file__).resolve().parents[1]/'proofs/s2_oml/fixtures'
+FIXTURES = Path(__file__).resolve().parents[1]/'proofs/evidence_c771ae7c66/fixtures'
 
 
 def evolve(x, count, compiled=False):

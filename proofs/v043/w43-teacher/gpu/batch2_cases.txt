@@ -1,2 +1,0 @@
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/era5_20240302
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/era5_20240218

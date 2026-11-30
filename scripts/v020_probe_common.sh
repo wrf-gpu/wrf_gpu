@@ -7,7 +7,7 @@
 # path, and a couple of tiny portable helpers. Pure shell, no GPU, no side effects on
 # source other than setting variables + defining functions.
 #
-# Collision-avoidance contract (v0.20.0 SPRINT C, worker/opus/v020-probes):
+# Collision-avoidance contract (v0.20.0 SPRINT C, review-ref-8922bd4ce059):
 #   * This file + every scripts/v020_* + proofs/v020/instrument/* are NEW FILES.
 #   * NOTHING here edits src/gpuwrf or any other worker's area.
 #   * Every GPU command in a probe script is wrapped in scripts/with_gpu_lock.sh and

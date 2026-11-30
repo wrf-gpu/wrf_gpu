@@ -11,10 +11,10 @@ fi
 
 nonce=$1
 short_nonce=${nonce:0:16}
-repo=<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-drift-perf-bisect
+repo=evidence-e5dd19e483c4
 fixture=<DATA_ROOT>/canairy_meteo/runs/wrf_l2/20260501_18z_l2_72h_20260519T173026Z
 wrf_root=<USER_HOME>/src/wrf_pristine/WRF
-sprint_dir=${repo}/.agent/sprints/2026-07-20-v0234-gpt-drift-perf-bisect
+sprint_dir=${repo}/evidence-feba105129ed
 probe=${repo}/scripts/v0234_gpt_drift_perf_probe.py
 run_root=<DATA_ROOT>/wrf_gpu2/v0234_b1_short_ab_${short_nonce}
 prewarm_json=${sprint_dir}/B1_SHORT_PREWARM.json
@@ -150,8 +150,8 @@ jq -e '.status == "PASS" and .result.expected_load_count_ok == true' "$arm_b_jso
 a_state=$(jq -er '.result.terminal_states.sha256' "$arm_a_json")
 b_state=$(jq -er '.result.terminal_states.sha256' "$arm_b_json")
 a_carry=$(jq -er '.result.terminal_carries.sha256' "$arm_a_json")
-b_carry=$(jq -er '.result.terminal_carries.sha256' "$arm_b_json")
-if [[ $a_state != "$b_state" || $a_carry != "$b_carry" ]]; then
+state_carry=$(jq -er '.result.terminal_carries.sha256' "$arm_b_json")
+if [[ $a_state != "$b_state" || $a_carry != "$state_carry" ]]; then
   echo "released/prepared terminal state or carry digest differs" >&2
   exit 68
 fi

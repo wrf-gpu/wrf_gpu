@@ -29,9 +29,9 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-phase-tap"
-RCA_SPRINT = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max"
-BISECTION_SPRINT = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-ordinary-bisection"
+SPRINT = ROOT / "evidence-cd438d7b9d35"
+RCA_SPRINT = ROOT / "evidence-b019dcf22514"
+BISECTION_SPRINT = ROOT / "evidence-7305b71ca90d"
 
 LAUNCH_COMMIT = "818975804c34edb5989969513ee07f7cc7fc392e"
 LAUNCH_PARENT = "5baf399708fa318ca66f0a758302957e87007573"

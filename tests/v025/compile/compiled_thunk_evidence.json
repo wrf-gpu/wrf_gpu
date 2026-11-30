@@ -1,5 +1,5 @@
 {
- "candidate_state": "candidate/compile-thunks: product converter in aot_executable.serialize (compact legacy -> compiled thunks), no global flag, no key change",
+ "candidate_state": "evidence-ed877c576ea3: product converter in aot_executable.serialize (compact legacy -> compiled thunks), no global flag, no key change",
  "source_commit": "0eca552da9b139575d2fd31eca98c91ca6094e6c",
  "source_model_tree": "4454640cfa79b9a5d3b695ad88222062230e055a",
  "jaxlib": "0.10.0",
@@ -85,7 +85,7 @@
    "compiled_calls": 4
   },
   "process_s": 78.19518393400358,
-  "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/integrate/LW7/cache/4454640cfa79b9a5d3b695ad88222062230e055a/autotune --xla_gpu_force_compilation_parallelism=2",
+  "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/LW7/cache/4454640cfa79b9a5d3b695ad88222062230e055a/autotune --xla_gpu_force_compilation_parallelism=2",
   "aot": {
    "enabled": true,
    "verify": false,
@@ -374,5 +374,5 @@
    11.42
   ]
  },
- "artifact_root": "<USER_HOME>/wrf_gpu2_lanes/compile/phase3"
+ "artifact_root": "<USER_HOME>/wrf_validation/run-evidence/phase3"
 }

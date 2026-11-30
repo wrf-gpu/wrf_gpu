@@ -28,7 +28,7 @@ Arms (each arm is one separate process invocation):
 Pre-declared outcome semantics (see amendment JSON): Arm O red validates CPU
 sensitivity; Arm S corner-drain growth or nonfinite = mechanism survives the
 released tree (localization RED); Arm S bounded corners through 9300 =
-dispatch-lane late window green (localization narrowed; live-parent forcing
+release operator-lane late window green (localization narrowed; live-parent forcing
 remains for the full-tree gate).
 """
 
@@ -76,7 +76,7 @@ FABLE_TERMINAL_COMMIT = "84b311f97306e2ffca90fb9353daf7fa22ca9cc4"
 APPROVED_SHA_ENV = "GPUWRF_POST_FABLE_APPROVED_SHA"
 CONTRACT_SHA_ENV = "GPUWRF_POST_FABLE_CONTRACT_SHA256"
 CONTRACT_PATH = Path(
-    ".agent/sprints/2026-07-17-v0234-post-fable-corner-window/CONTRACT.md"
+    "evidence-0805a8c477e6"
 )
 CONTRACT_SHA256 = "3906ea43edfd3f4f0ff53a56fa926d2b740939dd612e0c03a77796f7b9fbe582"
 
@@ -85,7 +85,7 @@ WRF_ROOT = (
     / "gpu_validation_retry20_relative_rmse_3ee02c19/authority/wrf_root"
 )
 
-LOCK_ROOT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2")
+LOCK_ROOT = Path("evidence-e3ab03d644f7")
 LOCK_COMMIT = "8152309aff1e85e1052d44d549a5a5409e710bdd"
 LOCK_WRAPPER_SHA256 = (
     "c75b3a4eda17e94df921986e1c15fcc71e182e01d51b6fe877e4c52533077e1a"

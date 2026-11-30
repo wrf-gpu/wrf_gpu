@@ -25,6 +25,16 @@ from gpuwrf.dynamics.acoustic_wrf import (
 
 
 _NATIVE_RK_FP32 = os.environ.get("GPUWRF_DYN_RK_FP32", "0") == "1"
+# GPUWRF_SMALL_STEP_HYPSOMETRIC_FIX (evidence-ddfc4e317d, default ON since v0.5.3; =0 restores the released form; resolved at
+# import, registered in aot_cheap_key.IMPORT_TIME_ENV_CONSTANTS): a WRF fidelity fix. WRF small_step_prep reads
+# grid%p and grid%alt (module_small_step_em.F:233: c2a = cpovcv*(pb+p)/alt), i.e. the calc_p_rho_phi(hypsometric_opt)
+# / calc_alt values of the stage (solve_em.F:3049, :4279; module_em.F:176). Up to v0.5.2 the port re-diagnosed them
+# here with the linear option-1 form whatever the namelist says: for hypsometric_opt=2 (WRF v4 default, every
+# reference case) c2a was -1.1e-3 relative and alt +4.6e-4 off pristine WRF (p up to -49 Pa). With the fix the
+# caller's namelist option is used (c2a within 14 ULP of the pristine chain on PROD and WN3 states), and the launch
+# equals the stage's rk_step_prep EOS launch, so XLA keeps one of the two (3 launches less per step).
+# Evidence: proofs/evidence_ddfc4e317d_hypso/RESULT.md, tests/v025/test_small_step_hypsometric_fix.py.
+_HYPSOMETRIC_FIX = os.environ.get("GPUWRF_SMALL_STEP_HYPSOMETRIC_FIX", "1") != "0"
 _PREP_WORK_DTYPE = jnp.float32 if _NATIVE_RK_FP32 else jnp.float64
 _PALLAS_INTERPRET = False
 if _NATIVE_RK_FP32:
@@ -240,6 +250,7 @@ def small_step_prep_wrf(
     reference_state: State | None = None,
     ww: jax.Array | None = None,
     base_state: BaseState | None = None,
+    hypsometric_opt: int | None = None,
 ) -> SmallStepPrepState:
     """Prepare one WRF acoustic small-step stage.
 
@@ -247,6 +258,9 @@ def small_step_prep_wrf(
     path keeps ``mu`` in the existing physical-mu convention used by
     ``advance_mu_t_wrf``; ``mu_work`` and ``muts`` carry the WRF work delta so
     ``muts - mut == mu - mu_save`` remains explicit across substeps.
+
+    ``hypsometric_opt`` (the namelist value) selects the EOS form of p/al/alt; GPUWRF_SMALL_STEP_HYPSOMETRIC_FIX=0
+    (or a caller that passes none) keeps the released option-1 form.
     """
 
     original_state = state
@@ -346,7 +360,10 @@ def small_step_prep_wrf(
         w_work = (mass_f_ref * ref_w - mass_f_cur * cur_w) / metrics.msfty[None, :, :]
     ph_work = ref_php - cur_php
 
-    p_pert, al, alt = diagnose_pressure_al_alt(state, base_state, metrics)
+    if _HYPSOMETRIC_FIX and hypsometric_opt is not None:
+        p_pert, al, alt = diagnose_pressure_al_alt(state, base_state, metrics, hypsometric_opt=int(hypsometric_opt))
+    else:
+        p_pert, al, alt = diagnose_pressure_al_alt(state, base_state, metrics)
     pb = _base_pressure(state, base_state)
     # WRF (module_small_step_em.F:233) forms c2a = cpovcv*(pb+p)/alt by dividing by
     # the full inverse density directly, ASSUMING alt stays positive/physical.  The

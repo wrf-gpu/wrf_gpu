@@ -14,7 +14,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts import v0234_nested_frozen_wrf_boundary_window as runner  # noqa: E402
 
-SPRINT = REPO_ROOT / ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi"
+SPRINT = REPO_ROOT / "evidence-01ad793d9de3"
 OUT = SPRINT / "proof.json"
 
 
@@ -43,7 +43,7 @@ def main() -> int:
             ["date", "-u", "+%Y-%m-%dT%H:%M:%SZ"], capture_output=True, text=True,
         ).stdout.strip(),
         "contract": {
-            "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/CONTRACT.md",
+            "path": "evidence-6e6b3325c3c4",
             "file_sha256": _sha(SPRINT / "CONTRACT.md"),
             "gpt_terminal_commit": "6b863c8c73656a0342fb2027438628004133bb13",
             "gpt_commit_is_ancestor": subprocess.run(
@@ -166,7 +166,7 @@ def main() -> int:
         },
         "discriminators_run": {
             "retained_data": {
-                "manifest_path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/retained-evidence-manifest.json",
+                "manifest_path": "evidence-6dd03efc851a",
                 "file_sha256": _sha(SPRINT / "retained-evidence-manifest.json"),
                 "canonical_sha256": retained["proof_sha256"],
                 "step9000_gate_statement": retained["trajectory"]["step9000"],
@@ -181,7 +181,7 @@ def main() -> int:
                 ),
             },
             "locked_gpu_discriminator": {
-                "proof_path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/autotune-discriminator-proof.json",
+                "proof_path": "evidence-f750f1877689",
                 "file_sha256": _sha(SPRINT / "autotune-discriminator-proof.json"),
                 "canonical_sha256": discriminator["proof_sha256"],
                 "verdict": discriminator["verdict"],
@@ -199,7 +199,7 @@ def main() -> int:
         },
         "verification": {
             "focused_tests": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/discriminator-focused-tests.xml",
+                "path": "evidence-237005211fc0",
                 "file_sha256": _sha(SPRINT / "discriminator-focused-tests.xml"),
                 "tests": 9,
                 "failures": 0,
@@ -251,7 +251,7 @@ def main() -> int:
             "steps": [
                 "produce one complete reference full-tree replay (model tree 835dcc29, production env) with XLA_FLAGS=--xla_gpu_dump_autotune_results_to=<pin.pb>; retain carries and the 15:00 payload; expect stop at 15:00 (V10 systematic red; V coin-flip) and retain without interpreting as new science",
                 "re-run the identical replay with --xla_gpu_load_autotune_results_from=<pin.pb> and prove bit-identical green frames through 8800 and a bit-identical 15:00 frame (full-path A/C equivalence); if not identical, the pin is incomplete: stop and localize the uncovered compile",
-                "present the deterministic 15:00 metric payload to the manager for the admission decision (V10 ~2.20-2.23 vs 2.11283 known wake blocker; V within the proven noise band of 1.13182); the byte-exact waiver binding must be replaced by an explicit metric-grounded admission (manager/principal decision)",
+                "present the deterministic 15:00 metric payload to the manager for the admission decision (V10 ~2.20-2.23 vs 2.11283 known wake blocker; V within the proven noise band of 1.13182); the byte-exact waiver binding must be replaced by an explicit metric-grounded admission (evidence-4210ec6d20ea decision)",
                 "only on that admission: continue the same pinned process through 9313/9314/9405 with the exact parent/domain output contract and prove the late-Ni window on the deterministic realization",
             ],
             "alternative_if_admission_rejected": (
@@ -267,19 +267,19 @@ def main() -> int:
         ],
         "deliverables": {
             "worker_report": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/worker-report.md",
+                "path": "evidence-760c47a7a806",
                 "file_sha256": _sha(SPRINT / "worker-report.md"),
             },
             "retained_evidence_manifest": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/retained-evidence-manifest.json",
+                "path": "evidence-6dd03efc851a",
                 "file_sha256": _sha(SPRINT / "retained-evidence-manifest.json"),
             },
             "autotune_discriminator_proof": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/autotune-discriminator-proof.json",
+                "path": "evidence-f750f1877689",
                 "file_sha256": _sha(SPRINT / "autotune-discriminator-proof.json"),
             },
             "focused_tests_xml": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/discriminator-focused-tests.xml",
+                "path": "evidence-237005211fc0",
                 "file_sha256": _sha(SPRINT / "discriminator-focused-tests.xml"),
             },
             "scripts": [

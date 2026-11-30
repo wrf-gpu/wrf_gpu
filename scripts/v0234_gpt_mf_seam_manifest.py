@@ -17,17 +17,17 @@ import xml.etree.ElementTree as ET
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure"
+SPRINT = REPO / "evidence-98dacceeeb18"
 BASE = "6045ff02f263f52614f9f21de19550615b847af0"
 CAPTURE_HEAD = "2694609c73e02480adda8f1d665b085ef7e35238"
 PROMPT = Path("/tmp/v0234_gpt_mf_seam_prompt.txt")
 RESOLUTION = (
     REPO
-    / ".agent/sprints/2026-07-20-v0234-opus-sp2-batch-resolution/RESOLUTION.md"
+    / "evidence-ff8068483865"
 )
 RESOLUTION_PROOF = (
     REPO
-    / ".agent/sprints/2026-07-20-v0234-opus-sp2-batch-resolution/"
+    / "evidence-7cccdeb148ea"
     "resolution-audit-proof.json"
 )
 CAPTURE_ARCHIVE = Path(

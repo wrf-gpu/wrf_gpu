@@ -392,7 +392,7 @@ def diagnose_pressure_al_alt(
     # IC out of the dycore's discrete hydrostatic balance and drove the steady
     # ~+2.6 kPa diagnostic perturbation-pressure / Exner-T2 offset on BOTH d02
     # (force_geopotential=True) and d03.  Inverting phb makes ``alb`` exact and
-    # caller-agnostic.  See .agent/reviews/2026-06-01-opus-pressure-drift-rootcause.md.
+    # caller-agnostic.  See evidence-4949c5e3c092.
     base_pressure = _safe_pressure(base_state.pb)
     mass_h_base = metrics.c1h[:, None, None] * base_state.mub[None, :, :] + metrics.c2h[:, None, None]
     dphb = base_state.phb[1:, :, :] - base_state.phb[:-1, :, :]

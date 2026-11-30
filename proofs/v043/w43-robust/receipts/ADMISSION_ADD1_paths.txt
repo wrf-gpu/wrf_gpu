@@ -1,3 +1,0 @@
-<DATA_ROOT>/alisios/state/manager/runs/mgr_wave_20261009/rd-e2-massdays/era5_inputs/20250531_18z/wrfinput_d01
-<DATA_ROOT>/alisios/state/manager/runs/mgr_wave_20261009/rd-e2-massdays/era5_inputs/20250531_18z/wrfinput_d02
-<DATA_ROOT>/alisios/state/manager/runs/mgr_wave_20261009/rd-e2-massdays/era5_inputs/20250531_18z/wrfinput_d03

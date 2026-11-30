@@ -198,7 +198,7 @@ _COLD_EXTRA = ("FVEG", "VEGFRA", "LAI", "TMN")
 
 
 def _cold_land(analysis_ds, source_wrfinput, start):
-    """land='cold' (a1-io): run-start IC member. No GPUWRF_LAND_CYCLE marker (the port's cold Noah-MP init
+    """land='cold' (assimilation-io): run-start IC member. No GPUWRF_LAND_CYCLE marker (the port's cold Noah-MP init
     must build the canopy/snow state real.exe leaves at 0) and every land/Noah-MP variable bitwise equal to
     the source case wrfinput_d01, which must itself be valid at t_a."""
     from gpuwrf.cycling.core import CORE, MARKER, MP_OPTIONAL, MP_REQUIRED
@@ -287,7 +287,7 @@ def write_cycle_case(source_case_dir, analysis_wrfinputs, t_a, hours, out_dir, *
     ``analysis_wrfinputs`` must be ``{'d01': path}``; the input must already be
     retimed and carry validated ``gpuwrf cycle`` land provenance. The exact same
     API writes the zero-update control from an identity member-frame wrfinput.
-    ``land='cold'`` (a1-io, perturbed-IC members at the source run start): no land
+    ``land='cold'`` (assimilation-io, perturbed-IC members at the source run start): no land
     marker, land/Noah-MP variables bitwise equal to the source wrfinput_d01.
     Run with ``JAX_PLATFORMS=cpu``. No model integration occurs.
     """

@@ -4,7 +4,7 @@ import importlib.util
 import numpy as np
 import pytest
 
-path=Path(__file__).resolve().parents[3]/'proofs/s2_flggfdl/contraction_gate.py'
+path=Path(__file__).resolve().parents[3]/'proofs/evidence_8aac11ee8f/contraction_gate.py'
 spec=importlib.util.spec_from_file_location('flg_contraction_gate',path)
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
 

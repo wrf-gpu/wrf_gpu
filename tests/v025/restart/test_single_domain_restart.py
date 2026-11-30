@@ -263,7 +263,7 @@ def test_single_domain_crash_injection_resume_matches_uninterrupted(seed, tmp_pa
     elif crash == "capture":
         calls = []
 
-        def capture(carry, **kwargs):  # forwards keyword-only options (mynn_config, w44-budget)
+        def capture(carry, **kwargs):  # forwards keyword-only options (mynn_config, evidence-7cfdd8498c)
             calls.append(1)
             if len(calls) == 2:  # second checkpoint: device->host capture of the carry
                 raise OSError("injected crash during carry capture")

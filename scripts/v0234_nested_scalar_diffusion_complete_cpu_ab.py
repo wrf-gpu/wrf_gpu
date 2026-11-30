@@ -17,7 +17,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-scalar-diffusion-complete-cpu-ab-proof.json"
 BASELINE = SPRINT / "nested-diffopt1-rk1-forward-bundle-cpu-ab-proof.json"
 BASELINE_FILE_SHA256 = "f54724d0a27dec1cc025bf64065b34dd50c9d92adbbdc54b2b6ab41dd7039e61"
@@ -134,7 +134,7 @@ def main() -> int:
         ):
             raise RuntimeError("canonical d03 scalar candidate path is not active")
         clock = runtime.build_clock_base(namelist)
-        print("SCALAR_COMPLETE_AB candidate lower/compile/dispatch", flush=True)
+        print("SCALAR_COMPLETE_AB candidate lower/compile and dispatch", flush=True)
         candidate, candidate_audit = _run_arm(
             runtime, jax, jnp, carry, namelist, clock
         )

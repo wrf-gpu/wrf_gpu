@@ -19,7 +19,7 @@ import numpy as np
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO_ROOT / ".agent/sprints/2026-07-14-v0234-1500-scientific-rca"
+SPRINT_DIR = REPO_ROOT / "evidence-9674da92c195"
 WRF_ROOT = Path("<USER_HOME>/src/wrf_pristine/WRF")
 WRF_COMMIT = "f52c197ed39d12e087d02c50f412d90d418f6186"
 CANDIDATE_COMMIT = "985f5714b533d2c38da9c03ba305d8f8b3c59ed7"

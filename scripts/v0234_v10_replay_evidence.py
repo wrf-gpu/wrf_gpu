@@ -16,7 +16,7 @@ SCHEMA_ARM = "gpuwrf.v0234.v10-pinned-replay-arm.v1"
 EXPECTED_COUNTS = {"d01": 16, "d02": 16, "d03": 46}
 MODEL_TREE = "5a6298fba90e76c3cafe674e1413d38efb694532"
 OLD_PROOF = Path(
-    ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt/proof.json"
+    "evidence-0106d9ceaa53"
 )
 
 

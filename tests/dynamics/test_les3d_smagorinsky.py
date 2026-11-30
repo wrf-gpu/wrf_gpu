@@ -1,9 +1,9 @@
-"""Pristine-WRF oracle parity for diff_opt=2 / km_opt=3 (3-D Smagorinsky, o1-smag3d).
+"""Pristine-WRF oracle parity for diff_opt=2 / km_opt=3 (3-D Smagorinsky, evidence-d984f1a8eb).
 
 The fixture ``data/fixtures/les3d-smag3d-oracle-v1.npz`` holds real-structured
 Swiss (Alps) 12x10x44 crops and the outputs of the UNMODIFIED WRF v4.7.1
 ``module_diffusion_em`` routines (libwrflib.a, REAL4) run by
-``proofs/o1_smag3d/smag3d_driver.F90`` in first_rk_step_part2 order.  The JAX
+``proofs/evidence_d984f1a8eb/smag3d_driver.F90`` in first_rk_step_part2 order.  The JAX
 operator must reproduce every output on exactly the same support (incl. halos and
 the zero coefficient ring) and stay at WRF's own REAL4 rounding level:
 
@@ -251,7 +251,7 @@ def _toy_case(*, bl_pbl_physics: int = 5, km_opt: int = 3, nonflat_msf: bool = F
                                        km_opt=km_opt)
     nl = dataclasses.replace(nl, bl_pbl_physics=bl_pbl_physics)
     if nonflat_msf:
-        # Non-unit, spatially varying and per-stagger DISTINCT map factors (F1, rv-smag3d): a wrong or
+        # Non-unit, spatially varying and per-stagger DISTINCT map factors (F1, evidence-7e91b93075): a wrong or
         # missing rk_addtend_dry fold, or a component swap, changes the result by several percent.
         yc = jnp.arange(ny)[:, None] / ny
         xc = jnp.arange(nx)[None, :] / nx
@@ -300,7 +300,7 @@ def dataclasses_replace(nl, **kw):
 
 
 def test_km3_adapter_folds_like_rk_addtend_dry_with_distinct_map_factors(monkeypatch):
-    """F1 (rv-smag3d): adapter output == operator(captured inputs) folded by WRF rk_addtend_dry, with distinct msf.
+    """F1 (evidence-7e91b93075): adapter output == operator(captured inputs) folded by WRF rk_addtend_dry, with distinct msf.
 
     rk_addtend_dry (module_em.F:1043/1054/1065/1078): ru_tend += ru_tendf/msfuy, rv_tend += rv_tendf*msfvx_inv,
     rw_tend += rw_tendf/msfty, t_tend += t_tendf/msfty.  The inputs the adapter builds are captured and their
@@ -343,7 +343,7 @@ def test_km3_adapter_folds_like_rk_addtend_dry_with_distinct_map_factors(monkeyp
 
 
 def test_km3_moist_diffusion_reaches_the_rk_scalar_update(monkeypatch):
-    """F2 (rv-smag3d): the RK1 moist sc_tend hunks deliver bundle.scalar_sc to rk_update_scalar.
+    """F2 (evidence-7e91b93075): the RK1 moist sc_tend hunks deliver bundle.scalar_sc to rk_update_scalar.
 
     One operational RK step with flux advection, once with the real bundle and once with ONLY its
     scalar_sc zeroed: qv must differ by ~dt*sc/mass (WRF rk_update_scalar, final stage dt_rk = dt).

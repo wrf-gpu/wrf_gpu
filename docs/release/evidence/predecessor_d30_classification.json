@@ -1,5 +1,5 @@
 {
-  "case": "WN3 0227 final_r3 72 h (W7), d03 vs CPU-WRF, read-only CPU analysis by fid-q2",
+  "case": "WN3 0227 final_r3 72 h (W7), d03 vs CPU-WRF, read-only CPU analysis by evidence-44968f439a",
   "classification": "NOT a coherent model bias: (1) h40-h63 Tenerife lee-wake eddy-phase divergence over open sea in weak northerly flow (no rain); (2) h66-h72 precipitating-system arrival: convective placement/timing divergence",
   "evidence": {
     "growth": "d03 U10 rms .36 (h24) -> 1.28 (h40) -> 2.47 (h60) -> 3.64 (h66) -> 2.20 (h70) -> 1.12 (h72): non-monotonic; domain-mean bias flips sign (+0.67 h60, -1.34 h66, +0.83 h70, -0.14 h72)",
@@ -72,5 +72,5 @@
       }
     }
   },
-  "late_fields_source": "fid-q2 MAILBOX2026-10-04T09:46:31Z; D30/late_fields.py (read-only actual originalCPU/GPU histories)"
+  "late_fields_source": "evidence-44968f439a MAILBOX2026-10-04T09:46:31Z; D30/late_fields.py (read-only actual originalCPU/GPU histories)"
 }

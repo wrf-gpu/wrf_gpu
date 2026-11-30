@@ -4,7 +4,7 @@
 WRF reads the tables in ``module_physics_init.F::aerosol_in`` with list-directed REAL reads in the loop order
 ``ks (6 types) / m (12 months) / j (46 lat) / k (12 levels) / i (72 lon)``; the asset keeps that order as the C
 array ``aerodin[ks, m, j, k, i]``.  ``--gfortran-dump`` optionally checks every value bitwise against a stream
-dump written by gfortran's own list-directed reader (proofs/w41_aerosol/read_tegen.f90).
+dump written by gfortran's own list-directed reader (proofs/evidence_b19f705e0d/read_tegen.f90).
 """
 
 from __future__ import annotations

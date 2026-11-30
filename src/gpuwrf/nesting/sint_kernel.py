@@ -40,7 +40,7 @@ def _host_subcell_offsets(nchild: int, ratio: int, staggered: bool, dtype) -> np
     The offsets depend only on the static child index, so evaluating them in
     NumPy (IEEE, true division) leaves no traced multiply-add for a fusing
     compiler to contract and no reciprocal rewrite to vary with the ratio
-    (review-fdfuse advisory).  Identical to the traced plan for ratios 2-4.
+    (evidence-0af9d3359e advisory).  Identical to the traced plan for ratios 2-4.
     """
 
     rr = int(ratio)

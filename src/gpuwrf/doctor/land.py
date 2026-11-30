@@ -46,7 +46,7 @@ def preflight(case, namelist, domains):
     """
     from .common import parse_namelist, value
     from gpuwrf.io.netcdf_lock import Dataset
-    nl = parse_namelist(namelist)
+    nl = namelist if isinstance(namelist, dict) else parse_namelist(namelist)
     checked, unchecked, warnings = [], [], []
     for domain in domains:
         path = Path(case) / f"wrfinput_{domain}"

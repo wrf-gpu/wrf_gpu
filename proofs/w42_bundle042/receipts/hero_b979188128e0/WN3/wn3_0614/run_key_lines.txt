@@ -1,4 +1,0 @@
-gpuwrf: C-auto case pool 4.17 GiB, fraction=0.133142
-gpuwrf: nested run -- re-exec with XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async (GPUWRF_ALLOCATOR=cuda_async (default); stream-ordered pool by default, GPUWRF_ALLOCATOR=platform for the no-fragment cudaMalloc fallback)
-[gpuwrf:nested-aot] domain=d01 loaded=true source=aot_blob path=<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.2/jax/aot/0.4.2-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/k_a166230735d936f60d7aa6d50747ab93ab76f482da6b463ae1c7b67d6112c580.xlaexec hlo=65430340b6e8 real_load=true load_wall_s=0.000287
-[gpuwrf:nested-aot] domain=fused/d02 loaded=true source=aot_blob path=<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.2/jax/aot/0.4.2-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/k_ac024b4cb199d70b6ba37466d82250967e0569091d6c5b49d2e101ce960c7cfc.xlaexec hlo=615b46583c77 cheap_key=ac024b4cb199

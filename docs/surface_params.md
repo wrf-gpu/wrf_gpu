@@ -30,7 +30,7 @@ separate CPU evidence and pending GPU qualification, described below.
 
 Not done in v0.4.1: calibration against real stations. The EKI tools below are a scaffold, checked on a synthetic
 twin experiment (OSSE) only; no parameter set has been estimated from real observations yet. The guarded
-real-station runs and the roughness pilot are planned in `proofs/w41_trackp/P1_GPU_PILOT_PLAN.md`.
+real-station runs and the roughness pilot are planned in `proofs/evidence_16bc250a6a/P1_GPU_PILOT_PLAN.md`.
 
 ## What can be controlled
 
@@ -145,7 +145,7 @@ older interface and remain available. Their recorded qualification does not
 extend to the excluded family. A later release would require successful GPU
 qualification; there is no date or commitment.
 
-The [LSM development report](../proofs/w44_lsmparams/LSMPARAMS.md) retains
+The [LSM development report](../proofs/evidence_e9bbd80a26/LSMPARAMS.md) retains
 original-WRF column and earlier CPU round-off evidence. Those results are
 historical scope, not permission to use the refused controls in v0.4.4.
 See the [current support matrix](release/SUPPORT_MATRIX_v0.4.4.md) and
@@ -188,7 +188,7 @@ real ALISIOS stations (guarded, ALLOW days only, observations before 2026-07-01)
 Limits: updates live in the span of the initial ensemble (≤ members − 1 directions), spread is not a posterior,
 repeated hourly observations are correlated (temper or inflate `sigma`). Tune only what stations constrain;
 hold out dates and station blocks before believing any improvement (see the design critique,
-`.agent/decisions/evidence/DESIGN-SURFACE-PARAM-ESTIMATION-CRITIQUE-astra.md`).
+`evidence-8985feb624f7`).
 `gpuwrf surface-params osse` runs an offline Noah-MP twin experiment (synthetic truth, CPU, minutes) that
 recovers a two-group roughness multiplier with one compiled, member-vmapped land program.
 `gpuwrf optimize` runs the whole loop with real forecast members (members, iterations, resume, held-out prior vs

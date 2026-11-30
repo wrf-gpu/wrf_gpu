@@ -15,5 +15,5 @@
     "d03": "T2[279.6,300.9] U10[-12.4,8.6] V10[-14.3,4.1] PSFC[67677,101925] RAINNC[0,10.3] ALL_FINITE",
     "d01": "T2[288.8,301.7] U10[-9.7,4.4] V10[-11.6,3.0] PSFC[82560,102363] RAINNC[0,3.4] ALL_FINITE"
   },
-  "note": "FINAL release gate on the actual v0.12.0 trunk (16 features + GWD-gate + test-hygiene). The prod-failing AIFS-1km case runs out-of-box, full 24h, all fields finite. GWD operational coupling gated-off-default (24h-nested+GWD exceeds fp64 VRAM ceiling at ~hr7 -> v0.13); GWD kernel oracle-validated + ran clean 7 sim-hours in gwd7."
+  "note": "FINAL release gate on the actual v0.12.0 trunk (16 features + GWD-gate + evidence-21a237a5dd). The prod-failing AIFS-1km case runs out-of-box, full 24h, all fields finite. GWD operational coupling gated-off-default (24h-nested+GWD exceeds fp64 VRAM ceiling at ~hr7 -> v0.13); GWD kernel oracle-validated + ran clean 7 sim-hours in gwd7."
 }

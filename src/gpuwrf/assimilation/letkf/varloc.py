@@ -1,4 +1,4 @@
-"""Variable localisation for the LETKF — OPT-IN (lane w41-da-ens; R3 item 3, Kang et al. 2011 JGR 116 D09110).
+"""Variable localisation for the LETKF — OPT-IN (lane evidence-665ffe5cd2; R3 item 3, Kang et al. 2011 JGR 116 D09110).
 
 R3 (4)/BA: in the winter case 0228 the two surface stations' co-located 10-m winds update T2 through N = 10 sampling
 noise in the wind–temperature cross covariance (correlation noise ≈ 1/√9 ≈ 0.33 [I]), amplified by the global ρ:

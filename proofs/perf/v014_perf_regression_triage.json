@@ -2,8 +2,8 @@
   "schema": "PerfRegressionTriage-v014",
   "schema_version": 1,
   "date": "2026-06-12",
-  "agent": "opus-perf-regression",
-  "branch": "opus-perf-regression",
+  "agent": "review-ref-e3fcc45ed050",
+  "branch": "review-ref-e3fcc45ed050",
   "base_commit": "0c333235",
   "case": {
     "name": "Switzerland d01 reinit h36 (replay)",

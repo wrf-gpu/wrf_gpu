@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SPRINT = ROOT / ".agent/sprints/2026-07-19-v0234-all-remaining-gaps-fable5"
+SPRINT = ROOT / "evidence-0bbffd78fab0"
 
 ALLOWED_VERDICTS = {
     "FABLE5_ALL_REMAINING_GAPS_FIX_READY_FOR_INTEGRATION",
@@ -93,7 +93,7 @@ def main() -> int:
             "d1_result_and_d2_runner": "ff29f708",
         },
         "gpt_live_audit": {
-            "worktree": "<USER_HOME>/src/wrf_gpu2_wt/v0234-s1-residual-closure-gpt",
+            "worktree": "evidence-9c2c8ae1a8c7",
             "observed_commits": ["93132eac", "d4b03077"],
             "artifacts_reauthenticated": {
                 "candidate-cpu-proof.json": "500db72270e5bd0d5eceb5c37a807cc530d41d38bc716f1c71c754906ea6e8b9",

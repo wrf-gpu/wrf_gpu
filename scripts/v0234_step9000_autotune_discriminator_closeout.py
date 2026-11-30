@@ -36,7 +36,7 @@ NS = Path(
 )
 OUT = (
     REPO_ROOT
-    / ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi"
+    / "evidence-01ad793d9de3"
     / "autotune-discriminator-proof.json"
 )
 

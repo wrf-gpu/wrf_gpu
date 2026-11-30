@@ -1,9 +1,0 @@
-{
-  "UTC": "2026-10-15T00:31:23.982997+00:00",
-  "candidate": "a23aa2f184e37681ae97de10ea8f11e80c54d013",
-  "snapshot": "<DATA_ROOT>/wrf_gpu2/scratch/s2-integrate/batch15-tree",
-  "pristine_symlink": "<USER_HOME>/src/wrf_pristine",
-  "cache": "<DATA_ROOT>/wrf_gpu2/scratch/s2-integrate/batch15-cache",
-  "TMP": "<DATA_ROOT>/wrf_gpu2/scratch/s2-integrate/batch15-tmp",
-  "GPU_runs": 0
-}

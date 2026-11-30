@@ -1,9 +1,0 @@
-M1_apply_drops_energy failed=12 errors=0 infra_errors=0 genuine_lines=18 KILLED
-M2_phenology_ignores_lai_tables failed=4 errors=0 infra_errors=0 genuine_lines=6 KILLED
-M3_restart_check_noop failed=1 errors=0 infra_errors=0 genuine_lines=1 KILLED
-M4_aux_hashes_values failed=2 errors=0 infra_errors=0 genuine_lines=2 KILLED
-M5_eki_innovation_sign failed=5 errors=0 infra_errors=0 genuine_lines=5 KILLED
-M6_clock_base_drops_controls failed=1 errors=0 infra_errors=0 genuine_lines=1 KILLED
-M7_bounds_unchecked failed=1 errors=0 infra_errors=0 genuine_lines=1 KILLED
-M8_expand_rounds_twice failed=6 errors=2 infra_errors=0 genuine_lines=11 KILLED
-# run 2026-10-17 ~10:55Z in RAM slot, GPUWRF_NOAHMP_NATIVE_REAL=1, tests/w41_trackp -k 'not twin', 303 s; M8's 2 errors = product basis self-check ValueError inside the CLI fixture (mutant-induced, not infra)

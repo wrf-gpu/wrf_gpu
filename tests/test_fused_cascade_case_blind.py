@@ -104,7 +104,7 @@ def test_detector_catches_a_closed_over_child_namelist(monkeypatch):
 
 
 def test_fused_key_tracks_bound_tables_like_the_advance_key(monkeypatch):
-    """Bound host tables stay keyed after the namelists became arguments (cr-w41-bundlekey P1).
+    """Bound host tables stay keyed after the namelists became arguments (evidence-ef8750655c P1).
 
     The fused key carrier must still let aot_baked_tables select the namelists' physics
     tables: a changed Thompson snow_sa entry changes the HLO, so it must change the key.

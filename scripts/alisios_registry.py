@@ -23,7 +23,7 @@ import threading
 from unittest.mock import patch
 
 REGISTER = Path('<USER_HOME>/src/alisios/ops/northstar/data_map/register.py')
-PRODUCTION_ATLAS = Path('<DATA_ROOT>/alisios/state/manager/cross/ATLAS')
+PRODUCTION_ATLAS = Path('<REVIEW_RECEIPT>')
 _LOCK = threading.RLock()  # register.main reads process-wide environment
 _REGISTER = None
 

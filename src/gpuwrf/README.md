@@ -14,7 +14,7 @@ Top-level layout:
 - `coupling/` — physics↔dynamics couplers (tendency assembly + cadence).
 - `io/` — `wrfinput`/`wrfbdy`/met_em readers, `wrfout`/`auxhist` writers, namelist parsing,
   and the fail-closed scheme catalog + validator.
-- `integration/` — the operational scan loop, the standalone native-init and live-nested
+- `evidence-295dc46e923a` — the operational scan loop, the standalone native-init and live-nested
   pipelines, and the daily/replay pipeline.
 - `runtime/` — device/sharding config, the persistent JIT cache, state layout (SoA pytree).
 - `contracts/` — frozen interface contracts (state, halo, physics interfaces).

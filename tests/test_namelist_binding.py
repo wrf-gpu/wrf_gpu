@@ -1,4 +1,4 @@
-"""v0.3.4 P0 (o1-nlbind): namelist.input physics/dynamics options reach the run.
+"""v0.3.4 P0 (evidence-d69ca80d5b): namelist.input physics/dynamics options reach the run.
 
 <= v0.3.3 both CLI pipelines built ``OperationalNamelist.from_grid`` and never read
 mp/bl/sfclay/ra_lw/ra_sw (nor epssm/damping/6th-order knobs): a validated selection
@@ -142,7 +142,7 @@ def test_bind_returns_the_same_object_when_nothing_changes(tmp_path):
 
     @dataclass(frozen=True)
     class _NL:
-        tke_budget: int = 0  # WRF Registry.EM_COMMON defaults (MYNN budget/EDMF keys, w44-budget)
+        tke_budget: int = 0  # WRF Registry.EM_COMMON defaults (MYNN budget/EDMF keys, evidence-7cfdd8498c)
         bl_mynn_output: int = 0
         bl_mynn_edmf: int = 1
         bl_mynn_edmf_mom: int = 1
@@ -299,7 +299,7 @@ def test_ccn_conc_bound_in_both_pipelines(monkeypatch, tmp_path):
     REPO / "examples/switzerland_d01/namelist.input",
     FIXTURE,
     Path("<DATA_ROOT>/wrf_gpu2/v025/s0_case_20260725/namelist.input"),
-    Path("<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/namelist.input"),
+    Path("<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/namelist.input"),
 ])
 def test_release_namelists_are_fully_honoured(path):
     if not path.is_file():
@@ -383,7 +383,7 @@ def test_registry_table_matches_pristine_wrf(tmp_path):
         pytest.skip("pristine WRF Registry not linked")
     import importlib.util
 
-    spec = importlib.util.spec_from_file_location("gen", REPO / "proofs/o1_nlbind/gen_registry_defaults.py")
+    spec = importlib.util.spec_from_file_location("gen", REPO / "proofs/evidence_d69ca80d5b/gen_registry_defaults.py")
     gen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gen)
     out = tmp_path / "defaults.py"
@@ -422,7 +422,7 @@ def test_diffusion_pairs_without_an_operational_path_are_refused(diff, km, ok):
 
 
 def test_cam_radiation_and_cam_abs_freq_s_are_bound(monkeypatch, tmp_path):
-    # o1-camrad: ra_lw/ra_sw=3 CAM + WRF cam_abs_freq_s (single-entry &physics, Registry 21600 s)
+    # evidence-8d4abd7d4f: ra_lw/ra_sw=3 CAM + WRF cam_abs_freq_s (single-entry &physics, Registry 21600 s)
     assert nb.bound_options({"physics": {}}, "d01")["cam_abs_freq_s"] == 21600.0
     bundles = _load_nested(monkeypatch, tmp_path, {"ra_lw_physics": "3, 3, 3", "ra_sw_physics": "3, 3, 3"},
                            extra_physics=" cam_abs_freq_s = 10800.,\n")
@@ -437,7 +437,7 @@ def test_cam_radiation_and_cam_abs_freq_s_are_bound(monkeypatch, tmp_path):
 @pytest.mark.parametrize("spelling", ["rk_ord", "rk_order"])
 @pytest.mark.parametrize("value,ok", [(3, True), (2, False)])
 def test_rk_ord_and_port_spelling_rk_order_share_semantics(tmp_path, capsys, spelling, value, ok):
-    # rv-nlbind F1: WRF's key is rk_ord (Registry description says "rk_order"); the
+    # evidence-ed8835c126 F1: WRF's key is rk_ord (Registry description says "rk_order"); the
     # port's docs used rk_order. Both spellings: =3 runs (WRF RK3), =2 refused pre-JAX.
     text = re.sub(r"(&dynamics\s*\n)", lambda m: m.group(1) + f" {spelling} = {value},\n",
                   FIXTURE.read_text(), count=1)
@@ -538,7 +538,7 @@ def test_km2_unwired_extra_scalars_fail_closed(mp):
 
 
 def test_km2_with_moist_adv_opt0_runs_and_default_is_bound():
-    # o2-moistadv: option 0 now transports moisture (plain WRF stencil), so the
+    # evidence-1bcf1d7e28: option 0 now transports moisture (plain WRF stencil), so the
     # km_opt=2 "legacy root source-update gap" refusal is gone.
     wrf = {"dynamics": {"diff_opt": [2], "km_opt": [2], "moist_adv_opt": [0]}}
     errors, _ = nb.namelist_honour_report(wrf, ("d01",))
@@ -548,7 +548,7 @@ def test_km2_with_moist_adv_opt0_runs_and_default_is_bound():
 
 
 # --------------------------------------------------------------------------- #
-# o2-moistadv: omitted moist/scalar_adv_opt -> WRF Registry default 1 (<= v0.3.4 bound 0,    #
+# evidence-1bcf1d7e28: omitted moist/scalar_adv_opt -> WRF Registry default 1 (<= v0.3.4 bound 0,    #
 # and moist_adv_opt=0 then skipped moisture transport); omitted radt refused.               #
 # --------------------------------------------------------------------------- #
 def _without(text: str, *keys: str) -> str:

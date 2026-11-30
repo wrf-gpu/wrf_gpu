@@ -77,7 +77,7 @@ class Waves:
                 or token["decision"] not in ("GO", "STOP")
                 or any(type(token.get(k)) is not type(v) or token[k] != v for k, v in expected.items())
                 or not isinstance(token.get("approved_by"), str)
-                or not re.fullmatch(r"alisios_mgr|review:[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", token["approved_by"])):
+                or not re.fullmatch(r"review:[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", token["approved_by"])):
             raise ValueError("invalid or foreign wave GO; bind the exact report and checkpoint")
         if "assessment_sha256" in token:
             self._assessment(pending, token["assessment_sha256"])

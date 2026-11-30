@@ -71,7 +71,10 @@ from pathlib import Path
 import netCDF4
 from gpuwrf.assimilation.letkf import alisios_guard as _alisios_guard
 
-_ALISIOS_ROOTS = tuple(_alisios_guard.DATA_ROOTS)
+# Test-run protection follows the explicit roots of the public configuration.
+_ALISIOS_ROOTS = (
+    _alisios_guard._data_roots() if os.environ.get("GPUWRF_ALISIOS_DATA_ROOTS") else ()
+)
 _ALISIOS_REFERENCE_ROOTS = _ALISIOS_ROOTS
 _ALISIOS_SKIP = "ALISIOS data needs alisios_guard.guarded_session"
 
@@ -337,7 +340,7 @@ def pytest_runtest_makereport(item, call):
 _PREEXISTING_CPU_XFAILS: dict[str, str] = {
     # --- ENV: external harness / data / trace not present on a plain CPU box ---
     # (evals/agentos skill-metadata entry removed: main fd60a94301 added the missing evals.json,
-    # so that test is a binding gate again; w41-redfix.)
+    # so that test is a binding gate again; evidence-e7a0783afe.)
     "tests/test_m5_mynn_harness.py::test_mynn_fixture_generation_records_harness_binary":
         "ENV: requires building/linking the single-column WRF MYNN Fortran harness "
         "(scripts/wrf_mynn_harness_build.sh); not built on this box. Pre-existing on v0.17.",

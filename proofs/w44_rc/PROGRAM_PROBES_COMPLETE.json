@@ -1,8 +1,0 @@
-{
-  "source": "4b0d75008eee8c09ede3f11ec4ac85f3ef09d60e",
-  "all5candidate_native_prescreens": true,
-  "all5baseline_lowerings": true,
-  "full_suite": "DEFERRED until item9 MERGE-RC",
-  "controller_terminated_after_boundary_hold": true,
-  "at": "2026-10-26T03:01:44.560403+00:00"
-}

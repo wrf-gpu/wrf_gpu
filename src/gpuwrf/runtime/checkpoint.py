@@ -98,9 +98,12 @@ def _hostify_namelist(namelist: Any, grid: Any) -> Any:
 
     # mp38 bound tables (~0.97 GB) are stored as a content reference only.
     namelist, hail_ref = checkpoint_split(namelist)
+    namelist, table_ref = _table_operands_split(namelist)
     host_namelist = _hostify_tree(namelist)
     if is_dataclass(host_namelist) and hasattr(host_namelist, "grid"):
         host_namelist = replace(host_namelist, grid=grid)
+    if table_ref is not None:  # GPUWRF_THOMPSON_TABLE_ARGS: source digest only, re-bound on restore
+        host_namelist = replace(host_namelist, thompson_table_operands=table_ref)
     return host_namelist if hail_ref is None else replace(host_namelist, thompson_hail_tables=hail_ref)
 
 
@@ -108,10 +111,21 @@ def _restore_namelist(namelist: Any, grid: Any) -> Any:
     from gpuwrf.physics.thompson_hail.tables import checkpoint_restore, checkpoint_split
 
     namelist, hail_ref = checkpoint_split(namelist)
+    namelist, table_ref = _table_operands_split(namelist)
     device_namelist = _device_tree(namelist)
     if is_dataclass(device_namelist) and hasattr(device_namelist, "grid"):
         device_namelist = replace(device_namelist, grid=grid)
-    return checkpoint_restore(device_namelist, hail_ref)
+    return _table_operands_restore(checkpoint_restore(device_namelist, hail_ref), table_ref)
+
+
+def _table_operands_split(namelist):
+    from gpuwrf.physics.thompson_table_operands import checkpoint_split as split
+    return split(namelist)
+
+
+def _table_operands_restore(namelist, ref):
+    from gpuwrf.physics.thompson_table_operands import checkpoint_restore as restore
+    return restore(namelist, ref)
 
 
 def _state_to_host_fields(state: State) -> dict[str, np.ndarray]:

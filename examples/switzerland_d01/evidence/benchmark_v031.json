@@ -122,7 +122,7 @@
     "forecast_case_hours": 24,
     "board_energy_j": 3409.5,
     "board_j_per_case_forecast_hour": 142.0625,
-    "source_artifact": "release-docs:V031_SWISS/SF31/cached24h/gpu_dmon.log"
+    "source_artifact": "release-evidence:V031_SWISS/SF31/cached24h/gpu_dmon.log"
   },
   "original_cpu_input_sha256": {
     "namelist.input": "98eb3e0457b53a510931401ad1575e980a716da4588f8cbca4be95fd92846039",

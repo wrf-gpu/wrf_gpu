@@ -47,8 +47,8 @@ from v0234_fable_pbl_solve_discriminator import (  # noqa: E402
 )
 
 DELT = 6.0
-SPRINT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-kimi-pbl-solve-discriminator/"
-              ".agent/sprints/2026-07-19-v0234-fable-pbl-solve-discriminator")
+SPRINT = Path("evidence-ed66951ba171"
+              "evidence-46900522a656")
 OPERANDS_SHA256_FROM_PHASE2_PROOF = True
 
 

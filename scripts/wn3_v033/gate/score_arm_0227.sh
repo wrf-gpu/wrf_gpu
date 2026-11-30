@@ -11,7 +11,7 @@
 set -uo pipefail
 export JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0
 while [[ -e /tmp/wrf_gpu2_quiet ]]; do sleep 10; done
-ARM=${1:?}; SNAP=${2:?}; LAB=${3:?}; G=<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate; T=$G/tools_src/scripts; R32=<USER_HOME>/wrf_gpu2_lanes/wn3/r32_copy
+ARM=${1:?}; SNAP=${2:?}; LAB=${3:?}; G=<USER_HOME>/wrf_validation/run-evidence/V33/gate; T=$G/tools_src/scripts; R32=<USER_HOME>/wrf_validation/run-evidence/r32_copy
 O=$G/arms0227/$LAB; mkdir -p $O; CPU=<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run
 P="chrt -i 0 nice -n 19 taskset -c 8,9 env JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 <USER_HOME>/miniconda3/bin/python3"
 log() { echo "$(date -u +%FT%TZ) $LAB $*" | tee -a $O/score.log; }

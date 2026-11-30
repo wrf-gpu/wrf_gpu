@@ -120,7 +120,7 @@ def test_original_registry_history_inventory(mp,mode,tmp_path):
     from gpuwrf.io.netcdf_lock import Dataset
     from gpuwrf.io.wrfout_writer import prepare_wrfout_payload,write_prepared_wrfout
     f=fixture('test_m7_netcdf_writer.py');st,g,nl=f.synthetic_case();nl['mp_physics']=mp
-    proof=ROOT/'proofs/t_mpout'
+    proof=ROOT/'proofs/evidence_fbb21e9388'
     names={'QHAIL':'qh','QNCCN':'Nn','QVGRAUPEL':'qvolg'} if mp==19 else {}
     with np.load(proof/'cpu_history_samples.npz') as data:
         expected={name:data['mp18__'+name].copy() for name in names}
@@ -148,7 +148,7 @@ def test_original_registry_history_inventory(mp,mode,tmp_path):
 def test_represented_one_moment_history_nonfinite_refused(name,leaf,bad,tmp_path):
     from gpuwrf.io.wrfout_writer import prepare_wrfout_payload
     f=fixture('test_m7_netcdf_writer.py');st,g,nl=f.synthetic_case();nl['mp_physics']=19
-    with np.load(ROOT/'proofs/t_mpout/cpu_history_samples.npz') as data:value=data['mp18__'+name].copy()
+    with np.load(ROOT/'proofs/evidence_fbb21e9388/cpu_history_samples.npz') as data:value=data['mp18__'+name].copy()
     value.flat[0]=bad;setattr(st,leaf,value)
     start=datetime(2023,1,15,tzinfo=timezone.utc)
     with pytest.raises(ValueError,match='nonfinite microphysics history field '+name):

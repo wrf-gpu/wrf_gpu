@@ -1,4 +1,4 @@
-"""fid-q2 R01 (F3): WRF history "T" at lead zero is th_phy_m_t0 = the wrfinput dry theta.
+"""evidence-44968f439a R01 (F3): WRF history "T" at lead zero is th_phy_m_t0 = the wrfinput dry theta.
 
 WRF's nest ``adjust_tempqv`` changes only t_2 (THM) and QV; th_phy_m_t0 is re-derived from them at the
 first phy_prep, so CPU-WRF writes the input T at lead zero (WN3 nests: == wrfinput T bitwise) while

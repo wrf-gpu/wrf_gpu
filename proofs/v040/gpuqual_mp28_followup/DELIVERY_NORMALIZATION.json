@@ -1,6 +1,0 @@
-{
-  "raw_path": "<USER_HOME>/wrf_gpu2_lanes/v-run/round3/mp28_followup/mp28/gpu_cuda.log",
-  "raw_sha256": "cc4e28646b3fc2fde2517629530a101dcb3c2a8ef9ae3ada61ddcd01c171838f",
-  "delivery_sha256": "689464e9aaf66e09b5cd299a5f957d84036eb3f3f3173bd10322c4cbd57249db",
-  "change": "Trailing whitespace stripped in delivered text only; external raw unchanged."
-}

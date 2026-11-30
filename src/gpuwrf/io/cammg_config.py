@@ -3,7 +3,7 @@
 mp_physics=11 (CAM-MG) was refused on GPU in the v0.4.0 fallback because XLA's
 bundled Triton miscompiled its native column (zero RAINNCV/SNOWNCV). The column
 now compiles with stock Triton (gpuwrf.kernels._triton_kernel_call, lane
-t-cammgws), so GPU_REFUSED_MP_PHYSICS is empty; the pre-JAX/API hooks remain.
+evidence-672e0b1147), so GPU_REFUSED_MP_PHYSICS is empty; the pre-JAX/API hooks remain.
 """
 from collections.abc import Mapping
 import os
@@ -12,7 +12,7 @@ import re
 
 from gpuwrf.backends.platform import target_backend
 
-GPU_REFUSED_MP_PHYSICS = frozenset()  # was {11} in the CPU-only fallback (t-mp11gate)
+GPU_REFUSED_MP_PHYSICS = frozenset()  # was {11} in the CPU-only fallback (evidence-7b490c77f1)
 
 REFUSAL = (
     "mp_physics=11 (CAM-MG) is CPU-ONLY: the native GPU kernel returns zero "
@@ -79,20 +79,35 @@ def bootstrap_refusal(argv):
 
     namelist = option("--namelist")
     input_directory = option("--input-dir")
-    # --namelist validates an override, but loaders still read the case's own
-    # namelist. Admit both, plus distinct ensemble inputs, before JAX imports.
+    from gpuwrf.io.namelist_parser import parse_namelist
+
+    external_nested = False
+    if namelist is not None and input_directory is not None:
+        selected, inline = Path(namelist), Path(input_directory) / "namelist.input"
+        if selected.is_file() and selected.resolve() != inline.resolve():
+            try:
+                count = option("--max-dom")
+                if count is None and "--domains-from-namelist" in arguments:
+                    count = parse_namelist(selected).get("domains", {}).get("max_dom", 1)
+                    if isinstance(count, list):
+                        count = count[0]
+                external_nested = int(count or 1) > 1
+            except (ValueError, OSError, TypeError):
+                pass  # Ordinary CLI validation reports malformed selections.
+
+    # A separate nested namelist is authoritative for every member.
+    # Other run modes still require admitting their case files.
     paths = [Path(namelist)] if namelist is not None else []
-    if input_directory is not None:
+    if input_directory is not None and not external_nested:
         paths.append(Path(input_directory) / "namelist.input")
     try:
         batch = int(os.environ.get("GPUWRF_BATCH_ENSEMBLE", "1"))
     except ValueError:
         batch = 1  # Ordinary configuration validation handles malformed values.
-    if batch > 1:
+    if batch > 1 and not external_nested:
         raw = os.environ.get("GPUWRF_BATCH_INPUT_DIRS", "")
         paths.extend(Path(p.strip()) / "namelist.input"
                      for p in re.split(r"[,\n" + re.escape(os.pathsep) + "]", raw) if p.strip())
-    from gpuwrf.io.namelist_parser import parse_namelist
     for path in dict.fromkeys(paths):
         if not path.is_file():
             continue

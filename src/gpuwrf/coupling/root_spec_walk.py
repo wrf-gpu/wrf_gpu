@@ -1,8 +1,8 @@
-"""Exact WRF ``spec_bdyupdate`` walk rates for a specified root (o5-coast, GPUWRF_ROOT_SPEC_STAGE_CLOCK=walk).
+"""Exact WRF ``spec_bdyupdate`` walk rates for a specified root (evidence-816023abb4, GPUWRF_ROOT_SPEC_STAGE_CLOCK=walk).
 
 Kept out of ``boundary_apply`` on purpose: Pallas/Triton custom calls embed SOURCE LINE locations, so code
 inserted above ``boundary_apply._scalar_couple_kernel`` changed the raw HLO of the nest force-down program
-even with the walk OFF (FINDINGS E109, w44-release 2026-10-24).  Mode selection (``ROOT_SPEC_WALK``,
+even with the walk OFF (FINDINGS E109, evidence-bd655ec3a1 2026-10-24).  Mode selection (``ROOT_SPEC_WALK``,
 ``root_spec_stage_clock_mode``, ``root_spec_stage_lead``) stays in ``boundary_apply`` below that kernel.
 """
 
@@ -74,7 +74,7 @@ def _root_face_mass(total, kind: str, ny: int, nx: int):
 
 def root_walk_rates(state: State, lead_seconds, metrics: DycoreMetrics, config: BoundaryConfig, *,
                     theta_offset: float, nz: int, ny: int, nx: int, dtype) -> RootWalkRates:
-    """Coupled wrfbdy record tendencies for the exact WRF spec-zone walk of a specified root (o5-coast).
+    """Coupled wrfbdy record tendencies for the exact WRF spec-zone walk of a specified root (evidence-816023abb4).
 
     The root leaves hold record k DECOUPLED by that record's own mass ``MT_k = MUB + MU_B(k)``
     (d02_replay.load_wrfbdy_boundary_leaves).  Re-coupling every record with the same mass restores the

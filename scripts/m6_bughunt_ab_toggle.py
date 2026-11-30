@@ -24,7 +24,7 @@ from diagnostic_first_bad_step_tracer import (  # noqa: E402
 from gpuwrf.integration.d02_replay import DEFAULT_REPLAY_RUN_DIR, ReplayConfig  # noqa: E402
 
 
-SPRINT_DIR = ROOT / ".agent/sprints/2026-05-24-m6x-s3hunt-operator-bug-hunt"
+SPRINT_DIR = ROOT / "evidence-a065a843b3cd"
 DEFAULT_OUTPUT = SPRINT_DIR / "proof_ab_toggles.json"
 DEFAULT_COEFFICIENTS = SPRINT_DIR / "proof_column_coefficients.json"
 

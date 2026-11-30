@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-ninenest-replay")
-SPRINT = REPO / ".agent/sprints/2026-07-22-v0234-gpt-ninenest-replay"
+REPO = Path("evidence-d1295462e47b")
+SPRINT = REPO / "evidence-89e757c7864f"
 INPUT = Path("<DATA_ROOT>/alisios/registry/wrf_cases/payload/canary_all7/run")
 TRUTH = Path("<DATA_ROOT>/alisios/registry/wrf_cases/payload/canary_all7/run_cadvariant")
 REGISTRY = Path("<DATA_ROOT>/alisios/registry/wrf_cases/cases/canary_all7")
@@ -147,7 +147,7 @@ def main() -> int:
     namespace = Path(f"<DATA_ROOT>/wrf_gpu2/v0234_gpt_ninenest_replay_{prefix}")
     audit = json.loads((SPRINT / "CONSUMED_NONCE_AUDIT.json").read_text())
     prior_hits = []
-    for sprint_dir in sorted((REPO / ".agent/sprints").glob("2026-07-2*")):
+    for sprint_dir in sorted((REPO / "evidence-f9b8cd6a1c58").glob("2026-07-2*")):
         if sprint_dir == SPRINT:
             continue
         for path in sprint_dir.rglob("*"):
@@ -239,7 +239,7 @@ def main() -> int:
 
     checks = {
         "head_matches_authorization": head == args.authorized_head,
-        "branch_matches": branch == "worker/gpt/v0234-ninenest-replay",
+        "branch_matches": branch == "review-ref-849c3b3060bd",
         "model_tree_clean": model_dirty == "",
         "all_pinned_hashes_match": all(bool(row["pass"]) for row in all_rows),
         "launcher_default_expression_present": launcher_expression_present,

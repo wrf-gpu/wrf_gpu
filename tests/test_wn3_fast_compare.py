@@ -1,8 +1,8 @@
 """scripts/wn3_fast_compare.py on top of compare_wrfout_grid.py.
 
-Regression for review-writer 04:16Z: the comparator must open every file through the context-manager protocol, so a
+Regression for evidence-9ca8c6ca73 04:16Z: the comparator must open every file through the context-manager protocol, so a
 `Dataset` substitute that is only a context manager keeps working; the wrapper's report must equal the direct
-comparator's report (modulo timing) with spatial splits ON. w42-scorer: handles are bounded to one frame pair at a time
+comparator's report (modulo timing) with spatial splits ON. evidence-f3846c2625: handles are bounded to one frame pair at a time
 (the former held-handle wrapper OOMed 72 h scores) and the report does not depend on how fields are batched.
 """
 from __future__ import annotations
@@ -101,7 +101,7 @@ def _load(path: Path, name: str):
 
 
 def test_handles_are_bounded_to_one_frame_pair(tmp_path, monkeypatch):
-    """w42-scorer: at most one CPU+GPU frame pair is open at any time (held handles OOMed 72 h scores), whatever the
+    """evidence-f3846c2625: at most one CPU+GPU frame pair is open at any time (held handles OOMed 72 h scores), whatever the
     number of passes; every file is opened once per pass (inventory + field batches) plus the spatial-mask read."""
     cpu, gpu = _pairs(tmp_path)
     compare = _load(COMPARE, "compare_wrfout_grid_bound_probe")

@@ -12,7 +12,7 @@ from gpuwrf.diagnostics.nwp import (
     validate_restart_nwp,
 )
 
-FIXTURE=Path(__file__).resolve().parents[1]/"proofs/u2_diag/nwp_oracle.json"
+FIXTURE=Path(__file__).resolve().parents[1]/"proofs/evidence_5bea44a8e2/nwp_oracle.json"
 
 
 def oracle():

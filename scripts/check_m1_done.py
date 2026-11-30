@@ -5,7 +5,7 @@ Used by Claude Code `/goal` evaluator and by the manager loop. Prints a JSON
 record with `ok` (bool) and `errors` (list of strings). Exit code 0 if `ok`,
 1 otherwise.
 
-The exact assertions are documented in `.agent/goals/M1-DONE.md`.
+The exact assertions are documented in `evidence-f2f1f53d86f8`.
 """
 
 from __future__ import annotations
@@ -134,7 +134,7 @@ def check_proof_objects(errors: list[str]) -> None:
 def check_milestone_closeout(errors: list[str]) -> None:
     closeout = ROOT / ".agent" / "decisions" / "MILESTONE-M1-CLOSEOUT.md"
     if not closeout.exists():
-        errors.append("missing .agent/decisions/MILESTONE-M1-CLOSEOUT.md")
+        errors.append("missing evidence-66471a8bc807")
     plan = ROOT / ".agent" / "milestones" / "M1-wrf-oracle-fixtures-plan.md"
     if plan.exists():
         text = plan.read_text()

@@ -56,7 +56,7 @@ def specified_flux_faces_fp32(field, velocity, axis, *, upstream=False,
 
 
 def _scalar_kernel(q, ru, rv, rom, map_factor, rdzw, fzm, fzp, out,
-                   *, nz, ny, nx, rdx, rdy, block):
+                   *, nz, ny, nx, rdx, rdy, block, species=()):
     flat = pl.program_id(0) * block + jnp.arange(block, dtype=jnp.int32)
     x, y, k = flat % nx, flat // nx % ny, flat // (nx * ny)
     valid = flat < nz * ny * nx
@@ -64,7 +64,7 @@ def _scalar_kernel(q, ru, rv, rom, map_factor, rdzw, fzm, fzp, out,
 
     def qload(dk=0, dy=0, dx=0):
         zz, yy, xx = k + dk, y + dy, x + dx
-        return pt.load(q.at[zz, yy, xx],
+        return pt.load(q.at[(*species, zz, yy, xx)],
                        mask=valid & (zz >= 0) & (zz < nz) &
                        (yy >= 0) & (yy < ny) & (xx >= 0) & (xx < nx), other=zero)
 
@@ -118,6 +118,8 @@ def _scalar_kernel(q, ru, rv, rom, map_factor, rdzw, fzm, fzp, out,
     result = -map_value * jnp.float32(rdy) * horizontal(1, rv)
     result = result - map_value * jnp.float32(rdx) * horizontal(2, ru)
     result = result - inverse_dz * (vertical(1) - vertical(0))
+    if out is None:
+        return result
     pt.store(out.at[k, y, x], result, mask=valid)
 
 

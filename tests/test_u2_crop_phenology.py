@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def matrix(engine=jnp):
     from gpuwrf.physics.noahmp.phenology import _crop_phenology
     from gpuwrf.physics.noahmp.types import NoahMPPhenology
-    fx=json.loads((ROOT/'proofs/u2_land/crop_phenology_oracle.json').read_text());cases=fx['cases']
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/crop_phenology_oracle.json').read_text());cases=fx['cases']
     keys=('snowh','lai','sai','shdfac','shdmax','hvt','hvb')
     values=engine.asarray([[c[k] for c in cases] for k in keys],engine.float32)[:,None,:]
     integers=engine.asarray([[c[k] for c in cases] for k in ('croptype','pgs','vegtyp')],engine.int32)[:,None,:]

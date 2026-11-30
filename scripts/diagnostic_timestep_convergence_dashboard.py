@@ -7,8 +7,8 @@ Answers: norms by variable, lead, and dt pair, plus an explicit placeholder
 verdict that prevents this sidecar from claiming Tier-3 success.
 Expected output schema: JSON with top-level `schema_version`, `diagnostic`,
 `input`, `measurements`, `units`, `status`, and `source_citations`.
-Source citations: `.agent/milestones/ROADMAP.md:89-98` defines M6 Tier-3 needs,
-and `.agent/sprints/2026-05-23-m6x-close-strategy-plan-critic/reviewer-report.md:115-123`
+Source citations: `evidence-560623fafd4d:89-98` defines M6 Tier-3 needs,
+and `evidence-7373571e705d:115-123`
 specifies the controlled dt-refinement artifact shape.
 """
 
@@ -77,8 +77,8 @@ def build_payload(input_path: Path) -> dict[str, Any]:
         "artifacts": {},
         "status": "STRUCTURE_ONLY",
         "source_citations": [
-            ".agent/milestones/ROADMAP.md:89-98",
-            ".agent/sprints/2026-05-23-m6x-close-strategy-plan-critic/reviewer-report.md:115-123",
+            "evidence-560623fafd4d:89-98",
+            "evidence-7373571e705d:115-123",
         ],
     }
 

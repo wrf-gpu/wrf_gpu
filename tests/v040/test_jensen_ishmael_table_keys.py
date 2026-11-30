@@ -47,7 +47,7 @@ def test_actual_cached_table_value_changes_key_HLO_and_warm_blob(dtype,field,tmp
 @pytest.mark.parametrize('dtype',[np.float32,np.float64])
 def test_actual_bound_original_argument_map_changes_key_and_program(dtype,monkeypatch):
     mode='fp32' if dtype==np.float32 else 'fp64'
-    folder=Path(__file__).resolve().parents[2]/'proofs/s2_mpmore/jensen55/aggregation'
+    folder=Path(__file__).resolve().parents[2]/'proofs/evidence_96c1ce07ed/jensen55/aggregation'
     m=json.loads((folder/'manifest.json').read_text())
     with np.load(folder/(mode+'.npz')) as data:inputs=data['inputs'].copy()
     fields={n:inputs[:,i] for i,n in enumerate(m['input_names'])}

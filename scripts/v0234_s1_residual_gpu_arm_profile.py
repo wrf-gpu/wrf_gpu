@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 CONTRACT = SPRINT / "GPU-ARM-CONTRACT.md"
 CONTRACT_SHA256 = "9f2a04b914a95295d1e7ae690a4fc96a5af019ab315f9c1c6d93a3b403517cf2"
 LAUNCHER = SPRINT / "s1-residual-exact-launch-command.sh"

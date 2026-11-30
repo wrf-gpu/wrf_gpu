@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D2 — MYNN SP2 lane classification (v0234 all-gaps, mechanism M5).
 
-Preregistered in `.agent/sprints/2026-07-19-v0234-all-remaining-gaps-fable5/
+Preregistered in `evidence-1fa54f0b5053
 PREREGISTRATION-D1-D2.md` (commit 690d32b4) as amended by
 PREREGISTRATION-AMENDMENT-01.md (commit cca4a428) BEFORE execution.
 
@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SPRINT = ROOT / ".agent/sprints/2026-07-19-v0234-all-remaining-gaps-fable5"
+SPRINT = ROOT / "evidence-0bbffd78fab0"
 EVIDENCE_BASE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/tenerife_operational_v2_fullbuffer_111x93/20250228_18z/"
     "corrected_ni_rca_max_22c2bd7a"

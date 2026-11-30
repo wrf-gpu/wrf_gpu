@@ -167,7 +167,7 @@ def build_parser() -> argparse.ArgumentParser:
         required=False,
         default=None,
         type=Path,
-        help="WRF namelist.input to validate fail-closed before the run. "
+        help="WRF namelist.input to validate before the run and use for native nested forecasts. "
         "Defaults to <input-dir>/namelist.input (the case's own namelist).",
     )
     run.add_argument(
@@ -430,14 +430,18 @@ def _namelist_max_dom(namelist: Path) -> int:
     """Read ``&domains max_dom`` from a WRF namelist (cheap; pre-JAX). Defaults to 1."""
     import re
 
-    # Keep allocator bootstrap genuinely before backend initialization. The
-    # full input accessor imports contracts containing device-array constants.
     text = namelist.read_text(encoding="utf-8", errors="replace")
     match = re.search(r"(?mi)^\s*max_dom\s*=\s*(\d+)", text)
     return max(1, int(match.group(1))) if match else 1
 
 
-def _namelist_forecast_hours(namelist: Path) -> int | None:
+def _max_dom_from_options(options: dict) -> int:
+    from gpuwrf.integration.run_alignment import domain_list_value
+
+    return int(domain_list_value(options.get("domains", {}).get("max_dom"), 0, 1))
+
+
+def _namelist_forecast_hours(namelist: Path | dict) -> int | None:
     """Total forecast hours from ``&time_control`` run_days/hours/minutes/seconds.
 
     Cheap, pre-JAX. Computes ``run_days*24 + run_hours + run_minutes/60 +
@@ -448,7 +452,7 @@ def _namelist_forecast_hours(namelist: Path) -> int | None:
     """
     from gpuwrf.io.gen2_accessor import parse_namelist
 
-    parsed = parse_namelist(namelist)
+    parsed = parse_namelist(namelist) if isinstance(namelist, Path) else namelist
     time_control = parsed.get("time_control", {})
 
     def _first_number(key: str) -> float:
@@ -487,6 +491,10 @@ def _effective_max_dom(args: argparse.Namespace) -> int:
         )
         try:
             if Path(namelist).is_file():
+                if args.namelist is not None and namelist.resolve() != (args.input_dir / "namelist.input").resolve():
+                    from gpuwrf.io.namelist_parser import parse_namelist
+
+                    return _max_dom_from_options(parse_namelist(namelist))
                 return _namelist_max_dom(Path(namelist))
         except Exception:  # noqa: BLE001 - defensive; real errors surface in _cmd_run
             return 1
@@ -568,7 +576,7 @@ def _namelist_scheme_codes(physics: dict[str, Any], key: str) -> set[int]:
     return codes
 
 
-def _wrf_root_preflight_note(namelist: Path) -> str | None:
+def _wrf_root_preflight_note(namelist: Path | dict) -> str | None:
     """Pre-JAX UX note when a $GPUWRF_WRF_ROOT table-loading scheme is selected
     but the pristine WRF runtime tables are missing.
 
@@ -580,7 +588,7 @@ def _wrf_root_preflight_note(namelist: Path) -> str | None:
     try:
         from gpuwrf.io.gen2_accessor import parse_namelist
 
-        parsed = parse_namelist(namelist)
+        parsed = parse_namelist(namelist) if isinstance(namelist, Path) else namelist
     except Exception:  # noqa: BLE001 - advisory only
         return None
     physics = parsed.get("physics", {})
@@ -894,6 +902,10 @@ def _cmd_run(args: argparse.Namespace) -> int:
     # run before any jax device op; the nested pipeline also setdefaults it.
     # (Skipped for --dry-run, which never touches the GPU.)
     _maybe_reexec_for_nested_allocator(args)
+    if not dry_run and (directory := os.environ.get("WRF_K1_PRESTEP_DIR")):
+        from gpuwrf.runtime import prestep_native
+        if not prestep_native.ACTIVE.get():
+            return prestep_native.enabled_run(directory, _cmd_run, args)
     gpu_preflight: dict[str, Any] | None = None
 
     input_dir: Path = args.input_dir
@@ -940,6 +952,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
     # different scheme (e.g. RRTMG for a requested RRTM/Dudhia). validate_namelist
     # alone accepts those for reference comparisons; the operational forecast must
     # not (v0.12.0 "no silent wrong path" contract).
+    namelist_input = None
+    namelist_config = namelist
     try:
         from gpuwrf.io.namelist_check import (
             UnsupportedSchemeError,
@@ -948,9 +962,17 @@ def _cmd_run(args: argparse.Namespace) -> int:
             validate_operational_namelist,
         )
 
-        validate_operational_namelist(namelist)
+        if (args.namelist is not None and (args.domains_from_namelist or (args.max_dom or 1) > 1)
+                and namelist.resolve() != (input_dir / "namelist.input").resolve()):
+            from gpuwrf.io.namelist_parser import NamelistInput
+
+            selected = NamelistInput.read(namelist)
+            if (args.max_dom or _max_dom_from_options(selected.options)) > 1:
+                namelist_input = selected
+                namelist_config = selected.options
+        validate_operational_namelist(namelist_config)
         # WRF icld = cldovrlp: pin the McICA overlap flag before radiation is imported.
-        _overlap_note = apply_cldovrlp(namelist)
+        _overlap_note = apply_cldovrlp(namelist_config)
         if _overlap_note:
             print(f"gpuwrf: {_overlap_note}", file=sys.stderr)
     except UnsupportedSchemeError as exc:
@@ -961,7 +983,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     # Non-fatal approximation warnings (the run PROCEEDS). PBL bldt remains
     # approximated by every-step calls. KF cudt uses WRF STEPCU; the nested
     # payload reports each domain's applied cadence, including inactive nests.
-    for _warning in collect_namelist_warnings(namelist):
+    for _warning in collect_namelist_warnings(namelist_config):
         print(f"gpuwrf: warning: {_warning}", file=sys.stderr)
 
     # --- Resolve the domain count. Nested is OPT-IN via --max-dom > 1 (or the
@@ -970,7 +992,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
     # on a multi-domain (max_dom>1) namelist from being silently turned into a
     # live-nested run. ---------------------------------------------------------
     try:
-        namelist_max_dom = _namelist_max_dom(namelist)
+        namelist_max_dom = (_max_dom_from_options(namelist_input.options) if namelist_input is not None
+                            else _namelist_max_dom(namelist))
     except Exception:  # noqa: BLE001 - default to single-domain if max_dom unreadable
         namelist_max_dom = 1
     if bool(getattr(args, "domains_from_namelist", False)):
@@ -991,8 +1014,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             UnsupportedSchemeError, refuse_single_domain_mp_nested, refuse_unqualified_nested_options,
         )
 
-        refuse_single_domain_mp_nested(namelist, max_dom)
-        refuse_unqualified_nested_options(namelist, max_dom)
+        refuse_single_domain_mp_nested(namelist_config, max_dom)
+        refuse_unqualified_nested_options(namelist_config, max_dom)
     except UnsupportedSchemeError as exc:
         return _fail(str(exc))
 
@@ -1012,7 +1035,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         from gpuwrf.io.gen2_accessor import parse_namelist
         from gpuwrf.runtime.run_window import explicit_window
         try:
-            effective_hours = explicit_window(parse_namelist(namelist), minutes=args.minutes, end_time=args.end_time)
+            options = parse_namelist(namelist) if namelist_input is None else namelist_input.options
+            effective_hours = explicit_window(options, minutes=args.minutes, end_time=args.end_time)
         except ValueError as exc:
             return _fail(str(exc))
         hours_source = "flag"
@@ -1022,7 +1046,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         hours_source = "flag"
         hours_source_phrase = "--hours override"
     else:
-        namelist_hours = _namelist_forecast_hours(namelist)
+        namelist_hours = _namelist_forecast_hours(namelist_config)
         if namelist_hours is not None:
             effective_hours = namelist_hours
             hours_source = "namelist"
@@ -1059,7 +1083,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         )
 
     # --- WRF_ROOT table preflight (pre-JAX UX aid; non-fatal). ----------------
-    wrf_root_note = _wrf_root_preflight_note(namelist)
+    wrf_root_note = _wrf_root_preflight_note(namelist_config)
     if wrf_root_note:
         print(wrf_root_note, file=sys.stderr)
 
@@ -1076,6 +1100,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             "max_dom": maxdom_source,
         },
     }
+    if namelist_input is not None:
+        run_metadata["namelist_input"] = namelist_input.receipt()
 
     native_single = (
         max_dom == 1 and effective_domain == "d01"
@@ -1197,19 +1223,19 @@ def _cmd_run(args: argparse.Namespace) -> int:
         from gpuwrf.io.wrfbdy_coverage import BoundaryCoverageError, require_wrfbdy_coverage
 
         try:
-            require_wrfbdy_coverage(input_dir, effective_hours, domain="d01")
+            require_wrfbdy_coverage(input_dir, effective_hours, domain="d01", namelist_input=namelist_input)
         except BoundaryCoverageError as exc:
             return _fail(str(exc))
         except Exception as exc:  # noqa: BLE001 - unreadable boundary file: fail cleanly pre-JAX
             return _fail(f"could not read the lateral boundary coverage of wrfbdy_d01: {type(exc).__name__}: {exc}")
 
-    # --- Digital filter initialization (o2-dfi): TDFI runs in the native single-domain
+    # --- Digital filter initialization (evidence-b061767413): TDFI runs in the native single-domain
     # d01 driver only; a resumed run shuts DFI off like WRF (check_a_mundo restart rule).
     try:
         from gpuwrf.dfi.control import dfi_control_from_namelist, dfi_refusals
         from gpuwrf.io.namelist_check import _coerce_config as _dfi_coerce
 
-        _dfi_nml = _dfi_coerce(namelist)
+        _dfi_nml = _dfi_coerce(namelist_config)
         _dfi_resume = getattr(args, "resume_checkpoint", None) is not None or branch_from is not None
         _dfi_reasons = dfi_refusals(_dfi_nml, max_dom=max_dom, resume=_dfi_resume)
         if (not _dfi_reasons and not _dfi_resume and max_dom == 1 and not native_single
@@ -1222,7 +1248,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
     except Exception as exc:  # noqa: BLE001 - unreadable DFI controls: fail cleanly pre-JAX
         return _fail(f"could not resolve &dfi_control: {type(exc).__name__}: {exc}")
 
-    # --- v0.3.4 P0 (o1-nlbind): every explicit &physics/&dynamics/&noah_mp value
+    # --- v0.3.4 P0 (evidence-d69ca80d5b): every explicit &physics/&dynamics/&noah_mp value
     # must be one the selected driver runs (<=v0.3.3 silently ran defaults). ----
     try:
         from gpuwrf.io.namelist_binding import (
@@ -1235,21 +1261,29 @@ def _cmd_run(args: argparse.Namespace) -> int:
         _run_domains = (
             tuple(f"d{i:02d}" for i in range(1, max_dom + 1)) if max_dom > 1 else (effective_domain,)
         )
-        for _warning in require_namelist_honoured(
-            _coerce_config(namelist), _run_domains, replay=not (max_dom > 1 or native_single)
-        ):
+        options = _coerce_config(namelist_config)
+        for _warning in require_namelist_honoured(options, _run_domains, replay=not (max_dom > 1 or native_single)):
             print(f"gpuwrf: warning: {_warning}", file=sys.stderr)
-        _nesting = resolve_nesting_options(_coerce_config(namelist), feedback=getattr(args, "feedback", None))
+        _nesting = resolve_nesting_options(options, feedback=getattr(args, "feedback", None))
     except NamelistNotHonouredError as exc:
         return _fail(str(exc))
 
     try:
         from gpuwrf.doctor.land import preflight as land_preflight
-        land_category_check = land_preflight(input_dir, namelist, _run_domains)
+        land_category_check = land_preflight(input_dir, namelist_config, _run_domains)
         from gpuwrf.io.noahmp_mmf import preflight as mmf_preflight
-        mmf_preflight(input_dir, _coerce_config(namelist), _run_domains)
+        mmf_preflight(input_dir, options, _run_domains)
     except (ValueError, OSError, TypeError, KeyError) as exc:
         return _fail(f"land-category preflight: {exc}")
+
+    # v0.5.3 (rnd 28.11, option a, condition 3): delayed auxinput4_begin and prescribed
+    # aux4 LAI run only on a root with the root Noah seam active; elsewhere fail-closed, pre-JAX.
+    try:
+        from gpuwrf.io.lower_boundary_setup import aux4_seam_preflight, root_seam_admissible
+        aux4_seam_preflight(input_dir, options, _run_domains,
+                            root_seam=root_seam_admissible(options, max_dom > 1 or native_single))
+    except (ValueError, OSError, TypeError, KeyError) as exc:
+        return _fail(f"auxinput4 preflight: {exc}")
 
     # --- Run-length alignment (FINDINGS E187/E225): the forecast seconds must be an exact multiple of every
     # domain time step. The nested pipeline refused this only after model init, and --dry-run never ran it.
@@ -1259,9 +1293,16 @@ def _cmd_run(args: argparse.Namespace) -> int:
         from gpuwrf.io.gen2_accessor import Gen2Run
 
         _align_names = tuple(f"d{i:02d}" for i in range(1, max_dom + 1))
+        alignment_run = None
+        if namelist_input is not None:
+            try:
+                alignment_run = Gen2Run(input_dir, namelist_input=namelist_input)
+                alignment_run.require_namelist_compatible(_align_names)
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                return _fail(f"--namelist conflicts with native inputs: {exc}")
         try:
             # Root dt always; child chain only when every child grid is readable (else root check only).
-            _align_dt = preflight_dt_by_domain(Gen2Run(input_dir), _align_names)
+            _align_dt = preflight_dt_by_domain(alignment_run or Gen2Run(input_dir), _align_names)
         except (OSError, KeyError, AttributeError, ValueError):
             _align_dt = None  # unreadable case directory: other checks report the inputs
         if _align_dt is not None:
@@ -1270,6 +1311,16 @@ def _cmd_run(args: argparse.Namespace) -> int:
             except ValueError as exc:
                 return _fail(f"run-length alignment: {exc}; choose a forecast length (--hours/--minutes/--end-time) "
                              "whose seconds are a multiple of every domain time step")
+
+    # evidence-433e1dd668 locks (EVIDENCE-433E1DD668-03..08) run last so earlier admission refusals keep their precedence.
+    # The native parser preserves null domain slots, which the older validator's parser drops.
+    try:
+        from gpuwrf.io.namelist_locks import require_namelist_locks
+        from gpuwrf.io.namelist_parser import parse_namelist
+        lock_options = parse_namelist(namelist) if namelist_input is None else namelist_input.options
+        require_namelist_locks(lock_options, _run_domains, feedback=getattr(args, "feedback", None))
+    except (OSError, ValueError) as exc:
+        return _fail(str(exc))
 
     # --- DRY RUN: print the effective plan as JSON and exit WITHOUT importing
     # the heavy JAX/GPU forecast pipeline or allocating a GPU. -----------------
@@ -1370,7 +1421,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
             from gpuwrf.assets import AssetUnavailableError, prefetch_for_schemes
             from gpuwrf.io.gen2_accessor import parse_namelist
 
-            _mp_codes = _namelist_scheme_codes(parse_namelist(namelist).get("physics", {}), "mp_physics")
+            _options = parse_namelist(namelist) if namelist_input is None else namelist_input.options
+            _mp_codes = _namelist_scheme_codes(_options.get("physics", {}), "mp_physics")
         except Exception:  # noqa: BLE001 - unreadable here: the driver reports it; tables then load on first use
             _mp_codes = set()
         try:
@@ -1410,6 +1462,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
             surface_controls=getattr(args, "surface_controls", None),
             runtime_parameters=getattr(args, "runtime_parameters", None),
             extract=extract_request,
+            namelist_input=namelist_input,
         )
         if nested_config.feedback:
             print(

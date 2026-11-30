@@ -14,11 +14,11 @@
     "-fPIC",
     "-shared",
     "-J",
-    "<USER_HOME>/wrf_gpu2_lanes/cadence-out/V033/rvovrd",
+    "<USER_HOME>/wrf_validation/run-evidence/V033/rvovrd",
     "<USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.F",
-    "<USER_HOME>/wrf_gpu2_lanes/cadence-out/V033/rvovrd/reference.f90",
+    "<USER_HOME>/wrf_validation/run-evidence/V033/rvovrd/reference.f90",
     "-o",
-    "<USER_HOME>/wrf_gpu2_lanes/cadence-out/V033/rvovrd/oracle.so"
+    "<USER_HOME>/wrf_validation/run-evidence/V033/rvovrd/oracle.so"
   ],
   "oracle_ratio_bits": 1070456530,
   "legacy_ratio_bits": 1070456529,

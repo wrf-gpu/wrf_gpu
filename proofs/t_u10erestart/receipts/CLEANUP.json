@@ -1,9 +1,0 @@
-{
-  "snapshot_removed": "<USER_HOME>/wrf_gpu2_lanes/t-u10erestart/candidate",
-  "removed": [
-    "<USER_HOME>/wrf_gpu2_lanes/t-u10erestart/pytest",
-    "<USER_HOME>/wrf_gpu2_lanes/t-u10erestart/tmp"
-  ],
-  "persistent_caches": "disabled in every arm; none retained",
-  "raw_case_outputs": "UR01 failed-arm stream/checkpoints removed; original WRF reference cases untouched"
-}

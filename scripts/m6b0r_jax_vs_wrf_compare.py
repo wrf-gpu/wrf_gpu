@@ -28,7 +28,7 @@ from gpuwrf.validation.savepoint_schema import load_tolerance_ladder
 _threshold = field_tolerance
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission"
+SPRINT = ROOT / "evidence-cdaf195bf5cc"
 COMPARE_FIELDS = ("a", "alpha", "gamma")
 
 

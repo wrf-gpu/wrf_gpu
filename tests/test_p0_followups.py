@@ -131,7 +131,7 @@ def test_operational_dispatcher_routes_mp8_and_cu1_through_p0_coupling(monkeypat
     T_dry = _dry(state) * _exner_port(state.p)
     np.testing.assert_allclose(seen["mp_T"], np.moveaxis(T_dry, 0, -1), rtol=1e-13, atol=0)   # _to_columns: (ny,nx,nz)
     assert rec.get("called"), "cu=1 was not dispatched to kf_adapter"
-    # t-cfix-cu F11: KF condensate channels follow the mp=8 (Thompson) species: ice + snow, not warm rain.
+    # evidence-9810c01210 F11: KF condensate channels follow the mp=8 (Thompson) species: ice + snow, not warm rain.
     assert rec["species_flags"] == dict(warm_rain=False, f_qi=True, f_qs=True)
     t_kf, rho_kf = _kf_channels(state, forcing.state, 18.0)   # identity Thompson leaves qc/qr untouched
     np.testing.assert_allclose(t_kf, T_dry, rtol=1e-10, atol=0)

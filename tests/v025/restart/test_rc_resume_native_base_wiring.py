@@ -1,4 +1,4 @@
-"""RC-DEFAULTS C1 (review-s2small, adopted verbatim): the real checkpoint-resume path calls
+"""RC-DEFAULTS C1 (evidence-62079cc682, adopted verbatim): the real checkpoint-resume path calls
 _require_native_base_state once with both domains (deletion of the call fails this test)."""
 import os
 

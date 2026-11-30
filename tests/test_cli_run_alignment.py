@@ -142,3 +142,29 @@ def test_cli_dry_run_swiss_native_dt18(tmp_path, capsys) -> None:
     # Explicit windows were already root-checked by run_window.explicit_window (same rc, older wording).
     assert _dry(case, tmp_path / "bad", "--minutes", "1") == 2  # 60 s is not a multiple of 18 s
     assert "root dt=18" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("key", ["diff_opt", "km_opt"])
+def test_cli_dry_run_refuses_null_root_diffusion_selector(tmp_path, capsys, key) -> None:
+    case = _case(tmp_path)
+    namelist = case / "namelist.input"
+    text, count = re.subn(rf"(?m)^(\s*{key}\s*=\s*)\d+,", r"\g<1>,", namelist.read_text())
+    assert count == 1
+    namelist.write_text(text)
+    assert _dry(case, tmp_path / "out", "--hours", "3") == 2
+    err = capsys.readouterr().err
+    assert "evidence-433e1dd668 locks" in err and f"{key} is omitted or unset for d01" in err
+
+
+@pytest.mark.parametrize("time_step,refusal", [(17, "run-length alignment"), (18, "evidence-433e1dd668 locks")])
+def test_cli_dry_run_checks_alignment_before_namelist_locks(tmp_path, capsys, time_step, refusal) -> None:
+    case = _case(tmp_path, time_step=time_step)
+    namelist = case / "namelist.input"
+    text = namelist.read_text()
+    assert "\n&domains\n" in text
+    namelist.write_text(text.replace("\n&domains\n", "\n&domains\n use_adaptive_time_step = .true.,\n"))
+    assert _dry(case, tmp_path / "out", "--hours", "3") == 2
+    error = capsys.readouterr().err.split("gpuwrf: error: ", 1)[1]
+    assert refusal in error
+    if time_step == 17:
+        assert "evidence-433e1dd668 locks" not in error

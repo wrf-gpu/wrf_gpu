@@ -15,7 +15,7 @@ ROOT=Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize("btr",[1,2,3])
 @pytest.mark.parametrize("rsf",[1,2,3,4])
 def test_pristine_energy_branches_runtime_inputs(btr,rsf):
-    fx=json.loads((ROOT/"proofs/u2_land/surface_oracle.json").read_text())
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/surface_oracle.json").read_text())
     cases=[case for case in fx["cases"] if case["opt_btr"]==btr and case["opt_rsf"]==rsf]
     p=fx["parameters"]
     def compute(sh2o,fsno):

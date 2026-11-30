@@ -1,4 +1,4 @@
-"""Bias-aware (debiased) innovation-based inflation for the LETKF — OPT-IN (lane a1-io, task BA; R3 items 1–2).
+"""Bias-aware (debiased) innovation-based inflation for the LETKF — OPT-IN (lane assimilation-io, task BA; R3 items 1–2).
 
 R3 measured that the surface innovations are dominated by obs − model BIAS (T2 −1.9 K, 10-m winds +1.3…3.2 m/s)
 which the E[d²]-based calibration turns into a large global ρ, and that the real spread deficit is variable- and
@@ -152,7 +152,7 @@ def inflate_state(frames, geo, table, *, spec_bdy_width=None, ramp=5, rebalance=
     P_HYD) with the same fixed-MU incremental rebalance the analysis applies to its own increment
     (``state_io.rebalance_increment`` against the RAW member). Without it the inflated prior keeps the raw
     member's P/PH and the analysis — which rebalances only analysis-minus-prior — writes members whose mass
-    fields miss the inflation increment (critic cr-w41-da-ens P1: up to 794 m²/s² PH at ρ = 4). Frames without
+    fields miss the inflation increment (critic evidence-f8ce12420a P1: up to 794 m²/s² PH at ρ = 4). Frames without
     T/QVAPOR/MU/P/PH (synthetic tests) skip it, recorded in the counters.
 
     The protected boundary zone is the CASE ``spec_bdy_width`` (``analysis.resolve_spec_bdy_width``: geo
@@ -246,7 +246,7 @@ def calibrate_debiased(frames, geo, obs, spec):
 
 
 # --------------------------------------------------------------------------- adaptive (cycled) inflation + obs bias
-# Lane w41-da-ens (v0.4.1, R3 items 1-2 + BA "next steps"): the per-cycle debiased band table above is
+# Lane evidence-665ffe5cd2 (v0.4.1, R3 items 1-2 + BA "next steps"): the per-cycle debiased band table above is
 # under-sampled (1-4 superobbed sonde obs per band) and hard-clamped. The adaptive version treats every
 # (obs group x band) estimate as a noisy measurement of the needed inflation of (state variable, band) and fuses it
 # with the previous cycle's value (Miyoshi 2011, QJRMS 137, 1813-1827, Gaussian update; Li et al. 2009 for the

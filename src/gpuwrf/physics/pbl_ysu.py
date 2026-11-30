@@ -5,8 +5,8 @@ This module ports the scalar-column path of WRF ``bl_ysu_run`` used by
 
 * no BEP/BEM urban canopy forcing,
 * no chemical/passive tracer mixing,
-* QC3D/QI3D mixing, ysu_topdown_pblmix and the CTOPO vconv form (lane t-ysuqc),
-* WRF REAL operation order (pristine public-call oracle proofs/t_ysuqc).
+* QC3D/QI3D mixing, ysu_topdown_pblmix and the CTOPO vconv form (lane evidence-6a03ccd90e),
+* WRF REAL operation order (pristine public-call oracle proofs/evidence_6a03ccd90e).
 
 The public entry returns the frozen S0 ``PhysicsStepResult`` with tendencies for
 ``u``, ``v``, ``theta``, and ``qv`` plus YSU diagnostics. The implementation is
@@ -606,7 +606,7 @@ def _ysu_numpy(
 # ---------------------------------------------------------------------------
 # jit/vmap-traceable YSU column kernel: literal transcription of WRF 4.7.1
 # ``physics_mmm/bl_ysu.F90:bl_ysu_run`` as called by ``module_bl_ysu.F`` from
-# ``module_pbl_driver.F:1208-1251`` (lane t-ysuqc, proofs/t_ysuqc).
+# ``module_pbl_driver.F:1208-1251`` (lane evidence-6a03ccd90e, proofs/evidence_6a03ccd90e).
 #
 # * QC3D/QI3D enter the theta-li profile, the top-down cloud entrainment, the
 #   in-cloud Richardson number (imvdif=1) and are mixed with the moisture

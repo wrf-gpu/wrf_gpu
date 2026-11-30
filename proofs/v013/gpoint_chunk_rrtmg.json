@@ -1,7 +1,7 @@
 {
   "proof": "v0.13 RRTMG g-point chunking — numerical inertness + peak-VRAM reduction",
   "base_commit": "6d051f8",
-  "branch": "worker/opus/v013-gpoint-chunk",
+  "branch": "review-ref-415a71a81c04",
   "hardware": "RTX 5090 (32 GiB), fp64",
   "files_changed": [
     "src/gpuwrf/physics/rrtmg_sw.py",

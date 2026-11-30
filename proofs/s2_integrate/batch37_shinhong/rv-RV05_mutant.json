@@ -1,8 +1,0 @@
-{
-  "mutant": "M1 drop pblflg on local scale factors",
-  "setup_errors": 0,
-  "killed": true,
-  "exception": "AssertionError",
-  "message": "row 0 u: max abs 1.458e-07",
-  "source_files_modified": false
-}

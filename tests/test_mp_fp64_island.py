@@ -1,4 +1,4 @@
-"""v0.3.4 (o1-nlbind): fp64 islands let the fp64-parity MP adapters run under the REAL32 carry.
+"""v0.3.4 (evidence-d69ca80d5b): fp64 islands let the fp64-parity MP adapters run under the REAL32 carry.
 
 Through the CLI, mp=1/2/3/4/6/10/13/14/16/97 crashed at TRACE under the release defaults
 (f32 State leaves + f64 metrics change their scan/cond/while carry dtypes); <= v0.3.3
@@ -28,8 +28,8 @@ def _states():
 
 
 # MP codes whose RAW adapter no longer crashes on the REAL32 State (explicit, so any other
-# code that starts or stops tracing fails this test): mp=10 since s1-numbers repaired POLYSVP's
-# strong f64 literals; WSM3/5/6 + WDM5/6/7 since t-wsmdz (b8ad6b92a4, de374a3c00) builds the WRF
+# code that starts or stops tracing fails this test): mp=10 since evidence-4dcf154f9b repaired POLYSVP's
+# strong f64 literals; WSM3/5/6 + WDM5/6/7 since evidence-e3f6f736d7 (b8ad6b92a4, de374a3c00) builds the WRF
 # post-RK DEN/DELZ (moist_physics_prep_em) in the theta dtype instead of f64.
 RAW_REAL32_TRACES = frozenset({3, 4, 6, 10, 14, 16, 26})
 

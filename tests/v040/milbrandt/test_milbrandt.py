@@ -63,7 +63,7 @@ def test_hail_sedimentation_deletion_is_detected(monkeypatch):
 def literal_result(monkeypatch,mutant=False):
     import importlib.util
     from gpuwrf.physics.milbrandt2mom import column,local,math,constants
-    path=HERE.parents[2]/'proofs/s2_milbrandt/literal_numpy.py'
+    path=HERE.parents[2]/'proofs/evidence_3814186382/literal_numpy.py'
     spec=importlib.util.spec_from_file_location('my2_literal_test',path)
     helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
     with np.load(HERE/'literal_real4.npz') as f:ref=dict(f)

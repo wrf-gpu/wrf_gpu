@@ -17,7 +17,7 @@ to satisfy, and add adversarial checks the worker may have missed:
 - BibTeX has no duplicate IDs.
 - References.bib and paper.md are pure ASCII (no smart quotes / Unicode that
   would break LaTeX rendering).
-- Every `.agent/...` proof object referenced literally in paper.md exists on
+- Every `evidence-0df4244e3049...` proof object referenced literally in paper.md exists on
   disk.
 - Every quantitative claim row in honesty_audit.md cites a proof file that
   exists on disk.
@@ -44,9 +44,9 @@ BIB = ROOT / "publication" / "draft" / "references.bib"
 HONESTY = ROOT / "publication" / "draft" / "honesty_audit.md"
 NOVELTY = (
     ROOT
-    / ".agent"
-    / "sprints"
-    / "2026-05-28-gpu-wrf-history-research"
+    / 'validation_records'
+    / 'historical'
+    / 'evidence-f17bd1f0430d'
     / "novelty_bounds.md"
 )
 AUDIT = ROOT / "scripts" / "m7_publication_audit.sh"
@@ -394,13 +394,13 @@ def test_bib_entries_have_minimum_fields(bib_text: str) -> None:
 
 
 def test_referenced_proof_objects_exist(paper_text: str) -> None:
-    """Every literal `.agent/...` reference in backticks must point to a
+    """Every literal `evidence-0df4244e3049...` reference in backticks must point to a
     real file or directory under the repo."""
-    pattern = re.compile(r"`(\.agent/[^`]+)`")
+    pattern = re.compile('`(validation_records/[^`]+)`')
     referenced = sorted({m.group(1) for m in pattern.finditer(paper_text)})
     missing: list[str] = []
     for ref in referenced:
-        # Allow trailing slash; allow directory references like `.agent/sprints/`.
+        # Allow trailing slash; allow directory references like `evidence-4722182d29bf`.
         candidate = ROOT / ref
         if not candidate.exists():
             # Strip trailing slash and try again as directory.
@@ -411,10 +411,10 @@ def test_referenced_proof_objects_exist(paper_text: str) -> None:
 
 
 def test_honesty_audit_rows_point_to_existing_files() -> None:
-    """Each row in honesty_audit.md that names a `.agent/...` or `publication/...`
+    """Each row in honesty_audit.md that names a `evidence-0df4244e3049...` or `publication/...`
     file path must resolve to an existing file."""
     text = _read(HONESTY)
-    refs = re.findall(r"`(\.agent/[^`]+|publication/[^`]+)`", text)
+    refs = re.findall('`(validation_records/[^`]+|publication/[^`]+)`', text)
     missing = []
     for ref in sorted(set(refs)):
         if not (ROOT / ref).exists():

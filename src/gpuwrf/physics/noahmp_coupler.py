@@ -39,10 +39,11 @@ import jax.numpy as jnp
 from jax import lax,tree_util
 
 from gpuwrf.contracts.noahmp_state import NoahMPLandState, NoahMPStatic
+from gpuwrf.kernels.layout_pin import array_firewall
 from gpuwrf.physics.mynn_surface_stub import SurfaceFluxes
 from gpuwrf.physics.noahmp.noahmp_driver import noah_mp_step
 from gpuwrf.physics.noahmp.types import NoahMPForcing
-from gpuwrf.physics.noahmp.precision import real_dtype, real_scalar, real_tree; from gpuwrf.kernels.layout_pin import small_grid_firewall as _small_grid_firewall
+from gpuwrf.physics.noahmp.precision import real_dtype, real_scalar, real_tree; from gpuwrf.kernels.layout_pin import noah_surface_firewall as _small_grid_firewall
 from gpuwrf.physics.surface_constants import (
     CP_D,
     EP1,
@@ -249,6 +250,7 @@ def noahmp_surface_adapter(
     carbon: Any = None,
     groundwater: Any = None,
     tile_drain: Any = None,
+    root_noah_seam: bool = False,
 ) -> tuple[Any, NoahMPLandState, SurfaceFluxes]:
     """Run the land-masked Noah-MP / sfclay blend for one physics step.
 
@@ -282,6 +284,7 @@ def noahmp_surface_adapter(
     else:
         diag = surface_diagnostics if surface_diagnostics is not None else surface_layer_with_diagnostics(
             state, first_timestep=first_timestep, snowh=land_state.snowh,
+            **({"root_noah_seam": True} if root_noah_seam else {}),
             **({"with_chs": True} if urban is not None else {}),
             **({"spp_pattern": spp_pattern} if spp_pattern is not None else {}),
         )
@@ -324,7 +327,10 @@ def noahmp_surface_adapter(
     own_sfcdif = options is not None and int(getattr(options, "opt_sfc", 1)) == 2
     ch_seed = _surface(land_state.ch if own_sfcdif else _get(diag, "ch", land_state.ch))
     cm_seed = _surface(land_state.cm if own_sfcdif else _get(diag, "cm", land_state.cm))
-    land_state = land_state.replace(ch=ch_seed, cm=cm_seed); land_state, forcing, diag, sf = _small_grid_firewall((land_state, forcing, diag, sf), flux_density.shape)
+    land_state = land_state.replace(ch=ch_seed, cm=cm_seed)
+    outputs = (land_state, forcing, diag, sf)
+    land_state, forcing, diag, sf = (array_firewall(outputs) if root_noah_seam
+                                     else _small_grid_firewall(outputs, flux_density.shape))
 
     if getattr(static,'glacier',None) is not None:
         if mmf is not None:

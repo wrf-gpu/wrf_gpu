@@ -129,8 +129,9 @@ def test_real_column_metadata_keys_match_hlo_identity(monkeypatch, cpu_pallas_in
             m.setattr(ik.ck,'source_fingerprint_hash',lambda:'changed-source')
             assert a!=radiation_init_key(fn,(state,),{})
         with monkeypatch.context() as m:
-            m.setattr(ik.ck,'exec_env_hash',lambda dev=None:'changed-target-or-options')
-            assert a!=radiation_init_key(fn,(state,),{})
+            m.setattr(ik.ck,'exec_env_hash',lambda dev=None, **kwargs:'changed-target-or-options')
+            changed = radiation_init_key(fn,(state,),{})
+            assert changed is not None and a != changed
 
 
 def test_metadata_hit_never_lowers_original_kernel(tmp_path, monkeypatch):

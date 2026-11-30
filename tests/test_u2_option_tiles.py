@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import jax.numpy as jnp
 import numpy as np
 import pytest
-from test_s2_glacier_wiring import setup
+from test_evidence_8750572d2b_wiring import setup
 from gpuwrf.contracts.noahmp_state import NoahMPFluxes
 from gpuwrf.coupling.noahmp_option_tiles import option_glacier_step
 

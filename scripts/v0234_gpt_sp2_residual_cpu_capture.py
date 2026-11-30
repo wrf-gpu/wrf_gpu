@@ -20,7 +20,7 @@ from typing import Any
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-sp2-residual-closure"
+SPRINT = REPO / "evidence-da148d77fbda"
 STAGED = Path("/tmp/v0234_gpt_sp2_residual_evidence")
 CAPTURE_ROOT = STAGED / "seam-capture"
 INPUT_DIR = STAGED / "inputs"

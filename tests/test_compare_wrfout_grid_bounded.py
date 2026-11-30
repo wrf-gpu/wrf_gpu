@@ -1,4 +1,4 @@
-"""w42-scorer: bounded-memory scoring (compare_wrfout_grid batches + compact split percentiles, wn3_score domains).
+"""evidence-f3846c2625: bounded-memory scoring (compare_wrfout_grid batches + compact split percentiles, wn3_score domains).
 
 - Spatial-split percentiles cut out of the overall accumulator's chunks equal the former per-label |diff| copies
   exactly (with unpaired cells, and without), so a field keeps one float32 |diff| per value instead of five.

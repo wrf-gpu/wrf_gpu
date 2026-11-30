@@ -1,6 +1,6 @@
 {
   "94": {
-    "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/SS21_coupled.json",
+    "artifact": "<USER_HOME>/wrf_validation/evidence-dd0d906484/SS21_coupled.json",
     "sha256": "119a3ef75c380b1312fb8f66b3777cbffb26df46aba3a3547763d656902cc043",
     "model_commit": "70a3f8d7d0e77c2de04d50eef6cbd3dc281afe1c",
     "steps": 3,
@@ -177,7 +177,7 @@
     }
   },
   "14": {
-    "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/SS61_cu14_coupled.json",
+    "artifact": "<USER_HOME>/wrf_validation/evidence-dd0d906484/SS61_cu14_coupled.json",
     "sha256": "364429b2608fb28c3123da832838ac2c80514d88c30741e29d440bd931f53ff9",
     "model_commit": "2671d0277211e2f17ee5ea64089c0956a83af098",
     "steps": 3,
@@ -354,7 +354,7 @@
     }
   },
   "95": {
-    "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/SS74_cu95_coupled.json",
+    "artifact": "<USER_HOME>/wrf_validation/evidence-dd0d906484/SS74_cu95_coupled.json",
     "sha256": "2dd174392c8a9ff30b3436269432ff81f642ce76f55d57e5622ab25e0436269b",
     "model_commit": "746c60f39300c9ab424a243c3a2c3ad71792d254",
     "steps": 3,
@@ -531,7 +531,7 @@
     }
   },
   "96": {
-    "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/SS62_cu96_coupled.json",
+    "artifact": "<USER_HOME>/wrf_validation/evidence-dd0d906484/SS62_cu96_coupled.json",
     "sha256": "552dab00bb34b74ca35624bf4e8e3bed97a3e0918c627d93e1bee1751661a6de",
     "model_commit": "2671d0277211e2f17ee5ea64089c0956a83af098",
     "steps": 3,
@@ -708,7 +708,7 @@
     }
   },
   "99": {
-    "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/SS95_cu99_coupled.json",
+    "artifact": "<USER_HOME>/wrf_validation/evidence-dd0d906484/SS95_cu99_coupled.json",
     "sha256": "7e8e7b872b413f3c77cad76d5c065840bce702bde9dce8eea4040f681017119a",
     "model_commit": "f2e07a6e15aee7f9490197fb261e00a3784df130",
     "steps": 3,

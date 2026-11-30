@@ -779,8 +779,8 @@
     }
   },
   "evidence_references": [
-    ".agent/decisions/V0140-GRID-DELTA-ATLAS-GATE.md",
-    ".agent/decisions/V0140-VALIDATION-PLAN.md",
+    "evidence-24130dd11ad7",
+    "evidence-80b5e4b5f618",
     "proofs/v014/grid_comparison_method.md",
     "proofs/v014/switzerland_validation_plan.md",
     "scripts/equivalence_demo.py",

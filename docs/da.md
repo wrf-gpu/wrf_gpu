@@ -1,5 +1,13 @@
 # Ensemble data assimilation (`gpuwrf da`, experimental)
 
+## Configuring guarded ALISIOS reads
+
+Set `GPUWRF_ALISIOS_REPO` to the absolute path of the ALISIOS checkout
+and `GPUWRF_ALISIOS_DATA_ROOTS` to a list of existing absolute data
+directories separated by the platform path separator. The guard requires
+explicit data roots to classify reads and a configured checkout for
+ALISIOS admission. The ordinary forecast driver needs neither setting.
+
 `gpuwrf da` combines an ensemble of short forecasts with observations and writes
 an analysis you can start the next forecast from. It uses a Local Ensemble
 Transform Kalman Filter (LETKF; Hunt, Kostelich and Szunyogh 2007). The analysis
@@ -224,7 +232,7 @@ back to its own guard session and records why; `governance.options.facade`
 
 ## Evidence
 
-All CPU, all repeatable with `pytest tests/da tests/a1_da`:
+All CPU, all repeatable with `pytest tests/da tests/letkf`:
 
 - **Analytic Kalman limits:** the transform equals the state-space Kalman
   update with the ensemble covariance (also with prior inflation), the scalar

@@ -1,6 +1,6 @@
 # v0.20.0 BENCHMARK GATE — T2/T3 Swiss scaling + Swiss-CPU-match
 
-**Branch:** `worker/bench/v020-t2t3` (off the FINAL release code `worker/cache/v020-julday @ b40759cb`, #91 + lowhang + fp32).
+**Branch:** `evidence-74973cd050b7 operator/v020-t2t3` (off the FINAL release code `review-ref-72ce4ab1781e @ b40759cb`, #91 + lowhang + fp32).
 **Hardware:** single RTX 5090 (32 GB), host cores 0-3, `XLA_PYTHON_CLIENT_PREALLOCATE=false`, `GPUWRF_ALLOCATOR=cuda_async`.
 **Shared cache:** `<DATA_ROOT>/gpuwrf_jax_cache`. **Precisions:** fp32 = `mixed_perturb_fp32_v020` (perturbation-authoritative, the shipped v0.20 mode), fp64 = `fp64_default`.
 

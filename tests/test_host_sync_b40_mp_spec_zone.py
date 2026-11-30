@@ -24,7 +24,7 @@ from gpuwrf.runtime.operational_mode import (
 )
 from gpuwrf.validation.moving_nest_testbed import build_flat_grid, build_neutral_state
 
-RAIN01_D03 = Path("<USER_HOME>/wrf_gpu2_lanes/wn3/W3/ni_probe/rain01/d03_first_exceed.pkl")
+RAIN01_D03 = Path("<USER_HOME>/wrf_validation/run-evidence/W3/ni_probe/rain01/d03_first_exceed.pkl")
 # Read-only CPU-WRF WN3 0227 d03 frame with active hydrometeors at the nest edge.
 WN3_D03_H18 = Path(
     "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run/wrfout_d03_2026-02-28_18:00:00"

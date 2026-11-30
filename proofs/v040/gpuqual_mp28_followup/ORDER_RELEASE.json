@@ -1,7 +1,0 @@
-{
-  "mode": "QUEUE_BEHIND_ACTIVE_PREDECESSOR",
-  "active_holder": "holder=v-prep pid=888368 since=2026-10-15T00:39:31Z token=gpuwrf-lock-888368-3561-1792024771241492439 cmd=timeout --signal=TERM --kill-after=15 3029 bash proofs/v040/final_validation/gpu_inside.sh c03 c04 c26 c39",
-  "checked_utc": "2026-10-15T00:46:53.048026+00:00",
-  "authority": "Manager direct approvedmp28<=20min next-marker v-run",
-  "note": "Actual currentv-prep holder command is c03/c04/c26/c39 cohort, not mislabeled WN3; queue behind actualholder, not completion asserted."
-}

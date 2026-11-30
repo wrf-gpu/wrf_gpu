@@ -21,7 +21,7 @@ from typing import Any, Mapping
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-sp2-residual-closure"
+SPRINT = REPO / "evidence-da148d77fbda"
 STAGED = Path("/tmp/v0234_gpt_sp2_residual_evidence")
 CAPTURE_ROOT = STAGED / "corrected-cpu-adapter/metric-authority-v1"
 CAPTURE_ARCHIVE = CAPTURE_ROOT / "single-authority-capture.npz"

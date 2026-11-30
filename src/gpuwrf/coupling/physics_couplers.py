@@ -22,7 +22,7 @@ from gpuwrf.contracts.grid import GridSpec
 from gpuwrf.contracts.precision import DEFAULT_DTYPES
 from gpuwrf.contracts.state import State, mynn_sfc_wspd_enabled
 from gpuwrf.contracts.moisture import active_moist_arrays
-from gpuwrf.kernels.layout_pin import pin as _layout_pin
+from gpuwrf.kernels.layout_pin import pin as _layout_pin, mynn_length_firewall
 from gpuwrf.physics.mynn_pbl import (
     MynnPBLColumnState,
     _MYNN_COLUMN_TILE_COLS,
@@ -1309,6 +1309,7 @@ def _rrtmg_column_inputs(
     mp_physics: int = 8,
     ozone_vmr_override=None,
     use_mynn_sgs_cloud: bool = True,
+    first_mynn_cloud_step=None,
     cloud_mp_physics: int = 8,
     icloud: int = 1,
     use_sgs_cloud=True,
@@ -1327,6 +1328,8 @@ def _rrtmg_column_inputs(
         kwargs.update(previous_shadow_height_m=previous_shadow_height_m, nested_shadow=bool(nested_shadow))
     if ozone_vmr_override is not None:
         kwargs["ozone_vmr_override"] = ozone_vmr_override
+    if first_mynn_cloud_step is not None:
+        kwargs["first_mynn_cloud_step"] = first_mynn_cloud_step
     if not use_mynn_sgs_cloud:
         kwargs["use_mynn_sgs_cloud"] = False
         kwargs["cloud_mp_physics"] = cloud_mp_physics
@@ -1379,6 +1382,7 @@ def _rrtmg_column_inputs_impl(
     mp_physics: int = 8,
     ozone_vmr_override=None,
     use_mynn_sgs_cloud: bool = True,
+    first_mynn_cloud_step=None,
     cloud_mp_physics: int = 8,
     icloud: int = 1,
     use_sgs_cloud=True,
@@ -1433,7 +1437,20 @@ def _rrtmg_column_inputs_impl(
         qi_columns = qi_columns + _to_columns(state.qi3)
     qs_columns = _to_columns(state.qs)
     qg_columns = _to_columns(state.qg)
-    cloud_fraction = _cloud_fraction_columns(state)
+    merge_mynn = use_mynn_sgs_cloud and use_sgs_cloud and sgs_cloud_enabled()
+    if merge_mynn and first_mynn_cloud_step is not None:
+        # radiation_driver.F:1326,1406-1413. Only own step 1 keeps cal_cldfra1;
+        # at later radiation calls MYNN supplies the entire fraction.
+        from gpuwrf.physics.cloud_fraction import wrf_resolved_cloud_fraction
+        cloud_fraction = jax.lax.cond(
+            first_mynn_cloud_step,
+            lambda: wrf_resolved_cloud_fraction(
+                qv_columns, qc_columns, qi_columns, qs_columns, _to_columns(T), sw_p_columns,
+                mp_physics=mp_physics).astype(state.cldfra_bl.dtype),
+            lambda: jnp.clip(_to_columns(state.cldfra_bl), 0.0, 1.0),
+        )
+    else:
+        cloud_fraction = _cloud_fraction_columns(state)
     if not use_mynn_sgs_cloud and int(icloud) == 3:
         # radiation_driver.F:1470-1506: icloud=3 replaces the whole icloud=1 block (no
         # icloud_bl merge). T=t_phy, P=p_hyd, DZ8W from (ph+phb)/g, radiation-only qc/qi.
@@ -1466,7 +1483,7 @@ def _rrtmg_column_inputs_impl(
             _to_columns(T),sw_p_columns,mp_physics=cloud_mp_physics,return_flags=True)
         cloud_fraction,qc_columns,qi_columns,_=radiation_merge(cloud_fraction,qc_columns,qi_columns,
             cu_flags,cuplus_clouds,before_pbl=True)
-    if use_mynn_sgs_cloud and use_sgs_cloud and sgs_cloud_enabled():
+    if merge_mynn:
         # check_a_mundo.F:1802–1820 resets icloud_bl=0 without MYNN.
         # Unused zero MYNN cloud carries must not erase another PBL's clouds.
         # WRF icloud_bl=1 (Registry default; both CPU-truth regions run it):
@@ -1481,10 +1498,11 @@ def _rrtmg_column_inputs_impl(
         cldfra_bl_cols = _to_columns(state.cldfra_bl)
         qc_bl_cols = _to_columns(state.qc_bl)
         qi_bl_cols = _to_columns(state.qi_bl)
-        not_first = jnp.asarray(lead_seconds, dtype=_canonical_float()) > 0.0
-        cloud_fraction = jnp.where(
-            not_first, jnp.clip(cldfra_bl_cols, 0.0, 1.0), cloud_fraction
-        )
+        if first_mynn_cloud_step is None:
+            not_first = jnp.asarray(lead_seconds, dtype=_canonical_float()) > 0.0
+            cloud_fraction = jnp.where(
+                not_first, jnp.clip(cldfra_bl_cols, 0.0, 1.0), cloud_fraction
+            )
         bl_active = cldfra_bl_cols > 0.001
         qc_columns = qc_columns + jnp.where(
             (qc_columns < 1.0e-6) & bl_active, qc_bl_cols, 0.0
@@ -2447,7 +2465,7 @@ def _mynn_column_from_state(state: State, grid: GridSpec | None,
         dz_columns,
         zeros,  # km (kernel output)
         zeros,  # kh (kernel output)
-        column(state.el_pbl) if (_mynn_env_bool("GPUWRF_MYNN_TKEPROD_UP", False) or cloudpdf == 1) else zeros,
+        mynn_length_firewall(column(state.el_pbl), state.theta.shape[-2:]) if (_mynn_env_bool("GPUWRF_MYNN_TKEPROD_UP", False) or cloudpdf == 1) else zeros,
         qc=column(state.qc),
         qi=column(state.qi),
         qs=column(state.qs),
@@ -3270,6 +3288,7 @@ def rrtmg_radiation_diagnostics(
     with_urban: bool = False,
     with_rad_diag: bool = False,
     use_mynn_sgs_cloud: bool = True,
+    first_mynn_cloud_step=None,
     cloud_mp_physics: int = 8,
     icloud: int = 1,
     tegen_aerosol=None,
@@ -3305,6 +3324,7 @@ def rrtmg_radiation_diagnostics(
         land_state=land_state,
         use_mp_re=use_mp_re,
         mp_physics=mp_physics,
+        **({"first_mynn_cloud_step": first_mynn_cloud_step} if first_mynn_cloud_step is not None else {}),
         **({"use_mynn_sgs_cloud": False, "cloud_mp_physics": cloud_mp_physics, **({"icloud": icloud} if int(icloud) != 1 else {})} if not use_mynn_sgs_cloud else {}),
         **({} if tegen_aerosol is None else {"tegen_aerosol": tegen_aerosol}),
         **({"thompson_aerosol": True} if thompson_aerosol else {}),
@@ -3627,6 +3647,7 @@ def rrtmg_theta_tendency(
     ozone_vmr_override=None,
     with_urban: bool = False,
     use_mynn_sgs_cloud: bool = True,
+    first_mynn_cloud_step=None,
     cloud_mp_physics: int = 8,
     icloud: int = 1,
     cuplus_clouds=None, shallowcu_forced_ra=False,
@@ -3671,6 +3692,7 @@ def rrtmg_theta_tendency(
         mp_physics=mp_physics,
         ozone_vmr_override=ozone_vmr_override,
         **({'cuplus_clouds':cuplus_clouds,'shallowcu_forced_ra':shallowcu_forced_ra} if cuplus_clouds is not None else {}),
+        **({"first_mynn_cloud_step": first_mynn_cloud_step} if first_mynn_cloud_step is not None else {}),
         **({"use_mynn_sgs_cloud": False, "cloud_mp_physics": cloud_mp_physics, **({"icloud": icloud} if int(icloud) != 1 else {})} if not use_mynn_sgs_cloud else {}),
         **({} if tegen_aerosol is None else {"tegen_aerosol": tegen_aerosol}),
         **({} if aerosol_ecaer_override is None else {"aerosol_ecaer_override": aerosol_ecaer_override}),
@@ -4543,7 +4565,7 @@ def _mynn_sgs_dry_mixing(specific, state):
 
 
 def _gsfc_fp64_island(column, state):
-    """v0.3.4 (o1-nlbind): fp64 island for the GSFC SW kernel under the REAL32 carry.
+    """v0.3.4 (evidence-d69ca80d5b): fp64 island for the GSFC SW kernel under the REAL32 carry.
 
     The fp64-parity kernel's scan carry cannot trace on REAL32 inputs (release
     defaults); widen its column inputs, the caller casts the rate back as before.

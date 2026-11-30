@@ -1,8 +1,8 @@
 # RunPod 2× RTX 4090 runbook — does the wrf_gpu kernel decompose efficiently?
 
-Lane o2-multigpu (Opus 5.5), 2026-10-10. Status: **experimental; CPU-virtual-rank qualified; no multi-GPU
+Lane evidence-a480da131e (Opus 5.5), 2026-10-10. Status: **experimental; CPU-virtual-rank qualified; no multi-GPU
 hardware run yet; F2 census decomposition explicitly unsupported.** Spending/renting is the Owner's decision; this runbook only says what to run and what to expect.
-Design: `.agent/decisions/ADR-O2-MULTIGPU-DECOMPOSITION.md`; debugging: `DEBUG_GUIDE.md`.
+Design: `evidence-eb2aa2babdf1`; debugging: `DEBUG_GUIDE.md`.
 
 ## 0. Machine
 2× RTX 4090 (24 GB, Ada sm_89, PCIe Gen4 x16, **no NVLink, no GeForce P2P** → GPU↔GPU copies are host-staged),
@@ -11,7 +11,7 @@ Design: `.agent/decisions/ADR-O2-MULTIGPU-DECOMPOSITION.md`; debugging: `DEBUG_G
 
 ## 1. Setup (≈ 10 min)
 ```bash
-git clone <repo> wrf_gpu && cd wrf_gpu && git checkout lane/o2-mgpufix   # or the merged main
+git clone <repo> wrf_gpu && cd wrf_gpu && git checkout lane/evidence-e1460e13b0   # or the merged main
 bash scripts/runpod/setup.sh ~/wrfgpu_runpod      # venv, jax[cuda13]==0.10.*, -e install, WRF v4.7.1 tables, facts/
 source ~/wrfgpu_runpod/env.sh
 ```

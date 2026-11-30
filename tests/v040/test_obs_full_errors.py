@@ -8,7 +8,7 @@ import pytest
 from gpuwrf.assimilation.obs_errors import errob
 
 jax.config.update('jax_enable_x64',True)
-SAVE=Path(__file__).resolve().parents[2]/'proofs/s1_obsnudge/full/savepoints'
+SAVE=Path(__file__).resolve().parents[2]/'proofs/evidence_a12d17c831/full/savepoints'
 MANIFEST=json.loads((SAVE/'ERROR_MANIFEST.json').read_text())
 
 

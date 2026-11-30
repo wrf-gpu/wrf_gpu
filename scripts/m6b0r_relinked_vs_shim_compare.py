@@ -16,11 +16,11 @@ sys.path.insert(0, str(ROOT / "src"))
 from gpuwrf.validation.savepoint_io import read_savepoint
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-24-m6b0r-relink-completion"
-SHIM_ROOT = ROOT / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission/savepoints"
+SPRINT = ROOT / "evidence-5fa2768d80a0"
+SHIM_ROOT = ROOT / "evidence-a34fc319b1fc"
 LEGACY_SHIM_ROOT = (
     Path("/tmp/wrf_gpu2_m6b0r")
-    / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission/savepoints"
+    / "evidence-a34fc319b1fc"
 )
 RELINKED_ROOT = ROOT / "external/wrf_savepoint_patch/savepoints/relinked"
 

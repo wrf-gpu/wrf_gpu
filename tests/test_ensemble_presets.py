@@ -1,4 +1,4 @@
-"""`gpuwrf ens prepare --mode stochastic|multiphysics` presets (lane w41-stoch).
+"""`gpuwrf ens prepare --mode stochastic|multiphysics` presets (lane evidence-5d1c6fbd23).
 
 Fake-member workflow evidence only: no forecast is run. Seeds are checked against the model's
 own WRF rand_seed implementation; admission against the model's own pre-JAX stochastic refusals.
@@ -131,7 +131,7 @@ def test_stochastic_refusals_write_nothing(tmp_path, bad):
 
 def test_default_sppt_scale_resolved_on_swiss_grid_but_spp_pbl_default_refused(tmp_path):
     # The model's own spectral setup: 150 km resolves on 43x43 x 3 km, the 700 km SPP-PBL default does not
-    # (original WRF then runs with NaN coefficients and a constant clipped pattern, v-prep c41).
+    # (original WRF then runs with NaN coefficients and a constant clipped pattern, evidence-689a1c6733 c41).
     case = swiss_like_case(tmp_path)
     plan = prepare("stochastic", tmp_path/"ok", case=case, hours=6, members=2, schemes=("skebs", "sppt"))
     assert "lengthscale_sppt" not in configs(plan)[0]["stoch"]

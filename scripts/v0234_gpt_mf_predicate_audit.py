@@ -35,7 +35,7 @@ from gpuwrf.physics.mynn_surface_stub import SurfaceFluxes
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure"
+SPRINT = REPO / "evidence-98dacceeeb18"
 CAPTURE = Path(
     "/tmp/v0234_gpt_mf_seam_capture/endpoint-v2/"
     "single-authority-capture.npz"

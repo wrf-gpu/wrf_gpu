@@ -1,8 +1,0 @@
-{
-  "platform": "cpu",
-  "mutant": "actual crop.crop_flux returns unchanged state/zero fluxes",
-  "pytest_rc": 1,
-  "failures": 1,
-  "errors": 0,
-  "numeric_assertions": 1
-}

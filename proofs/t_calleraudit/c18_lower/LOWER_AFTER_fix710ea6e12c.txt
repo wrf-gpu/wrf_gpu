@@ -1,8 +1,0 @@
-c18 rc=0 wall=71s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "52c72241a571148bce4bdd1eb3ed7b505655374dc99248387887a7892b417070", "platform": "cpu", "wall_s": 71.03474855422974}
-c19 rc=0 wall=73s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "0638389d72bb6afa9ec0ac3a51734b3f17925539414c88b8bef4b653ed948d7a", "platform": "cpu", "wall_s": 73.18063640594482}
-c20 rc=0 wall=70s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "e35677e72c74f404e380bc5a65a446323e147947eb3b7c044958fcfd28e0828d", "platform": "cpu", "wall_s": 69.26006054878235}
-c22 rc=0 wall=73s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "a5984bb69a116291a1b11c1a6a5a84654c2a70c34840739380c2ff50386ac58a", "platform": "cpu", "wall_s": 72.79768991470337}
-c23 rc=0 wall=71s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "118f16d6a5d997e216177a4038c437c8adcf0bc6c22f2fa6b71d34c57aedac53", "platform": "cpu", "wall_s": 70.72287678718567}
-c24 rc=0 wall=71s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "b3dfc371e0db72ac1375819daafab60d26309dea311dbfa0553a0b4b83786bde", "platform": "cpu", "wall_s": 70.61609673500061}
-c65 rc=0 wall=83s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "cecee3298e5143310a107ab432e2a6b2d6119774da3f274c89f3197d030686c8", "platform": "cpu", "wall_s": 82.82602787017822}
-c88 rc=0 wall=87s {"lowered": true, "caller": "_lower_advance_variant", "hlo_sha256": "69a5ca5297cc4559a62626bd4a99206397d63adce3031618ebaa764da73d8312", "platform": "cpu", "wall_s": 87.05175113677979}

@@ -1,0 +1,11 @@
+{
+  "provenance": "Original pristine WRF P348: same frozen P305 operands, REAL4 GNU Fortran14.3, contraction off versus fast. Copies BYTE original accepted and independently reviewed source; no regenerated data/bound.",
+  "accepted_qualification": "proofs/evidence_4081f2790a/qualification.json:gates.WRF_contraction_init_control",
+  "files": {
+    "literal_mp52.npz": "f80ade544d275c60c80f39c2a06f6d36201565c3d3839619fcb01b4435ec7587",
+    "fma_mp52.npz": "11dded515566d9c55f499af25b7176aff28f930e6850f4c93574c251e599d2ff",
+    "report.json": "95c531fceb9c6a808a1c887791fa76f1158e67e25f91128d9bed9627e32557b3"
+  },
+  "strict_atol_dBZ": 0.0003,
+  "registered_WRF_contraction_max_dBZ": 4.766279220581055
+}

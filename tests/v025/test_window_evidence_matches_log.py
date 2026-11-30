@@ -28,7 +28,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 GATE = REPO / "proofs/v025/m0/fast_cold_compile_gate.json"
 LOG = Path("<DATA_ROOT>/wrf_gpu2/v025/m0/logs/w1b.log")
-REPORT = REPO / ".agent/sprints/2026-07-27-v0250-m0-setup/W1_ATTEMPT_REPORT.md"
+REPORT = REPO / 'validation_records/historical/evidence-24a6d07db384/W1_ATTEMPT_REPORT.md'
 
 pytestmark = pytest.mark.skipif(not GATE.exists(), reason="no cold-compile gate object")
 

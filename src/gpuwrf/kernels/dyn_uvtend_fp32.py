@@ -15,8 +15,11 @@ import jax.numpy as jnp
 from gpuwrf.backends import pallas as pl
 from jax.experimental.pallas import triton as pt
 
+from gpuwrf.kernels import gemini_cleanups as _gemini
+
 F = jnp.float32
 RERADIUS = 1.0 / 6370.0e3
+_MASKED_DPN = _gemini.on("dpn")  # GPUWRF_GEMINI_CLEANUPS part "dpn" (resolved at import, in the AOT key)
 
 
 def _index(block, n0, n1, n2):
@@ -28,6 +31,15 @@ def _dpn(psum, coef, fnm, fnp, face, nz, top_lid, valid):
     """_dpn_faces at ``face`` from pair sums psum(level)."""
     cf1, cf2, cf3, cfn, cfn1 = (pt.load(coef.at[i]) for i in range(5))
     vec = lambda ref, kk: pt.load(ref.at[jnp.clip(kk, 0, nz - 1)], mask=valid, other=F(0))
+    if _MASKED_DPN:
+        # psum(level, lanes): each branch loads p only on the lanes that select it (same selection, same values;
+        # the precedent is dyn_acoustic_fp32 _uv_kernel, bitwise on 66/66 leaves, EXPERIMENTS BC52).
+        bot, tp = face == 0, face == nz
+        mid = ~(bot | tp)
+        bottom = F(.5) * (cf1 * psum(jnp.zeros_like(face), bot) + cf2 * psum(jnp.ones_like(face), bot) + cf3 * psum(jnp.full_like(face, 2), bot))
+        interior = F(.5) * (vec(fnm, face) * psum(face, mid) + vec(fnp, face) * psum(face - 1, mid))
+        top = F(.5) * (cfn * psum(jnp.full_like(face, nz - 1), tp) + cfn1 * psum(jnp.full_like(face, nz - 2), tp)) if top_lid else F(0)
+        return jnp.where(bot, bottom, jnp.where(tp, top, interior))
     bottom = F(.5) * (cf1 * psum(jnp.zeros_like(face)) + cf2 * psum(jnp.ones_like(face)) + cf3 * psum(jnp.full_like(face, 2)))
     interior = F(.5) * (vec(fnm, face) * psum(face) + vec(fnp, face) * psum(face - 1))
     top = F(.5) * (cfn * psum(jnp.full_like(face, nz - 1)) + cfn1 * psum(jnp.full_like(face, nz - 2))) if top_lid else F(0)
@@ -54,6 +66,9 @@ def _u_kernel(ut, u, v, w, ph, p, pb, al, alt, php, cq, mub, mup, mus, msfux, ms
     mass_u = c1 * muu + c2
     dpx = msf_u * F(.5) * F(rdx) * mass_u * (ph_term + p_term + pb_term)
     psum = lambda kk: m3(p, kk, j, il) + m3(p, kk, j, ir)
+    if _MASKED_DPN:
+        pm = lambda kk, ii, m: pt.load(p.at[jnp.clip(kk, 0, nz - 1), j, ii], mask=valid & m, other=F(0))
+        psum = lambda kk, m: pm(kk, il, m) + pm(kk, ir, m)
     dpn = lambda face: _dpn(psum, coef, fnm, fnp, face, nz, top_lid, valid)
     bracket = vk(rdnw, k) * (dpn(k + 1) - dpn(k)) - F(.5) * (c1 * (m2(mup, j, il) + m2(mup, j, ir)))
     dpx = dpx + msf_u * F(rdx) * (m3(php, k, j, ir) - m3(php, k, j, il)) * bracket
@@ -115,6 +130,9 @@ def _v_kernel(vt, u, v, w, ph, p, pb, al, alt, php, cq, mub, mup, mus, msfvy, ms
     mass_v = c1 * muv + c2
     dpy = msf_v * F(.5) * F(rdy) * mass_v * (ph_term + p_term + pb_term)
     psum = lambda kk: m3(p, kk, js, i) + m3(p, kk, jn, i)
+    if _MASKED_DPN:
+        pm = lambda kk, jj, m: pt.load(p.at[jnp.clip(kk, 0, nz - 1), jj, i], mask=valid & m, other=F(0))
+        psum = lambda kk, m: pm(kk, js, m) + pm(kk, jn, m)
     dpn = lambda face: _dpn(psum, coef, fnm, fnp, face, nz, top_lid, valid)
     bracket = vk(rdnw, k) * (dpn(k + 1) - dpn(k)) - F(.5) * (c1 * (m2(mup, js, i) + m2(mup, jn, i)))
     dpy = dpy + msf_v * F(rdy) * (m3(php, k, jn, i) - m3(php, k, js, i)) * bracket

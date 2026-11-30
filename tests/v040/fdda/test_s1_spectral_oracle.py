@@ -14,7 +14,7 @@ import pytest
 from gpuwrf.assimilation import fdda_spectral as sn
 
 jax.config.update("jax_enable_x64", True)
-SAVE = Path(__file__).resolve().parents[3] / "proofs/s1_specnudge/savepoints"
+SAVE = Path(__file__).resolve().parents[3] / "proofs/evidence_b89fa86e57/savepoints"
 MANIFEST = json.loads((SAVE / "MANIFEST.json").read_text())
 FIELDS = ("u", "v", "t", "ph", "q")
 

@@ -56,7 +56,7 @@ def _authenticate_pin_manifest(
     path = Path(path_raw).resolve()
     expected_path = (
         runner.REPO_ROOT
-        / ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt/"
+        / "evidence-d86bfaf108bc"
         "reference-pin-manifest.json"
     ).resolve()
     if path != expected_path:
@@ -132,7 +132,7 @@ def apply_profile(runner: Any) -> None:
         )
     binding = MODES[mode]
     sprint = runner.REPO_ROOT / (
-        ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt"
+        "evidence-9ba378a86e89"
     )
     launcher = sprint / "deterministic-fulltree-exact-launch-command.sh"
     autotune_stage = (
@@ -264,7 +264,7 @@ def apply_profile(runner: Any) -> None:
             "tests/test_v0234_deterministic_wake_closure.py",
         }
         allowed_prefix = (
-            ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt/"
+            "evidence-d86bfaf108bc"
         )
         unexpected = sorted(
             path for path in delta

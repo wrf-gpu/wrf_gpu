@@ -110,7 +110,7 @@ PRODUCER_ALIASES = {
     "UST": ("UST", "ustar"), "HFX": ("HFX", "hfx"), "LH": ("LH", "lh"),
     "RAINC": ("RAINC", "rainc", "rainc_acc"), "RAINNC": ("RAINNC", "rainnc", "rain_acc"),
     "SWDOWN": ("SWDOWN", "swdown"), "GLW": ("GLW", "glw"), "SST": ("SST", "sst", "t_sst"),
-    "WSPD10MAX": ("WSPD10MAX", "wspd10max"),  # optional: nwp_diagnostics or AFWA severe (lane v50-gust)
+    "WSPD10MAX": ("WSPD10MAX", "wspd10max"),  # optional: nwp_diagnostics or AFWA severe (lane evidence-7b146c20c6)
 }
 
 
@@ -301,10 +301,11 @@ class ExtractCollector:
     """Host-only V1 extract; one per run (B=1)."""
 
     def __init__(self, request: ExtractRequest, *, run_start: datetime, plans: Mapping[str, DomainPlan],
-                 input_dir: Path, resumed: bool = False, max_pending: int = 2) -> None:
+                 input_dir: Path, resumed: bool = False, max_pending: int = 2, namelist_input=None) -> None:
         self.request = request
         self.run_start = run_start.astimezone(timezone.utc)
         self.input_dir = Path(input_dir)
+        self.namelist_input = namelist_input
         self.all_domains = tuple(plans)
         wanted = request.domains if request.domains is not None else self.all_domains
         unknown = sorted(set(wanted) - set(plans))
@@ -1123,6 +1124,9 @@ class ExtractCollector:
     def _manifest(self, overall, domains, artifacts, engine) -> dict:
         inputs = {}
         for pattern in ("namelist.input", "wrfbdy_d01", *(f"wrfinput_{n}" for n in self.all_domains)):
+            if pattern == "namelist.input" and self.namelist_input is not None:
+                inputs[pattern] = self.namelist_input.sha256
+                continue
             p = self.input_dir / pattern
             if p.is_file():
                 inputs[pattern] = _sha256_file(p)

@@ -42,9 +42,9 @@
       "source": "proofs/v025/m0/hlo_dtype_transfer_census.json (A6, XLA:CPU, 48 operators at real shape)"
     },
     "project_history": {
-      ".agent/decisions/VERSION-SPRINT-LEDGER.md:4256": "startup/cold-compile 971s, legitimate one-time AOT cost",
-      ".agent/decisions/VERSION-SPRINT-LEDGER.md:516": "<=409 s cold per domain shape, <=22 s warm cache-hit",
-      ".agent/decisions/VERSION-SPRINT-LEDGER.md:851": "cold compile hit its honest 7200s",
+      "evidence-afa262225843:4256": "startup/cold-compile 971s, legitimate one-time AOT cost",
+      "evidence-afa262225843:516": "<=409 s cold per domain shape, <=22 s warm cache-hit",
+      "evidence-afa262225843:851": "cold compile hit its honest 7200s",
       "docs/PERFORMANCE.md:72": "first fused segment including one-time compile 7348 s/forecast-hour",
       "reading": "a >600 s cold compile for this model is consistent with recorded history; whether the bar or the model should move is the manager's decision"
     }

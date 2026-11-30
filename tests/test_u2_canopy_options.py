@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(name,engine=jnp):
     from gpuwrf.physics.noahmp.canopy_options import jarvis_resistance,sfcdif2
-    fx=json.loads((ROOT/"proofs/u2_land/canopy_oracle.json").read_text())["groups"][name]
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/canopy_oracle.json").read_text())["groups"][name]
     cases=fx["cases"]
     values=engine.asarray([[c[k] for k in fx["fields"]] for c in cases],engine.float32)
     snow=engine.asarray([c.get("snow",0) for c in cases],engine.int32)

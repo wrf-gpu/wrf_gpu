@@ -1,5 +1,5 @@
 {
- "source_path": "~/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n4/dmon.log",
+ "source_path": "~/wrf_validation/run-evidence/W9/finalb_r4w_n4/dmon.log",
  "summary": {
   "samples": 231,
   "has_power": true,

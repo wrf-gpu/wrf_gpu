@@ -1,8 +1,0 @@
-# lane/o5-port da16d568b6, local CPU (taskset 8,9,12,24,25,28 nice 19), JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0:
-# python -m pytest tests/test_vendor_ops.py tests/test_off_identity_probe.py tests/v025/restart/test_runtime_data_identity.py -q -rs  (23 + 10 + 34 collected)
-ALISIOS source references: 0 tests in 0 files; 52 source/helper/fixture files; unadmitted access skips
-...............................ss..................................      [100%]
-=========================== short test summary info ============================
-SKIPPED [1] tests/test_off_identity_probe.py:189: heavy CPU test needs ~17 GiB; run with --run-heavy in a 24G RAM slot
-SKIPPED [1] tests/test_off_identity_probe.py:208: heavy CPU test needs ~17 GiB; run with --run-heavy in a 24G RAM slot
-65 passed, 2 skipped in 29.60s

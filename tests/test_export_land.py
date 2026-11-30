@@ -30,6 +30,11 @@ def test_custom_real_inputs_dry_run(case,count,capsys):
     custom(case,count)
     report=inspect_case(case)
     assert report["status"]=="PASS",report
+    # The tiny doctor fixture needs spec_bdy_width=1 (its wrfbdy width); the GPU port runs width 5 only
+    # and refuses an explicit other width (evidence-433e1dd668 EVIDENCE-433E1DD668-06). Drop the key for the land-category dry run.
+    nl=case/"namelist.input"
+    nl.write_text(re.sub(r"(?m)^\s*spec_bdy_width\s*=\s*1\s*,\s*\n", "", nl.read_text()))
+    assert "spec_bdy_width" not in nl.read_text()
     assert main(["run","--input-dir",str(case),"--output-dir",str(case/"out"),"--dry-run"])==0
     plan=json.loads(capsys.readouterr().out)
     assert len(plan["land_category_check"]["checked"])==1

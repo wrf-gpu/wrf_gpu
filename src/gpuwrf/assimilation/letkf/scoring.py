@@ -1,4 +1,4 @@
-"""V5 pre-registered real-case scoring for the A1 DA arms (lane a1-obs). Protocol: proofs/a1_da/V5_PREREG.md.
+"""V5 pre-registered real-case scoring for the A1 DA arms (lane assimilation-obs). Protocol: proofs/letkf/V5_PREREG.md.
 
 Host NumPy/pandas only. Inputs are wrfout frames (one deterministic forecast per arm, case and valid time) and
 ``letkf.obs.ObsBatch`` observations; outputs are per-pair losses and pre-registered verdicts.
@@ -352,7 +352,7 @@ def evaluate(pairs, protocol=PROTOCOL, comparisons=COMPARISONS):
                 r["reasons"].append("IMPROVE not significant after Holm")
     status = "INCOMPLETE" if any(r["verdict"] == "INCOMPLETE" for r in prim) or len(prim) != len(protocol.primary) \
         else ("IMPROVE" if all(r["verdict"] == "IMPROVE" for r in prim) else "MIXED")
-    return {"schema": "a1_da.v5_scoring.v1", "protocol": dataclasses.asdict(protocol), "primary_status": status,
+    return {"schema": "letkf.v5_scoring.v1", "protocol": dataclasses.asdict(protocol), "primary_status": status,
             "results": results}
 
 

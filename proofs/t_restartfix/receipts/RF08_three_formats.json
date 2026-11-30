@@ -1,9 +1,0 @@
-{
-  "status": "PASS",
-  "platform": "cpu",
-  "formats": 3,
-  "native_and_each_format_byte_exact_leaves": 155,
-  "cut_step": 100,
-  "cut_elapsed_s": 302.50913762208074,
-  "generation": "<DATA_ROOT>/wrf_gpu2/scratch/t-restartfix/RF08_cli/checkpoints/generation-1791988776003807267-74daabb455b445e18794e44d68f3b675"
-}

@@ -1,4 +1,11 @@
-# Switzerland 3 km demo — v0.4.0 candidate
+# Switzerland 3 km demo
+
+## v0.6.0 validation
+
+‹Add the v0.6.0 A3 comparison against original CPU-WRF on the shipped
+inputs, with the 25 paired outputs and the field and integrity checks.›
+
+## Example setup and earlier results
 
 This bundled Alpine forecast contains one **42×42×44 domain at 3 km**, initialized
 on **2023-01-15 00Z**, with a full 24-hour boundary window. It uses Thompson,

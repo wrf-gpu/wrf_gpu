@@ -22,7 +22,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-dry-sequence-audit"
+SPRINT = ROOT / "evidence-a24ca74dfdc0"
 
 BASE_COMMIT = "dbad590b93f807966583a5ba0332dd3ae9483a89"
 ORDINARY_LAUNCH_COMMIT = "818975804c34edb5989969513ee07f7cc7fc392e"
@@ -42,11 +42,11 @@ STEP_9313_SHA256 = "f82a25c35e6bd738cd248d759c291d825ca0cfc4e08753dc5082741a78b2
 STEP_9314_A_SHA256 = "633d9b09b8d19084ab69b3d260abab7f5bffed1a22fb5fba4f51da583e47298f"
 STEP_9314_B_SHA256 = "8e472c10af1726d53444f33021fdd8e0117cec345fb2ea73f9a13b35db7ed25f"
 
-GAIN1_PROOF = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-gain1-ab/gain1-ab-proof.json"
+GAIN1_PROOF = ROOT / "evidence-ebe3cc505e74"
 GAIN1_PROOF_SHA256 = "cb8643d7e24b139331a3fad780ccb35564809cbfc1ffb44c37fd981372486ebb"
-IDENTITY_PROOF = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-phase-tap/identity-redesign-proof.json"
+IDENTITY_PROOF = ROOT / "evidence-c25034b79e8e"
 IDENTITY_PROOF_SHA256 = "49a7bbe94b71e4bacdf4904d14c6f47cf9a3120ed5494fcde99d394bdeae32a1"
-V10_PROOF = ROOT / ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/v10-spatial-causal-proof.json"
+V10_PROOF = ROOT / "evidence-6154494005d6"
 V10_PROOF_SHA256 = "d269513748c85006a7a95b87f778e4c442041c812b2d76dee85ff20309599e68"
 
 WRFINPUT_D03 = Path(

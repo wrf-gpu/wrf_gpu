@@ -31,7 +31,7 @@ from test_v0110_wrfrst_netcdf import _state
 NAMES=("WSPD10MAX","W_UP_MAX","W_DN_MAX","UP_HELI_MAX","W_MEAN","GRPL_MAX",
        "REFD_MAX","HAIL_MAXK1","HAIL_MAX2D","REFL_10CM")
 GROUPS=("nwp_diagnostics","radar_reflectivity")
-MANIFEST=Path(__file__).resolve().parents[1]/"proofs/u2_diag/cpu_reference_manifest.json"
+MANIFEST=Path(__file__).resolve().parents[1]/"proofs/evidence_5bea44a8e2/cpu_reference_manifest.json"
 
 
 def populated(state):

@@ -37,8 +37,10 @@ _NOT_IN_LW9_FILE = {"GPUWRF_SPEC_RING_SELECT", "GPUWRF_DYN_REAL_ALL", "GPUWRF_CA
 
 
 def _clean_env(**extra: str) -> dict[str, str]:
+    # GPUWRF_ACOUSTIC_B4 is an opt-in again and no longer a key of FAST_PATH_DEFAULTS: an ambient value must not leak
+    # into a probe either (the opt-in test sets it through ``extra``).
     env = {k: v for k, v in os.environ.items()
-           if k not in FAST_PATH_DEFAULTS and k not in {"GPUWRF_FAST_DEFAULTS", "XLA_FLAGS"}}
+           if k not in FAST_PATH_DEFAULTS and k not in {"GPUWRF_FAST_DEFAULTS", "XLA_FLAGS", "GPUWRF_ACOUSTIC_B4"}}
     env.update(JAX_PLATFORMS="cpu", GPUWRF_JAX_CACHE="0", PYTHONPATH=str(REPO / "src"))
     env.update(extra)
     return env
@@ -120,3 +122,12 @@ def test_gpu_command_buffer_injection_equals_the_flag_file_xla_string():
     out = subprocess.run(["bash", "-c", 'unset XLA_FLAGS; source "$1"; printf %s "$XLA_FLAGS"', "bash",
                           str(FLAGS_FILE)], env=env, check=True, capture_output=True, text=True)
     assert " ".join(injected) == out.stdout
+
+
+def test_acoustic_stage_is_opt_in():
+    # v0.5.3 smoke S0 (live GPU, PROD cold): with the stage on by default the d01 step program had a kernel with a
+    # 432-byte stack (hard E41 limit 256). The switch stays available; nothing turns it on unasked.
+    probe = "from gpuwrf.kernels.acoustic_stage import ENABLED\nprint(json.dumps(ENABLED))"
+    assert _probe(_clean_env(), probe) is False
+    assert _probe(_clean_env(GPUWRF_ACOUSTIC_B4="1"), probe) is True
+    assert _probe(_clean_env(GPUWRF_FAST_DEFAULTS="0", GPUWRF_ACOUSTIC_B4="1"), probe) is True

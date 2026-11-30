@@ -11,6 +11,7 @@ import jax.numpy as jnp
 from gpuwrf.backends import pallas as pl
 from jax.experimental.pallas import triton as pt
 from gpuwrf.kernels.dyn_rk_fp32 import _rn as _literal_rn
+from gpuwrf.kernels import dyn_boundary_fp32 as _boundary  # GPUWRF_BOUNDARY_RETILE (RETILE_KT, retile_launch)
 
 _INTERPRET = False
 
@@ -34,18 +35,26 @@ def _interpret():
 
 
 def _ring_relax(field, value, rate, fcx, gcx, mu, c1, c2, out, *, nz, ny, nx, spec, relax, with_spec, couple,
-                interpret):
+                interpret, kt=0):
     """WRF relax_bdytend (+ spec_bdytend) on an already-coupled field: one launch.
 
     ``value``/``rate`` are REAL boundary leaves ``(side, width, z, side_len)``;
     ownership is the Fortran trim (Y sides own corners), interior writes zero.
     """
-    block = 32
-    i32 = jnp.int32
-    x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
-    y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
-    k = jnp.broadcast_to(pl.program_id(2).astype(i32), (block,))
-    valid = x < nx
+    if not kt:
+        block = 32
+        i32 = jnp.int32
+        x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
+        k = jnp.broadcast_to(pl.program_id(2).astype(i32), (block,))
+        valid = x < nx
+    else:  # GPUWRF_BOUNDARY_RETILE: 32 x-cells times kt levels per program
+        i32 = jnp.int32
+        lane = jnp.arange(32*kt, dtype=i32)
+        x = pl.program_id(0)*32+lane % 32
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), lane.shape)
+        k = pl.program_id(2).astype(i32)*kt+lane//32
+        valid = (x < nx) & (k < nz)
     dx, dy = jnp.minimum(x, nx-1-x), jnp.minimum(y, ny-1-y)
     y_own = (dy < relax) & (x >= dy) & (x < nx-dy)
     x_own = (dx < relax) & (y >= dx+1) & (y < ny-dx-1)
@@ -99,27 +108,39 @@ def ring_relax_tendency(field, value, rate, fcx, gcx, *, spec, relax, mass=None)
     arrays = [jnp.asarray(field), jnp.asarray(value), jnp.asarray(value if rate is None else rate),
               jnp.asarray(fcx, jnp.float32), jnp.asarray(gcx, jnp.float32),
               jnp.asarray(mu), jnp.asarray(c1), jnp.asarray(c2)]
+    kt = _boundary.RETILE_KT
+    levels, warps = _boundary.retile_launch(nz, kt)
     return pl.pallas_call(partial(_ring_relax, nz=nz, ny=ny, nx=nx, spec=int(spec), relax=int(relax),
-        with_spec=with_spec, couple=mass is not None, interpret=_interpret()),
+        with_spec=with_spec, couple=mass is not None, interpret=_interpret(), **({'kt': kt} if kt else {})),
         out_shape=jax.ShapeDtypeStruct(field.shape, jnp.float32),
-        grid=((nx+31)//32, ny, nz), interpret=_interpret(),
-        compiler_params=pt.CompilerParams(num_warps=1), name='boundary_ring_relax_real')(*arrays)
+        grid=((nx+31)//32, ny, levels), interpret=_interpret(),
+        compiler_params=pt.CompilerParams(num_warps=warps), name='boundary_ring_relax_real')(*arrays)
 
 
-def _ring_spec_final(value, mu, c1, c2, out, *, nz, ny, nx, spec, interpret):
+def _ring_spec_final(value, mu, c1, c2, out, *, nz, ny, nx, spec, interpret, kt=0):
     """WRF spec_bdy_final for mass-point scalars ('t'): bfield/(c1h*muts+c2h) on the spec zone (BD95).
 
     ``value`` is the stacked REAL coupled boundary value ``bdy + dtbc*bdy_tend``
     ``(species, side, width, z, side_len)``; ownership is the Fortran trim (Y sides
     own the corners, share/module_bc.F:2066-2216), every other cell writes zero.
     """
-    block = 32
-    i32 = jnp.int32
-    x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
-    y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
-    sk = pl.program_id(2).astype(i32)
-    s, k = jnp.broadcast_to(sk//nz, (block,)), jnp.broadcast_to(sk % nz, (block,))
-    valid = x < nx
+    if not kt:
+        block = 32
+        i32 = jnp.int32
+        x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
+        sk = pl.program_id(2).astype(i32)
+        s, k = jnp.broadcast_to(sk//nz, (block,)), jnp.broadcast_to(sk % nz, (block,))
+        valid = x < nx
+    else:  # GPUWRF_BOUNDARY_RETILE: program axis 2 = species x level tiles of kt levels
+        i32 = jnp.int32
+        nkt = (nz+kt-1)//kt
+        lanes = jnp.arange(32*kt, dtype=i32)
+        x = pl.program_id(0)*32+lanes % 32
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), lanes.shape)
+        sk = pl.program_id(2).astype(i32)
+        s, k = jnp.broadcast_to(sk//nkt, lanes.shape), (sk % nkt)*kt+lanes//32
+        valid = (x < nx) & (k < nz)
     dx, dy = jnp.minimum(x, nx-1-x), jnp.minimum(y, ny-1-y)
     y_own = (dy < spec) & (x >= dy) & (x < nx-dy)
     x_own = (dx < spec) & (y >= dx+1) & (y < ny-dx-1)
@@ -151,7 +172,10 @@ def ring_spec_final(values, mu, c1, c2, *, spec):
     n_species, _, _, nz, _ = values.shape
     ny, nx = mu.shape
     arrays = [jnp.asarray(values, jnp.float32), jnp.asarray(mu), jnp.asarray(c1), jnp.asarray(c2)]
-    return pl.pallas_call(partial(_ring_spec_final, nz=nz, ny=ny, nx=nx, spec=int(spec), interpret=_interpret()),
+    kt = _boundary.RETILE_KT
+    levels, warps = _boundary.retile_launch(nz, kt)
+    return pl.pallas_call(partial(_ring_spec_final, nz=nz, ny=ny, nx=nx, spec=int(spec), interpret=_interpret(),
+                                  **({'kt': kt} if kt else {})),
         out_shape=jax.ShapeDtypeStruct((n_species, nz, ny, nx), jnp.float32),
-        grid=((nx+31)//32, ny, n_species*nz), interpret=_interpret(),
-        compiler_params=pt.CompilerParams(num_warps=1), name='boundary_spec_final_real')(*arrays)
+        grid=((nx+31)//32, ny, n_species*levels), interpret=_interpret(),
+        compiler_params=pt.CompilerParams(num_warps=warps), name='boundary_spec_final_real')(*arrays)

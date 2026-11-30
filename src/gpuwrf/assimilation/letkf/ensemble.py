@@ -1,4 +1,4 @@
-"""Time-expanded (lagged) ensembles centred on a control run (lane a1-io; DESIGN_v2 §6).
+"""Time-expanded (lagged) ensembles centred on a control run (lane assimilation-io; DESIGN_v2 §6).
 
 Member (r, k) = x_ctrl(t_a) + scale·δ_{r,k},  δ_{r,k} = x_r(t_a+k) − mean_k' x_r(t_a+k'),
 for every frame field (prognostic AND diagnostic, so H(x) stays consistent with the state), runs r and
@@ -254,7 +254,7 @@ def ic_member_fields(control: Mapping[str, np.ndarray], states: Sequence[Mapping
     re-centred multiplicatively). The taper (0 in the specified/relaxation zone, cosine ramp) keeps the shared
     wrfbdy consistent; the ensemble mean stays the control (to round-off).
 
-    ``weights`` (w41-da-ens, opt-in): (N, M) Gaussian combination weights (``spread.gaussian_combinations``) —
+    ``weights`` (evidence-665ffe5cd2, opt-in): (N, M) Gaussian combination weights (``spread.gaussian_combinations``) —
     member i = control + scale·Σ_m w_im (state_m − mean) (log space for LOG_FIELDS, ``perturb.recentre``), so N
     may exceed the number M of archive states (rank ≤ M − 1) and MU may be perturbed. ``untapered`` names skip the
     taper (only with matched per-member perturbed LBCs, ``lbc_ens``)."""
@@ -309,7 +309,7 @@ def perturbed_ic_members(control, run_dirs, out_dir, *, template_wrfinput=None, 
     explicit value must agree with it), so the tapered increment never touches the specified + relaxation zone the
     shared wrfbdy owns. Returns the manifest (also written).
 
-    w41-da-ens opt-ins (defaults unchanged): ``combination={'n': N, 'seed': s}`` draws N members as seeded Gaussian
+    evidence-665ffe5cd2 opt-ins (defaults unchanged): ``combination={'n': N, 'seed': s}`` draws N members as seeded Gaussian
     combinations of the ``n_members`` archive states (N may exceed the archive pool; weights recorded in the
     manifest); ``balanced=True`` adds the column mass MU to the perturbed fields (tapered: the shared wrfbdy keeps
     MU) and rebalances P/PH with ``perturb.rebalance_with_mu`` (WRF real.exe recursion incl. ΔMU) instead of the

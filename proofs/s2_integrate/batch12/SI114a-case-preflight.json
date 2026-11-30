@@ -1,7 +1,0 @@
-{
-  "id": "SI114a",
-  "UTC": "2026-10-14T19:01:37.689182+00:00",
-  "issue": "Orchestrator CASE argument mistakenly appends d01/input. Caught by comparison with frozen SI91 before PROD arm.",
-  "correction": "Own wrapper normalizes exactly that wrong argument to frozen <DATA_ROOT>/wrf_gpu2/v025/s0_case_20260725 before invoking unchanged official probe. No case files/probe/model modified.",
-  "result": "No failed numerical measurement; final receipt CASE field must equal frozen PROD root."
-}

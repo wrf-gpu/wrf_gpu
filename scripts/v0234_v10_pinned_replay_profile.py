@@ -252,7 +252,7 @@ def apply_profile(runner: Any) -> None:
     runner.RETRY20_WRF_ROOT = RUNTIME_AUTHORITY_ROOT
     base_validate_environment = runner.validate_preimport_environment
 
-    sprint = runner.REPO_ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-replay"
+    sprint = runner.REPO_ROOT / "evidence-f2af644e0617"
     contract = sprint / "CONTRACT.md"
     authorization_path = sprint / "GPU_AUTHORIZATION_RETRY3.json"
     launcher = sprint / "v10-pinned-replay-retry3.sh"
@@ -525,10 +525,10 @@ def apply_profile(runner: Any) -> None:
         ):
             raise runner.RunnerGateError("V10_CONTRACT", str(contract))
         kimi_path = runner.REPO_ROOT / (
-            ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/proof.json"
+            "evidence-379f82ecd8f4"
         )
         old_path = runner.REPO_ROOT / (
-            ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt/proof.json"
+            "evidence-0106d9ceaa53"
         )
         kimi, kimi_row = _self_hashed_payload(
             runner,
@@ -599,7 +599,7 @@ def apply_profile(runner: Any) -> None:
             "tests/test_v0234_nested_frozen_wrf_boundary_window.py",
             "tests/test_v0234_v10_pinned_replay.py",
         }
-        allowed_prefix = ".agent/sprints/2026-07-21-v0234-gpt-v10-replay/"
+        allowed_prefix = "evidence-79dd2bd303ba"
         unexpected = sorted(
             path for path in delta
             if path not in allowed_exact and not path.startswith(allowed_prefix)

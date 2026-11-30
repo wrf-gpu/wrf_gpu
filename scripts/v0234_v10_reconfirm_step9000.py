@@ -29,7 +29,7 @@ from scripts import v0234_h5_terminal_step9000 as h5
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-reconfirm"
+SPRINT = ROOT / "evidence-bf320ce5972a"
 LOCK_LABEL = "v0234-gpt-v10-reconfirm"
 ORIGINAL_MODEL_COMMIT = "3b81fb5b093639e70c12cce87d602c45b326b18b"
 CANDIDATE_MODEL_COMMIT = "72fb78a87fda04519a241f5b00fdf2c1712063d7"
@@ -98,7 +98,7 @@ COMPUTE_PID_FILTER_SHA256 = (
 
 ICE_GPU_PROOF = (
     ROOT
-    / ".agent/sprints/2026-07-21-v0234-opus-late-ni-fix/"
+    / "evidence-3820e5d5d8c8"
     "OPUS_LATE_NI_GPU_CONFIRM_RESULT.json"
 )
 ICE_GPU_PROOF_FILE_SHA256 = (
@@ -109,7 +109,7 @@ ICE_GPU_PROOF_CANONICAL_SHA256 = (
 )
 ICE_BASELINE_PROOF = (
     ROOT
-    / ".agent/sprints/2026-07-21-v0234-opus-late-ni-fix/BASELINE_IMPACT.json"
+    / "evidence-ba6d97069682"
 )
 ICE_BASELINE_PROOF_FILE_SHA256 = (
     "9c8b7d3c8bf0fcb9f2670cba37c6853072a7d0404087329c948504819157e326"
@@ -163,7 +163,7 @@ EXPECTED_TIMING = {
     "hard_model_process_timeout_seconds": 7800,
     "interpretation": (
         "approximately 25 minutes compilation (cold plus observed lazy compile), "
-        "81 minutes integration/output measurement, and 8 minutes load/scoring; "
+        "81 minutes evidence-2c62fbdca2a5 measurement, and 8 minutes load/scoring; "
         "compile and measurement are not separately instrumented by the production runner"
     ),
 }
@@ -279,7 +279,7 @@ def _read_nonce_audit() -> tuple[dict[str, Any], dict[str, Any]]:
         "canonical_sha256": base_canonical,
         "file_sha256": _sha256(NONCE_AUDIT),
         "path": (
-            ".agent/sprints/2026-07-21-v0234-gpt-v10-reconfirm/"
+            "evidence-759c04b14e9d"
             "CONSUMED_NONCE_AUDIT.json"
         ),
         "unique_consumed_nonce_count": len(BASE_CONSUMED_NONCES),

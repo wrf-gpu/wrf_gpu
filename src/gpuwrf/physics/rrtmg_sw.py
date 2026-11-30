@@ -1,7 +1,7 @@
 """JAX shortwave RRTMG-style radiation column kernel for M5-S3."""
 
 from __future__ import annotations
-
+from gpuwrf.physics import rrtmg_constants
 from gpuwrf._x64_config import configure_jax_x64
 
 import os
@@ -129,7 +129,7 @@ _SWDDIR_V040_SPLIT = _env_bool("GPUWRF_SWDDIR_V040_SPLIT", False)
 
 
 def _sw_band_sums_mode():
-    """lever-phys LP02 (trace time): on the WRF-REAL fused path, one Pallas launch per
+    """evidence-0bebef9e34 LP02 (trace time): on the WRF-REAL fused path, one Pallas launch per
     band forms the layer optics, reftra and BOTH vrtqdr streams (total + clear) and
     emits g-summed fluxes (GPUWRF_RRTMG_SW_BAND_SUMS=1); =2 builds every band's taumol
     once per column tile and solves all bands in ONE launch (no band scan); =3 unrolls the
@@ -150,7 +150,7 @@ def _canonical_float():
 def _real_entry() -> bool:
     """WRF-REAL solver entry (state/tables REAL32) only when BOTH radiation fast flags
     are on, i.e. exactly when the coupler's shared preparation is REAL too
-    (physics_couplers._rrtmg_real_enabled; review-rrtmg32 A2). A single-flag
+    (physics_couplers._rrtmg_real_enabled; evidence-ab472135dc A2). A single-flag
     config keeps the f64 entry around the fused kernel instead of mixing an f64
     coupler with a REAL solver."""
 
@@ -198,7 +198,7 @@ def _default_sw_column_tile_cols() -> int:
 # transfer -- they set no array shape -- but as aux they were `jax.jit`
 # compile constants, and the coupler advances them with the forecast clock, so
 # every wrfout output time minted a NEW SW executable
-# (`.agent/sprints/2026-08-28-v0250-i1-identity-fused-truth/M9_RETRACE_PROOF.json`).
+# (`evidence-e3835bbcd054`).
 # As children the SW program depends on geometry only.  SW has no shape-setting
 # scalar, so its static aux is now empty.
 _SW_ARRAY_FIELDS: tuple[str, ...] = (
@@ -1425,8 +1425,8 @@ def _trunc_int(value):
 
 
 def _take_rows(table, idx):
-    """Gathers flattened WRF coefficient rows for every layer."""
-
+    if rrtmg_constants.CLIP_COEFFICIENT_ROWS:
+        return jnp.take(table, idx, axis=0, mode="clip")
     clipped = jnp.clip(idx, 0, table.shape[0] - 1)
     return jnp.take(table, clipped, axis=0)
 
@@ -2576,7 +2576,7 @@ def _sw_band_scan_optics_fluxes(
             sums_one = lambda *a: rad_sw_band_sums_aer.sw_band_flux_sums_aer(*a, aer)  # noqa: E731
             sums_all = lambda *a: rad_sw_band_sums_aer.sw_allband_flux_sums_aer(*a, aer)  # noqa: E731
         else:
-            sums_one, sums_all = rad_sw_band_sums.sw_band_flux_sums, rad_sw_band_sums.sw_allband_flux_sums
+            sums_one, sums_all, cloud_amount = rad_sw_band_sums.sw_band_flux_sums, rad_sw_band_sums.sw_allband_flux_sums, _sw_mask_operand(cloud_amount)
             if _SWDDIR_V040_SPLIT:  # opt-out: v0.4.0 delta-scaled direct beam
                 sums_one, sums_all = (partial(f, direct_scaled=True) for f in (sums_one, sums_all))
 
@@ -3393,3 +3393,13 @@ def _sw_mp_radii(state, nlev):
         return jnp.concatenate((v, jnp.full(v.shape[:-1] + (n,), value, v.dtype)), axis=-1)
     return RadiationRadii(extend(r.liquid_um, 2.5), extend(r.ice_um, 5.),
                           extend(r.snow_um, 10.), extend(r.snow_mass_factor, .99))
+
+
+def _sw_mask_operand(cloud_amount):
+    """GPUWRF_MCICA_FUSED_MASK: the McICA amount enters the band-sum kernel as int8, cast back to REAL at its load.
+
+    Exact: the amount is the bool McICA mask times the 0/1 g-point mask (tables.sw_gpoint_mask), so every value is
+    0 or 1. Flag off: the released f32 operand, unchanged.
+    """
+    from gpuwrf.kernels import rad_mcica
+    return cloud_amount.astype(jnp.int8) if rad_mcica._FUSED_MASK else cloud_amount

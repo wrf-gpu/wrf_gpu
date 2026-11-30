@@ -23,7 +23,7 @@ from netCDF4 import Dataset
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-rootcause"
+SPRINT = ROOT / "evidence-e88ef7b8d279"
 BASE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z"

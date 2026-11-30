@@ -1,5 +1,5 @@
 """CAM-MG GPU admission: mp11 runs on GPU again (stock-Triton native column,
-lane t-cammgws); the backend-dark refusal mechanism stays covered with a
+lane evidence-672e0b1147); the backend-dark refusal mechanism stays covered with a
 monkeypatched refused set."""
 import os
 from pathlib import Path

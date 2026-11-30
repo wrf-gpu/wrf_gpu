@@ -20,7 +20,7 @@ from gpuwrf.io.validation import lead_time_slice
 from gpuwrf.io.wrf_history_metadata import wrf_history_global_attributes
 
 
-CASE = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/cases/20260227_18z_a1')
+CASE = Path('<USER_HOME>/wrf_validation/run-evidence/cases/20260227_18z_a1')
 # The wn3 validation case is read-only external data, not a test fixture, and is not always present.
 # The two tests below check null namelist slots against a real Gen2 case (wrfinput files); skip them
 # with an explicit reason when the external case is absent rather than erroring the module.

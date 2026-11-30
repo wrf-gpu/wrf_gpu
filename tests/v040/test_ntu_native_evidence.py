@@ -4,7 +4,7 @@ import json
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
-PROOF=ROOT/'proofs/s2_ntu'
+PROOF=ROOT/'proofs/evidence_d4647f4d81'
 sys.path.insert(0,str(PROOF))
 from compare_compiled import compare, code_hash
 
@@ -17,18 +17,18 @@ STOCK='from jax.experimental import pallas as pl\n'
 
 
 def _measured_source(path,tmp_path):
-    # t-ntucompile: Triton-only typed global memory (tests/v040/
+    # evidence-05d4ef6786: Triton-only typed global memory (tests/v040/
     # test_column_typed_memory.py proves identical interpretation). Accept ONLY
     # this exact, reversible substitution of the measured kernel source.
     text=(ROOT/path).read_text()
     if path!='src/gpuwrf/kernels/phys_ntu.py' or TYPED not in text:return ROOT/path
-    # w41-redfix: the portability facade import. On CUDA gpuwrf.backends.pallas returns the
+    # evidence-e7a0783afe: the portability facade import. On CUDA gpuwrf.backends.pallas returns the
     # stock pallas_call object; the mp56 program lowered for CUDA is byte-identical with
-    # either import (jaxpr + StableHLO, proofs/w41_redfix/FACADE_IMPORT_CUDA_LOWERING.json).
+    # either import (jaxpr + StableHLO, proofs/evidence_e7a0783afe/FACADE_IMPORT_CUDA_LOWERING.json).
     assert text.count(FACADE)==1 and STOCK not in text
     text=text.replace(FACADE,STOCK)
     assert text.count(TYPED)==1 and 'plt.load(ref.at[col,index]' not in text
-    # t-ntucompile G05: 2 warps (no replicated level lanes) gives BITWISE outputs on
+    # evidence-05d4ef6786 G05: 2 warps (no replicated level lanes) gives BITWISE outputs on
     # real c88 GPU columns and is faster; Triton-only, interpretation ignores it.
     WARPS='plt.CompilerParams(num_warps=2)'
     assert text.count(WARPS)==1
@@ -39,17 +39,17 @@ def _measured_source(path,tmp_path):
 
 
 def _byte_proven(path,live,receipt):
-    # t-ntucompile NaN shortcut in find_rc0: the rerun of the frozen observations
+    # evidence-05d4ef6786 NaN shortcut in find_rc0: the rerun of the frozen observations
     # with the changed math.py is bitwise identical (912/912, same NPZ SHA).
-    proof=json.loads((ROOT/'proofs/t_ntucompile/NAN_SHORTCUT_BYTE.json').read_text())
+    proof=json.loads((ROOT/'proofs/evidence_05d4ef6786/NAN_SHORTCUT_BYTE.json').read_text())
     if (path=='src/gpuwrf/physics/ntu/math.py' and live==proof['candidate_math_code_hash']
             and proof['measured_source_math_sha256']==receipt['source_code_sha256'][path]
             and proof['candidate_observations_sha256']==proof['frozen_observations_sha256']==receipt['observations_sha256']
             and proof['bitwise']['bitwise_equal'] and proof['bitwise']['arrays']==912):
         return receipt['source_code_sha256'][path]
-    # t-ntucompile small_dt skip (support.masked_call + regenerated advance_small call):
+    # evidence-05d4ef6786 small_dt skip (support.masked_call + regenerated advance_small call):
     # same frozen-observation rerun, bitwise 912/912 with the same NPZ SHA.
-    skip=json.loads((ROOT/'proofs/t_ntucompile/SKIP_SMALL_DT_BYTE.json').read_text())
+    skip=json.loads((ROOT/'proofs/evidence_05d4ef6786/SKIP_SMALL_DT_BYTE.json').read_text())
     if (live==skip['candidate_code_hash'].get(path)
             and skip['measured_source_code_hash'][path]==receipt['source_code_sha256'][path]
             and skip['candidate_observations_sha256']==skip['frozen_observations_sha256']==receipt['observations_sha256']

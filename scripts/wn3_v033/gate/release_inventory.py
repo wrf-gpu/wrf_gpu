@@ -4,9 +4,9 @@ import hashlib
 import json
 from pathlib import Path
 
-G = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate')
-I = Path('<USER_HOME>/wrf_gpu2_lanes/integrate')
-M = Path('<USER_HOME>/wrf_gpu2_lanes/mass-opus/MO13')
+G = Path('<USER_HOME>/wrf_validation/run-evidence/V33/gate')
+I = Path('<USER_HOME>/wrf_validation/run-evidence')
+M = Path('<USER_HOME>/wrf_validation/evidence-f94e629c68/MO13')
 
 
 def receipt(path):
@@ -110,14 +110,14 @@ def main():
         ('REFTRA source review/oracles/OFF controls', 'REUSE', '5ab SOURCE MERGE, reviewed source unchanged; no repeat review/tests'),
         ('E41 barrier numeric/oracle proofs', 'REUSE CONDITIONAL', 'carry forward after minimal whole-program same-input byte proof; no new long run solely for barriers'),
         ('E41 compiled programs', 'NEEDED', 'STACK <=256 every final W3 executable (Monica + WN3); exact-source/cubin receipts'),
-        ('P0 A5 original-WRF SC/LANDNIGHT', 'OWNER MATCH', 'b-core + mass-opus bind existing proof to final inputs; repeat only if REFTRA changes tested operands/results'),
+        ('P0 A5 original-WRF SC/LANDNIGHT', 'OWNER MATCH', 'dynamics-core + evidence-f94e629c68 bind existing proof to final inputs; repeat only if REFTRA changes tested operands/results'),
         ('REFTRA ON KEY-IN-EFFECT', 'NEEDED', 'A9 W3R d02/d03 all3days; frozen sw_clear, TOA bound unchanged'),
         ('D6 strict24 and72 + A3 floor', 'NEEDED', 'REFTRA ON changes forecast results; final composed W3 only; derive strict24 from same frozen72 reports'),
         ('all-frame integrity/R4/classes/annex', 'NEEDED', 'REFTRA ON affects final frames; no sampled/top-level substitute; original caps unchanged'),
-        ('R32 twin / paired station72h', 'NEEDED', 'final W3R/W3P + 0115 primary/replicates; alisios + mass-opus frozen rules'),
-        ('G-PD / F1pp / G-OVG / URBAN / BD92C', 'NEEDED', 'affected final W3 output, mass-opus/integrate owners; A7/A8 inputs/limits preserved'),
+        ('R32 twin / paired station72h', 'NEEDED', 'final W3R/W3P + 0115 primary/replicates; alisios + evidence-f94e629c68 frozen rules'),
+        ('G-PD / F1pp / G-OVG / URBAN / BD92C', 'NEEDED', 'affected final W3 output, evidence-f94e629c68/integrate owners; A7/A8 inputs/limits preserved'),
         ('W3 runtime/VRAM', 'NEEDED', 'measure necessary composed canary/timing; do not infer speed from bitwise values'),
-        ('all72h paired plots + release docs', 'NEEDED', 'release-docs uses final W3 extraction; W2 113PNG remain prior-source context'),
+        ('all72h paired plots + release docs', 'NEEDED', 'release-evidence uses final W3 extraction; W2 113PNG remain prior-source context'),
     ]
     previous = [context(name, G / 'arms0227' / name) for name in
                 ('V0227', 'V0227M', 'V0408', 'V0115', 'W2bR', 'W0408', 'W0115', 'Z0115_ZP', 'Z0115_ZR')]

@@ -2,7 +2,7 @@
 
 The synthetic base is built WRF-balanced with icvariant._rebalance, so the balance tests here check the
 wiring (increment, closures, refusals); the independent WRF calibration of the relations is the real
-real.exe files (EOS rel <= 3.4e-7, THM <= 4.4e-5 K, lane notes v46-icvariant).
+real.exe files (EOS rel <= 3.4e-7, THM <= 4.4e-5 K, lane notes evidence-be18207bc4).
 """
 import hashlib
 import importlib.util
@@ -120,7 +120,7 @@ def case(tmp_path):
 
 
 def _admission(tmp_path, base_case, deliver, rows, **over):
-    a = {'schema': iv.SCHEMA, 'status': 'ISSUED', 'issued_by': 'alisios_mgr', 'variant_id': 'SND1SHARP_v1',
+    a = {'schema': iv.SCHEMA, 'status': 'ISSUED', 'issued_by': 'release_operator', 'variant_id': 'SND1SHARP_v1',
          'policy': iv.POLICY_A1, 'contract_sha256': iv.CONTRACT_SHA256,
          'issued_utc': '2026-10-31T00:00:00Z', 'valid_until_utc': '2026-11-01T00:00:00Z',
          'truth_allowed': False, 'GPU_launch_authorized': False,
@@ -590,7 +590,7 @@ def test_v3_R1_key_proof_refuses_foreign_env_before_loading(case, monkeypatch):
 
 def test_v3_real_0530_receipt_still_verifies():
     """Carry the real 0530 CPU key proof (v2 smoke, no reload): it satisfies the frozen v3 context."""
-    lane = Path('<USER_HOME>/wrf_gpu2_lanes/v46-icvariant/smoke/KEYS.json')
+    lane = Path('<USER_HOME>/wrf_validation/evidence-be18207bc4/smoke/KEYS.json')
     if not lane.exists():
         pytest.skip('lane receipt not on this host')
     r = json.loads(lane.read_text())

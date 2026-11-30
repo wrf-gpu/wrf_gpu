@@ -1,6 +1,0 @@
-{
-  "restored_source": "6e911aa42c6f9559a0a720526d3e7fb915bfdd07",
-  "function": "_surface_diagnostics_for_output",
-  "source_sha256": "5a1f910d9bb439265e3216abf2e217aa3930ba7b523fa4ac355efb3c4ea70191",
-  "scope": "actual prior helper restored in module globals; real daily loop unchanged"
-}

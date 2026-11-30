@@ -28,7 +28,7 @@
     "oracle": {
       "inputs": "actualPROD d02 parent/child and actualWN3d03 parent/child columns, all7 active species/corners and three child times per parentinterval; record inputSHAs/sourceSHA/callerconfig",
       "producer": "unchanged source-literal independent WRF SINT+bdy_interp/coupling, existing rtol2e-7 atol2e-7; REAL32 fieldSINT byte equality when matching source dtype",
-      "consumer": "unchanged extracted pristine Fortran REAL4 relax_bdy_scalar + spec_bdytend q + solve_em mapping, existing b-diff bounds RMS<=2e-5*max(1,rmsref),MAX<=2e-4*max(1,maxref); NumPy source literal stricter existing rtol2e-7 atol2e-7 also",
+      "consumer": "unchanged extracted pristine Fortran REAL4 relax_bdy_scalar + spec_bdytend q + solve_em mapping, existing diffusion-kernels bounds RMS<=2e-5*max(1,rmsref),MAX<=2e-4*max(1,maxref); NumPy source literal stricter existing rtol2e-7 atol2e-7 also",
       "mutation": "removing allocatedrecords or parentforcing must fail active-column oracle; no absentleafzero passes"
     },
     "restart": "all7 new records present and dtype/shape/bytes preserved through operational carry restart; no loop None->array structure change",
@@ -36,5 +36,5 @@
     "S1": "same-source flags/input matched exclusive warm root/fullbenchmark before/after, compile separate, cost measured not assumedtiny"
   },
   "gpu_schedule": "short components first underlock<=900, manager-scheduled cold<=3600 only aftergreenCPUproof and queue grant; PROD6h+D6/S1 in nextmergewave, no use of old cache as same-source baseline",
-  "caches": "CPU disabled; oracle build <USER_HOME>/wrf_gpu2_lanes/host-sync/B36/oracle; allownGPU caches declared atarmregistration thenexactcleanup"
+  "caches": "CPU disabled; oracle build <USER_HOME>/wrf_validation/run-evidence/B36/oracle; allownGPU caches declared atarmregistration thenexactcleanup"
 }

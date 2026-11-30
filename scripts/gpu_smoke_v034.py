@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""v0.3.4 GPU smoke for the wave-O1 experimental schemes (lane o1-gpusmoke).
+"""v0.3.4 GPU smoke for the wave-O1 experimental schemes (lane evidence-a1c47caefe).
 
 For every candidate scheme that is wired on THIS source tree (catalog IMPLEMENTED +
 operational-suite admission), run the Swiss 42x42 d01 case (examples/switzerland_d01)
 with the release defaults and that ONE option changed: cold compile + N root steps,
 every carry leaf finite, then the E41 static gate on the scheme's private JAX cache
-(scripts/gpu_smoke_e41.py; the opus-a19 gate tools are gone), cache deleted afterwards.
+(scripts/gpu_smoke_e41.py; the evidence-e2e3529050 gate tools are gone), cache deleted afterwards.
 
 Orchestrator (inside the GPU lock, after ALISIOS posts GPU FREI)::
 
-    source <USER_HOME>/wrf_gpu2_lanes/driver_bridge_59591/bridge.env
-    scripts/with_gpu_lock.sh --label o1-gpusmoke -- \\
-        python scripts/gpu_smoke_v034.py --out <USER_HOME>/wrf_gpu2_lanes/o1-gpusmoke/run --deadline 18:57
+    source <USER_HOME>/wrf_validation/evidence_b040fedde3/bridge.env
+    scripts/with_gpu_lock.sh --label evidence-a1c47caefe -- \\
+        python scripts/gpu_smoke_v034.py --out <USER_HOME>/wrf_validation/evidence-a1c47caefe/run --deadline 18:57
 
 CPU dry run (plumbing check, 1 step, no GPU)::
 
@@ -40,18 +40,18 @@ E41 = ROOT / "scripts" / "gpu_smoke_e41.py"
 
 #: risk order (largest/most novel device programs first); key -> namelist edits
 SCHEMES: dict[str, dict] = {
-    "ra3_cam": {"lane": "o1-camrad", "catalog": [("ra_lw_physics", 3), ("ra_sw_physics", 3)],
+    "ra3_cam": {"lane": "evidence-8d4abd7d4f", "catalog": [("ra_lw_physics", 3), ("ra_sw_physics", 3)],
                 "replace": {"ra_lw_physics": 3, "ra_sw_physics": 3}, "drop": ("radiation_diagnostics",)},
-    "mp18_nssl": {"lane": "o1-nssl", "catalog": [("mp_physics", 18)], "replace": {"mp_physics": 18}},
-    "mp40_morraero": {"lane": "o1-morraero", "catalog": [("mp_physics", 40)], "replace": {"mp_physics": 40}},
-    "cu5_grell3d": {"lane": "o1-grell", "catalog": [("cu_physics", 5)],
+    "mp18_nssl": {"lane": "evidence-73fc107bfb", "catalog": [("mp_physics", 18)], "replace": {"mp_physics": 18}},
+    "mp40_morraero": {"lane": "evidence-f158674ad0", "catalog": [("mp_physics", 40)], "replace": {"mp_physics": 40}},
+    "cu5_grell3d": {"lane": "evidence-066e507dc1", "catalog": [("cu_physics", 5)],
                     "replace": {"cu_physics": 5, "cumulus_cadence_steps": 1, "cudt_minutes": 0.0}},
-    "cu93_grelldev": {"lane": "o1-grell", "catalog": [("cu_physics", 93)],
+    "cu93_grelldev": {"lane": "evidence-066e507dc1", "catalog": [("cu_physics", 93)],
                       "replace": {"cu_physics": 93, "cumulus_cadence_steps": 1, "cudt_minutes": 0.0}},
-    "cu4_sas": {"lane": "o1-sas", "catalog": [("cu_physics", 4)], "replace": {"cu_physics": 4}},
-    "km3_smag3d": {"lane": "o1-smag3d", "catalog": [("km_opt", 3)], "replace": {"diff_opt": 2, "km_opt": 3}},
-    "bl9_camuw": {"lane": "o1-camuw", "catalog": [("bl_pbl_physics", 9)], "replace": {"bl_pbl_physics": 9}},
-    "sf3_ruc": {"lane": "o1-ruc", "catalog": [("sf_surface_physics", 3)], "replace": {}, "ruc": True},
+    "cu4_sas": {"lane": "evidence-34c5621e3b", "catalog": [("cu_physics", 4)], "replace": {"cu_physics": 4}},
+    "km3_smag3d": {"lane": "evidence-d984f1a8eb", "catalog": [("km_opt", 3)], "replace": {"diff_opt": 2, "km_opt": 3}},
+    "bl9_camuw": {"lane": "evidence-d468e42530", "catalog": [("bl_pbl_physics", 9)], "replace": {"bl_pbl_physics": 9}},
+    "sf3_ruc": {"lane": "evidence-bf4f97b13d", "catalog": [("sf_surface_physics", 3)], "replace": {}, "ruc": True},
 }
 #: optional control arm (release defaults, no change), only if time remains
 CONTROL = "release_default"
@@ -266,7 +266,7 @@ def _lane_merged(lane: str) -> bool:
     """Merge evidence on this tree: the lane branch tip is an ancestor of HEAD, or a
     'merge <lane>' commit exists (the catalog alone cannot tell an old scaffold from the lane)."""
 
-    branch = f"lane/{lane}"
+    branch = f"evidence-8b3cd78023c2{lane}"
     if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", branch, "HEAD"],
                       capture_output=True).returncode == 0:
         return True

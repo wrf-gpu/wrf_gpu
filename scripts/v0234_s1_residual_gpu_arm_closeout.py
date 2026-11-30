@@ -29,7 +29,7 @@ from scripts import v0234_first_interval_momentum_wrf_reassemble as wrf  # noqa:
 from scripts import v0234_s1_dyn_attribution_fable5 as s1  # noqa: E402
 from scripts import v0234_s1_operator_ledger as ledger  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 CANDIDATE_PROOF = SPRINT / "candidate-cpu-proof.json"
 CANDIDATE_SELF = "500db72270e5bd0d5eceb5c37a807cc530d41d38bc716f1c71c754906ea6e8b9"
 PREDICTIONS = Path(

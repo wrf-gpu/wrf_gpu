@@ -170,7 +170,7 @@ _IMPLEMENTED: Mapping[str, frozenset[int]] = {
     # CPU-oracle-qualified including cumulus number sources; single domains, GPU qualification pending.
     "mp_physics": frozenset({0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 26, 28, 38, 40, 50, 51, 52, 53, 55, 56, 97, 11}),
 
-    # cu=5 Grell-3D + cu=93 Grell-Devenyi (v0.3.4 o1-grell): line-faithful JAX ports
+    # cu=5 Grell-3D + cu=93 Grell-Devenyi (v0.3.4 evidence-066e507dc1): line-faithful JAX ports
     # of G3DRV/conv_grell_spread3d and GRELLDRV, machine-precision vs pristine-WRF
     # multi-column tile oracles (proofs/v034); CPU-oracle-qualified; GPU/coupled-
     # forecast qualification pending. NOT oracle-verified (no staged column exercises
@@ -187,9 +187,9 @@ _IMPLEMENTED: Mapping[str, frozenset[int]] = {
     # bl=3 GFS is the v0.17 jit/vmap-traceable port of phys/module_bl_gfs.F
     # (BL_GFS -> MONINP, savepoint-parity gated, proofs/v017/gfs_oracle.py ~1e-13);
     # nonlocal-K; WRF admits it only with isfc=2 (module_physics_init.F:3743), so it
-    # pairs with sf_sfclay=3 and consumes that single SF_GFS solve (t-cfix-sfc F13).
+    # pairs with sf_sfclay=3 and consumes that single SF_GFS solve (evidence-5ce7d7ceeb F13).
     # bl=11 Shin-Hong is the scale-aware PBL port, BYTE vs a pristine-WRF REAL4
-    # public-call oracle incl. the TKE diagnostic (proofs/t_shinhong);
+    # public-call oracle incl. the TKE diagnostic (proofs/evidence_190079aad6);
     # CPU-oracle-qualified, GPU/coupled-forecast qualification pending. bl=12 GBM is the
     # v0.18 JAX/vmap moist prognostic-TKE PBL port.
     # bl=9 CAM-UW is the v0.3.4 faithful r8 port (proofs/v034/camuw_oracle):
@@ -206,7 +206,7 @@ _IMPLEMENTED: Mapping[str, frozenset[int]] = {
     # sf_surface=7 (Pleim-Xiu 2-layer ISBA LSM) is v0.17 operationally scan-wired
     # (coupling.pleim_xiu_surface_hook.pleim_xiu_surface_step over the fp64
     # pristine-WRF-oracle-validated physics.lsm_pleim_xiu SURFPX+QFLUX port).
-    # sf_surface=3 (RUC LSM) is v0.3.4 scan-wired (lane o1-ruc): faithful JAX LSMRUC
+    # sf_surface=3 (RUC LSM) is v0.3.4 scan-wired (lane evidence-bf4f97b13d): faithful JAX LSMRUC
     # port physics.ruclsm via coupling.ruc_surface_hook.ruc_surface_step, CPU-oracle-
     # qualified (proofs/v034/oracle/ruclsm); see _IMPLEMENTED_NOTES.
     "sf_surface_physics": frozenset({0, 1, 2, 3, 4, 7, 8}),
@@ -221,7 +221,7 @@ _IMPLEMENTED: Mapping[str, frozenset[int]] = {
     # any SW selection since HSRAD is the sole radiative call), savepoint-parity-
     # proven against the unmodified WRF source at fp64
     # (proofs/v017/held_suarez_lw_savepoint_parity.json).
-    # ra_lw=3 (CAM LW) is v0.3.4 scan-wired (lane o1-camrad): physics.ra_cam port of
+    # ra_lw=3 (CAM LW) is v0.3.4 scan-wired (lane evidence-8d4abd7d4f): physics.ra_cam port of
     # phys/module_ra_cam.F via coupling.cam_radiation; see _IMPLEMENTED_NOTES.
     "ra_lw_physics": frozenset({0, 1, 3, 4, 5, 7, 31, 99}),
     # ra_sw=1 (Dudhia, Stephens-1984 broadband SW) and ra_sw=2 (GSFC/Chou-Suarez
@@ -230,7 +230,7 @@ _IMPLEMENTED: Mapping[str, frozenset[int]] = {
     # dispatched in runtime.operational_mode by OperationalNamelist.ra_sw_physics).
     # ra_sw=7/99 (FLG/GFDL-Eta) are accepted reference-only
     # in v0.18 for real-WRF oracle/parity work, not operational scan-wiring.
-    # ra_sw=3 (CAM SW) is v0.3.4 scan-wired (lane o1-camrad), see _IMPLEMENTED_NOTES.
+    # ra_sw=3 (CAM SW) is v0.3.4 scan-wired (lane evidence-8d4abd7d4f), see _IMPLEMENTED_NOTES.
     "ra_sw_physics": frozenset({0, 1, 2, 3, 4, 5, 7, 99}),
 }
 
@@ -244,7 +244,7 @@ _REFERENCE_ONLY: Mapping[str, dict[int, tuple[str, str]]] = {
     "mp_physics": {
     },
     "cu_physics": {
-        # cu=4 scale-aware GFS SAS (v0.3.4 o1-sas, manager decision 2026-10-10): pristine WRF
+        # cu=4 scale-aware GFS SAS (v0.3.4 evidence-34c5621e3b, manager decision 2026-10-10): pristine WRF
         # ARW refuses it (share/module_check_a_mundo.F:671 FATAL; the call path would also pass
         # an absent DYNMM as DY). The faithful kernel (physics.cumulus_scalesas, bitwise vs the
         # pristine WRF REAL build of module_cu_scalesas.F, proofs/v034/scalesas) and its scan
@@ -267,7 +267,7 @@ _REFERENCE_ONLY: Mapping[str, dict[int, tuple[str, str]]] = {
         # (cumulus_ntiedtke + cumulus_ntiedtke_jax), scan-wired via
         # coupling.scan_adapters.ntiedtke_adapter.
         # cu=5 Grell-3D and cu=93 Grell-Devenyi graduated to IMPLEMENTED in v0.3.4
-        # (o1-grell; CPU-oracle-qualified, GPU qualification pending).
+        # (evidence-066e507dc1; CPU-oracle-qualified, GPU qualification pending).
 
     },
     # sf_surface_physics=1 (5-layer thermal-diffusion slab LSM) was REFERENCE_ONLY
@@ -294,16 +294,16 @@ _REFERENCE_ONLY: Mapping[str, dict[int, tuple[str, str]]] = {
 }
 
 
-# v0.3.4 (lane o1-nlbind, measured): scan-wired codes that ``gpuwrf run`` CANNOT
+# v0.3.4 (lane evidence-d69ca80d5b, measured): scan-wired codes that ``gpuwrf run`` CANNOT
 # run under the release defaults (REAL32 carry, GPUWRF_FAST_DEFAULTS on): through
 # the real CLI loader on the Swiss RD11 case the production step cannot be traced
-# (proofs/o1_nlbind/cli_support_matrix.json).  Until v0.3.3 the CLI never bound
+# (proofs/evidence_d69ca80d5b/cli_support_matrix.json).  Until v0.3.3 the CLI never bound
 # these keys, so the crash was masked by silently running the default scheme.
 # They move IMPLEMENTED -> REFERENCE_ONLY (validated column kernels, not runnable
 # operationally) so validate_operational_namelist refuses them before compute.
 _RELEASE_CARRY_UNRUNNABLE: Mapping[str, dict[int, str]] = {
     "mp_physics": {
-        # v0.4.0 O2 (o2-rootbdy): 24/28/40 now take WRF's flow_dep_bdy for their extra root
+        # v0.4.0 O2 (evidence-77e41db934): 24/28/40 now take WRF's flow_dep_bdy for their extra root
         # species (root_scalar_rk1_split flow_only) and are IMPLEMENTED again (_IMPLEMENTED_NOTES).
     },
 }
@@ -674,7 +674,7 @@ OUT_OF_SCOPE_FEATURES: tuple[OutOfScopeFeature, ...] = (
 _OUT_OF_SCOPE_CODES: Mapping[str, dict[int, OutOfScopeFeature]] = {}
 
 #: Feature-switch values that ARE implemented although other values of the switch are
-#: out of scope: grid_fdda=1 PSU grid analysis nudging (v0.4.0 lane o2-fdda,
+#: out of scope: grid_fdda=1 PSU grid analysis nudging (v0.4.0 lane evidence-d72b560b65,
 #: assimilation.fdda_grid; &fdda details checked by io.fdda_namelist).
 _IMPLEMENTED_FEATURE_VALUES: Mapping[str, frozenset[int]] = {"grid_fdda": frozenset({1, 2}),
     "obs_nudge_opt": frozenset({1}),
@@ -787,7 +787,7 @@ _GECROS_REFUSAL_REASON = (
     "so cold-start crops cannot emerge. Its unassigned module parameters "
     "(including CFO/YGO) remain zero; 8/8 active-column probes produced "
     "NaN/Inf yield in STATE_GECROS(45). No functional pristine WRF oracle "
-    "exists. See proofs/s2_gecros/UPSTREAM_WRF_BUGS.md."
+    "exists. See proofs/evidence_63efe969b8/UPSTREAM_WRF_BUGS.md."
 )
 
 _RECOGNIZED_CONTROLS: tuple[RecognizedControl, ...] = (
@@ -950,7 +950,7 @@ _RECOGNIZED_CONTROLS: tuple[RecognizedControl, ...] = (
     RecognizedControl(
         "bl_mynn_mixlength", "MYNN-mixing-length",
         frozenset({1}),
-        # v0.3.4 (o1-nlbind): no mixlength option reaches the MYNN port; it runs 1.
+        # v0.3.4 (evidence-d69ca80d5b): no mixlength option reaches the MYNN port; it runs 1.
         "recognized; the port runs the WRF-default MYNN mixing length "
         "bl_mynn_mixlength=1 (nonlocal/BouLac blend, physics/mynn_constants.py); "
         "options 0 and 2 are not bound.",
@@ -1326,17 +1326,17 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "MYNN merge exactly as WRF (MYNN keeps its own SGS chain). History CLDFRA = radiation input fraction. "
     "Literal REAL4 BYTE vs verbatim pristine on 640 real columns; compiled path within WRF FMA/input-ULP "
     "envelope, XLA log10 small-condensate branch <=15 ulp disclosed. RRTMG 4/4 only; mp 0/1/3/5/11/P3 "
-    "refused. proofs/w41_icloud.",
+    "refused. proofs/evidence_941400d07f.",
     ("icloud", 0): "GPU-qualified (v0.4.2: WN3 0227 3-nest 24 h D6 PASS 3/3 vs original CPU-WRF icloud=0, E41 PASS). WRF 4.7.1 radiation_driver "
     "icloud=0: CLDFRA = 0 and no cloud-fraction branch (no icloud_bl merge); RRTMG LW/SW skip every condensate and "
     "effective-radius input (IF ICLOUD .ne. 0), so radiation is cloud-free while microphysics, MYNN SGS clouds and "
     "dynamics run unchanged (cloud-radiation decoupling switch). History CLDFRA = 0 like WRF. Port within the frozen "
     "RRTMG bounds of the pristine radiation_driver on 16 real WN3 columns; with the v0.4.1 SWDDIR fix (inert under "
-    "icloud=0). RRTMG 4/4 only. proofs/w42_icloud0.",
+    "icloud=0). RRTMG 4/4 only. proofs/evidence_96ece36c39.",
     ("icloud", 2): "GPU-qualified (v0.4.1: WN3 0227 3-nest 24 h D6 PASS 3/3 vs original CPU-WRF icloud=2, E41 PASS). WRF 4.7.1 "
     "radiation_driver icloud=2 (cal_cldfra2: binary qc+qi > 1e-6), replaces the icloud=1 block incl. the icloud_bl "
     "MYNN merge exactly as WRF. History CLDFRA = radiation input fraction (binary). Literal BYTE vs pristine "
-    "cal_cldfra2. RRTMG 4/4 only. proofs/w41_icloud, proofs/w41_icloud2.",
+    "cal_cldfra2. RRTMG 4/4 only. proofs/evidence_941400d07f, proofs/evidence_517c0b02b1.",
     ("mp_physics",11): "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. Experimental original nonchem CAM-MG/macrophysics/modal activation, REAL4 seam and held carry with WRF DOUBLE internal island. All48 original public calls literal BYTE; native CPU artifact within independently frozen WRF FMA/input-ULP bounds. No mandatory mp11/bl9/ra3 pairing in WRF; cu!=7 and shcu!=2 warn and zero their convection operands. Native CUDA column compiled by stock Triton 3.6 (pip triton==3.6.*, required for GPU mp11) and launched via jaxlib triton_kernel_call (XLA's bundled Triton miscompiles it to zero precipitation); GPU admitted again (see KNOWN_ISSUES.md#cam-mg-gpu-precipitation); GPU frozen pristine controls and an active 44-level column match the CPU literal; native E41 STACK 1240 B/255 regs disclosed; coupled D6 pending. Standalone shallow convection remains unported.",
     **{('cu_physics',option):'Experimental CPU-oracle-qualified MSKF/KF-CuP/CAM-ZM family; GPU/coupled-forecast/E41 qualification pending. '
        'Dedicated pristine WRF REAL/DOUBLE bodies, actual surface/PBL producers, resident cadence and full restart carry, '
@@ -1361,7 +1361,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     **{("mp_physics", code): "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
        "Experimental P3 REAL column port: literal no-FMA BYTE against pristine WRF; compiled "
        "within independently measured WRF FMA spread and source-derived near-zero radius bound "
-       "(proofs/s2_p3/COMPILED_BOUND.md). Conditional rime/volume, second ice or sqrt(N*Z) carry, "
+       "(proofs/evidence_4081f2790a/COMPILED_BOUND.md). Conditional rime/volume, second ice or sqrt(N*Z) carry, "
        "root scalar/flow_dep_bdy, held cloud/ice radii with P3 RRTMG snow-optics mediation, "
        "Held WRF diameter/density/fall-speed history per category and lossless restart. Single domains only. Native resource/E41 flags "
        "and D6 forecast qualification pending."
@@ -1371,10 +1371,10 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
        "activation and cold aerosol initialization gates BYTE. All 28 prognostics, CCNTY1..4, "
        "root moist/scalar boundary transport, original REAL accumulated totals, history and restart. "
        "Single domains only; original DOUBLE gamma/aerosol lookup/Newton islands retained. "
-       "Upstream compiler-zero initialization/scratch sensitivity disclosed in proofs/s2_ntu/UPSTREAM_WRF_BUGS.md. "
-       "313 small compiled excesses beyond fixed original input-ULP/FMA controls are disclosed in proofs/s2_ntu/COMPILED_DEVIATIONS.json; D6 decides. "
+       "Upstream compiler-zero initialization/scratch sensitivity disclosed in proofs/evidence_d4647f4d81/UPSTREAM_WRF_BUGS.md. "
+       "313 small compiled excesses beyond fixed original input-ULP/FMA controls are disclosed in proofs/evidence_d4647f4d81/COMPILED_DEVIATIONS.json; D6 decides. "
        "Native column kernel compiles on GPU with typed global memory (whole Swiss step program 5 min 11 s; "
-       "proofs/t_ntucompile). Actual GPU E41: FAIL, ntu_mp56_column STACK 3496 B per thread vs the 256 B default cap "
+       "proofs/evidence_05d4ef6786). Actual GPU E41: FAIL, ntu_mp56_column STACK 3496 B per thread vs the 256 B default cap "
        "(opt-in resource disclosure; default hard gate unchanged; measured at 4 warps, the kernel now runs 2 warps with "
        "bitwise-identical outputs). Measured kernel-only runtime on two real cloudy 1764-column Swiss states: "
        "0.286-0.389 s per call (2 warps + aerosol-inversion NaN shortcut, bitwise-identical outputs; pre-shortcut 2-warp "
@@ -1387,26 +1387,26 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
        "Original gammln DOUBLE island retained. Small compiled rounding excesses are "
        "disclosed experimental deviations; D6 decides (docs/JENSEN_ISHMAEL.md). "
        "Native column kernel compiles and runs on GPU with typed global memory and interpretation-identical gather "
-       "bounds (whole Swiss step program ~5-6 min; proofs/t_ntucompile). Actual GPU E41: FAIL, jensen_mp55_column "
+       "bounds (whole Swiss step program ~5-6 min; proofs/evidence_05d4ef6786). Actual GPU E41: FAIL, jensen_mp55_column "
        "STACK 5472 B per thread vs the 256 B default cap (opt-in resource disclosure; default hard gate unchanged). "
        "WRF fall speeds, diameters, densities and aspect ratios are held per habit with E78 restart "
        "validation (docs/physics/ice_diagnostics.md). Ice type and radar diagnostics remain omitted.",
 
 
     ('bl_pbl_physics', 1): ("YSU. Single domain: v0.4.0 composite c02 24 h D6 PASS vs original CPU-WRF (E41 FAIL disclosed). "
-        "Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C2, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.024, T2 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/w41_nestqual/NESTQUAL_SUMMARY.json."),
+        "Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C2, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.024, T2 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json."),
     ('bl_pbl_physics', 7): ("ACM2 (Pleim). Single domain: v0.4.0 composite c05 24 h D6 PASS vs original CPU-WRF (E41 FAIL disclosed). "
-        "Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C4, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.069, V10 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/w41_nestqual/NESTQUAL_SUMMARY.json."),
+        "Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C4, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.069, V10 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json."),
     ('bl_pbl_physics', 11): ("Shin-Hong scale-aware. Single domain: v0.4.0 composite c07 24 h D6 PASS vs original CPU-WRF (E41 FAIL disclosed). "
-        "Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C3, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.059, V10 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/w41_nestqual/NESTQUAL_SUMMARY.json."),
-    ('bl_pbl_physics', 16): 'EXPERIMENTAL: CPU-oracle-qualified against unchanged WRF 4.7.1 REAL32 with compiler-defined zero initialization and FP traps off (30 carried cases per scheme). Single domain: v0.4.0 composite c10 24 h D6 PASS vs original CPU-WRF (E41 FAIL disclosed). Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C7, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.110, V10 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/w41_nestqual/NESTQUAL_SUMMARY.json. Upstream undefined reads (KEPS ttke GET_PBLH:822, radsum:1068, top dtmdz; EEPS radsum:748) materially affect outputs under alternate initialization. This port explicitly mirrors zero semantics. Requires sf_sfclay_physics=1; transports Registry epsilon/TKE scalars and requires versioned restart carry. See docs/EEPS_KEPS.md and proofs/s2_keps/initialization_sensitivity.json.',
-    ('bl_pbl_physics', 17): 'EXPERIMENTAL: CPU-oracle-qualified against unchanged WRF 4.7.1 REAL32 with compiler-defined zero initialization and FP traps off (30 carried cases per scheme); GPU/coupled-forecast qualification pending. Upstream undefined reads (KEPS ttke GET_PBLH:822, radsum:1068, top dtmdz; EEPS radsum:748) materially affect outputs under alternate initialization. This port explicitly mirrors zero semantics. Requires sf_sfclay_physics=1; transports Registry epsilon/TKE scalars and requires versioned restart carry. See docs/EEPS_KEPS.md and proofs/s2_keps/initialization_sensitivity.json.',
+        "Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C3, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.059, V10 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json."),
+    ('bl_pbl_physics', 16): 'EXPERIMENTAL: CPU-oracle-qualified against unchanged WRF 4.7.1 REAL32 with compiler-defined zero initialization and FP traps off (30 carried cases per scheme). Single domain: v0.4.0 composite c10 24 h D6 PASS vs original CPU-WRF (E41 FAIL disclosed). Nested-qualified (v0.4.2): Tenerife WN3 9/3/1 km 3-nest, issue 20260707_18z (ALISIOS G2 arm C7, gpuwrf v0.4.1), with sf_sfclay_physics=1: 24 h D6 PASS on d01-d03 vs an original CPU-WRF 4.7.1 twin with the same namelist and inputs (25 hourly frames per domain, 0 of 62 bounded fields over limit, NF0, every CPU variable present; worst-hour RMSE/limit 0.110, V10 d03). One case and date; E41 of the nested programs not measured. Receipt proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json. Upstream undefined reads (KEPS ttke GET_PBLH:822, radsum:1068, top dtmdz; EEPS radsum:748) materially affect outputs under alternate initialization. This port explicitly mirrors zero semantics. Requires sf_sfclay_physics=1; transports Registry epsilon/TKE scalars and requires versioned restart carry. See docs/EEPS_KEPS.md and proofs/evidence_831a5270ed/initialization_sensitivity.json.',
+    ('bl_pbl_physics', 17): 'EXPERIMENTAL: CPU-oracle-qualified against unchanged WRF 4.7.1 REAL32 with compiler-defined zero initialization and FP traps off (30 carried cases per scheme); GPU/coupled-forecast qualification pending. Upstream undefined reads (KEPS ttke GET_PBLH:822, radsum:1068, top dtmdz; EEPS radsum:748) materially affect outputs under alternate initialization. This port explicitly mirrors zero semantics. Requires sf_sfclay_physics=1; transports Registry epsilon/TKE scalars and requires versioned restart carry. See docs/EEPS_KEPS.md and proofs/evidence_831a5270ed/initialization_sensitivity.json.',
     ("aer_opt", 1): "WRF Tegen/ECMWF six-type monthly aerosol climatology in RRTMG SW (aerosol_in on domain 1, "
         "aer_time_int/aer_p_int at each radiation call, iaer=6 band optics; nests get the parent's aerod by SINT "
         "force-down like WRF Registry df=(p2c)). CPU-oracle-qualified; GPU 24 h WN3 0227 3-nest forecast matches "
         "original CPU-WRF (frozen D6 PASS on d01-d03, every field and frame). "
         "Requires ra_sw_physics=4; LW has no aerosol (as WRF without Chem). The aer_opt=1 SW path also emits WRF's "
-        "unscaled (ztdbt_nodel) direct beam. See docs/AEROSOL.md and proofs/w41_aerosol/.",
+        "unscaled (ztdbt_nodel) direct beam. See docs/AEROSOL.md and proofs/evidence_b19f705e0d/.",
     ("aer_opt", 3): "WRF Thompson water/ice-friendly aerosol optics in RRTMG SW (gt_aod on QNWFA/QNIFA + "
         "calc_aerosol_rrtmg_sw rural-type RH spectral tables at each radiation call, iaer=10; held TAOD5502D). "
         "CPU-oracle-qualified; GPU 24 h Swiss mp28 forecast matches original CPU-WRF (frozen D6 PASS, every field "
@@ -1414,7 +1414,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
         "transpose fusions of 658/879/1370 instructions, all from pre-existing Thompson mp28 source families (not "
         "byte-identical kernels; the v0.4.0 mp28 aer_opt=0 run had two, 741/1439); STACK max 16 B, no non-leaf "
         "callee >1k SASS; the aerosol code adds no flagged fusion. Requires mp_physics=28 (single domains, "
-        "wif_input_opt=1) and ra_sw_physics=4. See docs/AEROSOL.md and proofs/w41_aerosol/.",
+        "wif_input_opt=1) and ra_sw_physics=4. See docs/AEROSOL.md and proofs/evidence_b19f705e0d/.",
     ("swint_opt", 1): "WRF-Solar REAL surface interpolation, refreshed parameters only at radiation calls, "
         "surface fluxes each own step, held atmospheric heating/COSZEN, twelve REAL restart leaves. "
         "CPU-oracle-qualified; GPU/coupled-forecast qualification pending.",
@@ -1422,7 +1422,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     ('sf_sfclay_physics',10): 'TEMF pair (bl=10/sfclay=10): CPU-oracle-qualified against unmodified WRF REAL module_sf_temfsfclay.F; GPU/coupled-forecast qualification pending. Requires TEMF PBL and no LSM or Noah-MP; WRF zero-mavail exchange divisions remain undefined.',
     ("grid_fdda", 2): "Spectral nudging through resident wrffdda analyses and WRF RK tendency lanes: "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
-    "REAL32 pristine spectral_nudging + FFTPACK5 references in proofs/s1_specnudge; "
+    "REAL32 pristine spectral_nudging + FFTPACK5 references in proofs/evidence_b89fa86e57; "
     "wind, theta, perturbation geopotential and water vapor, linear vertical/PBL ramps and KTROP lid.",
     ("dfi_opt", 1): "Native single-domain DFL prepass (WRF forward filtering and midpoint launch). "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
@@ -1431,17 +1431,17 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
     "Configuration-specific admission, Noah-MP land handling and limitations: gpuwrf.dfi.control/driver12.",
     ("dfi_opt", 3): "Native single-domain TDFI prepass (backward and forward filtering). CPU-oracle-qualified; Existing "
-    "o2-dfi qualification and configuration-specific admission apply. GPU-qualified vs CPU-WRF Swiss 24 h; "
+    "evidence-b061767413 qualification and configuration-specific admission apply. GPU-qualified vs CPU-WRF Swiss 24 h; "
     "E41 robustness flag: none (full scan PASS). D6 every hourly frame (25), all CPU fields inventoried; "
     "proofs/v040/gpuqual/dfi3.",
     ("mp_physics", 17): "WRF 4.7.1 legacy alias of mp=18 with predicted CCN and hail: "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. Pristine check_a_mundo "
-    "normalization and exact default-18 program/State/restart reuse: proofs/s2_mpmore. "
+    "normalization and exact default-18 program/State/restart reuse: proofs/evidence_96c1ce07ed. "
     "Same single-domain, scalar-transport, radiation and modifier limitations as mp=18; "
     "Custom &nssl_mp_params are refused; this is the WRF 4.7.1 alias, not the older CCN-off variant.",
     ("mp_physics", 22): "WRF legacy NSSL two-moment without hail, predicted CCN and graupel density: "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
-    "Pristine REAL4/REAL8 active columns and actual one-ULP CCN threshold controls: proofs/s2_mpmore/nssl22. "
+    "Pristine REAL4/REAL8 active columns and actual one-ULP CCN threshold controls: proofs/evidence_96c1ce07ed/nssl22. "
     "Six moist species, Nc/Nr/Ni/Ns/Ng/Nn and graupel volume; no hail mass/number/volume carry. "
     "Single domains; same scalar-advection and diffusion limits as18. Custom &nssl_mp_params refused.",
     ("mp_physics", 18): "Operationally wired into the GPU scan (NSSL two-moment, single domains): "
@@ -1450,8 +1450,8 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "Supported WRF cumulus schemes admitted, including KF held rain/snow sources after phy_prep_part2; "
     "WRF calcnfromcuten cloud/ice-only caller is a no-op. Root extra-species boundaries qualified; "
     "nested NSSL remains refused: WN3 N2/N6 numerical regions pass, but pre-mask qi/Ni events "
-    "await WRF operator justification (proofs/s1_mpfix/NESTED_ADMISSION.json). WRF use_mp_re radii are CPU-oracle-qualified "
-    "through held re_cloud/re_ice/re_snow and RRTMG4/4 (proofs/s1_mpfix).",
+    "await WRF operator justification (proofs/evidence_f28020e796/NESTED_ADMISSION.json). WRF use_mp_re radii are CPU-oracle-qualified "
+    "through held re_cloud/re_ice/re_snow and RRTMG4/4 (proofs/evidence_f28020e796).",
     **{("mp_physics", code): "Operationally wired into the GPU scan (single domains): WRF scalar "
        "transport of " + ("Ni/Nr/Ns/Ng" if code == 10 else "Nc/Nr/Nn") +
        "; root flow_dep_bdy, with QNN ccn_conc inflow for WDM; number fields read from wrfinput and "
@@ -1497,8 +1497,8 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "WRF flow_dep_bdy (have_bcs_moist=.false., solve_em.F:2426), proven against the unchanged pristine "
     "routines on real PROD d01 operands (tests/v040/rootbdy). Parent->child forcing is implemented; "
     "nested runs remain refused despite WN3 N2/N6 numerical PASS: pre-mask qi/Ni events await "
-    "WRF operator justification (proofs/s1_mpfix/NESTED_ADMISSION.json). WRF use_mp_re radii are CPU-oracle-qualified through held diagnostics "
-    "and RRTMG4/4 (proofs/s1_mpfix). Current-candidate Swiss GPU E41: STACK 3864 B exceeds 256 B "
+    "WRF operator justification (proofs/evidence_f28020e796/NESTED_ADMISSION.json). WRF use_mp_re radii are CPU-oracle-qualified through held diagnostics "
+    "and RRTMG4/4 (proofs/evidence_f28020e796). Current-candidate Swiss GPU E41: STACK 3864 B exceeds 256 B "
     "(experimental opt-in disclosure). CPU-qualified (Swiss d01 coupled smoke); "
     "GPU/coupled-forecast qualification pending.",
     ("mp_physics", 28): "Operationally wired into the GPU scan (aerosol-aware Thompson, single domains, "
@@ -1507,8 +1507,8 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "transported like every WRF scalar (v0.4.0). Boundary route proven against the unchanged pristine "
     "routines on real PROD d01 operands (tests/v040/rootbdy). Parent->child forcing is implemented; "
     "nested runs remain refused: initial QNWFA/QNIFA fail the real WN3 original-WRF comparison "
-    "in both domains (proofs/s1_mpfix/NESTED_ADMISSION.json). Variable-Nc effective radii are CPU-oracle-qualified through "
-    "held diagnostics and RRTMG4/4 (proofs/s1_mpfix). Current-candidate Swiss GPU E41: STACK 928 B "
+    "in both domains (proofs/evidence_f28020e796/NESTED_ADMISSION.json). Variable-Nc effective radii are CPU-oracle-qualified through "
+    "held diagnostics and RRTMG4/4 (proofs/evidence_f28020e796). Current-candidate Swiss GPU E41: STACK 928 B "
     "and kInput transpose 1510 optimized HLO instructions exceed 256 B/500 "
     "(experimental opt-in disclosure). CPU-qualified (Swiss d01 coupled smoke); GPU/coupled-forecast qualification "
     "pending.",
@@ -1520,7 +1520,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "aercu_opt=0, matching pristine WRF has_reqc/i/s=0 (proofs/v040/nssl_cumulus/radius_audit.json). "
     "Parent->child forcing of Ns/Ng/Nc is implemented; nested runs remain refused: parent boundary QNCLOUD "
     "and unresolved pre-mask Nc negatives fail the real WN3 N2/N6 gate "
-    "(proofs/s1_mpfix/NESTED_ADMISSION.json). CPU-qualified "
+    "(proofs/evidence_f28020e796/NESTED_ADMISSION.json). CPU-qualified "
     "(Swiss d01 coupled smoke); current-candidate Swiss GPU E41 STACK 16 B passes, "
     "kInput transpose 2226 optimized HLO instructions exceeds 500 (experimental opt-in disclosure). "
     "GPU/coupled-forecast qualification pending.",
@@ -1538,7 +1538,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "MYJ2 needs absent module_bl_myjurb and is refused. Default URBPARM.TBL UTYPE=2 only; LCZ/NUDAPT "
     "refused; LCZ needs grouped per-type geometry/carries/PBL sources. Rooftop PV (PV_FRAC_ROOF>0: radfluxspv/hsfluxpv, "
     "EP_PV_URB3D) and green roofs (GR_FLAG=1, GR_TYPE 1/2, class GR_FRAC_ROOF>0: roof_temp_veg/soil_moist/"
-    "flux_flat_roof/wall_gr, irrigation IRHO, QGR/TGR/DRAINGR) are CPU-oracle-qualified (proofs/w41_writergaps: REAL8 "
+    "flux_flat_roof/wall_gr, irrigation IRHO, QGR/TGR/DRAINGR) are CPU-oracle-qualified (proofs/evidence_03514a3b0d: REAL8 "
     "0 violations on every field/step; REAL4 history producers inside WRF's REAL4-vs-REAL8 envelope, green-roof fluxes "
     "frozen caps); GR_FLAG=0 with GR_FRAC_ROOF>0 and GR_FLAG=1 without a class fraction stay refused. "
     "Compact REAL32 state and held SF1/radiation are restart-complete. CPU-oracle-qualified "
@@ -1547,7 +1547,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "Authentic Madrid CPU coupled smoke. GPU: base BEP+BEM composite c57 E41 FAIL (disclosed); PV 0.3 + green roof 1.0 "
     "Madrid 9 h smoke finite with all fields written and E41 FAIL of the same class (STACK 976 B); incremental PV/green-roof "
     "launch/runtime/memory cost unknown (no matched PV/GR-off GPU control); coupled-forecast fidelity vs CPU-WRF pending.",
-    ("sf_urban_physics", 1): "Operationally wired into the GPU scan (single-layer urban canopy model SLUCM, v0.4.0 lane o2-urban): "
+    ("sf_urban_physics", 1): "Operationally wired into the GPU scan (single-layer urban canopy model SLUCM, v0.4.0 lane evidence-3166974836): "
     "faithful port of phys/module_sf_urban.F (urban_param_init/urban_var_init/urban) coupled exactly like "
     "WRF's noahmp_urban (Noah-MP runs urban cells as NATURAL with FVGMAX 0.96; FRC_URB2D blend of "
     "TSK/HFX/QFX/LH/GRDFLX/ALBEDO/QSFC/UST; surface-driver urban T2/Q2/U10/V10). Requires "
@@ -1593,7 +1593,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "wrfinput with 6 or 9 soil levels. CPU-oracle-qualified: physics.ruclsm matches the unmodified WRF "
     "LSMRUC oracle (proofs/v034/oracle/ruclsm, 48 regimes x 12 steps incl. snow/melt/frozen "
     "soil/convective frpcpn, fp64 <=1.3e-10 rel); RUCLSMINIT and SFCDIAGS_RUCLSM CPU-oracle-qualified "
-    "(proofs/o2_ruccli); held 2-m history and full restart. Sea-ice/lake points fail closed. GPU-qualified "
+    "(proofs/evidence_f8c2f1fa05); held 2-m history and full restart. Sea-ice/lake points fail closed. GPU-qualified "
     "vs CPU-WRF Madrid GFS 20261013_00z 24 h; E41 robustness flag: none (full scan PASS). D6 every hourly "
     "frame (25), all CPU fields inventoried; proofs/v040/gpuqual/sf3. Measured RUC input has 6 soil "
     "levels; 9-level input remains unqualified by this case.",
@@ -1623,7 +1623,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "all CPU fields inventoried; proofs/v040/gpuqual/ra3.",
     ("mp_physics", 9): "Milbrandt-Yau two-moment, six transported number species and separate hail: "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. REAL32 pristine WRF active cold/hail "
-    "module_mp_milbrandt2mom.F column and caller outputs in proofs/s2_milbrandt. Root flow_dep_bdy, mandatory per-step REFL_10CM, "
+    "module_mp_milbrandt2mom.F column and caller outputs in proofs/evidence_3814186382. Root flow_dep_bdy, mandatory per-step REFL_10CM, "
     "exact restart of all prognostics; WRF has_reqc/i/s=0 (unused local Dm diagnostics disclosed). "
     "Single domains only; nested extra-species forcing not qualified.",
     ("grid_fdda", 1): "PSU grid analysis nudging through resident wrffdda and WRF RK tendencies, "
@@ -1634,10 +1634,10 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     ("windfarm_opt",1): "Fitch turbine drag and QKE source with WRF power/Cp interpolation and energy normalization; "
         "MYNN=5/5, windturbines[-ij].txt and wind-turbine-N.tbl required. POWER/QKE restart retained. "
         "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. Literal REAL4 path BYTE; "
-        "small compiled per-value contraction deviations disclosed in proofs/u2_windfarm/UPSTREAM_WRF_BUGS.md.",
+        "small compiled per-value contraction deviations disclosed in proofs/evidence_637e4de42d/UPSTREAM_WRF_BUGS.md.",
     ("topo_wind", 1): "GPU-qualified vs CPU-WRF 24 h (release defaults, D6 every hourly frame, all CPU fields "
     "inventoried) on Swiss 3 km YSU+sfclay1 and Swiss 3 km Shin-Hong, and WN3 0227 d02/d03 YSU+sfclay1 (3/1 km "
-    "one-way nests, feedback=0); proofs/w41_topowind/GPU_ARMS.json. E41 robustness flag (opt-in disclosure): "
+    "one-way nests, feedback=0); proofs/evidence_b44797f4c2/GPU_ARMS.json. E41 robustness flag (opt-in disclosure): "
     "overall E41 FAIL on every arm; STACK 400 B (Swiss YSU loop_maximum_minimum_select_subtract_fusion) and "
     "496 B (WN3 fused d02/d03, two loop_add_maximum_minimum_select_*subtract_fusion) in the revised-MM5 surface "
     "layer that topo_wind=1 re-fuses (same-source topo_wind=0 control 8 B; moving the YSU CTOPO2 blend out of "
@@ -1652,7 +1652,7 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "into U10/V10); any other PBL runs unchanged with a warning. Refuses wrfinput without VAR_SSO "
     "(GOT_VAR_SSO=0, WRF start_em.F:222). Static fields recomputed at every init/resume.",
     ("topo_wind", 2): "GPU-qualified vs CPU-WRF 24 h only on WN3 0227 d01 YSU+sfclay1 9 km (release defaults, D6 "
-    "every hourly frame, all CPU fields inventoried; proofs/w41_topowind/GPU_ARMS.json) plus pristine YSU oracle "
+    "every hourly frame, all CPU fields inventoried; proofs/evidence_b44797f4c2/GPU_ARMS.json) plus pristine YSU oracle "
     "columns with real topo_wind=2 CTOPO; no Shin-Hong or other-domain topo_wind=2 forecast arm. E41 robustness "
     "flag (opt-in disclosure): overall E41 FAIL; STACK 88 B (PASS); kInput transpose >500 HLO: "
     "input_add_log_multiply_select_subtract_transpose_fusion 532, input_select_subtract_transpose_fusion 723, "
@@ -1672,12 +1672,12 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. docs/ocean-mixed-layer.md",
     ("sf_surface_physics", 8): "Experimental SSiB, CLI/API opt-in with real.exe-prepared three-layer soil, "
     "sfclay=1/YSU=1, mp=8, SW=1/LW=4, no sea ice/lake/urban. CPU-oracle-qualified literal REAL4: "
-    "400/400 calls BYTE vs pristine WRF (proofs/s2_ssib), all 48 snow leaves and Registry history/restart. "
+    "400/400 calls BYTE vs pristine WRF (proofs/evidence_3dbe242892), all 48 snow leaves and Registry history/restart. "
     "Compiled REAL4 has 56 disclosed field residuals beyond native FMA/input bounds in 300 wet/melt calls: "
     "maximum 0.0562 W/m2 flux and 0.000672 K temperature; no tolerance widened, QFX tightened by WRF HLAT. "
     "Pristine UPDAT1 SNOWW(2) undefined read uses compiler-defined zero; tested sensitivity 7.85e-12 m runoff. "
     "GPU/coupled-forecast qualification pending; D6 decides. Performance and other limitations: "
-    "proofs/s2_ssib/README.md and UPSTREAM_WRF_BUGS.md.",
+    "proofs/evidence_3dbe242892/README.md and UPSTREAM_WRF_BUGS.md.",
     ('grid_sfdda',1): 'PSU surface analysis nudging through resident auxinput9 analyses and WRF RK tendency lanes. '
     'CPU-oracle-qualified; GPU/coupled-forecast qualification pending. Requires grid_fdda=1, MYNN PBL/SFCLAY=5, '
     'Noah-MP=4; independent surface cadence, density smoothing, wind scaling and saturation restriction.',
@@ -1689,9 +1689,9 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "No LSM or Noah-MP only; slab (1), Noah-classic (2) and Pleim-Xiu (7) caller wiring is refused. "
     "CPU-oracle-qualified: pristine literal REAL4 byte parity and finite compiled PBL input-ULP bounds. "
     "EDMF compiled rounding exceeds the pristine WRF FMA spread in 130 oracle values "
-    "(max heating excess 1.01747e-6 K/s, RC_MF 6.49016e-9 kg/kg); experimental deviation documented in proofs/s2_qnse. "
+    "(max heating excess 1.01747e-6 K/s, RC_MF 6.49016e-9 kg/kg); experimental deviation documented in proofs/evidence_0dea03428e. "
     "GPU/coupled-forecast qualification pending; persistent surface exchange, TKE and MF condensate restart. "
-    "Actual c26 GPU E41: FAIL; PBL STACK 7232 B / optional EDMF STACK 2952 B per thread versus the 256 B default cap. Opt-in resource disclosures; default hard gate unchanged. See proofs/t_qnsecompile/QUALIFICATION.json.",
+    "Actual c26 GPU E41: FAIL; PBL STACK 7232 B / optional EDMF STACK 2952 B per thread versus the 256 B default cap. Opt-in resource disclosures; default hard gate unchanged. See proofs/evidence_28cd60c2b8/QUALIFICATION.json.",
     ("sf_sfclay_physics",4): "Experimental QNSE surface layer, mandatory bl=4. "
     "No LSM or Noah-MP only; slab (1), Noah-classic (2) and Pleim-Xiu (7) caller wiring is refused. "
     "CPU-oracle-qualified: pristine literal REAL4 byte parity with source-hashed WRF tables; finite compiled input-ULP bounds. "
@@ -1735,19 +1735,19 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     ("mp_physics",19): "WRF legacy NSSL one-moment with hail mass and predicted graupel volume: "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
     "Original REAL4/REAL8 active columns, native moment-specific branches, same-input original FMA controls: "
-    "proofs/s2_mpmore/nssl1mom. Registry CCN scalar is advected and held by one-moment microphysics; "
+    "proofs/evidence_96c1ce07ed/nssl1mom. Registry CCN scalar is advected and held by one-moment microphysics; "
     "no prognostic hydrometeor numbers or hail volume. No effective-radius handoff (original has_req flags0). "
     "Single domains; matching nonzero moist/scalar advection required; CCN0, km2 and custom nssl_mp_params refused. "
     "REFL_10CM held with the NSSL makediag lifetime from radardd02's ipconc=0 branch (fp32 BYTE vs pristine S6, "
-    "proofs/t_classd). GPU E41/resources and forecast fidelity remain pending.",
+    "proofs/evidence_7a57fa3f6e). GPU E41/resources and forecast fidelity remain pending.",
     ("mp_physics",21): "WRF legacy NSSL one-moment without hail or prognostic numbers/volume: "
     "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
     "Original REAL4/REAL8 active columns, native saturation/freezing branches, same-input original FMA controls: "
-    "proofs/s2_mpmore/nssl1mom. Six moist species only; no effective-radius handoff (original has_req flags0). "
+    "proofs/evidence_96c1ce07ed/nssl1mom. Six moist species only; no effective-radius handoff (original has_req flags0). "
     "Single domains; custom nssl_mp_params refused. REFL_10CM held with the NSSL makediag lifetime from "
-    "radardd02's ipconc=0 branch (fp32 BYTE vs pristine S6, proofs/t_classd). "
+    "radardd02's ipconc=0 branch (fp32 BYTE vs pristine S6, proofs/evidence_7a57fa3f6e). "
     "GPU E41/resources and forecast fidelity remain pending.",
-    ("sf_surface_physics",4): "Requires each wrfinput MMINLU='MODIFIED_IGBP_MODIS_NOAH'; USGS and unknown/missing MMINLU are refused before land field reads or allocations. NUM_LAND_CAT alone does not identify the dataset. MODIS LCZ classes 51-61 remain accepted under existing urban-option requirements. Noah-MP includes the independent WRF glacier timestep (opt_gla=1/2). CPU-oracle-qualified; GPU/coupled-forecast qualification pending for glacier domains. Glacier QRAINXY=0 matches WRF's defined per-point cold-zero hold; arbitrary nonzero externally seeded QRAINXY is outside this qualification. opt_snf=5 is refused on glacier domains. Released Noah-MP default path is unchanged. Experimental opt_run=5 MMF: CPU-oracle-qualified; GPU/coupled-forecast qualification pending. Original REAL4 cold initialization, soil columns and eight-neighbor groundwater transport; WTDDT cadence, complete restart and held history. Requires NCAR groundwater geography via GEOGRID.TBL.ARW.noahmp, one ice-free domain, no urban/lake, four STAS soil layers, opt_inf=1/2 and noahmp_acc_dt=0. Original-WRF input-ULP/FMA bounds; GPU performance, memory and E41 robustness unmeasured. proofs/s2_mmf/INPUT_REQUIREMENTS.md. Additional natural-soil controls: docs/noahmp-options.md; CPU-oracle-qualified, GPU/coupled-forecast qualification pending.",
+    ("sf_surface_physics",4): "Requires each wrfinput MMINLU='MODIFIED_IGBP_MODIS_NOAH'; USGS and unknown/missing MMINLU are refused before land field reads or allocations. NUM_LAND_CAT alone does not identify the dataset. MODIS LCZ classes 51-61 remain accepted under existing urban-option requirements. Noah-MP includes the independent WRF glacier timestep (opt_gla=1/2). CPU-oracle-qualified; GPU/coupled-forecast qualification pending for glacier domains. Glacier QRAINXY=0 matches WRF's defined per-point cold-zero hold; arbitrary nonzero externally seeded QRAINXY is outside this qualification. opt_snf=5 is refused on glacier domains. Released Noah-MP default path is unchanged. Experimental opt_run=5 MMF: CPU-oracle-qualified; GPU/coupled-forecast qualification pending. Original REAL4 cold initialization, soil columns and eight-neighbor groundwater transport; WTDDT cadence, complete restart and held history. Requires NCAR groundwater geography via GEOGRID.TBL.ARW.noahmp, one ice-free domain, no urban/lake, four STAS soil layers, opt_inf=1/2 and noahmp_acc_dt=0. Original-WRF input-ULP/FMA bounds; GPU performance, memory and E41 robustness unmeasured. proofs/evidence_d68d0cfe6b/INPUT_REQUIREMENTS.md. Additional natural-soil controls: docs/noahmp-options.md; CPU-oracle-qualified, GPU/coupled-forecast qualification pending.",
     **{("mp_physics", code): "CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
        "Experimental Ferrier-Aligo REAL column kernel (module_mp_fer_hires.F): literal no-FMA execution is BYTE against "
        "36 pristine-WRF columns (tests/v040/mpmisc). Compiled CPU rounding deviations beyond "
@@ -1779,25 +1779,25 @@ _IMPLEMENTED_NOTES: Mapping[tuple[str, int], str] = {
     "GPU refused before JAX: native GPU column kernel pending (v0.4.x). Qualified caller: MP8, cu0, Noah-MP4, supplied WRF statics; "
     "one cadence solve, held native rates/fluxes/clouds, exact restart. Literal REAL4 BYTE against pristine WRF; "
     "17 strict compiled band failures (3254 values): 7 within the independent native FMA envelope; 10 outside (285 values). Maximum band error 0.00139618 W/m2, source-bound ratio 12.8554; full-field LW TOA error 0.00961304 W/m2 versus native FMA spread 0.00119019 W/m2, heating error 4.44816e-7 K/s. Ten residual bands and full-field excesses are small experimental deviations only, D6 pending; not native-envelope passes. No GPU speed/memory claim. "
-    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
+    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
     ('ra_sw_physics', 7): "EXPERIMENTAL CPU-ONLY FLG, paired 7/7. CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
     "GPU refused before JAX: native GPU column kernel pending (v0.4.x). Qualified caller: MP8, cu0, Noah-MP4, supplied WRF statics; "
     "one cadence solve, held native rates/fluxes/clouds, exact restart. Literal REAL4 BYTE against pristine WRF; "
     "17 strict compiled band failures (3254 values): 7 within the independent native FMA envelope; 10 outside (285 values). Maximum band error 0.00139618 W/m2, source-bound ratio 12.8554; full-field LW TOA error 0.00961304 W/m2 versus native FMA spread 0.00119019 W/m2, heating error 4.44816e-7 K/s. Ten residual bands and full-field excesses are small experimental deviations only, D6 pending; not native-envelope passes. No GPU speed/memory claim. "
-    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
+    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
     ('ra_lw_physics', 99): "EXPERIMENTAL CPU-ONLY GFDL-Eta, paired 99/99. CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
     "GPU refused before JAX: native GPU column kernel pending (v0.4.x). Qualified caller: MP8, cu0, Noah-MP4, supplied WRF statics; "
     "one cadence solve, held native rates/fluxes/clouds, exact restart. Literal REAL4 BYTE against pristine WRF; "
     "Compiled GFDL residuals: SW flux error 0.0181 W/m2 and SW heating error 7.52e-8 K/s; disclosed experimental deviations, D6 pending, not strict fidelity passes. No GPU speed/memory claim. "
-    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
+    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
     ('ra_sw_physics', 99): "EXPERIMENTAL CPU-ONLY GFDL-Eta, paired 99/99. CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
     "GPU refused before JAX: native GPU column kernel pending (v0.4.x). Qualified caller: MP8, cu0, Noah-MP4, supplied WRF statics; "
     "one cadence solve, held native rates/fluxes/clouds, exact restart. Literal REAL4 BYTE against pristine WRF; "
     "Compiled GFDL residuals: SW flux error 0.0181 W/m2 and SW heating error 7.52e-8 K/s; disclosed experimental deviations, D6 pending, not strict fidelity passes. No GPU speed/memory claim. "
-    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
+    "GFDL requires optional GNU Fortran once at initialization for bundled native CO2 tables. See docs/flg-gfdl-radiation.md and proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json (per-band independent bounds/dispositions/hashes).",
     **{(key,code): 'Native Noah-MP control, CPU-oracle-qualified; GPU/coupled-forecast qualification pending. '
        'Literal REAL4 original-source gates, disclosed small compiled deviations, exact active carries/restart. '
-       'Glacier opt_gla=1/2 uses the approved independent WRF timestep; glacier opt_snf=5 is refused. QRAINXY=0 mirrors WRF cold-zero hold; arbitrary externally seeded nonzero QRAINXY is outside qualification. See docs/noahmp-options.md and proofs/u2_land. '
+       'Glacier opt_gla=1/2 uses the approved independent WRF timestep; glacier opt_snf=5 is refused. QRAINXY=0 mirrors WRF cold-zero hold; arbitrary externally seeded nonzero QRAINXY is outside qualification. See docs/noahmp-options.md and proofs/evidence_31f125b700. '
        + ('EXPERIMENTAL dynamic VIC: original unassigned YD follows compiler-zero policy; initialization sensitivity is material. '
           if (key=='opt_run' and code==8) or (key=='opt_infdv' and code!=0) else '')
        for key,codes in _NOAHMP_CONTROL_VALUES.items() for code in codes},

@@ -153,7 +153,7 @@ def find_rc0(xafrc,cmode,cstdv,wmas,tblxa,tblrc,*,xp=np):
     high=x1ma<ul
     # NaN fractions (dcn/tcn = 0/0 on cloud-free levels, also in WRF) make y0
     # NaN, so the bounded Newton loop can only run all 50 trips and return NaN.
-    # Such levels skip the loop and take that NaN directly (t-ntucompile);
+    # Such levels skip the loop and take that NaN directly (evidence-05d4ef6786);
     # every finite level follows the identical iteration.
     undefined=xp.isnan(xafrc)
     active=~(low|high|undefined)

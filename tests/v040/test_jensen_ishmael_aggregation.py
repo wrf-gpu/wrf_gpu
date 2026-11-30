@@ -4,7 +4,7 @@ import hashlib,importlib.util,json
 import numpy as np
 import pytest
 
-ROOT=Path(__file__).resolve().parents[2];DATA=ROOT/'proofs/s2_mpmore/jensen55'
+ROOT=Path(__file__).resolve().parents[2];DATA=ROOT/'proofs/evidence_96c1ce07ed/jensen55'
 spec=importlib.util.spec_from_file_location('aggregation_libm',DATA/'libm_numpy.py')
 libm=importlib.util.module_from_spec(spec);spec.loader.exec_module(libm)
 

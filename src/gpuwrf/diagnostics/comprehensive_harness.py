@@ -14,7 +14,7 @@ mirror re-implements the operator sequence here). When ``diagnostic_on`` is
 ``False`` the harness is never traced — XLA dead-code-eliminates everything.
 
 Schema, operator list, invariant list, and overhead budget are documented in
-``.agent/sprints/2026-05-28-diagnostic-harness/design.md``.
+``evidence-79ad476671f7``.
 """
 
 from __future__ import annotations

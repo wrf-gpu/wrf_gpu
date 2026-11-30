@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from gpuwrf.io.obs_projection import ObservationProjection
 
-ROOT=Path(__file__).resolve().parents[2]/'proofs/s1_obsnudge/full/savepoints'
+ROOT=Path(__file__).resolve().parents[2]/'proofs/evidence_a12d17c831/full/savepoints'
 
 
 @pytest.mark.parametrize('precision',[4,8])

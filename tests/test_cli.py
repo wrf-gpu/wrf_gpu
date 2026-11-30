@@ -216,6 +216,7 @@ def test_run_accepts_implemented_radiation_at_validation(
     case.mkdir()
     (case / "namelist.input").write_text(
         "&physics\n mp_physics = 8,\n ra_lw_physics = 4,\n ra_sw_physics = 4,\n/\n"
+        + "&time_control\n interval_seconds = 21600,\n/\n&dynamics\n diff_opt = 1,\n km_opt = 4,\n/\n"  # evidence-433e1dd668 locks
     )
     rc = main(
             [
@@ -269,6 +270,7 @@ def test_run_accepts_wired_dudhia_sw_at_validation(
     case.mkdir()
     (case / "namelist.input").write_text(
         "&physics\n mp_physics = 8,\n ra_lw_physics = 4,\n ra_sw_physics = 1,\n/\n"
+        + "&time_control\n interval_seconds = 21600,\n/\n&dynamics\n diff_opt = 1,\n km_opt = 4,\n/\n"  # evidence-433e1dd668 locks
     )
     rc = main(
             [
@@ -332,6 +334,7 @@ def test_run_real_canary_cudt_namelist_proceeds_with_wrf_cadence(
         " cudt = 5,\n radt = 30,\n bldt = 0,\n slope_rad = 1,\n topo_shading = 1,\n/\n"
         "&dynamics\n diff_opt = 1,\n km_opt = 4,\n gwd_opt = 1,\n"
         " moist_adv_opt = 1,\n scalar_adv_opt = 1,\n/\n"
+        "&time_control\n interval_seconds = 21600,\n/\n"  # evidence-433e1dd668 locks
     )
     rc = main(
             [

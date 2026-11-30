@@ -9,7 +9,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-MANIFEST="$ROOT/.agent/decisions/V0234_BENCHMARK_MANIFEST.json"
+MANIFEST="$ROOT/evidence-87df904e9277"
 MODE="${1:---plan}"
 RECORD='.prepared_runtime_ab_prearm'
 NVIDIA_SMI_PID=0

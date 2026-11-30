@@ -1,6 +1,6 @@
-"""Gates for the 2026-09-17 loop-launch-economy sprint (worker/glm/loop-launch-economy).
+"""Gates for the 2026-09-17 loop-launch-economy sprint (review-ref-e70e4294c4e0).
 
-Contract: .agent/sprints/2026-09-17-v0250-loop-launch-economy/CONTRACT.md
+Contract: evidence-7fca1111992d
 
 The sprint's terminal state (see WORKER_REPORT.md in the sprint folder):
 
@@ -17,7 +17,7 @@ The sprint's terminal state (see WORKER_REPORT.md in the sprint folder):
 
 All tests re-verify committed artifacts mechanically (no tolerances, NaN
 payload mismatches fail). Artifacts: ``proofs/v025/econ/`` produced by the
-committed harness ``.agent/sprints/2026-09-17-v0250-loop-launch-economy/
+committed harness ``evidence-35f70c1a2588
 econ_census.py`` (one tool both sides).
 """
 

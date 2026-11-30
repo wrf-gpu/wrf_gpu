@@ -29,7 +29,7 @@ if [[ ! "$MIN_FREE" =~ ^[0-9]+$ ]]; then
   exit 2
 fi
 QUIET_FILE="${BENCH_QUIET_FILE:-/tmp/wrf_gpu2_quiet}"
-GUARD="${BENCH_COMPILE_GUARD:-<USER_HOME>/wrf_gpu2_lanes/compile/phase2/compile_only_guard.py}"
+GUARD="${BENCH_COMPILE_GUARD:-<USER_HOME>/wrf_validation/run-evidence/phase2/compile_only_guard.py}"
 GUARD_PY="${BENCH_COMPILE_GUARD_PY:-<USER_HOME>/miniconda3/bin/python}"
 GUARD_WAIT="${BENCH_GUARD_WAIT:-60}"
 ARM_DIR="${BENCH_ARM_DIR:-}"
@@ -40,7 +40,7 @@ cleanup() {
   [[ -n "$QUIET_LABEL" ]] && rm -f "$QUIET_FILE" 2>/dev/null || true
   [[ -n "$DMON_PID" ]] && kill "$DMON_PID" 2>/dev/null || true
   [[ -n "$SAMP_PID" ]] && kill "$SAMP_PID" 2>/dev/null || true
-  # hand the compile lane back its launches (best effort; only if we paused it)
+  # hand the release operator lane back its launches (best effort; only if we paused it)
   if [[ -n "${QUIET_LABEL:-}" && -f "${GUARD:-}" ]]; then "$GUARD_PY" "$GUARD" resume >/dev/null 2>&1 || true; fi
 }
 trap cleanup EXIT TERM INT

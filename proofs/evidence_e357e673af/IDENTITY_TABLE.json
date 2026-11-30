@@ -1,0 +1,121 @@
+{
+  "source": "4b0d75008eee8c09ede3f11ec4ac85f3ef09d60e",
+  "scope": "native-first actual product program lowerings, full constants and native Pallas census; no GPU execution",
+  "rows": [
+    {
+      "case": "swiss",
+      "program": "d01",
+      "verdict": "DIFFERENT",
+      "detail": null,
+      "base_pallas": 157,
+      "candidate_pallas": 157,
+      "base_full_constant_sha256": "f8619ec597fb6afbd53040d280d240ec8c21f2150ce5fee86fbe9d0a312fe762",
+      "candidate_full_constant_sha256": "192c5436b10af1c99696f5b971235fe7c29656e4ff3eb188f17ebedf04ee065d",
+      "checks": {
+        "canon_sha256": true,
+        "canon_consts_sha256": true,
+        "d01.raw_hlo_full_sha256": false,
+        "d01.raw_hlo_sha256": false,
+        "d01.triton_custom_calls": true,
+        "d01.n_kernel_bodies": true,
+        "d01.n_pallas_lowerings": true,
+        "d01.lowerings_by_name": true,
+        "kernels_ttir_sha16": true,
+        "kernels_ttir_loc_sha16": false
+      },
+      "artifact": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-e357e673af/native/CMP-swiss-d01.json"
+    },
+    {
+      "case": "prod",
+      "program": "d01",
+      "verdict": "DIFFERENT",
+      "detail": null,
+      "base_pallas": 159,
+      "candidate_pallas": 161,
+      "base_full_constant_sha256": "47c10960663133b05e0eacb864003362cb5185e3a81867249e6210ad0e046252",
+      "candidate_full_constant_sha256": "10423ba3a36c692701ceff92d0cad117ccefbcaff630372436b7985d742c928b",
+      "checks": {
+        "canon_sha256": true,
+        "canon_consts_sha256": true,
+        "d01.raw_hlo_full_sha256": false,
+        "d01.raw_hlo_sha256": false,
+        "d01.triton_custom_calls": false,
+        "d01.n_kernel_bodies": false,
+        "d01.n_pallas_lowerings": false,
+        "d01.lowerings_by_name": false,
+        "kernels_ttir_sha16": false,
+        "kernels_ttir_loc_sha16": false
+      },
+      "artifact": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-e357e673af/native/CMP-prod-d01.json"
+    },
+    {
+      "case": "prod",
+      "program": "d02",
+      "verdict": "DIFFERENT",
+      "detail": null,
+      "base_pallas": 149,
+      "candidate_pallas": 151,
+      "base_full_constant_sha256": "5e5c3f0026db288d7244b4cdbeb5044f71b165bd0b1fc2c1391e82c7aa6d7772",
+      "candidate_full_constant_sha256": "f49f24f2d321477fc7105002586b5f6630f7d105ed981f6ab8abb7e7c47a4995",
+      "checks": {
+        "canon_sha256": true,
+        "canon_consts_sha256": true,
+        "d02.raw_hlo_full_sha256": false,
+        "d02.raw_hlo_sha256": false,
+        "d02.triton_custom_calls": false,
+        "d02.n_kernel_bodies": false,
+        "d02.n_pallas_lowerings": false,
+        "d02.lowerings_by_name": false,
+        "kernels_ttir_sha16": false,
+        "kernels_ttir_loc_sha16": false
+      },
+      "artifact": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-e357e673af/native/CMP-prod-d02.json"
+    },
+    {
+      "case": "wn3",
+      "program": "d01",
+      "verdict": "DIFFERENT",
+      "detail": null,
+      "base_pallas": 159,
+      "candidate_pallas": 161,
+      "base_full_constant_sha256": "01afa1d54fdbb42cc44dc19b250604e19c1d19229baee1936a464ca41f29c943",
+      "candidate_full_constant_sha256": "160e5dd002e7d348829fb650f7cbeb6fe764fa9a5c586d99d120e898c2e5907c",
+      "checks": {
+        "canon_sha256": true,
+        "canon_consts_sha256": true,
+        "d01.raw_hlo_full_sha256": false,
+        "d01.raw_hlo_sha256": false,
+        "d01.triton_custom_calls": false,
+        "d01.n_kernel_bodies": false,
+        "d01.n_pallas_lowerings": false,
+        "d01.lowerings_by_name": false,
+        "kernels_ttir_sha16": false,
+        "kernels_ttir_loc_sha16": false
+      },
+      "artifact": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-e357e673af/native/CMP-wn3-d01.json"
+    },
+    {
+      "case": "wn3",
+      "program": "fused_d02",
+      "verdict": "DIFFERENT",
+      "detail": null,
+      "base_pallas": 303,
+      "candidate_pallas": 307,
+      "base_full_constant_sha256": "15824b9c288577ba9b7165e9b52f5e4eaa9933f86dd6fe5800d6ad5ad686645d",
+      "candidate_full_constant_sha256": "437e6974cbc448c133a2f01774e1ad9fa231f4b2dbb0ad713d95a31108cd7283",
+      "checks": {
+        "canon_sha256": true,
+        "canon_consts_sha256": true,
+        "fused_d02.raw_hlo_full_sha256": false,
+        "fused_d02.raw_hlo_sha256": false,
+        "fused_d02.triton_custom_calls": false,
+        "fused_d02.n_kernel_bodies": false,
+        "fused_d02.n_pallas_lowerings": false,
+        "fused_d02.lowerings_by_name": false,
+        "kernels_ttir_sha16": false,
+        "kernels_ttir_loc_sha16": false
+      },
+      "artifact": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-e357e673af/native/CMP-wn3-fused_d02.json"
+    }
+  ]
+}

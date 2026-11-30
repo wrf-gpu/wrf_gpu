@@ -1,4 +1,4 @@
-"""Stochastic physics + two-way feedback / batched members are refused (critic FIX v50-stoch finding 4)."""
+"""Stochastic physics + two-way feedback / batched members are refused (critic FIX evidence-2270df6687 finding 4)."""
 import copy
 
 import pytest

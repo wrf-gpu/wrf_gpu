@@ -1,7 +1,7 @@
-"""Run the d01 members of a DA cycle in ONE process (lane w41-da-cycle; ALISIOS idea A1).
+"""Run the d01 members of a DA cycle in ONE process (lane evidence-242efd7251; ALISIOS idea A1).
 
 A fresh ``gpuwrf run`` pays ~17 s of fixed cost per process (imports, backend, executable load,
-initialisation; proofs/a1_da/COST_MODEL.md: 84 % of a warm 6-h d01 member on the GPU). The
+initialisation; proofs/letkf/COST_MODEL.md: 84 % of a warm 6-h d01 member on the GPU). The
 driver runs each member as the ordinary CLI forecast, ``gpuwrf.cli.main(["run", ...])``, inside
 one process, so a member writes exactly the history a separate ``gpuwrf run`` of its case writes,
 while imports, the backend and (``share_executables``) the loaded step executables are paid once:
@@ -433,7 +433,7 @@ def run_members(driver: MemberDriver, members: Mapping[str, Path], out_root: Pat
 
 
 def members_from_manifest(path: Path, *, include_control: bool = False) -> dict[str, Path]:
-    """Member cases of an ENSEMBLE_MANIFEST.json (a1-io / member_cycle format), label order."""
+    """Member cases of an ENSEMBLE_MANIFEST.json (assimilation-io / member_cycle format), label order."""
     refuse_protected_inputs("members manifest", [path])
     manifest = json.loads(Path(path).read_text())
     members = manifest["members"]

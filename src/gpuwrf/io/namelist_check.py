@@ -232,7 +232,7 @@ SUPPORTED_OPTIONS: dict[str, SupportedOption] = {
         "oracle-validated (physics.lsm_slab / physics.lsm_pleim_xiu). 8=SSiB is an "
         "experimental opt-in with prepared three-layer soil, revised-MM5/YSU, mp8, "
         "SW1/LW4; literal CPU-oracle-qualified, compiled residuals disclosed, "
-        "GPU/coupled-forecast pending (proofs/s2_ssib). 5=CLM4 and 6=CTSM are "
+        "GPU/coupled-forecast pending (proofs/evidence_3dbe242892). 5=CLM4 and 6=CTSM are "
         "CAM/CLM/CTSM ARCHITECTURE-BOUNDARY options that fail closed with a named reason "
         "(CLM4 is ~61.5k-LOC with a global clmtype + external surface-dataset; CTSM is the "
         "external CESM land model via LILAC) -- a faithful oracle is multi-session, carried "
@@ -665,7 +665,7 @@ def refuse_single_domain_mp_nested(config: Any, max_dom: int) -> None:
                 implemented=f"mp_physics={bad[0]} runs on single domains only: parent->child coupled qualification remains refused because "
                 + _NESTED_MP_FAILURES.get(bad[0], "the two-domain CPU-WRF gate has not passed")
                 + ". Extra-species forcing and nest-start component tests do not replace this gate. "
-                "Measured evidence: proofs/s1_mpfix/NESTED_ADMISSION.json.",
+                "Measured evidence: proofs/evidence_f28020e796/NESTED_ADMISSION.json.",
                 action="Run a single domain (no --max-dom > 1), or use mp_physics=8 (Thompson) for nested runs.",
                 outcome="recognized_control_not_wired",
                 wrf_scheme="nest lateral forcing of extra microphysics species",

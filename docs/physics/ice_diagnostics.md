@@ -38,5 +38,5 @@ outside the unchanged original input-ULP/FMA enclosure (maximum relative excess
 1.43e-5). These remain disclosed strict-enclosure failures. Independent review
 accepted the small diagnostic-only deviation under the standing FMA policy;
 no bounds or diagnostic values are adjusted to turn them into passes. The
-[review acceptance](../../proofs/s2_integrate/batch16/rv-t-icediag-DELTA_VERDICT_583.md)
+[review acceptance](../../proofs/evidence_374c5585c6/batch16/evidence-c7a885c46a-DELTA_VERDICT_583.md)
 retains the separate GPU, E41 and full-forecast qualification gates.

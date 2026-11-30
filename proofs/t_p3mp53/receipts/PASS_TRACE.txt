@@ -1,9 +1,0 @@
-// -----// IR Dump Before ConvertTritonToTritonGPU (convert-triton-to-tritongpu) ('builtin.module' operation: @p3_mp53_column) //----- //
-// -----// IR Dump Before TritonGPUCoalesce (tritongpu-coalesce) ('builtin.module' operation: @p3_mp53_column) //----- //
-// -----// IR Dump Before TritonGPUF32DotTC (tritongpu-F32DotTC) ('builtin.module' operation: @p3_mp53_column) //----- //
-// -----// IR Dump Before TritonGPUPlanCTAPass (triton-nvidia-gpu-plan-cta) ('builtin.module' operation: @p3_mp53_column) //----- //
-// -----// IR Dump Before TritonGPURemoveLayoutConversions (tritongpu-remove-layout-conversions) ('builtin.module' operation: @p3_mp53_column) //----- //
-// -----// IR Dump After TritonGPURemoveLayoutConversions Failed (tritongpu-remove-layout-conversions) ('builtin.module' operation: @p3_mp53_column) //----- //
-Traceback (most recent call last):
-RuntimeError: PassManager::run failed
-PROCESS_RC 1

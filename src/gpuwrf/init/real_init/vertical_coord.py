@@ -30,7 +30,7 @@ Oracle: wrfinput ZNU/ZNW/C1H/C2H/C3H/C4H/C1F/.../P_TOP for d01/d02/d03 of the
 the real.exe values at the SAME nz/p_top/hybrid_opt/etac.
 
 PRECISION NOTE — C1F/C1H fp32 finite-difference noise floor (2026-06-02 Opus
-debug, .agent/reviews/2026-06-02-opus-v040-s1-c1fix.md):
+debug, evidence-1719f2d9bf91):
   WRF is built with RWORDSIZE=4 / PROMOTION commented out
   (wrf_pristine configure.wrf:140,141), i.e. real.exe runs ENTIRELY in single
   precision. C1 = dB/d(eta) is a FINITE DIFFERENCE of the hybrid coordinate

@@ -62,7 +62,7 @@ RUNS = {
 FROZEN = {"V": 1.1318203205639872, "V10": 2.1128268857679338}
 OUT = (
     REPO_ROOT
-    / ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi"
+    / "evidence-01ad793d9de3"
     / "retained-evidence-manifest.json"
 )
 
@@ -186,7 +186,7 @@ def main() -> int:
     }
 
     # --- 2. launcher parity (toolingrepair1 vs toolingrepair2) -------------
-    sprint_dir = REPO_ROOT / ".agent/sprints/2026-07-14-v0234-nested-boundary-final-runner"
+    sprint_dir = REPO_ROOT / "evidence-bfb059530e0f"
     l1 = (sprint_dir / "stage-omega-transport-full18h-toolingrepair1-exact-launch-command.txt").read_text()
     l2 = (sprint_dir / "stage-omega-transport-full18h-toolingrepair2-exact-launch-command.txt").read_text()
     diff_lines = [

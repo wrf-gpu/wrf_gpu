@@ -1,4 +1,4 @@
-"""Balanced initial/boundary ensemble perturbations — OPT-IN (lane w41-da-ens; R3 item 5, PLAN2 W3).
+"""Balanced initial/boundary ensemble perturbations — OPT-IN (lane evidence-665ffe5cd2; R3 item 5, PLAN2 W3).
 
 R3 measured that 36 % of the wind spread aloft disappears in the FIRST forecast hour of the archive-perturbed members
 (V 2–5 km 3.80 → 2.43 m/s) and attributed it to an unbalanced part of the perturbations [I]. The archive

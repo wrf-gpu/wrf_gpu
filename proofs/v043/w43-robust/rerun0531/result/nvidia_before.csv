@@ -1,7 +1,0 @@
-name, memory.used [MiB], memory.total [MiB]
-NVIDIA GeForce RTX 5090, 3159 MiB, 32607 MiB
-pid, used_gpu_memory [MiB]
-9310, 160 MiB
-9426, 148 MiB
-31525, 81 MiB
-507182, 916 MiB

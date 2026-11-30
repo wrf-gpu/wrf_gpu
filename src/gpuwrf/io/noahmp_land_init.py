@@ -87,9 +87,10 @@ def build_noahmp_land_state(
     *,
     table_dir: str | Path | None = None,
     field_overrides: dict[str, Any] | None = None,
+    namelist_input=None,
 ) -> tuple[NoahMPLandState, NoahMPStatic, dict[str, Any]]:
     """Warm-start land with one read-only wrfinput handle during init."""
-    run = Gen2Run(Path(run_dir))
+    run = Gen2Run(run_dir) if namelist_input is None else Gen2Run(run_dir, namelist_input=namelist_input)
     with run.input_read_scope(domain):
         return _build_noahmp_land_state(run_dir, domain, table_dir=table_dir, _run=run,
                                         field_overrides=field_overrides)

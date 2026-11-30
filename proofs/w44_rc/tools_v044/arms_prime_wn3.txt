@@ -1,3 +1,0 @@
-# Explicit cold setup, manager ruling 2026-10-26T01:19:21Z
-PRIME|A3_wn3_0227_3h|WN3_0227|950|1800|3|1|model|--domains-from-namelist --emit-initial-history --hours 3
-PRIME|A4_wn3_0227_icloud0_3h|WN3_0227_ICLOUD0|950|1800|3|1|model|--domains-from-namelist --emit-initial-history --hours 3

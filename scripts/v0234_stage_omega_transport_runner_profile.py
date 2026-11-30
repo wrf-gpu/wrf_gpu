@@ -25,7 +25,7 @@ PRESERVED_POST_FABLE_NAMESPACE = (
 POST_FABLE_NAMESPACE = f"{PRESERVED_POST_FABLE_NAMESPACE}_resource_retry1"
 POST_FABLE_LOCK_LABEL = "v0234-post-fable-fulltree-resource-retry1"
 RESOURCE_RESTART_CRITIC_SCHEMA = (
-    "gpuwrf.v0234.post-fable-resource-restart-critic.v1"
+    "gpuwrf.v0234.resource-restart-review.v1"
 )
 RESOURCE_RESTART_CRITIC_VERDICT = "KIMI_RESOURCE_RESTART_CRITIC_ACCEPT"
 RESOURCE_PREEMPT_PROOF_SHA256 = (
@@ -78,7 +78,7 @@ def apply_profile(runner: Any) -> None:
     tooling1_blocker = tooling1_run / "full-run-blocker.json"
     tooling1_failure = tooling1_run / "failure/failure-proof.json"
     post_fable_sprint = runner.REPO_ROOT / (
-        ".agent/sprints/2026-07-17-v0234-post-fable-corner-window"
+        "evidence-b41483394310"
     )
     known_v10_artifact = runner.LINEAGE_WORK_DIR / (
         f"{KNOWN_V10_NAMESPACE}/frame-pairs/d03-step-09000.json"

@@ -32,7 +32,7 @@ PREC = {"fp64": FP64, "fp32": FP32}
 RTOL = {"fp64": 1e-10, "fp32": 1.2e-7}
 ADV_NAMES = ("cleanup_adversarial_{mode}.json",)
 ADV_DIRS = (o.SAVEPOINTS, Path(os.environ.get("NSSL_O1_CLEANUP_ADV",
-                                               "<USER_HOME>/wrf_gpu2_lanes/o1-nssl/cleanup_dev/adv")))
+                                               "<USER_HOME>/wrf_validation/evidence-73fc107bfb/cleanup_dev/adv")))
 
 
 def _check(port, ref, mode, label, atol=0.0):

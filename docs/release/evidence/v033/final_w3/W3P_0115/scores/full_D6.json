@@ -1065,7 +1065,7 @@
  ],
  "breaches_compact": "d03: RAINNC \u03c419\u201372 (54 frames, max 1.22 > 1.0)",
  "tooling": {
-  "scorer": "<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate/tools_src/scripts/wn3_score.py (single loop-line substitution)",
-  "verdict": "<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate/d6_verdict.py (single domain-tuple substitution)"
+  "scorer": "<USER_HOME>/wrf_validation/run-evidence/V33/gate/tools_src/scripts/wn3_score.py (single loop-line substitution)",
+  "verdict": "<USER_HOME>/wrf_validation/run-evidence/V33/gate/d6_verdict.py (single domain-tuple substitution)"
  }
 }

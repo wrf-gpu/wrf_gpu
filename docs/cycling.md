@@ -62,7 +62,7 @@ Snow/soil column consistency is checked both before publication and before
 restoration: inactive snow slots must be zero, active snow/soil thicknesses
 positive, soil thicknesses consistent with DZS, and layered mass/depth consistent
 with SNOW/SNOWH. Thin bulk-only snow with ISNOW=0 is valid. Rounding allowances
-come from [pristine WRF arithmetic](../proofs/u2_cycling/COLUMN_BOUNDS.md);
+come from [pristine WRF arithmetic](../proofs/evidence_e094073fc5/COLUMN_BOUNDS.md);
 inconsistent columns are refused without clipping or reconstruction.
 
 The gpuwrf Noah-MP input loader recognizes the provenance marker and restores

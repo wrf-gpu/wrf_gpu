@@ -1,7 +1,7 @@
 # v0.21.0 AOT Cheap-Key Compile — Headline Table + Release Gate Verdict
 
-Worker: GPU measurement (9-nest Canary). Branch under test: `worker/opus/vnext-parallel-compile`
-@ `63032d24` (cross-process cheap-key fix). Worktree `<USER_HOME>/src/wrf_gpu2_wt/parallel-compile`.
+Worker: GPU measurement (9-nest Canary). Branch under test: `review-ref-2fbf0f10fac5`
+@ `63032d24` (cross-process cheap-key fix). Worktree `evidence-46891004c91d`.
 Real-world case: `<DATA_ROOT>/wrf_downscale/runs/20240901/cpu` (CPU-paired wrfout reference).
 
 Every number is labeled **measured** (this session, on this 5090) or **cited** (from
@@ -79,7 +79,7 @@ Every number is labeled **measured** (this session, on this 5090) or **cited** (
 Base env (every run): `JAX_ENABLE_X64=true GPUWRF_FORCE_FP64=1 GPUWRF_FINITE_CHECK=1
 GPUWRF_NESTED_FUSE=0 GPUWRF_MIN_FREE_VRAM_GIB=8 XLA_PYTHON_CLIENT_PREALLOCATE=false
 XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async`. Driver: `proofs/v021/canary_gate/canary_gate_driver.py`.
-PYTHONPATH=`<USER_HOME>/src/wrf_gpu2_wt/parallel-compile/src`. All GPU runs wrapped in
+PYTHONPATH=`evidence-66ed2f83eec3`. All GPU runs wrapped in
 `scripts/with_gpu_lock.sh --label <LABEL>`.
 
 - **Step-0 de-risk (3-dom warm):** `run_ck3seq_warm1.sh` → `ck3seq_warm1.{stdout,stderr}`,

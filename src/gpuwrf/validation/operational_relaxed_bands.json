@@ -1,7 +1,7 @@
 {
   "schema": "OperationalRelaxedBands",
   "schema_version": 1,
-  "contract_ref": ".agent/decisions/ADR-OPERATIONAL-RELAXED-TIER.md#3.4",
+  "contract_ref": "Operational relaxed validation bands, section 3.4",
   "status": "proposed_rev_b_from_adr",
   "lead_hours": [24, 72, 120],
   "surface_cpu_wrf_rmse_bands": {

@@ -106,7 +106,7 @@ def test_old_kfcps_half_step_gate_runs_equality_and_preserves_held_rates(monkeyp
 def test_actual_phy_prep_inputs_against_independent_cpu_exner_fixture(monkeypatch):
     from types import SimpleNamespace
     root=Path(__file__).resolve().parents[1]
-    raw=json.loads((root/'tests/v025/b_phys/fixtures/mynn_phy_exner_h1.json').read_text())
+    raw=json.loads((root/'tests/v025/physics_kernels/fixtures/mynn_phy_exner_h1.json').read_text())
     raw={k:np.asarray(raw[k],np.float32) for k in ('p_dyn','p_hyd','pi_phy','theta','qv','qc','qi')}
     n,k=raw['p_dyn'].shape
     field=lambda a:jnp.asarray(a.T[:,:,None],jnp.float32)

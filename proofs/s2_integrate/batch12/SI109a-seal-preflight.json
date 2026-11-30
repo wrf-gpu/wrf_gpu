@@ -1,6 +1,0 @@
-{
-  "id": "SI109a",
-  "preflight": "Main advanced kernel-only57c22b1f2 before seal; assertion stopped before packet creation/commit. Manager then added writer to SAMEbatch.",
-  "prior_gate": "Ferrier-only269PASS with immutable58c source scope;not final writer qualification",
-  "scientific_failure": false
-}

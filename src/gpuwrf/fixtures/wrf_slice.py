@@ -110,7 +110,7 @@ def _manifest(source_wrfout: Path, source_hash: str, full_hash: str, sample_hash
         "generation_command": GENERATION_COMMAND,
         "external_uri": rel_full,
         "sample_slice_path": rel_sample,
-        "git_commit": "worker/gpt/m1-canary-wrf-derived-fixture",
+        "git_commit": "review-ref-4ee03758a0dd",
         "license_notes": "Derived from local Gen2 WRF operational run for project validation; bulk payload remains under data/.",
         "variables": [
             {

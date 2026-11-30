@@ -55,7 +55,7 @@ configure_jax_x64()
 
 _SHARDED_HALO_CONTEXT: tuple[Any, int] | None = None
 
-# GPUWRF_SPEC_W_WORK_COPY (b-core B44 residual, default off): the specified-domain w ring copies the small-step
+# GPUWRF_SPEC_W_WORK_COPY (dynamics-core B44 residual, default off): the specified-domain w ring copies the small-step
 # WORK w as WRF zero_grad_bdy(grid%w_2, 'w') does (solve_em.F:1599, module_bc.F:2219-2332), instead of the work
 # value whose finish reconstruction equals the interior PHYSICAL W.
 _SPEC_W_WORK_COPY = os.environ.get("GPUWRF_SPEC_W_WORK_COPY", "0") == "1"
@@ -119,7 +119,7 @@ class AcousticCoreConfig:
     # bundle.  It removes the released moving-residual relax rows while keeping
     # WRF-owned ring-0 pins and selects single-owner corner scatters.
     nested_frozen_wrf_boundary_bundle: bool = False
-    # o5-coast: exact WRF spec_bdyupdate walk on a specified ROOT (GPUWRF_ROOT_SPEC_STAGE_CLOCK=walk).
+    # evidence-816023abb4: exact WRF spec_bdyupdate walk on a specified ROOT (GPUWRF_ROOT_SPEC_STAGE_CLOCK=walk).
     # Selects the same pre-substep + dts*tendency ring updates (u/v ring, mu/muts/theta, ph) as the
     # nested bundle; everything else (relax rows, w zero_grad_bdy) keeps the specified-root path.
     root_spec_walk: bool = False
@@ -250,7 +250,7 @@ class AcousticCoreState:
     ph_bdy_target: jax.Array | None = None
     ph_save_for_spec: jax.Array | None = None
     # SPLIT-EXPLICIT FIX (v0.4.0 r5, agy cadence audit
-    # .agent/reviews/2026-06-03-agy-v040-acoustic-cadence.md): WRF builds the
+    # evidence-73a17beea2fd): WRF builds the
     # mass-point geopotential ``php`` ONCE per RK stage in ``rk_step_prep``
     # (calc_php; module_em.F:181) from the STAGE-ENTRY ``grid%ph_2`` and holds it
     # STAGE-CONSTANT, passing it INTENT(IN) to ``advance_uv`` every acoustic

@@ -1,0 +1,150 @@
+{
+  "UTC": "2026-10-16T07:19:06.775480+00:00",
+  "status": "GREEN integration scope",
+  "approved": "evidence-6a03ccd90e exact773917e37b0400bbadceb0d2299808471e503706 c40SSiBSWDOWN (rvMERGE07:09:04)",
+  "source_tree": "148434414bcad6b988c04d3002991447dd3d204a",
+  "fresh_CPU": {
+    "UTC": "2026-10-16T07:19:06.665339+00:00",
+    "status": "PASS",
+    "returncode": 0,
+    "immutable_candidate": "7987491c69f95f7d713a825f6d079186e6deed96",
+    "source": "148434414bcad6b988c04d3002991447dd3d204a",
+    "groups": [
+      {
+        "status": "PASS",
+        "returncode": 0,
+        "immutable_candidate": "7987491c69f95f7d713a825f6d079186e6deed96",
+        "source": "148434414bcad6b988c04d3002991447dd3d204a",
+        "command": [
+          "<USER_HOME>/miniconda3/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-rs",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/pytest",
+          "--junitxml",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/batch59-shared/sanity.xml",
+          "tests/contracts/",
+          "tests/test_v018_mp_family_fail_closed.py",
+          "tests/test_v034_implemented_notes.py",
+          "tests/test_scheme_catalog_fail_closed.py",
+          "tests/test_namelist_check.py",
+          "tests/test_namelist_binding.py",
+          "tests/test_m7_restart_checkpoint_roundtrip.py",
+          "tests/test_netcdf_process_lock.py",
+          "tests/test_v0110_wrfrst_netcdf.py",
+          "tests/test_cli.py",
+          "tests/test_v060_physics_dispatch.py"
+        ],
+        "elapsed_s": 14.683731702010846,
+        "cap": "6G/noSwap",
+        "GPU_runs": 0,
+        "numerical_reuse": "SSiBSWDOWN combinedSRC-testsPATCHBYTEreview773/wholeOMBYTE773; allTiedtke58/NTU57/QNSE/Jensen retained. Critic9healthy2ASSERT/actualc40noonSWDOWN661.15-663.15/swnorm0/callerBYTE; actualRUC652.10-653.40normalpairalias/GSW502.12-503.11=down-up BYTE/sourcebranchunchanged. No producer/oracle/GPUrepeat. Freshdefault7379/6487+core/newfile-F23-YSU-SSIBcaller; c40correctedGPU D6/fusion-memory-time pending; no siblingrerunclaim.",
+        "counts": {
+          "tests": 253,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "RSS_KiB": 1292664,
+        "cleanup": true,
+        "UTC": "2026-10-16T07:16:49.311272+00:00"
+      },
+      {
+        "status": "PASS",
+        "returncode": 0,
+        "immutable_candidate": "7987491c69f95f7d713a825f6d079186e6deed96",
+        "source": "148434414bcad6b988c04d3002991447dd3d204a",
+        "command": [
+          "<USER_HOME>/miniconda3/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-rs",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/pytest",
+          "--junitxml",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/batch59-caller/sanity.xml",
+          "tests/test_ssib_swdown_caller.py",
+          "tests/test_evidence_166d2e8917_f23.py",
+          "tests/v040/test_ysu_wrf_oracle.py::test_ssib_ysu_rates_enter_rk_once_and_restore_entry_state",
+          "tests/test_evidence_3dbe242892_wiring.py::test_ysu_consumes_actual_ssib_fluxes_without_second_surface_solve"
+        ],
+        "elapsed_s": 29.152484069985803,
+        "cap": "6G/noSwap",
+        "GPU_runs": 0,
+        "numerical_reuse": "SSiBSWDOWN combinedSRC-testsPATCHBYTEreview773/wholeOMBYTE773; allTiedtke58/NTU57/QNSE/Jensen retained. Critic9healthy2ASSERT/actualc40noonSWDOWN661.15-663.15/swnorm0/callerBYTE; actualRUC652.10-653.40normalpairalias/GSW502.12-503.11=down-up BYTE/sourcebranchunchanged. No producer/oracle/GPUrepeat. Freshdefault7379/6487+core/newfile-F23-YSU-SSIBcaller; c40correctedGPU D6/fusion-memory-time pending; no siblingrerunclaim.",
+        "counts": {
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "RSS_KiB": 1755856,
+        "cleanup": true,
+        "UTC": "2026-10-16T07:17:24.439005+00:00"
+      }
+    ],
+    "counts": {
+      "tests": 261,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "elapsed_s": 185.7706587450084,
+    "RSS_KiB": 3874468,
+    "default_identities": {
+      "swiss": {
+        "returncode": 0,
+        "sha": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+        "expected": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+        "PASS": true,
+        "elapsed_s": 45.25519063101092,
+        "forecast_steps": 0,
+        "platform": "cpu"
+      },
+      "prod": {
+        "returncode": 0,
+        "sha": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73",
+        "expected": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73",
+        "PASS": true,
+        "elapsed_s": 93.72569639699941,
+        "forecast_steps": 0,
+        "platform": "cpu"
+      }
+    },
+    "identity_control_not_added_to_unique_counts": true,
+    "cap": "6G/noSwap,sequentialchildprocesses",
+    "GPU_runs": 0,
+    "cleanup": true,
+    "numerical_reuse": "SSiBSWDOWNcombinedPATCHBYTEreview773/wholeOMsame; batch58Tiedtke/NTU/QNSE/Jensen retained; criticrealc40+c33interface9P/2ASSERT source-boundreuse; freshdefaults+core/callers; c40GPU D6/costpending/RUCunchanged"
+  },
+  "explicit_skips": [],
+  "source_audit": {
+    "UTC": "2026-10-16T07:12:20.769880+00:00",
+    "base58": "db78f9bd8cc519daaf05193347ffe3ee781e6225",
+    "approved": "773917e37b0400bbadceb0d2299808471e503706",
+    "merge": "c19c66de0844b38eefef92c05435f48aa3ede3b4",
+    "source": "148434414bcad6b988c04d3002991447dd3d204a",
+    "combined_SRC_tests_PATCH_BYTE_review": true,
+    "only_product_path": "runtime/operational_mode.py",
+    "whole_changed_files_BYTE_773": true,
+    "all58Tiedtke_fixture_manifest_and57NTU_CU_QNSE_Jensen_BYTE_preserved": true,
+    "RUC_branch_BYTE": "parent3871 vs773 independentlyprovedcritic/source_audit.json; ownwholeoperationalmoduleBYTE773",
+    "scientific_correction": "F23wrongSSiBswnorm assumption superseded: ownproducer swnorm0 intentionally; slope0 usesSWDOWN; slope1 refused, RUCunchanged",
+    "review_scope": "9healthyCPU+2genuineASSERT; actualc40columnSWDOWN661.15-663.15/swnorm0/callerBYTE; actualc33RUCdown652.10-653.40=norm,GSW502.12-503.11=down-up BYTE; onlyc40 in85configs",
+    "limits": "realproducer/callerinterfaces notcorrectedforecastD6; unqualifiedconstructedNaN/legacydtype/setup probes preserved/excluded; c40fullGPU D6required",
+    "cost": "alreadyheldREALarray/sameshape-type/noextra solve/carry/table/hosttransfer; oldzero inputcouldfoldphysicalwork, invalidspeedbaseline; GPUfusion/peak/compile/wallU"
+  },
+  "reused_review": "CombinedSRC-testsPATCHBYTEparent387..773 (index/hunkoffsetonlynormalized)/all4changedfilesBYTE773/oneproductfileOM; allTiedtke58fixture-manifest,NTU57,CU,Qnse/Jensen/coupling-physicskernelsBYTE58. ScientificF23SSIBwrongSWNORMassumption explicitlysuperseded byoriginalWRFSWDOWN operand; reviewedtestexpected700actualSWDOWN not640distinctSWNORM, no tolerance relaxation. Critic9healthy/2genuineSWNORMASSERT: actualc40CPU-WRFnoonatmosphere+verticalmetrics+preparedSSIBsoilSWDOWN661.15-663.15/swnorm0/callerBYTE; actualc33RRTMGREALproducerdown652.10-653.40=norm,GSW502.12-503.11=down-upBYTE finite. RUCbranchBYTEparent; 85configscanonlyc40affected bythisfix/c33nofix. Failedsetup/neutral6levelNaN/legacydtypeprobes preserved/excluded frompassingcount. No duplicateactualcolumn/radiation/YSUoracle orGPUrun; freshcomposedCPUcore+focusedcaller and2FULLIDs.",
+  "limits": "Producer/callerinterface qualification only, notcorrectedc40forecastD6. Mustrerunc40(+otherSSIBsurface8compositesifany) onnewmain; c33RUCno rerunattributabletothisfix, other-sourcesvalidationstillbinding. SSiBslope_rad1 explicitlyrefused/no topographicpair support; sourcevalidslope0. ExistingMYNNnative-passiveF8HOLDS/c06-cu6-cu16FINAL/NTUactualresources/otherreleasegatesremainseparate; no broadreleasePASS.",
+  "performance_memory": "ReusesalreadyheldREALsurfacesame-shape/typeSWDOWN; noextra radiation/landsolve/persistentcarry/table/level-loop/host-devicetransfer. Oldwrongzero input couldconstant-foldphysicalwork; buggedruntime NOTvalidsamework speedbaseline. GPUc40fusion/temp-lifetimes/VRAM/compile-readiness/wallU, tobeobserved withvalidationrun; no speedclaim.",
+  "default_identity": "FRESH fullSwiss7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e /PRODd016487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73 finalcomposedCPU-nativefacadeFAST1CENSUS0/0forecaststeps; bothmustEXACT currentF20defaults; earlierf672/6fcnotcurrenttargets.",
+  "GPU_runs": 0,
+  "cleanup": true
+}

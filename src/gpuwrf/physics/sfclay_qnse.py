@@ -21,7 +21,7 @@ from gpuwrf.physics._qnse_levels import ColumnLevels
 def _tables(dtype):
     # WRF's sequential REAL initializer and scalar libm differ from vector
     # NumPy by up to several ULP. This small, source-hashed immutable asset is
-    # exported by proofs/s2_qnse/build_surface_tables.py from unmodified WRF.
+    # exported by proofs/evidence_0dea03428e/build_surface_tables.py from unmodified WRF.
     mode = 'fp32' if np.dtype(dtype) == np.float32 else 'fp64'
     with np.load(Path(__file__).with_name('qnse_surface_tables_v1.npz')) as data:
         pm, ph = data[mode+'_psim'], data[mode+'_psih']

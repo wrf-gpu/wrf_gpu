@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-dycore-suboperator-kimi")
+REPO = Path("evidence-7b6ba7819552")
 sys.path.insert(0, str(REPO))
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 
@@ -39,7 +39,7 @@ GPU_SAVEPOINTS = Path(
     "nested_stage_omega_transport_470e6111_first_interval_momentum2/savepoints"
 )
 SCRATCH = Path("<DATA_ROOT>/wrf_gpu2/v0234_dycore_suboperator_kimi/ladder_step1")
-OUT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/step1-savepoint-ladder.json"
+OUT = REPO / "evidence-c370acc866d0"
 
 MEMBERS = ("control-repeat", "mask-a-minus", "mask-a-plus",
            "mask-b-minus", "mask-b-plus", "mask-c-minus", "mask-c-plus")

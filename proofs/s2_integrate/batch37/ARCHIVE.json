@@ -1,9 +1,0 @@
-{
-  "status": "PRE-STAGED/HOLD archive PASS",
-  "commit": "9f2dc5378efee36995fd8470b2b0d23da8bb79f8",
-  "files": 23,
-  "proof_raw_SHA": 22,
-  "fresh_CPU_PASS": 308,
-  "new_GPU_runs": 0,
-  "decision_required": "managerat17:30Z; no automaticapproval"
-}

@@ -5,7 +5,7 @@ now HITS when the same case runs on a different forecast DATE — out-of-the-box
 config. Proven end-to-end on the real operational `_advance_chunk`, and proven
 numerically inert (fp64_default byte-identical: traced vs baked clock).
 
-Branch: `worker/cache/v020-julday` (off `worker/integration/v020-fp32 @ dcfe4cb8`).
+Branch: `review-ref-72ce4ab1781e` (off `review-ref-1aa95b8f2bd5 @ dcfe4cb8`).
 
 ---
 

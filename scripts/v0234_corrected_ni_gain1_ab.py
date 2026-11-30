@@ -108,20 +108,20 @@ SCHEMA = "gpuwrf.v0234.corrected-ni-gain1-same-carry-ab.v1"
 REPORT_COMMIT = "d9dad2d2c06caa266eb53ab73f74cba38a03038e"
 NUMERICAL_BASE_SHA = "bb2ffe33dbff5e04246dc6903bf6aa26e5827163"
 RUNTIME_PARENT_SHA = "16774bed70b26d465e3aa87e91060e6a17de7f92"
-SPRINT_DIR = Path(".agent/sprints/2026-07-13-v0234-corrected-ni-gain1-ab")
+SPRINT_DIR = Path("evidence-73cdedae9026")
 REDESIGN_PROOF = Path(
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-phase-tap/"
+    "evidence-ac80713c084c"
     "identity-redesign-proof.json"
 )
 REDESIGN_PROOF_SHA256 = "49a7bbe94b71e4bacdf4904d14c6f47cf9a3120ed5494fcde99d394bdeae32a1"
 REDESIGN_PAYLOAD_SHA256 = "d6c46caa07ef564bf4f485cc35ee322bedd01e778e093793a0d2195cda2e3369"
 PHASE_FAILURE_PROOF = Path(
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-phase-tap/"
+    "evidence-ac80713c084c"
     "phase-tap-identity-failure-proof.json"
 )
 PHASE_FAILURE_PROOF_SHA256 = "5ea4ed1faf0f795ab72c0396a12bcf85bc37ee60f1b23af57f204fa2f18faa95"
 ORDINARY_PROOF = Path(
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-ordinary-bisection/"
+    "evidence-0197694e22e2"
     "ordinary-bisection-proof.json"
 )
 ORDINARY_PROOF_SHA256 = "237e6e59e3f080a28434b72e8e149eb85f2d032139c7f8d4524caee04ff5087b"

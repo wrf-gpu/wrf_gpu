@@ -1,5 +1,0 @@
-{
-  "UTC": "2026-10-15T09:13:37.428917+00:00",
-  "candidate": "2206ad953f52e609062743d75908097f43c6ba67",
-  "status": "REFUSED integration audit counted only ast.Assert, while all four original checks are np.testing.assert_* calls. Byteequality + checkAST equality already passed; no test/product defect. Correct audit helper, resume merged candidate without remerging/rerunning numerical tests."
-}

@@ -1,9 +1,0 @@
-{
-  "scope": "original full-caller dilute-buoyancy boundary, not full CAM-ZM admission",
-  "precision": "WRF explicit DOUBLE",
-  "finite_first": true,
-  "float_bound": "128 * eps64 * max(abs(original column field))",
-  "discrete": "lcl/lel/lon/mx EXACT",
-  "original_entropy_failure": "candidate failed event must be zero on supported originals",
-  "reference": "fresh whole pristine CAM-ZM with original CAM constants/support, print-only capture projection must BYTE"
-}

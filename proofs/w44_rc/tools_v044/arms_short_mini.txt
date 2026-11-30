@@ -1,5 +1,0 @@
-# w44-rc v0.4.4 SHORT entry arm table, CUDA-MINI grid/length: the Swiss rows of arms_short_prod.txt (43x43x45 = the
-# mini grid) with --hours 3 -> --hours 1; same names, same builder, same phases (PRIME, SEAL, REPLAY).
-PRIME|A1_swiss|SWISS|360|900|2|1|model|--domains-from-namelist --hours 1
-SEAL|seal|-|90|600|4|1|-|-
-REPLAY|B5_swiss_3h|SWISS|40|400|1|0|model|--domains-from-namelist --hours 1

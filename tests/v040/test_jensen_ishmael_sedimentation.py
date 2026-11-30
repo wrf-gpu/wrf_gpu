@@ -4,7 +4,7 @@ import hashlib,json
 import numpy as np
 import pytest
 
-DATA=Path(__file__).resolve().parents[2]/'proofs/s2_mpmore/jensen55/column_stages'
+DATA=Path(__file__).resolve().parents[2]/'proofs/evidence_96c1ce07ed/jensen55/column_stages'
 
 
 def load(mode,case,stage):

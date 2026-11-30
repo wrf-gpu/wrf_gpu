@@ -191,7 +191,7 @@ def test_doctor_gecros_refusal_links_upstream_evidence(case):
     entry = next(e for e in report["support"]["options"] if e["key"] == "opt_crop")
     assert entry["status"] == "recognized_fail_closed"
     assert "EMERG" in entry["reason"] and "8/8" in entry["reason"]
-    assert "proofs/s2_gecros/UPSTREAM_WRF_BUGS.md" in entry["reason"]
+    assert "proofs/evidence_63efe969b8/UPSTREAM_WRF_BUGS.md" in entry["reason"]
     assert any(i["code"] == "NAMELIST_SUPPORT" and entry["reason"] in i["message"]
                for i in report["issues"])
 

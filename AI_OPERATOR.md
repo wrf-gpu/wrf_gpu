@@ -50,7 +50,7 @@ See [CAM-MG scope](docs/CAMMGMP.md).
 Minimum NVIDIA GPU: **Ampere, compute capability ≥8.0**, for the Pallas/Triton
 release fast path. Pascal and Turing are unsupported; seeing a CUDA device
 alone does not meet this requirement. The legacy GTX1080Ti debug shim is not
-an operational fallback. [Hardware scope](proofs/r_docs040/GPU_REQUIREMENTS.json).
+an operational fallback. [Hardware scope](proofs/evidence_de26a73ba4/GPU_REQUIREMENTS.json).
 
 Python 3.11 is the reference interpreter; the package requires Python ≥3.10.
 The measured platform is RTX 5090, sm_120, CUDA 13, on a Ryzen 9 9950X host.
@@ -202,7 +202,7 @@ installed syntax. These workflows supplement the forecast:
 | Observation verification | [Station scores and reports](docs/station_verification.md) |
 | Ensemble products/preparation | [Ensemble workflows](docs/ensemble.md) |
 | CF-NetCDF/Zarr/GRIB2 | `gpuwrf export`; [formats/dependencies](docs/export.md) |
-| Station and regional outputs | `gpuwrf tslist-export`, `gpuwrf stream-check`; [stream qualification](proofs/u2_streams/QUALIFICATION.json) |
+| Station and regional outputs | `gpuwrf tslist-export`, `gpuwrf stream-check`; [stream qualification](proofs/evidence_85fe242ed9/QUALIFICATION.json) |
 | Regional optimisation / land cycling | [Optimisation](docs/regional_optimization.md), [cycling](docs/cycling.md) |
 
 ### v0.5.0 experiment options (all off by default)

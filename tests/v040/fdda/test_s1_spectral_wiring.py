@@ -24,7 +24,7 @@ jax.config.update("jax_enable_x64", True)
 
 
 def legacy_helpers():
-    path = Path(__file__).with_name("test_o2_fdda_namelist_io.py")
+    path = Path(__file__).with_name("test_evidence_d72b560b65_namelist_io.py")
     spec = importlib.util.spec_from_file_location("spectral_grid_io_helpers", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

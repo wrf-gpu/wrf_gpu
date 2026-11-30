@@ -28,9 +28,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 REPLAY_SCRIPT = ROOT / "scripts/m6_d02_boundary_replay_1h.py"
-SPRINT_DIR = ROOT / ".agent/sprints/2026-05-23-m6x-s2-d02-baseline-instrumented"
+SPRINT_DIR = ROOT / "evidence-265b0431a72d"
 NOISE_FLOOR_CSV = ROOT / "data/fixtures/gen2_baseline/rmse_summary.csv"
-SOURCE_TABLE = ROOT / ".agent/decisions/source_mining_operator_table.md"
+SOURCE_TABLE = ROOT / "evidence-e8c619cc8e90"
 
 SIDEcars = [
     ("bound_violation_tracer", "diagnostic_bound_violation_tracer.py"),

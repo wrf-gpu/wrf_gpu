@@ -6,11 +6,11 @@ import pytest
 
 
 MODULES = (
-    "a1_da/test_a1_ensemble.py",
-    "a1_da/test_a1_perturb.py",
-    "a1_da/test_member_cycle.py",
-    "a1_da/test_operators.py",
-    "a1_da/test_state_io.py",
+    "letkf/test_a1_ensemble.py",
+    "letkf/test_a1_perturb.py",
+    "letkf/test_member_cycle.py",
+    "letkf/test_operators.py",
+    "letkf/test_state_io.py",
     "test_disabled_surface_history.py",
     "test_fidq2_lead_zero_history_t.py",
     "test_full_history_default.py",
@@ -34,7 +34,7 @@ MODULES = (
 def test_alisios_modules_import_without_skipping_synthetic_tests(module, monkeypatch):
     root = Path(__file__).parent
     monkeypatch.syspath_prepend(str(root))
-    monkeypatch.syspath_prepend(str(root / "a1_da"))
+    monkeypatch.syspath_prepend(str(root / "letkf"))
     try:
         runpy.run_path(str(root / module), run_name="_alisios_import_probe")
     except pytest.skip.Exception as exc:

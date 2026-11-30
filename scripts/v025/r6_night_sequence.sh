@@ -5,7 +5,7 @@
 # <DATA_ROOT>/wrf_gpu2/v025/r6/<ts>/.
 set -u
 PY=<USER_HOME>/miniconda3/bin/python3
-ROOT=<USER_HOME>/src/wrf_gpu2_wt/r6-compile-recovery
+ROOT=evidence-a2d6e0638b67
 OUT=<DATA_ROOT>/wrf_gpu2/v025/r6/20260917T2350
 G1_PARENT_PID="$1"
 SEGS="${2:-34 17 12 8 4}"

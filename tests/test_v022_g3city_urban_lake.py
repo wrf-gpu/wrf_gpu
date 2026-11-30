@@ -70,7 +70,7 @@ def test_g3_scaffold_modules_raise_not_silent() -> None:
     with pytest.raises(TypeError):
         urban_bep_bem.bep_bem_step()
     # Lake graduated from this historical scaffold gate; its real timestep
-    # requires explicit columns/forcing, qualified by tests/test_s1_lake_*.
+    # requires explicit columns/forcing, qualified by tests/test_evidence_eaf4fadc34_*.
     with pytest.raises(TypeError):
         lake_model.lake_step()
 

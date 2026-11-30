@@ -6,7 +6,7 @@ import pytest
 import jax
 
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT))
-from proofs.s1_km5 import full_oracle as ora
+from proofs.evidence_ca239e7e93 import full_oracle as ora
 
 
 @pytest.mark.parametrize('key',ora.CASES)
@@ -64,7 +64,7 @@ def _assert_operator(key,compiled=False):
 
 
 def test_sms_three_own_steps_nine_rk_stages_pristine():
-    from proofs.s1_km5.stage_oracle import advance
+    from proofs.evidence_ca239e7e93.stage_oracle import advance
     actual,_=advance()
     with np.load(ROOT/'data/fixtures/sms3dtke-stages-wrf-v1.npz') as z:
         reference=np.stack([z[f'{s}/tke'] for s in range(3)])

@@ -22,7 +22,7 @@ from test_initial_history_wrf_t0 import _writer, _wrfinput
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 
 
-PROOFS = Path(__file__).resolve().parents[1] / "proofs/u2_diag"
+PROOFS = Path(__file__).resolve().parents[1] / "proofs/evidence_5bea44a8e2"
 
 
 @dataclass(frozen=True)

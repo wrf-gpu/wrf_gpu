@@ -56,7 +56,7 @@ try:  # B36 stack: live children carry the seven scalar records
 except ImportError:
     _seed = None
 cases = []
-with Path("<USER_HOME>/wrf_gpu2_lanes/integrate/diagnose/common_inputs.pkl").open("rb") as fh:
+with Path("<USER_HOME>/wrf_validation/run-evidence/diagnose/common_inputs.pkl").open("rb") as fh:
     h, b, _, _, dts, _ = pickle.load(fh)
 edge = DomainTree.from_domains(h, b).edges["d01"][0]
 cases.append(dict(
@@ -66,7 +66,7 @@ cases.append(dict(
     pm=b["d01"].namelist.metrics, cm=b["d02"].namelist.metrics, weights=edge.weights,
     start=(edge.spec.i_parent_start, edge.spec.j_parent_start),
 ))
-rain = Path("<USER_HOME>/wrf_gpu2_lanes/wn3/W3/ni_probe/rain01")
+rain = Path("<USER_HOME>/wrf_validation/run-evidence/W3/ni_probe/rain01")
 payload = []
 for n in (2, 3):
     with (rain / f"d0{n}_first_exceed.pkl").open("rb") as fh:

@@ -24,7 +24,7 @@ from gpuwrf.io.restart_schema import TEMF_SCHEMA_VERSION,validate_temf
 from gpuwrf.runtime.operational_mode import OperationalNamelist,_initial_carry_for_run,_physics_step_forcing,_resolve_operational_suite
 
 ROOT=Path(__file__).resolve().parents[1]
-PROOF=ROOT/'proofs/s2_temf'
+PROOF=ROOT/'proofs/evidence_6c0e108d78'
 
 
 def _compare_module():
@@ -101,7 +101,7 @@ def test_numeric_gate_rejects_nonfinite_candidate_and_reference(bad):
 
 
 def test_fixture_assets_load_from_clean_git_archive(tmp_path):
-    archive=subprocess.run(['git','archive','HEAD','src','proofs/s2_temf','data/fixtures','data/manifests','scripts'],
+    archive=subprocess.run(['git','archive','HEAD','src','proofs/evidence_6c0e108d78','data/fixtures','data/manifests','scripts'],
                            cwd=ROOT,check=True,capture_output=True).stdout
     tree=tmp_path/'archive'; tree.mkdir()
     with tarfile.open(fileobj=io.BytesIO(archive)) as tf:
@@ -109,7 +109,7 @@ def test_fixture_assets_load_from_clean_git_archive(tmp_path):
     (tree/'data/wrf_pristine').symlink_to('<USER_HOME>/src/wrf_pristine')
     env=dict(os.environ,JAX_PLATFORMS='cpu',GPUWRF_JAX_CACHE='0',PYTHONPATH=str(tree/'src'))
     script="""import importlib.util,json,pathlib,sys
-p=pathlib.Path('proofs/s2_temf/compare.py')
+p=pathlib.Path('proofs/evidence_6c0e108d78/compare.py')
 s=importlib.util.spec_from_file_location('check',p); m=importlib.util.module_from_spec(s); s.loader.exec_module(m)
 import gpuwrf.physics.bl_temf as b
 assert str(pathlib.Path(b.__file__).resolve()).startswith(str(pathlib.Path.cwd()))

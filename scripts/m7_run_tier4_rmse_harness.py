@@ -25,7 +25,7 @@ from gpuwrf.validation.tier4_rmse_harness import (
 )
 
 
-DEFAULT_OUTPUT = ROOT / ".agent/sprints/2026-05-27-m7-corpus-bridge/probationary_smoke.json"
+DEFAULT_OUTPUT = ROOT / "evidence-b1fc27e7efc3"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

@@ -1,7 +1,7 @@
 """JAX longwave RRTMG-style radiation column kernel for M5-S3."""
 
 from __future__ import annotations
-
+from gpuwrf.physics import rrtmg_constants
 from gpuwrf._x64_config import configure_jax_x64
 
 import importlib.util
@@ -317,7 +317,7 @@ _LW_BUFFER_TPROF = (
 # transfer -- they set no array shape -- but as aux they were `jax.jit` compile
 # constants, and the coupler advances them with the forecast clock, so every
 # wrfout output time minted a NEW LW executable
-# (`.agent/sprints/2026-08-28-v0250-i1-identity-fused-truth/M9_RETRACE_PROOF.json`).
+# (`evidence-e3835bbcd054`).
 # ``top_pressure_pa`` STAYS static: WRF `rrtmg_lwinit` uses the grid p_top to set
 # NLAYERS, so it is shape metadata and must keep specializing the program.
 _LW_ARRAY_FIELDS: tuple[str, ...] = (
@@ -846,7 +846,7 @@ def _canonical_float():
 def _real_entry() -> bool:
     """WRF-REAL solver entry (state/tables REAL32) only when BOTH radiation fast flags
     are on, i.e. exactly when the coupler's shared preparation is REAL too
-    (physics_couplers._rrtmg_real_enabled; review-rrtmg32 A2). A single-flag
+    (physics_couplers._rrtmg_real_enabled; evidence-ab472135dc A2). A single-flag
     config keeps the f64 entry around the fused kernel instead of mixing an f64
     coupler with a REAL solver."""
 
@@ -871,8 +871,8 @@ def _trunc_int(value):
 
 
 def _take_rows(table, idx):
-    """Gathers flattened WRF coefficient rows for every layer."""
-
+    if rrtmg_constants.CLIP_COEFFICIENT_ROWS:
+        return jnp.take(table, idx, axis=0, mode="clip")
     clipped = jnp.clip(idx, 0, table.shape[0] - 1)
     return jnp.take(table, clipped, axis=0)
 

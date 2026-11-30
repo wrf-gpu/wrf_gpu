@@ -1,4 +1,4 @@
-Extracted pristine WRF control and solar oracles reused from review-cadence RCAD02/RCAD03.
+Extracted pristine WRF control and solar oracles reused from evidence-54744879cf RCAD02/RCAD03.
 Control includes driver call gates and advance_ppt ordering; solar includes radconst/calc_coszen REAL32 routines.
 source_hashes.json pins their WRF source; these check source semantics, not coupled forecast fidelity.
 

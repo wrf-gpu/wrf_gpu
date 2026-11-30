@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import pytest
 
-PROOF = Path(__file__).resolve().parents[1] / 'proofs/s2_p3'
+PROOF = Path(__file__).resolve().parents[1] / 'proofs/evidence_4081f2790a'
 sys.path.insert(0, str(PROOF))
 import comparison
 import literal_cpu

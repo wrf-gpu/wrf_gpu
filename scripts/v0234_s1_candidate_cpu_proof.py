@@ -23,7 +23,7 @@ from scripts import v0234_dycore_internal_split_kimi as split  # noqa: E402
 from scripts import v0234_first_interval_momentum_wrf_reassemble as wrf  # noqa: E402
 from scripts import v0234_s1_operator_ledger as parent  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 OUTPUT = SPRINT / "candidate-cpu-proof.json"
 PGF_PROOF = SPRINT / "pgf-component-ledger.json"
 PGF_CANONICAL = "c49881d06fcf581505891efaac7b88a033a11327d63cd293b1bcc76d4de3d20a"

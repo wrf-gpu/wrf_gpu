@@ -1579,7 +1579,7 @@ def _wrf_live_nest_start_domain_perturb_init(
     pre-blend input terrain (WRF ``grid%ht_fine``); ``grid`` must already carry
     the blended terrain.  ``ALB`` is start_em's reference-profile value from
     ``PB`` (not an inversion of ``PHB``): ``press_adj`` reads ``al = alt - alb``,
-    which amplifies any ``alb`` difference (fid-q2 R01).
+    which amplifies any ``alb`` difference (evidence-44968f439a R01).
 
     ``child_opens_at_start``: when this nest's own child opens on its first step,
     ``med_nest_initial(parent=this nest)`` runs ``start_domain(parent)`` again
@@ -2089,10 +2089,11 @@ def build_replay_case(
     live_nest_parent: ReplayCase | None = None,
     live_nest_parent_scalar_state: State | None = None,
     live_nest_child_opens_at_start: bool = False,
+    namelist_input=None,
 ) -> ReplayCase:
     """Load a replay case, sharing the native input handle during init only."""
     from contextlib import nullcontext
-    run = Gen2Run(run_dir)
+    run = Gen2Run(run_dir) if namelist_input is None else Gen2Run(run_dir, namelist_input=namelist_input)
     native = (len(list(run.path.glob(f"wrfout_{domain}_*"))) < 2
               if standalone is None else bool(standalone))
     scope = run.input_read_scope(domain) if native or not load_lateral_boundaries else nullcontext()
@@ -2405,7 +2406,7 @@ def _build_replay_case(
     # 300 K here (the prior behaviour) left the loaded IC out of the dycore's
     # discrete hydrostatic balance and drove the steady +2.6 kPa perturbation-
     # pressure / Exner-T2 offset on both d02 and d03 (root cause documented in
-    # .agent/reviews/2026-06-01-opus-pressure-drift-rootcause.md).
+    # evidence-4949c5e3c092).
     theta_base = _wrf_base_theta_from_loaded_state(pb=pb, phb=phb, mub=mub, metrics=metrics)
 
     if is_standalone and load_lateral_boundaries:

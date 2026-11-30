@@ -1,7 +1,0 @@
-{
-  "status": "PASS",
-  "bounded_fields": 62,
-  "scalar_limit_checks": 3100,
-  "frames": 25,
-  "scope": "Independent arithmetic check of retained D6 scalars against frozen manifest; no forecast repeat"
-}

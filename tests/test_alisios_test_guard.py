@@ -245,5 +245,5 @@ def test_collection_inventory_includes_helpers_and_json(request):
     suite = next(p for p in request.config.pluginmanager.get_plugins()
                  if getattr(p, "__file__", None) == str(root_conftest))
     rows = suite.pytest_report_collectionfinish(request.config, Path.cwd(), request.session.items)
-    assert any("tests/v025/b_core/score_cpu_fidelity.py" in row for row in rows)
-    assert any("tests/v025/b_noahmp/fixtures/albedo_hold.json" in row for row in rows)
+    assert any("tests/v025/dynamics_core/score_cpu_fidelity.py" in row for row in rows)
+    assert any("tests/v025/noahmp_kernels/fixtures/albedo_hold.json" in row for row in rows)

@@ -1,6 +1,6 @@
 {
-  "fixture_id": "s1_numbers_swiss_crop_v1",
-  "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfinput_d01",
+  "fixture_id": "evidence_4dcf154f9b_swiss_crop_v1",
+  "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfinput_d01",
   "source_sha256": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781",
   "source_commit": "WRF f52c197ed39d12e087d02c50f412d90d418f6186; exact routine hashes in oracle_manifests",
   "scenario": "Swiss RD11 cropped complete operator domain, specified nonperiodic h5/v3, dt18, RK3; not a forecast",
@@ -163,7 +163,7 @@
       "sha256": "a23c607f8c4ba589a1b3bcaa3c7d7805fd22381a2a892e6496dfc978a6e8ced2"
     }
   },
-  "generation_command": "JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 taskset -c 8 nice -n 19 python proofs/s1_numbers/make_fixture.py; python proofs/s1_numbers/fixture_manifest.py",
+  "generation_command": "JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 taskset -c 8 nice -n 19 python proofs/evidence_4dcf154f9b/make_fixture.py; python proofs/evidence_4dcf154f9b/fixture_manifest.py",
   "license_notes": "Pristine WRF source remains external under its original license. Small input subset tracked per S1 asset rule.",
   "staggering": "U: z,y,x-face; V: z,y-face,x; QVAPOR/mass/maps: mass grid; U/V map factors on their faces; eta vectors mass levels",
   "constructed_operands": {

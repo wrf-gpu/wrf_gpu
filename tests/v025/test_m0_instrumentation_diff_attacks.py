@@ -150,7 +150,7 @@ def test_validator_pass_is_bound_without_a_self_referential_head_hash(
     monkeypatch.setattr(validator, "REPO", frozen)
     result = validator.validate_repository(
         validator.BASE_PRODUCTION_COMMIT,
-        REPO / ".agent" / "decisions" / "ADR-036-v025-m0-evidence-hook.md",
+        REPO / 'validation_records' / 'evidence-41b32aa5f456' / "ADR-036-v025-m0-evidence-hook.md",
     )
     assert result["status"] == "PASS"
     # ADR-038 re-alignment, re-bound to FINAL main: candidate = final main
@@ -170,5 +170,5 @@ def test_validator_pass_is_bound_without_a_self_referential_head_hash(
     with pytest.raises(validator.DiffValidationError, match="working production source"):
         validator.validate_repository(
             validator.BASE_PRODUCTION_COMMIT,
-            REPO / ".agent/decisions/ADR-036-v025-m0-evidence-hook.md",
+            REPO / 'validation_records/evidence-41b32aa5f456/ADR-036-v025-m0-evidence-hook.md',
         )

@@ -17,7 +17,7 @@ from pathlib import Path
 import subprocess
 
 CASES = Path("<DATA_ROOT>/server/work/src/alisios/wrf_gen")
-THRESHOLDS = Path("<DATA_ROOT>/alisios/state/manager/cross/TO_WRF_GPU2_WN3_TWIN_THRESHOLDS_v1.json")
+THRESHOLDS = Path("<REVIEW_RECEIPT>")
 INPUTS = ("wrfinput_d01", "wrfinput_d02", "wrfinput_d03", "wrfbdy_d01", "wrflowinp_d01", "wrflowinp_d02", "wrflowinp_d03")
 
 

@@ -8,6 +8,7 @@ import pytest
 
 from gpuwrf.contracts.grid import GridSpec
 from gpuwrf.integration.nested_pipeline import NestedPipelineConfig
+from gpuwrf.io.namelist_parser import NamelistInput
 from gpuwrf.io.noahmp_options import NoahMPOptions
 from gpuwrf.runtime.operational_mode import OperationalNamelist
 from gpuwrf.runtime.restart_store import HistoryJournal, RestartStore, nested_identity
@@ -51,3 +52,44 @@ def test_native_journal_reopens_with_fresh_identity_and_refuses_changes(identity
         changed = dict(fresh, **{field: {'changed': True}})
         with pytest.raises(ValueError, match='identity'):
             HistoryJournal(store, changed, journal.stream)
+
+
+@pytest.mark.parametrize("selection", ["external", "same_directory", "same_directory_alias"])
+def test_restart_binds_effective_namelist_bytes_and_history_policy(identity_case, tmp_path, selection):
+    config, namelist, start = identity_case
+    bundles = {"d01": SimpleNamespace(namelist=namelist)}
+    inline = tmp_path / "namelist.input"
+    inline.write_text("&time_control\n history_interval=45,\n/\n")
+    selected_path = tmp_path / ("external.input" if selection == "external" else "namelist.variant")
+    target = selected_path
+    if selection == "same_directory_alias":
+        target = tmp_path / "namelist.target"
+        selected_path.symlink_to(target)
+        (tmp_path / "namelist.alias").symlink_to(target)
+    target.write_bytes(inline.read_bytes())
+    baseline = nested_identity(config, bundles, start)
+    selected = NamelistInput.read(selected_path)
+    override = replace(config, namelist_input=selected)
+    assert baseline["inputs"] == {"namelist.input": selected.sha256}
+    override_identity = nested_identity(override, bundles, start)
+    assert override_identity == baseline
+    store = RestartStore(tmp_path / "store", 10**7, 2, 0)
+    store.root.mkdir()
+    journal = HistoryJournal(store, baseline)
+    HistoryJournal(store, override_identity, journal.stream)
+
+    inline.write_text("&time_control\n history_interval=60,\n/\n")
+    target.write_text("&time_control\n history_interval=15,\n/\n")
+    # Identity authenticates the admitted bytes even after either path changes.
+    assert nested_identity(override, bundles, start) == baseline
+    if selection == "same_directory_alias":
+        replacement = tmp_path / "replacement.input"
+        replacement.write_bytes(target.read_bytes())
+        selected_path.unlink()
+        selected_path.symlink_to(replacement)
+        assert nested_identity(override, bundles, start) == baseline
+    changed = nested_identity(replace(config, namelist_input=NamelistInput.read(selected_path)), bundles, start)
+    assert changed["inputs"]["namelist.input"] != baseline["inputs"]["namelist.input"]
+    assert changed["output_policy"]["history"]["interval_minutes"] == {"d01": 15.0}
+    with pytest.raises(ValueError, match="identity"):
+        HistoryJournal(store, changed, journal.stream)

@@ -10,10 +10,10 @@ import pytest
 from gpuwrf.nesting.scalar_initialization import initialize_extra_scalar_fields, _VARIABLES
 from gpuwrf.nesting.scalar_species import extra_boundary_species
 from gpuwrf.validation.moving_nest_testbed import build_flat_grid
-from test_s1_nestspec import weather, assert_real
+from test_evidence_092be98b11 import weather, assert_real
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'proofs/s1_nestspec'))
+sys.path.insert(0, str(ROOT / 'proofs/evidence_092be98b11'))
 
 
 @pytest.fixture(scope='module')

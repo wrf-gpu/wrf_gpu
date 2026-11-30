@@ -1,7 +1,7 @@
 """M6b D2H warmed re-capture v2 acceptance tests.
 
 These tests assert facts about the v2 warmed re-capture summary
-``.agent/sprints/2026-05-25-m6b-d2h-warmed-recapture-v2/proof_nsys_transfers_inside_loop.json``
+``evidence-635fcc7d8e53``
 that this sprint produces. They do not run a GPU job themselves; they
 validate the recorded proof object so the M6 close gate can read a
 single boolean ``inside_loop_d2h_clean`` from this sprint's deliverables.

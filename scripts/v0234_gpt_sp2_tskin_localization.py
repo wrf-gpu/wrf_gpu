@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parent.parent
 STAGED = Path("/tmp/v0234_gpt_sp2_residual_evidence")
 WRF_ROOT = STAGED / "wrf-dumps"
 ARCHIVE = STAGED / "surface-fixed-cpu-adapter/tskin-v1/single-authority-capture.npz"
-PROOF = REPO / ".agent/sprints/2026-07-19-v0234-gpt-sp2-residual-closure/tskin-capture-proof.json"
+PROOF = REPO / "evidence-30164c77f5ee"
 WRF_TREE_SHA = "88e94f6a7ded154bd2b51ba890a4efa17593fb908d5f48f070a508a4b2cb645b"
 ARCHIVE_SHA = "880ac4d84258d3f8fccc7af3aab86ede89511a05c4be4d8aa9549958fc6fd94c"
 PROOF_SHA = "f1e6a568b6636461d7906936951f136c389327047ccbd04b32626d72d2c250f7"
@@ -106,7 +106,7 @@ def main() -> int:
         },
     }
     payload["canonical_payload_sha256"] = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    out_path = REPO / ".agent/sprints/2026-07-19-v0234-gpt-sp2-residual-closure/tskin-localization-proof.json"
+    out_path = REPO / "evidence-69f0ee12f6f5"
     out_path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"passed": True, "output": str(out_path), "canonical_payload_sha256": payload["canonical_payload_sha256"]}, indent=2))
 

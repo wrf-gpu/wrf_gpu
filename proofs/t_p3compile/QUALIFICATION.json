@@ -141,75 +141,75 @@
     "proofs/t_p3compile/receipts/CLEANUP.json": "262afbbf37851d07b4c59042e42be35e08675312f671c8cbde03f4e46b118f9a"
   },
   "raw_artifacts": {
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP54/baseline.npz": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP54/baseline.npz": {
       "sha256": "def1360d31432100c1a1b8d56cecfa5ef5b42ae79b09a2a37a7b3d4d10da8ce7",
       "bytes": 40919
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP54/candidate.npz": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP54/candidate.npz": {
       "sha256": "def1360d31432100c1a1b8d56cecfa5ef5b42ae79b09a2a37a7b3d4d10da8ce7",
       "bytes": 40919
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP61/D6_d01.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP61/D6_d01.json": {
       "sha256": "17d935a618ccb088ad59fc74a216e592496cc2697858bb0c49e2f30cb7092816",
       "bytes": 6011744
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP61/compare_d01.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP61/compare_d01.json": {
       "sha256": "c4fd2b3d614c299b9f650f2caf3adcd2663b353e6b623619d42f03894d6c15d4",
       "bytes": 6567760
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP56b.log": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP56b.log": {
       "sha256": "9fe9200f638ec7606de5d8e028bc4c250bee7adb9ee68f27681feda1049c52cb",
       "bytes": 24296
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP60_61.log": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP60_61.log": {
       "sha256": "8cf29a9d4d20c3a710a0a628c2dbd98574873f43d56e7a1cc539091c941fd012",
       "bytes": 1716
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP62_63.log": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP62_63.log": {
       "sha256": "bd01d16025ca2a61516615dbe2ae5f9f9a7c039aabc9017935a0e011b4966b76",
       "bytes": 545
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP51_DISCARDED.patch": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP51_DISCARDED.patch": {
       "sha256": "55bd19b2e4ad9db1f7d04080bf858594eb0a911b8f6658b6935eda3119c8ae85",
       "bytes": 6567
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP59/native/native.cubin": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP59/native/native.cubin": {
       "sha256": "a684cd4793cfa2285918da468b5bb89d98f490715849356c33f61b27b5177728",
       "bytes": 1596032
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP56/c23/gpu_proof/nested_pipeline_run.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP56/c23/gpu_proof/nested_pipeline_run.json": {
       "sha256": "3ee8de2cbbbc79225856684ab7d88872f44f66d7d7e2309954ed7b84d84fcbb3",
       "bytes": 19485
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP56/c23/gpu/census.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP56/c23/gpu/census.json": {
       "sha256": "6dd1846a78baf008200f44ed2b5bf47035e3d3546876a3ccd82ba38b9e2fe4a4",
       "bytes": 14603
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP56/c23/gpu/f2_negative_summary.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP56/c23/gpu/f2_negative_summary.json": {
       "sha256": "6e6dff7bc327f79db720855ca71b2bfebb59ec3adef6bbd324e373416569f19e",
       "bytes": 34245
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP56/c23/target_config.pbtxt": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP56/c23/target_config.pbtxt": {
       "sha256": "b753abdddbace1e913de3767a1afbdfeba2b272e77f2be93658c766968e4960f",
       "bytes": 1381
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP60/PIN/00_jax_cache_jit__advance_chunk_fori-48185daabf8bd9b7c829df0b369c674ae3dd1a63f6b161cfc06d8ca27dbed67e-cache": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP60/PIN/00_jax_cache_jit__advance_chunk_fori-48185daabf8bd9b7c829df0b369c674ae3dd1a63f6b161cfc06d8ca27dbed67e-cache": {
       "sha256": "94be12e230f5f27ba9096ee2e40ad229e7f2f9af22d63b355b04ad202dff5aee",
       "bytes": 11334286
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP60/PIN/01_aot_89e066caf71f3e70eda9cc0c0e2a4fcbd950bab852502d6179238105c2308805.xlaexec": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP60/PIN/01_aot_89e066caf71f3e70eda9cc0c0e2a4fcbd950bab852502d6179238105c2308805.xlaexec": {
       "sha256": "7db47a02bcb019e8f7f98270e102c2864d98340f48a56df0d1e870c98335e4d0",
       "bytes": 20668018
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP60/p3_mp52_65b2bc1443f0b9a7.cubin": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP60/p3_mp52_65b2bc1443f0b9a7.cubin": {
       "sha256": "65b2bc1443f0b9a762f464d723cc5b61db12aaeda28421b4d02eac8ace7f09c7",
       "bytes": 14522072
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP60/e41/cubin_scan_4aeecae35803_e0.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP60/e41/cubin_scan_4aeecae35803_e0.json": {
       "sha256": "4b15e7a18369e6d221f907ebf94fb991e6b5c21f21402bf6c9d80d65392b6c7b",
       "bytes": 666117
     },
-    "<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP60/e41/cubin_scan_a573434b8451_e0.json": {
+    "<USER_HOME>/wrf_validation/evidence-78145c3b73/TP60/e41/cubin_scan_a573434b8451_e0.json": {
       "sha256": "4b15e7a18369e6d221f907ebf94fb991e6b5c21f21402bf6c9d80d65392b6c7b",
       "bytes": 666117
     }

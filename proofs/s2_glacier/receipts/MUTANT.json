@@ -1,6 +1,0 @@
-{
-  "status": "KILLED",
-  "assertion_failures": 1,
-  "setup_errors": 0,
-  "mutation": "operational glacier branch replaced with False"
-}

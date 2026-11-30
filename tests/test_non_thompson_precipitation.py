@@ -71,7 +71,7 @@ def test_original_wrf_total_is_accumulated_once(fixture, total_key, dtype):
 @pytest.mark.parametrize("option", (16, 26))
 def test_wdm_caller_uses_pristine_dry_theta_and_moist_finish(monkeypatch, option):
     """Exact WRF prep/finish input/output, including both land and water."""
-    data = json.loads((ROOT / "proofs/t_mprain/thermo_oracle.json").read_text())
+    data = json.loads((ROOT / "proofs/evidence_c2e6c4cbbf/thermo_oracle.json").read_text())
     state = state_for(option=option, nz=len(data["theta_m_in"]))
     col = lambda key: jnp.asarray(data[key], jnp.float32)[:, None, None].repeat(2, axis=2)
     state = state.replace(theta=col("theta_m_in"), qv=col("qv_in"),

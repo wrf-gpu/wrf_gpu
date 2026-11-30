@@ -81,7 +81,7 @@ def test_checkpoint_roundtrip_preserves_all_state_fields_bitwise(tmp_path: Path)
     assert MYNN_DIAGNOSTIC_LEAVES == ("el_pbl", "maxmf", "maxwidth", "ztop_plume")
     assert GWDO_DIAGNOSTIC_LEAVES == ("dtaux3d", "dtauy3d", "dusfcg", "dvsfcg")
     legacy_order = State.__slots__[:76]
-    # +1 v0.4.0 o2-km2 LES TKE (WRF tke_2, km_opt=2 only) appended after the mp RE leaves = 89.
+    # +1 v0.4.0 evidence-64806df90f LES TKE (WRF tke_2, km_opt=2 only) appended after the mp RE leaves = 89.
     expected_tail = (*EXTRA_SCALAR_BOUNDARY_LEAVES[:10], *SMS_CARRY_LEAVES, *P3_STATE_LEAVES,
                      *EXTRA_SCALAR_BOUNDARY_LEAVES[10:15], *EPSILON_PBL_LEAVES,
                      "tracers", "tracer_bdy", "tracer_budget", "qt_bdy", "qrimef_bdy",

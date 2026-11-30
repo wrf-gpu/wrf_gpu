@@ -44,7 +44,7 @@ def _real_state(state):
 def test_mp40_is_scan_wired_and_dispatched():
     assert MP_SCAN_ADAPTERS[40] is morrison_aero_adapter
     support = classify_scheme("mp_physics", 40)
-    # v0.4.0 o2-rootbdy: the root Ns/Ng/Nc take WRF flow_dep_bdy (v0.3.4 o1-nlbind had refused
+    # v0.4.0 evidence-77e41db934: the root Ns/Ng/Nc take WRF flow_dep_bdy (v0.3.4 evidence-d69ca80d5b had refused
     # mp=40 for the missing record) -> IMPLEMENTED, caveats in the note.
     assert support.status is SupportStatus.IMPLEMENTED
     assert "Ns/Ng/Nc" in support.reason
@@ -96,7 +96,7 @@ def test_aercu_opt_positive_is_refused(aercu_opt):
 
 
 def test_aercu_opt_zero_mp40_is_accepted():
-    # v0.4.0 (o2-rootbdy): the namelist/aercu_opt=0 gate accepts mp=40 and so does the
+    # v0.4.0 (evidence-77e41db934): the namelist/aercu_opt=0 gate accepts mp=40 and so does the
     # operational CLI gate (root Ns/Ng/Nc take WRF flow_dep_bdy); nested runs are refused.
     from gpuwrf.io.namelist_check import (NotOperationallyWiredError, refuse_single_domain_mp_nested,
                                           validate_namelist)

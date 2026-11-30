@@ -1,9 +1,9 @@
 """Shin-Hong scale-aware path vs pristine WRF 4.7.1 at dx = 1 km and 9 km.
 
-t-shinhong's oracle (tests/v040/test_shinhong_wrf_oracle.py) has real columns only at
+evidence-190079aad6's oracle (tests/v040/test_shinhong_wrf_oracle.py) has real columns only at
 3 km. The G2/WN3 nests run Shin-Hong at 9/3/1 km, where pu/pq/pthl/pthnl/ptke see other
 dx/PBLH ratios (pthl/pthnl pmax clamps active). Same 8 real c07 CPU-WRF columns, modes
-0 / 1 cold / 1 warm, both dx (proofs/w41_shinhongtke/make_dx_fixture.py).
+0 / 1 cold / 1 warm, both dx (proofs/evidence_59512bc6f1/make_dx_fixture.py).
 """
 import hashlib
 import importlib.util
@@ -14,8 +14,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-FIX = ROOT / 'proofs/w41_shinhongtke/fixtures/shinhong_dx_oracle.npz'
-META = ROOT / 'proofs/w41_shinhongtke/fixtures/shinhong_dx_oracle.json'
+FIX = ROOT / 'proofs/evidence_59512bc6f1/fixtures/shinhong_dx_oracle.npz'
+META = ROOT / 'proofs/evidence_59512bc6f1/fixtures/shinhong_dx_oracle.json'
 
 
 def _base():

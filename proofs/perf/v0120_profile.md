@@ -1,6 +1,6 @@
 # v0.12.0 standalone-path profiling — ranked optimization opportunities
 
-**Author:** opus perf engineer (`worker/opus/v0120-perf`), 2026-06-07
+**Author:** opus perf engineer (`review-ref-3d883f4ee4a2`), 2026-06-07
 **Scope:** lightweight profiling of the v0.12.0 standalone CLI step (`gpuwrf.cli run`,
 `run_forecast_operational_segmented`, fp64, dt=10 s, RTX 5090). This is a *ranked
 opportunity list* for future optimization, grounded in (a) the warmed-step Nsight

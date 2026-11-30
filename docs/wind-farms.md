@@ -62,4 +62,4 @@ inspect farm density when the advice warns; no additional physical clamp is
 applied by the solver.
 
 The computational routines are also checked on the CPU against the original
-`phys/module_wind_fitch.F`. Fixtures and source checksums: `proofs/u2_windfarm/`.
+`phys/module_wind_fitch.F`. Fixtures and source checksums: `proofs/evidence_637e4de42d/`.

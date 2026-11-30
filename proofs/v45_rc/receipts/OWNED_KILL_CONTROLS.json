@@ -1,8 +1,0 @@
-{
-  "PASS": true,
-  "actual_child_SIGKILL": true,
-  "external_supervisor_alive": true,
-  "all_reaped": true,
-  "one_terminal_end": true,
-  "backfill": false
-}

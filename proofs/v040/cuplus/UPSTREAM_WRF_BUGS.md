@@ -28,7 +28,7 @@ decision supersedes its policy request, not its measured facts.
 Primary numerical comparisons must reject nonfinite candidate and reference
 values before calculating errors, and retain their preregistered tolerances.
 The calm regression is explicitly separate: expected nonfinite output plus a
-positive census/guard count is its pass condition. It must never be included
+positive evidence-abdf86cb890a count is its pass condition. It must never be included
 in a blanket “all columns finite” claim or silently removed from provenance.
 
 Evidence: `MSKF_REFERENCE_BLOCKER.json`; lane artifacts `MS04-outputs`,

@@ -196,7 +196,7 @@ def scan(path: Path, cuobjdump: str | None = None) -> list[dict]:
     outputs = []
     for option in ("-res-usage", "-sass"):
         result = subprocess.run([tool, option, str(path)], capture_output=True, text=True,
-                                check=True, timeout=180)
+                                check=True, timeout=int(os.environ.get("WRF_E41_CUOBJDUMP_TIMEOUT_S", "180")))
         outputs.append(result.stdout)
     return scan_text(*outputs)
 

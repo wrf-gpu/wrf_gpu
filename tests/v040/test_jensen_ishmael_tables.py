@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-spec=importlib.util.spec_from_file_location('packaged_original_tables',ROOT/'proofs/s2_mpmore/jensen55/reference_tables.py')
+spec=importlib.util.spec_from_file_location('packaged_original_tables',ROOT/'proofs/evidence_96c1ce07ed/jensen55/reference_tables.py')
 reference=importlib.util.module_from_spec(spec);spec.loader.exec_module(reference)
 
 

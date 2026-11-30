@@ -229,7 +229,7 @@ def test_unsupported_recognized_key_is_rejected_not_silently_accepted() -> None:
         "v_sca_adv_order": 5,
         "icloud_bl": 2,  # 0/1 are bound by V044; unsupported values still refuse.
         "bl_mynn_mixlength": 2,
-        "bl_mynn_edmf": 2,  # 0/1 are bound by V044 (w44-budget, WRF Registry 0:off,1:on); others refuse.
+        "bl_mynn_edmf": 2,  # 0/1 are bound by V044 (evidence-7cfdd8498c, WRF Registry 0:off,1:on); others refuse.
         "bl_mynn_mixqt": 1,
         "radt": 0,
         "slope_rad": 2,

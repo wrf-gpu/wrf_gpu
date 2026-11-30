@@ -10,8 +10,7 @@ from scripts import v0234_corrected_ni_dry_sequence_audit as audit
 
 
 PROOF_PATH = Path(
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-dry-sequence-audit/"
-    "offline-dry-sequence-proof.json"
+    'validation_records/historical/evidence-a24ca74dfdc0/offline-dry-sequence-proof.json'
 )
 
 

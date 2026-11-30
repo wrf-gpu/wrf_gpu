@@ -15,7 +15,7 @@ import pytest
 from gpuwrf.coupling import physics_couplers as pc
 from test_v016_thompson_aero_threading import _tiny_state
 
-ROOT = Path(__file__).resolve().parents[1]/'proofs/t_writer_mp28_emission'
+ROOT = Path(__file__).resolve().parents[1]/'proofs/evidence_940c5be611_mp28_emission'
 
 
 def original():

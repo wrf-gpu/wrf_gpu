@@ -123,7 +123,7 @@ def _kind_phys_literal(value):
     return float(np.float32(value))
 
 
-# --- WRF typing of the BL_GFS call (t-cfix-sfc F13) -------------------------- #
+# --- WRF typing of the BL_GFS call (evidence-5ce7d7ceeb F13) -------------------------- #
 # The BL_GFS wrapper constants are REAL dummy arguments (module_bl_gfs.F:75-82)
 # passed from module_model_constants (module_pbl_driver.F:1413,1418), folded in REAL.
 _REAL = np.float32
@@ -695,7 +695,7 @@ def bl_gfs_wrf_moninp(work, pii, dt):
 
 def bl_gfs_wrf_columns(u, v, t, qv, qc, p, pii, dz, z, *, psfc, ust, hfx, qfx, tsk, gz1oz0, psim, psih,
                        wspd, br, dt, qi=None):
-    """WRF ``BL_GFS`` public call on REAL grid columns (t-cfix-sfc F13).
+    """WRF ``BL_GFS`` public call on REAL grid columns (evidence-5ce7d7ceeb F13).
 
     REAL setup statements in REAL (module_bl_gfs.F:276-398), MONINP in DOUBLE
     (kind_phys, module_gfs_machine.F:8) with WRF's literal constants, REAL stores

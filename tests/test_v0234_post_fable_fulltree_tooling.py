@@ -61,7 +61,7 @@ def test_profile_binds_post_fable_namespace_lock_and_hard_critic_gate(tmp_path: 
     assert runner.LOCK_LABEL == "v0234-post-fable-fulltree-resource-retry1"
     assert runner.RUNNER_CPU_AUDIT.name == "resource-retry-runner-cpu-proof.json"
     assert runner.TOOLING_CRITIC_SCHEMA == (
-        "gpuwrf.v0234.post-fable-resource-restart-critic.v1"
+        "gpuwrf.v0234.resource-restart-review.v1"
     )
     assert runner.TOOLING_CRITIC_VERDICT == "KIMI_RESOURCE_RESTART_CRITIC_ACCEPT"
     text = runner.LAUNCH_COMMAND.read_text()
@@ -75,7 +75,7 @@ def test_profile_binds_post_fable_namespace_lock_and_hard_critic_gate(tmp_path: 
     text = runner.LAUNCH_COMMAND.read_text()
     assert "--record-known-1500-v10-red" in text
     assert 'GPUWRF_POST_FABLE_TOOLING_CRITIC="$CRITIC"' in text
-    assert 'CRITIC="$SPRINT/kimi-resource-restart-critic-accept.json"' in text
+    assert 'CRITIC="$SPRINT/kimi-resource-release operator-critic-accept.json"' in text
     assert 'AUDIT="$SPRINT/resource-retry-runner-cpu-proof.json"' in text
     assert f"RUN_DIR={runner.LINEAGE_WORK_DIR / runner.FULL_REPLAY_NAMESPACE}" in text
     assert "--intent production-preemptible" in text

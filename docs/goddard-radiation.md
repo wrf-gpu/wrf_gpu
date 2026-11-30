@@ -29,10 +29,10 @@ BEP/BEM2/3 requires RRTMG4/4 and is also refused before execution. Goddard+lake
 is refused because the shared surface-property land mask drops the lake albedo
 overlay on water-marked lake cells. The no-LSM0
 control retains the existing common surface-table path. See the
-[surface caller audit](../proofs/s2_goddardrad/CRITIC_FIXES.md).
+[surface caller audit](../proofs/evidence_1ad8632eed/CRITIC_FIXES.md).
 
 Qualification assets and reproduction commands are in
-[`proofs/s2_goddardrad`](../proofs/s2_goddardrad/). The scheme keeps a cumulative
+[`proofs/evidence_1ad8632eed`](../proofs/evidence_1ad8632eed/). The scheme keeps a cumulative
 on-device `radiation_diagnostics.sw_heating_negative_count` for WRF's original
 negative-SW-heating correction; it is available from the operational carry and
 is checked by the short CPU coupled run.

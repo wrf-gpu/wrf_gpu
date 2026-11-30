@@ -193,7 +193,7 @@
         "failures": 29,
         "errors": 0,
         "skipped": 2,
-        "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/SH01-shared.xml",
+        "artifact": "<USER_HOME>/wrf_validation/evidence-e755d10633/SH01-shared.xml",
         "sha256": "4a73ef5f7601e981800c21a2f3bcc77550c534b5efcb8e31531f4993e32c6383"
       },
       "SH02-fix": {
@@ -201,7 +201,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/SH02-fix.xml",
+        "artifact": "<USER_HOME>/wrf_validation/evidence-e755d10633/SH02-fix.xml",
         "sha256": "3496c821ba093b67cf8f1e330f7c4764d838e4923de60d0a89dc6a703de24a9e"
       },
       "CA01-own": {
@@ -209,7 +209,7 @@
         "failures": 0,
         "errors": 0,
         "skipped": 0,
-        "artifact": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/CA01-own.xml",
+        "artifact": "<USER_HOME>/wrf_validation/evidence-e755d10633/CA01-own.xml",
         "sha256": "3698b4c7167c95b141fb76cedfc25521a4f811a64c97f195b54460ff0c549d11"
       }
     },
@@ -220,7 +220,7 @@
   },
   "release_identity": {
     "sha256": "2bf12cb8374d3a84a440e47dea4b77b0c7436108fc2ee2616bba6ec79b17962a",
-    "probe": "proofs/s1_port/release_identity.py",
+    "probe": "proofs/evidence_18ed5b8e69/release_identity.py",
     "scope": "CPU native-facade trace, FAST_DEFAULTS1; only artifact directory override",
     "unchanged_since_measurement": "later changes only tests/proof harness/docs/PhysicsStepSpec notes"
   },
@@ -230,7 +230,7 @@
       "scope": "CPU artifact cost for the actual resident CuP caller, not GPU timing.",
       "platform": "cpu",
       "gpu_executed": false,
-      "source": "<DATA_ROOT>/wrf_gpu2/scratch/s2-cuplus/clean-archive",
+      "source": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-e755d10633/clean-archive",
       "fixture_sha256": "9a0ec62aa23e7228fc2fd4c0e7d731759d75e82454249ebcfe7e288ad2fa3473",
       "compile_s": 16.192289906088263,
       "stable_f64_tokens": 48,
@@ -282,99 +282,99 @@
   "receipt_index": {
     "CC05-cup.json": {
       "sha256": "195d93b36269006af290a25733f3b52d2808629157f79107eb57e906ae816ec7",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/CC05-cup.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/CC05-cup.json"
     },
     "CC06-mskf.json": {
       "sha256": "22cc12f4fc0687a2352daac53fdb6f4bb7302df1d655b640fbf31f70118cb252",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/CC06-mskf.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/CC06-mskf.json"
     },
     "CC10-myj.json": {
       "sha256": "b23c6647067b917e619797fff62cbd417047a714d53af7265b353f074c9af0f9",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/CC10-myj.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/CC10-myj.json"
     },
     "CC11-control-mynn.json": {
       "sha256": "88eae1f187f8186b36d65fb76a885cc61203200e1fdfeaae00f0b844f497c55d",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/CC11-control-mynn.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/CC11-control-mynn.json"
     },
     "CC12-camuw-fixed.json": {
       "sha256": "1fcfad27f4f4fa6eafd89a4b8ecec4aa7ecb16ed17cd959b29434b9d4f7a9572",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/CC12-camuw-fixed.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/CC12-camuw-fixed.json"
     },
     "F201-cup.json": {
       "sha256": "073c5dce522177c2a1029e55903880c9d0920f0d92e2e33071d80e2eada2431e",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/F201-cup.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/F201-cup.json"
     },
     "F202-mskf.json": {
       "sha256": "3c931cfd4206454563b333a3e489f973bedc25ee2348bb27bb0d730433bd66cb",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/F202-mskf.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/F202-mskf.json"
     },
     "F203-myj.json": {
       "sha256": "4235a9df163ff23d14ff5150f19c1b8b385567447b9f5d32f4361af475b1db91",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/F203-myj.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/F203-myj.json"
     },
     "SA01-source-audit.json": {
       "sha256": "6c3cd96df3611a6cba487e07421a33ef966325adb7b5a894f378e66bbb0de648",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/SA01-source-audit.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/SA01-source-audit.json"
     },
     "PC01-resident-cost.json": {
       "sha256": "dc8a2a8beebcbcc59a6d92884d68f3a681557f635b5d474010f1083d3a4b016d",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/PC01-resident-cost.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/PC01-resident-cost.json"
     },
     "RI02-release.json": {
       "sha256": "0b2523e066ba99b7b79d103c95d26f90e10914a481ebe6471834843600c8a83a",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/RI02-release.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/RI02-release.json"
     },
     "MS20b-calm-native.json": {
       "sha256": "2d91fca81b441871d1a1b9b2529c599c405f96f7c24e5225f2bf81fa9cc12a62",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MS20b-calm-native.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MS20b-calm-native.json"
     },
     "KC13-literal.json": {
       "sha256": "7b944c983dc9da3c45fa2dda9671f4d43175364a0b40214fb7eadd6dad6200b9",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/KC13-literal.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/KC13-literal.json"
     },
     "MS18b-full-literal.json": {
       "sha256": "2da2ecd8add73a7f4d3c086ba5b18be2de2f49e9e0a93457b447a397131abc13",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MS18b-full-literal.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MS18b-full-literal.json"
     },
     "ZM11b-cps-literal.json": {
       "sha256": "e0f01ef19d4e8a1ee8391e6dde9b181d00db2e497e513a3286f19a6a42f3256c",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/ZM11b-cps-literal.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/ZM11b-cps-literal.json"
     },
     "RB-results.json": {
       "sha256": "00743ef72067e7a8e9f4c368bce216ed4c2c787c6f90a5e47aa0d465dc30b009",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/RB-results.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/RB-results.json"
     },
     "VEC03-mskf-literal.json": {
       "sha256": "86d74ad4499286a438faddf89a1768abd21cf36e6a40a0edbed05b7a2b4f01a4",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/VEC03-mskf-literal.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/VEC03-mskf-literal.json"
     },
     "VEC05-zm-literal.json": {
       "sha256": "c3c4a517de0a2a5ec27fa54800dd01e92adecbd95ce253f864d9a276ac769249",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/VEC05-zm-literal.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/VEC05-zm-literal.json"
     },
     "MU02-heat.json": {
       "sha256": "d35359dc1f0b3c6db41257caf731ceb6981bcc844e8c4c62f6fa041f9cc3827b",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MU02-heat.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MU02-heat.json"
     },
     "MU02-u.json": {
       "sha256": "5bdf77fa66d4fe43fa28fa3fd430377a91fecd4f639fe4fd00555ce79ea0565e",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MU02-u.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MU02-u.json"
     },
     "MU02-v.json": {
       "sha256": "c9aa703d44e6c49b938389fddc7fb842366f20d93420c367ed405c07cf9472e8",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MU02-v.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MU02-v.json"
     },
     "MU02-number.json": {
       "sha256": "0e6f1f71cfee192f9276545dc92c16eff00b6399035ca89cb6f2cf579b068426",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MU02-number.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MU02-number.json"
     },
     "MU02-mskf_cloud.json": {
       "sha256": "ac3bcf5bbae42c2736dac3d613385a3e922f040ed6a4af5a6654a864c22a7d28",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MU02-mskf_cloud.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MU02-mskf_cloud.json"
     },
     "MU02-cup_cloud.json": {
       "sha256": "34c463d647c973dc55dd9ea9ffcdb690d16c99d0bb8925845b7ea28278f8e142",
-      "original_path": "<USER_HOME>/wrf_gpu2_lanes/s2-cuplus/MU02-cup_cloud.json"
+      "original_path": "<USER_HOME>/wrf_validation/evidence-e755d10633/MU02-cup_cloud.json"
     }
   },
   "gpu_executed": false,

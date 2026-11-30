@@ -73,13 +73,13 @@ Solar diagnostics (`diags.solar_diagnostics != 0`) require an extended WRF
 format and are refused. A list with no station inside any domain leaves the
 forecast unsegmented and creates no station output.
 
-Original CPU-WRF Swiss evidence is tracked under `proofs/u2_tslist/oracle`:
+Original CPU-WRF Swiss evidence is tracked under `proofs/evidence_a4cd3cdbda/oracle`:
 four completed steps, two stations, eight files each; LAT/LON and I/J with
 unstaggered profiles. All five condensate species are additionally exercised
 by a verbatim pristine `calc_p8w`/CLW source oracle on real Swiss pressure and
 height columns. A short GPU run also checks buffer flushing, compiled-program
 resources and the extra cost of sampling; the records are in
-`proofs/u2_tslist/receipts/qualification.json`. Long-forecast fidelity has not
+`proofs/evidence_a4cd3cdbda/receipts/qualification.json`. Long-forecast fidelity has not
 been checked.
 
 The offline `gpuwrf tslist-export` tool runs on the CPU. It selects surface

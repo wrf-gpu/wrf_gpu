@@ -22,7 +22,7 @@
 #
 # MANAGER RUN APPROVAL GATE (mechanical, ruling 2026-09-21): every GPU run
 # needs a manager-written approval file BEFORE the lock is acquired. The
-# manager writes `.agent/run_approvals/<LABEL>-<YYYYMMDD>.approval` containing
+# manager writes `evidence-6baf07502477` containing
 # `tag:`, `purpose:`, `approved-by: manager` and the UTC timestamp (valid 48h).
 # Agents must never write approval files themselves; the principal may bypass
 # interactively with GPUWRF_APPROVAL_BYPASS=1.

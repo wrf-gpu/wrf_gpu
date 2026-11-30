@@ -35,12 +35,12 @@ _runner_candidate = (runner.CANDIDATE_COMMIT, runner.CANDIDATE_TREE)
 from scripts import v0234_step9000_autotune_discriminator as disc  # noqa: E402
 runner.CANDIDATE_COMMIT, runner.CANDIDATE_TREE = _runner_candidate
 
-SPRINT = REPO_ROOT / ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi"
+SPRINT = REPO_ROOT / 'validation_records/historical/evidence-01ad793d9de3'
 LAUNCHER = SPRINT / "autotune-discriminator-launch-command.sh"
 INNER = SPRINT / "autotune-discriminator-inner.sh"
 PRODUCTION_LAUNCHER = (
     REPO_ROOT
-    / ".agent/sprints/2026-07-17-v0234-post-fable-corner-window"
+    / 'validation_records/historical/evidence-b41483394310'
     / "full-tree-gpu-exact-launch-command.sh"
 )
 
@@ -79,7 +79,7 @@ def test_runner_and_model_bytes_unchanged() -> None:
     # This is an archival provenance gate: authenticate the commit that produced
     # the proof, not an unrelated later checkout's HEAD.
     proof = json.loads((
-        REPO_ROOT / ".agent/sprints/2026-07-17-v0234-post-fable-corner-window/proof.json"
+        REPO_ROOT / 'validation_records/historical/evidence-b41483394310/proof.json'
     ).read_text())
     head = proof["immutable_code"]["head_before_closeout"]
     runner_source = subprocess.check_output([

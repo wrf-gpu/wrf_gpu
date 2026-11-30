@@ -56,7 +56,7 @@ _threshold = field_tolerance
 _field_compare = field_compare
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-25-m6b2-tridiagonal-solve-parity"
+SPRINT = ROOT / "evidence-9e420735b32e"
 COMPARE_FWD_FIELDS = ("tri_fwd",)
 COMPARE_BACK_FIELDS = ("tri_solution",)
 ALL_COMPARE_FIELDS = COMPARE_FWD_FIELDS + COMPARE_BACK_FIELDS

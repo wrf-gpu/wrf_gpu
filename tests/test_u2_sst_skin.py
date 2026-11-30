@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.mark.parametrize("compiled", [False, True])
 def test_24step_pristine_wrf_real_trajectory(compiled):
-    fx = json.loads((ROOT / "proofs/u2_land/skin_oracle.json").read_text())
+    fx = json.loads((ROOT / "proofs/evidence_31f125b700/skin_oracle.json").read_text())
     x = np.asarray(fx["inputs"], np.float32).T
     skin = SSTSkinState(jnp.asarray(x[5]), jnp.asarray(x[8]), jnp.asarray(x[9]))
     step = lambda skin,inputs: sst_skin_update(*inputs[:8], skin, inputs[10,0])

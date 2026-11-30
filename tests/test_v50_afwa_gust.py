@@ -12,12 +12,12 @@ import jax.numpy as jnp
 from gpuwrf.diagnostics import afwa
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = ROOT / "proofs/v50_gust/afwa_oracle.json"
+FIXTURE = ROOT / "proofs/evidence_7b146c20c6/afwa_oracle.json"
 
 
 def _fixture():
     if not FIXTURE.exists():
-        pytest.skip("proofs/v50_gust oracle fixture not on disk (skip-worktree checkout)")
+        pytest.skip("proofs/evidence_7b146c20c6 oracle fixture not on disk (skip-worktree checkout)")
     return json.loads(FIXTURE.read_text())
 
 
@@ -465,7 +465,7 @@ def test_fix7_compiled_caller_operand_time_levels(monkeypatch):
     from gpuwrf.diagnostics import precipitation
     from gpuwrf.runtime import operational_mode as om
     from gpuwrf.runtime.operational_state import seed_history_diagnostics
-    cfix = importlib.import_module("test_t_cfix_cu_cu_rk")
+    cfix = importlib.import_module("test_evidence_9810c01210_cu_rk")
     grid, state, carry, nml = cfix._fixture(0)
     nml = replace(nml, afwa_severe_opt=1, diagnostic_history_interval=0.5)  # dt 10 s: alarms at steps 3, 6
     carry = carry.replace(base_state=om._base_state_from_totals(state))  # production carries base_state

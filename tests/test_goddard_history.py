@@ -11,7 +11,7 @@ from test_m7_netcdf_writer import writer_authority
 
 
 def expected(shape):
-    p=Path(__file__).resolve().parents[1]/'proofs/s2_goddardrad/savepoints/wrapper_real4.npz'
+    p=Path(__file__).resolve().parents[1]/'proofs/evidence_1ad8632eed/savepoints/wrapper_real4.npz'
     with np.load(p) as f:values=f['2_swextra']
     assert values[0]>0 and values[1]>0 and values[-1]>0
     return {key:np.full(shape,value,np.float32) for key,value in zip(HISTORY_FIELDS,values,strict=True)}

@@ -1,0 +1,102 @@
+{
+ "_source": "entries of the E41 gate verdict of the live v0.5.1 nine-nest GPU cache (evidence-a9c1f63e71 nine_E41.json, 26 Nov 2026), fields trimmed, values verbatim",
+ "entries": [
+  {
+   "entry": "jit__advance_chunk_fori-f7bbaf8e4163407e049e567db07619108559dab457d0a642f200c18247fbc594-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-a9c1f63e71/nine_cache/jax/jit__advance_chunk_fori-f7bbaf8e4163407e049e567db07619108559dab457d0a642f200c18247fbc594-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "fd0d4217b1261fe600704468eb60a886bc59179f4616b856b02ddd50e2feba7d",
+   "kernel_class": "KERNEL",
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO",
+   "kinput_transpose_over500": [],
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "a3227424dc54767f9a693461476a407cad92bc7d4bb0871c861fbfc404160c3d",
+     "kernels": 1116,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ]
+  },
+  {
+   "entry": "jit_fused_jit-707ea1000855a3a06bafe583657e08635f5cb58179d64f248b4126fd104b9b8b-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-a9c1f63e71/nine_cache/jax/jit_fused_jit-707ea1000855a3a06bafe583657e08635f5cb58179d64f248b4126fd104b9b8b-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "7100ef9a9a6b5d5161d8d0ba27f8251f9d755cb73da6debf782ae7d7cc888a28",
+   "kernel_class": "KERNEL",
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO",
+   "kinput_transpose_over500": [
+    [
+     "loop_add_compare_divide_power_select_fusion",
+     564
+    ],
+    [
+     "loop_add_compare_divide_power_select_fusion.1",
+     522
+    ]
+   ],
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "0895b192fdd78368caa27dadb18dccfac21f3d8f3f1d4c1240c7bfd5d80bc3c9",
+     "kernels": 4430,
+     "max_stack_B": 160,
+     "stack_over256": [],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ]
+  },
+  {
+   "entry": "271a7c52ff5ea7e444c43027d95910df2973bbfe107dfafa78a3c1143719c328.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-a9c1f63e71/nine_cache/jax/aot/0.5.1-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/271a7c52ff5ea7e444c43027d95910df2973bbfe107dfafa78a3c1143719c328.xlaexec",
+   "source_kind": "aot",
+   "program": "d01",
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "f9f1b8e1d8e0e596148fed227e288258c89821274dacedc4d59283ae87784ae8",
+   "kernel_class": "KERNEL",
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null,
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "a3227424dc54767f9a693461476a407cad92bc7d4bb0871c861fbfc404160c3d",
+     "kernels": 1116,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ]
+  },
+  {
+   "entry": "4f6376c8d82477ed86216d1ba538e44ce62357eea8281c90e4dfa51d3c697446.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-a9c1f63e71/nine_cache/jax/aot/0.5.1-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/4f6376c8d82477ed86216d1ba538e44ce62357eea8281c90e4dfa51d3c697446.xlaexec",
+   "source_kind": "aot",
+   "program": "fused_d02",
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "59ec73a39caa87c9dac55d33120a73dc80138b3a706f197758b1eee2cda1acd2",
+   "kernel_class": "KERNEL",
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null,
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "0895b192fdd78368caa27dadb18dccfac21f3d8f3f1d4c1240c7bfd5d80bc3c9",
+     "kernels": 4430,
+     "max_stack_B": 160,
+     "stack_over256": [],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ]
+  }
+ ]
+}

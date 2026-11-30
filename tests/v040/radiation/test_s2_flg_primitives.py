@@ -15,7 +15,7 @@ FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "s2_flg_leaves_v1.n
 
 def test_fixture_provenance_and_census(data):
     root = Path(__file__).resolve().parents[3]
-    manifest = json.loads((root / "proofs/s2_flggfdl/manifest.json").read_text())
+    manifest = json.loads((root / "proofs/evidence_8aac11ee8f/manifest.json").read_text())
     for relative, digest in manifest["fixtures_sha256"].items():
         assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == digest
     assert manifest["leaf_tolerance_preregistered"] == {"ulps":16,"abs":1.e-12,"finite_required":True,"dtype":"float32"}

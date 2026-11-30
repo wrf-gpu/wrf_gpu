@@ -1,9 +1,0 @@
-{
-  "measured_source": "bb14622a17ae73bcb3636021c0f51a14ff60c958",
-  "final_source": "a23eadeaf91df877ce7a3aa45964674d90a65896",
-  "final_src_tree": "637bba92bf23f45d0359478b17a43ff01de557d4",
-  "actual_cpu_program_identical": true,
-  "all61constants_identical": true,
-  "jaxpr_sha256": "9270203cbc35319b75b8e7d34a5eb1ac62990c9d84627f10f139f89f8ed0c5c0",
-  "scope": "Reuse original-CPU TC15 on final rebased cu0 program; no GPU/newfidelityclaim"
-}

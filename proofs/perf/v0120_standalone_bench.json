@@ -1,5 +1,5 @@
 {
-  "author": "opus perf engineer (worker/opus/v0120-perf)",
+  "author": "opus perf engineer (review-ref-3d883f4ee4a2)",
   "case": {
     "acoustic_substeps": 10,
     "domain": "d01",

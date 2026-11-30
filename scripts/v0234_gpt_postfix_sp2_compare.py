@@ -25,7 +25,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-single-authority-attribution"
+SPRINT = REPO / "evidence-71eabc3cbdda"
 NONCE = "a73aef522fbdca9c88ec1c50464db6e51819f47aa00cc9493a1fe2616cd2ebfe"
 PREFIX = NONCE[:16]
 AUTHORITY_ROOT = Path(f"<DATA_ROOT>/wrf_gpu2/v0234_gpt_postfix_sp2_{PREFIX}")
@@ -57,7 +57,7 @@ ref = importlib.util.module_from_spec(REF_SPEC)
 REF_SPEC.loader.exec_module(ref)
 
 COMPARATOR = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-mynn-sp2-input-provenance/"
+    "evidence-181f1e395112"
     "scripts/v0234_mynn_sp2_compare.py"
 )
 COMPARATOR_SHA256 = "0eb3000d28783c0f9a259830dc88ff566d544a3fe7c69e4064e71a4fab67881b"

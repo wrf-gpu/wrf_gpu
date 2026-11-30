@@ -60,4 +60,4 @@ behavior. `pxlsm_soil_nudge` remains refused because the PX land-model path
 is not validated here. `HFX_FDDA` is exported as the held three-dimensional WRF heat-nudging diagnostic.
 History-only `SDA_HFX/SDA_QFX`, `QNORM` and `HFX_BOTH/QFX_BOTH` are not exported.
 
-Evidence and reproducible tools: `proofs/s2_sfdda/`.
+Evidence and reproducible tools: `proofs/evidence_c1e79d53f8/`.

@@ -9,7 +9,7 @@ from gpuwrf.coupling import boundary_apply as bd
 from gpuwrf.nesting.boundary_construction import build_child_boundary_package
 from gpuwrf.runtime.operational_mode import OperationalNamelist
 from gpuwrf.tracers.runtime import frozen_tendencies, final_boundary, inherit_parent
-from test_s1_nestspec import operands, pristine, assert_real, mass
+from test_evidence_092be98b11 import operands, pristine, assert_real, mass
 
 
 @pytest.mark.parametrize("selection,override,domains,refused", [
@@ -24,7 +24,9 @@ def test_actual_loader_refuses_unwired_tracer_feedback_before_arrays(
         tmp_path,monkeypatch,selection,override,domains,refused):
     from gpuwrf.integration import nested_pipeline as pipeline
     from gpuwrf.io import gen2_accessor,namelist_check
-    raw={"domains":{"feedback":1},"dynamics":selection}
+    # evidence-433e1dd668 locks: the keys WRF requires (diff_opt/km_opt, interval_seconds) are explicit.
+    raw={"domains":{"feedback":1},"dynamics":{"diff_opt":1,"km_opt":4,**selection},
+         "time_control":{"interval_seconds":21600}}
     monkeypatch.setattr(gen2_accessor,"Gen2Run",lambda _:SimpleNamespace(namelist=raw))
     monkeypatch.setattr(namelist_check,"refuse_single_domain_mp_nested",lambda *a:None)
     monkeypatch.setattr(namelist_check,"refuse_unqualified_nested_options",lambda *a:None)

@@ -1,4 +1,4 @@
-"""Port of cr-w44-launchers 27c27087's 29 controls, plus RD078/lease seams.
+"""Port of evidence-89eeaefaf8 27c27087's 29 controls, plus RD078/lease seams.
 
 Every cross, clock, df, lock, lease, notice and registry fixture is PRIVATE.
 No tests read operational plans, registry storage, GPU state or manager paths.

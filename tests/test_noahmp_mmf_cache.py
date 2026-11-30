@@ -37,7 +37,7 @@ def test_fsatmx_is_a_runtime_operand_and_same_key_reuse_is_correct(tmp_path):
     from gpuwrf.physics.noahmp.groundwater import _soilwater5_core
     from test_noahmp_mmf_oracle import column_args
     from gpuwrf.integration.init_kernels import _StaticKwargs
-    fixture=Path(__file__).resolve().parents[1]/'proofs/s2_mmf/original_wrf_real4.npz'
+    fixture=Path(__file__).resolve().parents[1]/'proofs/evidence_d68d0cfe6b/original_wrf_real4.npz'
     with np.load(fixture) as data:
         args=jax.tree.map(jnp.asarray,column_args(data,1,'rain'))
     table=tmp_path/'MPTABLE.TBL'

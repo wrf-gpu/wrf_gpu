@@ -1,7 +1,7 @@
 # v0.20.0 Low-Hanging-Fruit Speed Wave — COMBINED SPEEDUP (all-7 9-domain nest)
 
 **Worker:** Claude Opus 4.8 (max), integration + combined-speedup measurement.
-**Branch:** `worker/integration/v020-lowhang` (off `worker/integration/v020` @ `eb564cea`).
+**Branch:** `review-ref-d0f756fe677f` (off `review-ref-349536a86723` @ `eb564cea`).
 **Status:** ✅ COMPLETE. Integration merged + CPU-gated + warm GPU A/B measured + byte-identity proven +
 cuda_async fit/12h-VRAM-flat verified, all on the all-7 9-domain 1km nest (`canary_all7`). Headline below.
 

@@ -13,7 +13,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-h-sca-order-lowered-hlo-audit.json"
 CANDIDATE = "395fb800df0bb619462db8e312f734ca0c538161"
 CANDIDATE_TREE = "23b6cc942d4b0b0b32cf86bf88ebdec1c693fd4e"

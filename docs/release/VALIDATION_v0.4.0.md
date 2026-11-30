@@ -81,7 +81,7 @@ answer different questions.
    300 paired domain-frames over 24 hours. C5′ then requalifies Swiss, PROD and
    WN3-0227 with 150 paired domain-frames, full D6/inventory/NF0 and actual
    E41 PASS 3/3. Host-transfer counts/bytes, synchronization and callbacks
-   equal F20. [Exact sources and identities](../../proofs/r_docs040/RELEASE_CHECKPOINT.json)
+   equal F20. [Exact sources and identities](../../proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json)
    keep the F20 and C5′ measurements distinct.
 4. **Let the final runs find defects.** c06 exposed Tiedtke ROOT1–3; c40
    exposed the SSiB SWDOWN handoff; native MYNN scalar lowering exposed the F8

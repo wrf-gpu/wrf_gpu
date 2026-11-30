@@ -38,7 +38,7 @@
       "occupancy_and_stall_counters",
       "run_physics_false"
     ],
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/capture_capability_declaration.json",
+    "path": "evidence-ee7b1ac87ab9",
     "sha256": "a1a62d7ac3c9b60680efef8916bd696780309f54d9f184924a29ea8788f078c0"
   },
   "config": {
@@ -61,7 +61,7 @@
       "wrapper_calls": 0,
       "wrapper_preparation_calls": 1
     },
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/cpu_real_boundary_preflight.json",
+    "path": "evidence-1b319c064e8a",
     "peak_rss_bytes": 4928925696,
     "sha256": "db95824bf8951d5ec9d62bc6003c7b02bba029b18681e27c2bb7fa97b74dd3b0",
     "wall_seconds": 63.999522761
@@ -78,7 +78,7 @@
     "<REPO>/scripts/v025/m0_three_window_executor.py",
     "--manager-core-session-held",
     "--receipt",
-    ".agent/sprints/2026-07-30-v0250-m0-review10-device-session/GPU_COORDINATION_RECEIPT.json"
+    "evidence-cb63f383c18c"
   ],
   "held_wrapper_command_sha256": "8886445d5ce752417276ad47728c8e7152787cf4e5fdd3f065f1a090a84702a9",
   "identity_sha256": "973e19cffc4ea16cc600d9b8e38d912686f0968422e09fa48c91bcec39939cdc",
@@ -89,10 +89,10 @@
     "<REPO>/scripts/v025/m0_three_window_executor.py",
     "--manager-core-session-owner",
     "--receipt",
-    ".agent/sprints/2026-07-30-v0250-m0-review10-device-session/GPU_COORDINATION_RECEIPT.json"
+    "evidence-cb63f383c18c"
   ],
   "owner_command_sha256": "18666dacca9919a53d307f5c0a241d5de7d98533b84c6943ee0d305e23a32248",
-  "receipt_path": ".agent/sprints/2026-07-30-v0250-m0-review10-device-session/GPU_COORDINATION_RECEIPT.json",
+  "receipt_path": "evidence-cb63f383c18c",
   "schema": "wrf_gpu2.v025.m0.session_preflight_identity.v1",
   "source_inputs": {
     "namelist.input": "5ef3a96be3324deb712b0e0114288244bcf5f53edb21461fee7374aa766cef4b",
@@ -146,7 +146,7 @@
   },
   "wrf_source_authority": {
     "content_sha256": "e33fb23d467a33ccf8101b3c014b85a0a0fcf5ab1f3efd04dea8fdbd7eb4d851",
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/wrf_source_authority.json",
+    "path": "evidence-1979c089185a",
     "sha256": "1c996a03b841eb927577b439f9be91e3e417785257fa01d75f7da0c83cf76d65"
   }
 }

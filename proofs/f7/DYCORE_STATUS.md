@@ -5,7 +5,7 @@ This file exists so future agents do NOT waste tokens re-investigating already-c
 
 ## ✅ v0.4.0 CLOSE (2026-06-03) — 4 WRF-faithful dycore fixes consolidated; standalone wind bias is a DOCUMENTED forecast-skill item, NOT a fidelity bug
 
-See [`.agent/decisions/V0.4.0-CLOSE.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.14.0/.agent/decisions/V0.4.0-CLOSE.md) and the proof
+See `evidence-94bc1f8cbd82` and the proof
 object [`proofs/v040/v040_close_proof.json`](../v040/v040_close_proof.json).
 
 Four WRF-faithful dycore fixes were consolidated onto the v0.6.0 integration trunk (`350a7c6`),
@@ -26,7 +26,7 @@ standalone forecast (+1.2 m/s 20260429 / +0.75 m/s 20260521; T2 correct, stable/
 debug rounds it is **ruled out vs unmodified WRF against every faithful ported operator and scheme**
 (incl. a decisive, independent CPU-WRF Kain-Fritsch cu0-vs-cu1 oracle) — it is **dynamical, not a
 fidelity bug**. Expand-dates falsification is DATA_BLOCKED (purged met_em). Carried as
-[`.agent/tasks/V0.4.0-WIND-BIAS-CARRYOVER.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.14.0/.agent/tasks/V0.4.0-WIND-BIAS-CARRYOVER.md).
+`evidence-0337d9e2684f`.
 **Do NOT** re-investigate the ruled-out angles, loosen tolerances, add a wind clamp, or claim the
 bias is fixed.
 
@@ -67,7 +67,7 @@ honestly a **fixture/harness gap, not a dycore defect**:
   runs that exercise the operational `small_step_prep → _rk_scan_step` path.
 - **v0.2.0 follow-up:** regenerate true per-step / restart-complete WRF savepoints — or route the
   comparator through the operational `small_step_prep → _rk_scan_step` stepper — so row 3 exercises
-  a numerically-stable composition. Tracked in `.agent/decisions/V0.2.0-PLAN.md`.
+  a numerically-stable composition. Tracked in `evidence-3609d370d59e`.
 
 Everything below is the F7-era engineering record (retained for provenance).
 
@@ -97,7 +97,7 @@ path uses the SAME validated F7 operators as the idealized gates.
   NOT on the operational real-case critical path** — see the P0-2 deferral entry
   below.
   (`proofs/sprintU/momentum_diffusion_deformation.md`, `straka_deformation_gate.md`;
-  GPT confirm-close `.agent/sprints/2026-05-29-sprintU-operationalize-dycore/gpt-confirm-close-findings.md`)
+  GPT confirm-close `evidence-ca26053b1725`)
 - **P0-3 canonical-WRF Straka parity**: reran under canonical em_grav2d_x controls
   (dt=1, 6 acoustic substeps==time_step_sound, damp_opt=0, nz=64); array-level
   WRF-vs-JAX through touchdown PASSES — worst max|w| rel diff 0.119 (5% at the 240s

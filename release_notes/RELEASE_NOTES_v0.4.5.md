@@ -74,7 +74,7 @@ savepoints and do not replay the final hour. The source of the differing
 trajectory and the process that removes the trace between 71 and 72 h remain
 **OPEN**. A coupled “trajectory trace, not a port defect” conclusion is not proved.
 
-The investigation is documented in `v45-graupel` commit `340d8d8b56`,
+The investigation is documented in `evidence-a5ca739eaa` commit `340d8d8b56`,
 `RC_TRAJECTORY_REPORT.md`. Closing the 71–72 h process and trajectory cause is
 a **proposed v0.4.6 item**. This disclosure does not turn the raw integrity failure
 into an automatic PASS or change a tolerance. The [manager decision](../docs/release/evidence/v045/MANAGER_DECISION_V045_QGRAUP_20261029.md)

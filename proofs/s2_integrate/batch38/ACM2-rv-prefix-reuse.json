@@ -1,8 +1,0 @@
-{
-  "old": "c846bfe3c",
-  "new": "5131ddffb",
-  "whole_pbl_module_AST_equal_after_removing_appended_qc_qi_rates_and_tuple_unpacks": true,
-  "legacy_step_ACM2_4rate_API_exact": true,
-  "existing_13output_traceable_prefix_exact": true,
-  "reuse": "Earlier completed six-column pristine ACM2 legacy-prefix validation may be carried; timed-out eager legacy suite is not a physics failure or pass."
-}

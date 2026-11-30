@@ -1,7 +1,7 @@
 """Tester-added edge cases for the M2 cuda_tile bakeoff candidate.
 
 Sprint: 2026-05-19-m2-cuda-tile-stencil-column
-Owner: tester/sonnet (Claude Opus 4.7).
+Owner: evidence-83f6ed2b4f8d (Claude Opus 4.7).
 
 These tests do NOT re-run the GPU pipeline (they consume the worker's already-
 produced artifacts on disk).  They focus on schema rigor, internal consistency

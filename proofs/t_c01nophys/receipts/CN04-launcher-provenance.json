@@ -1,6 +1,0 @@
-{
-  "original": "<USER_HOME>/wrf_gpu2_lanes/v-prep/VP61-tools/proofs/v040/final_validation/gpu_case.py",
-  "original_sha256": "4e2ccbdefb1a5ab8186ac747f178d1fc70c49f00f799e713bd6eb18c9c5f07fd",
-  "change": "only source snapshot resolution",
-  "launcher_sha256": "a6010921875b14c2a46d6dd543076d01c17549b88485d395313410538fd34b44"
-}

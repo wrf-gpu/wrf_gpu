@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(engine=jnp):
     from gpuwrf.physics.noahmp.soil_options import pedotransfer_sr2006
-    fx=json.loads((ROOT/'proofs/u2_land/soil_oracle.json').read_text());cases=fx['cases']
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/soil_oracle.json').read_text());cases=fx['cases']
     inputs=tuple(engine.asarray([c[k] for c in cases],engine.float32).T for k in ('sand','clay','orgm'))
     coeff={k:engine.asarray(v,engine.float32) for k,v in fx['coefficients'].items()}
     def compute(sand,clay,orgm,coeff):
@@ -37,7 +37,7 @@ def test_actual_soil_binding_reaches_energy_water_and_keeps_cold_init(tmp_path,m
     import importlib.util
     from types import SimpleNamespace
     monkeypatch.setenv('GPUWRF_NOAHMP_NATIVE_REAL','1')
-    path=ROOT/'tests/v025/b_noahmp/test_snow_wrf_order_oracle.py'
+    path=ROOT/'tests/v025/noahmp_kernels/test_snow_wrf_order_oracle.py'
     spec=importlib.util.spec_from_file_location('soil_columns',path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
     c=mod._build(json.loads((path.parent/'fixtures/swiss_snow_wrf_order.json').read_text())['columns'][:2])
     nl=replace(_namelist(GridSpec.canary_3km_template()),noahmp_static=c['static'],noahmp_land=c['land'],noahmp_options=NoahMPOptions(opt_soil=mode))

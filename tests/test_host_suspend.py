@@ -1,4 +1,4 @@
-"""Host suspend detection in run receipts (ALISIOS robustness item 3, lane w43-robust); CPU-only, model stubbed."""
+"""Host suspend detection in run receipts (ALISIOS robustness item 3, lane evidence-b0aece850c); CPU-only, model stubbed."""
 import json
 from pathlib import Path
 

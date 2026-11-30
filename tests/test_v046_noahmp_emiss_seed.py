@@ -1,4 +1,4 @@
-"""Noah-MP land EMISS seed == WRF landuse_init EMISS (v46-heavyrain HV04).
+"""Noah-MP land EMISS seed == WRF landuse_init EMISS (evidence-98a7f8d9fb HV04).
 
 WRF's first radiation call (first_rk_step_part1) precedes the first Noah-MP call, so RRTMG sees the landuse_init
 EMISS = SFEM(IS,ISN) (physics_init.F:1970-1971), which is also the CPU-WRF lead-zero history EMISS. The port seeded
@@ -17,7 +17,7 @@ from gpuwrf.io.noahmp_land_init import build_noahmp_land_state
 ROOT = Path(__file__).resolve().parents[1]
 CASES = (
     (ROOT / "examples/switzerland_d01", "d01",
-     Path("<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_00:00:00")),
+     Path("<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_00:00:00")),
     *((Path("<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run"), d,
        Path(f"<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run/wrfout_{d}_2026-02-28_00:00:00"))
       for d in ("d01", "d02", "d03")),

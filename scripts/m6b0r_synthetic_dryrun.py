@@ -21,7 +21,7 @@ from gpuwrf.validation.savepoint_io import read_savepoint, write_savepoint
 from gpuwrf.validation.savepoint_schema import SCHEMA_VERSION, Savepoint, SavepointMetadata, VariableMetadata, load_tolerance_ladder
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission"
+SPRINT = ROOT / "evidence-cdaf195bf5cc"
 
 
 def _metadata(arrays: dict[str, np.ndarray]) -> SavepointMetadata:

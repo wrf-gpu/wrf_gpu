@@ -1,0 +1,228 @@
+{
+  "UTC": "2026-10-16T00:21:08.712962+00:00",
+  "status": "GREEN integration scope",
+  "approved": "evidence-2e781e177d exact946141e288c11cd84244a62603b5e34f667223fd PRIORITY F20DEFAULT",
+  "source_tree": "be7b781c3c8024d9087c33b8dba731aff1b085ef",
+  "fresh_CPU": {
+    "UTC": "2026-10-16T00:20:19.971219+00:00",
+    "status": "PASS",
+    "returncode": 0,
+    "immutable_candidate": "7f3f2d974c7384b26305271fd6c81b9626eb1192",
+    "source": "be7b781c3c8024d9087c33b8dba731aff1b085ef",
+    "counts": {
+      "tests": 470,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "groups": [
+      {
+        "status": "PASS",
+        "returncode": 0,
+        "immutable_candidate": "7f3f2d974c7384b26305271fd6c81b9626eb1192",
+        "source": "be7b781c3c8024d9087c33b8dba731aff1b085ef",
+        "command": [
+          "<USER_HOME>/miniconda3/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-rs",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/pytest",
+          "--junitxml",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/batch50-identity/sanity.xml",
+          "tests/v025/evidence_2e781e177d/test_f20_mynn_caller.py::test_only_the_mynn_consumer_view_limits"
+        ],
+        "elapsed_s": 2.475918336000177,
+        "cap": "6G/noSwap",
+        "GPU_runs": 0,
+        "numerical_reuse": "Exact approved kernels/fixtures: YSU218caseREAL+20928WRF-envelope, F6ninepristinepublicdumps, ClassDoriginalnumeric gates source-reused. F20threeproductfilesBYTEreview;166originalcolumnscientificgates/changed-scopeCPU evidence source-bound; freshofficialnativefacadecorrectedIDs7379/6487 onfinalcomposition; noGPU/fullforecastclaim.",
+        "counts": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "RSS_KiB": 3822912,
+        "default_identities": {
+          "swiss": {
+            "returncode": 0,
+            "sha": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+            "expected": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+            "PASS": true,
+            "elapsed_s": 46.17757103199256,
+            "forecast_steps": 0,
+            "platform": "cpu"
+          },
+          "prod": {
+            "returncode": 0,
+            "sha": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73",
+            "expected": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73",
+            "PASS": true,
+            "elapsed_s": 62.38603804499144,
+            "forecast_steps": 0,
+            "platform": "cpu"
+          }
+        },
+        "cleanup": true,
+        "UTC": "2026-10-16T00:13:28.358871+00:00"
+      },
+      {
+        "status": "PASS",
+        "returncode": 0,
+        "immutable_candidate": "7f3f2d974c7384b26305271fd6c81b9626eb1192",
+        "source": "be7b781c3c8024d9087c33b8dba731aff1b085ef",
+        "command": [
+          "<USER_HOME>/miniconda3/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-rs",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/pytest",
+          "--junitxml",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/batch50-shared/sanity.xml",
+          "tests/contracts/",
+          "tests/test_v018_mp_family_fail_closed.py",
+          "tests/test_v034_implemented_notes.py",
+          "tests/test_scheme_catalog_fail_closed.py",
+          "tests/test_namelist_check.py",
+          "tests/test_namelist_binding.py",
+          "tests/test_m7_restart_checkpoint_roundtrip.py",
+          "tests/test_netcdf_process_lock.py",
+          "tests/test_v0110_wrfrst_netcdf.py",
+          "tests/test_cli.py",
+          "tests/test_v060_physics_dispatch.py"
+        ],
+        "elapsed_s": 18.224180513003375,
+        "cap": "6G/noSwap",
+        "GPU_runs": 0,
+        "numerical_reuse": "Exact approved kernels/fixtures: YSU218caseREAL+20928WRF-envelope, F6ninepristinepublicdumps, ClassDoriginalnumeric gates source-reused. F20threeproductfilesBYTEreview/all49contentretained; source-bound166pristinecolumn/maxMF/taper/10filesBYTE4AST/new2mutants+3numericCUkills; freshfinalcomposedaffected/shared gate. DefaultGPUall5cases24h+hardE41/perf required; noGPU/VRAM/fp64-layoutneutralityclaim.",
+        "counts": {
+          "tests": 253,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "RSS_KiB": 1294460,
+        "cleanup": true,
+        "UTC": "2026-10-16T00:13:53.300601+00:00"
+      },
+      {
+        "status": "PASS",
+        "returncode": 0,
+        "immutable_candidate": "7f3f2d974c7384b26305271fd6c81b9626eb1192",
+        "source": "be7b781c3c8024d9087c33b8dba731aff1b085ef",
+        "command": [
+          "<USER_HOME>/miniconda3/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-rs",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/pytest",
+          "--junitxml",
+          "<USER_HOME>/wrf_validation/evidence-374c5585c6/batch50-affected/sanity.xml",
+          "tests/v025/evidence_2e781e177d/test_f20_mynn_caller.py",
+          "tests/test_evidence_eaf4fadc34_wiring.py",
+          "tests/v025/diffusion_kernels/test_mynn_fltv_wrf.py",
+          "tests/v025/physics_kernels/test_mynn_phy_exner.py",
+          "tests/v025/physics_kernels/test_mynn_qni.py"
+        ],
+        "elapsed_s": 166.57407459999376,
+        "cap": "6G/noSwap",
+        "GPU_runs": 0,
+        "numerical_reuse": "Exact approved kernels/fixtures: YSU218caseREAL+20928WRF-envelope, F6ninepristinepublicdumps, ClassDoriginalnumeric gates source-reused. F20threeproductfilesBYTEreview/all49contentretained; source-bound166pristinecolumn/maxMF/taper/10filesBYTE4AST/new2mutants+3numericCUkills; freshfinalcomposedaffected/shared gate. DefaultGPUall5cases24h+hardE41/perf required; noGPU/VRAM/fp64-layoutneutralityclaim.",
+        "counts": {
+          "tests": 217,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "RSS_KiB": 4180628,
+        "cleanup": true,
+        "UTC": "2026-10-16T00:16:48.593168+00:00"
+      }
+    ],
+    "identity_control_test_not_added_to_unique_count": true,
+    "default_identities": {
+      "swiss": {
+        "returncode": 0,
+        "sha": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+        "expected": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+        "PASS": true,
+        "elapsed_s": 46.17757103199256,
+        "forecast_steps": 0,
+        "platform": "cpu"
+      },
+      "prod": {
+        "returncode": 0,
+        "sha": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73",
+        "expected": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73",
+        "PASS": true,
+        "elapsed_s": 62.38603804499144,
+        "forecast_steps": 0,
+        "platform": "cpu"
+      }
+    },
+    "elapsed_s": 295.8377825259813,
+    "RSS_KiB": 4180628,
+    "cap": "6G/noSwap/sequentialchildprocesses",
+    "GPU_runs": 0,
+    "cleanup": true,
+    "scientific_scope": "CPUintegration+freshdefaultprogramidentity; fullWN3x3/PROD/Swiss24h-GPU/D6/hardE41/performance gates required"
+  },
+  "explicit_skips": [],
+  "source_audit": {
+    "UTC": "2026-10-16T00:08:19.653882+00:00",
+    "base49": "9a6faf3048e77aadcc9a0469c748fb000e2bfefe",
+    "approved": "946141e288c11cd84244a62603b5e34f667223fd",
+    "merge_base": "dca7a4d791c0a5eada3cdfc08c4b696b7cea43ac",
+    "candidate": "9435fd65189e29be0b388534eef6bf9e8d803b07",
+    "source": "be7b781c3c8024d9087c33b8dba731aff1b085ef",
+    "changed_source": [
+      "src/gpuwrf/coupling/physics_couplers.py",
+      "src/gpuwrf/physics/mynn_edmf.py",
+      "src/gpuwrf/physics/surface_layer.py"
+    ],
+    "changed_src_tests": [
+      "src/gpuwrf/coupling/physics_couplers.py",
+      "src/gpuwrf/physics/mynn_edmf.py",
+      "src/gpuwrf/physics/surface_layer.py",
+      "tests/test_evidence_eaf4fadc34_wiring.py",
+      "tests/v025/diffusion_kernels/test_mynn_fltv_wrf.py",
+      "tests/v025/physics_kernels/test_mynn_phy_exner.py",
+      "tests/v025/physics_kernels/test_mynn_qni.py",
+      "tests/v025/evidence_2e781e177d/f20_oracle.py",
+      "tests/v025/evidence_2e781e177d/f20_port.py",
+      "tests/v025/evidence_2e781e177d/f20_public_kernel.py",
+      "tests/v025/evidence_2e781e177d/fixtures/f20_columns.json",
+      "tests/v025/evidence_2e781e177d/fixtures/f20_columns.npz",
+      "tests/v025/evidence_2e781e177d/mutants.py",
+      "tests/v025/evidence_2e781e177d/test_f20_mynn_caller.py"
+    ],
+    "normalized_entire_SRC_tests_PATCH_BYTE_review": true,
+    "normalized_patch_sha256": "116eec661f8d160de68841676844cc4a290a5714702a6e400643571d3f08846c",
+    "all_3_product_files_BYTE_review": true,
+    "other_producers_BYTE49": true,
+    "all49_other_model_helpers_assets_keys_IO_inputs_preserved": true,
+    "new_expected_identities": {
+      "swiss": "7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e",
+      "prod": "6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73"
+    },
+    "superseded_unfixed_hashes": "ec49db53/913eab9a do not describe the corrected scope fix",
+    "scientific_scope": "Integration+defaultGPUrequalification enablement; no fullforecast/release waiver"
+  },
+  "reused_review": "EntireSRC/testsnormalizedPATCHBYTEreview;3productBYTEreview; otherunlimitedproducers/main49PHY-F24-DLF2/scanner/packageassets-WZguard-stockkey-Jensen retained. Independent166columnpublicWRF/taperBYTE/MAXMFworst3.90103e-5/10filesBYTE4AST/2newmutants+3pureCUoperandASSERTs source-bound; originalFIXreport immutable. Fresh470CPUunique +priorityofficialSwiss/PROD traces oncomposed7f3 source; oneidentityarmcontrol not addedto470.",
+  "limits": "DEFAULT PROGRAM CHANGED, supersededec49/913 doNOTdescribeFIXhead. FullWN30227/0502/0614x24h plusPROD+Swiss/hardE41/realGPUperformance-memory mandatory; no releasewaiver. HeldhistoryWSPDapproximation retained/noexactlivesavepointclaim. PreviousclassB/diagnosticGPU/D6gatesremainpending; version-assets publicationstillseparate.",
+  "performance_memory": "Removefullfieldmass-w addition/scaling; addktestaticmask andMYNN-onlylocalbound/reform/select; onesurfacecolumnview reused/no newpersistentcarry/hosttransfer-sync. +85/-14anonymizedtrace lines. Level0p/rho/exner inputs maykeepfullcolumnlayouts/fp64/live-temporaries; actualGPUoptimizedHLO/launch/VRAM/compile-readiness/timeU, no allocation-neutralityclaim.",
+  "default_identity": "FRESH FULLSwiss=7379c7d77e94517f07e7bf37763cc1409d1287a13e50684ed9d624caafaec55e PRODd01=6487f5b039a074f02f63d140f1e9212b7ede832d04bf5450e44ad2b3f2c34e73; bothcorrectedtargetsEXACT; CPU/nativefacade/FAST1/CENSUS0/0forecaststeps, privateofficialprobeonlyscratchdirchanged",
+  "GPU_runs": 0,
+  "cleanup": true
+}

@@ -25,7 +25,7 @@ def fixture():
 
 
 def test_original_wrf_normalization_receipt():
-    receipt = json.loads((ROOT / "proofs/s2_mpmore/normalization.json").read_text())
+    receipt = json.loads((ROOT / "proofs/evidence_96c1ce07ed/normalization.json").read_text())
     assert hashlib.sha256(receipt["body"].encode()).hexdigest() == receipt["body_sha256"]
     rows = receipt["rows"]
     assert [r["resolved"] for r in rows[:3]] == [[18, 1, 1, 1, 2, 0]] * 3

@@ -21,7 +21,7 @@ def main() -> None:
     parser.add_argument("--max-lead", type=int, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    merged = {"schema": "release-docs.identity-chunks.v1",
+    merged = {"schema": "release-evidence.identity-chunks.v1",
               "scope": "ten plotted fields only; original reports govern the D6 gate",
               "source_reports": [], "field_summaries": {}}
     inputs = None

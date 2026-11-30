@@ -1,6 +1,6 @@
 """Fused Pallas kernel for the MYNN-EDMF plume-rise nest (M2 family #2).
 
-Sprint ``2026-09-18-v0250-m2-pbl-batch`` (worker/glm/pblbatch).  This module
+Sprint ``2026-09-18-v0250-m2-pbl-batch`` (review-ref-d1fef12a62e5).  This module
 replaces the single hottest dispatch family in the product (W2/W2.1,
 definitive): the MYNN-EDMF per-plume vertical integration
 ``mynn_edmf._dmp_scan`` -- a ``lax.scan`` over the 42 scanned levels whose step

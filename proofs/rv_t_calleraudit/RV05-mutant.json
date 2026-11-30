@@ -1,9 +1,0 @@
-{
-  "rc": 1,
-  "tests": 13,
-  "failures": 13,
-  "errors": 0,
-  "numeric_assertion_kills": 13,
-  "mutation": "in-memory original seed set; production bytes unchanged",
-  "source": "<USER_HOME>/wrf_gpu2_lanes/rv-t-calleraudit/candidate/src/gpuwrf/runtime/operational_mode.py"
-}

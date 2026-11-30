@@ -15,7 +15,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent" / "sprints" / "2026-05-25-m6b-d2h-warmed-recapture"
+SPRINT = ROOT / 'validation_records' / 'historical' / 'evidence-1909e6050823'
 WARMED = SPRINT / "proof_nsys_transfers_inside_loop.json"
 UNWARMED = SPRINT / "proof_nsys_transfers_m6b_unwarmed_baseline.json"
 
@@ -36,7 +36,7 @@ def test_warmed_capture_artifacts_present():
     assert WARMED.exists(), (
         f"{WARMED} not found; run "
         f"'python scripts/m6b_d2h_warmed_recapture.py --parse-rep "
-        f".agent/sprints/2026-05-25-m6b-d2h-warmed-recapture/proof_warmed.nsys-rep'"
+        f"validation_records/historical/evidence-1909e6050823/proof_warmed.nsys-rep'"
     )
 
 

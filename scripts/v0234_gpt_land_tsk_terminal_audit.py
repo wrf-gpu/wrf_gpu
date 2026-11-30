@@ -14,8 +14,8 @@ from typing import Any
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
-PRIOR = REPO / ".agent/sprints/2026-07-19-v0234-gpt-sp2-residual-closure"
+SPRINT = REPO / "evidence-c2730c848085"
+PRIOR = REPO / "evidence-da148d77fbda"
 SCRATCH = Path("/tmp/v0234_land_tsk_scratch")
 ACCEPTED_V2 = (
     SCRATCH

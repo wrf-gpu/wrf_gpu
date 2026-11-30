@@ -6,7 +6,7 @@ interface), and must leave the root alone.  The loader, the real PROD (2-domain)
 and WN3 (3-domain) namelists and the seeding predicate run unchanged; only the
 heavy replay-case builder and device/land initializers are substituted, because
 ``State.zeros`` is GPU-only in this repository.  Deleting the seeding in
-``_load_domains`` fails this test (review-b36 deletion check).
+``_load_domains`` fails this test (evidence-bdc14d92d8 deletion check).
 """
 
 from __future__ import annotations

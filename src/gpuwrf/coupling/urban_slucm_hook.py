@@ -101,7 +101,7 @@ def check_first_level_above_canopy(bundle: UrbanBundle, *, ivgtyp, dz1, domain: 
     WRF stops with "ZDC + Z0C + 2m is larger than the 1st WRF level - Stop in subroutine urban - change ZDC
     and Z0C" whenever ``ZDC+Z0C+2 >= ZA = 0.5*DZ8W(kts)`` on an urban cell (urban_var_init gives every
     ISURBAN cell UTYPE 2).  Below that height the canopy formulas leave their domain (U10 ~ 177 m/s at
-    dz8w1 = 12 m, NaN below 10 m, rv-urban RVUR09), so refuse instead of running.
+    dz8w1 = 12 m, NaN below 10 m, evidence-26c379f33a RVUR09), so refuse instead of running.
     """
     v = np.asarray(ivgtyp)
     mask = (v == bundle.isurban) | ((v >= 51) & (v <= 61))

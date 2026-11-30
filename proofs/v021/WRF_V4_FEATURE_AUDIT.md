@@ -3,8 +3,8 @@
 **Auditor mode:** code-grounded, read-only. Every claim cites a file/symbol/test that was actually opened.
 **Date:** 2026-06-25.
 **Branches inspected:**
-- Main checkout `<USER_HOME>/src/wrf_gpu2` @ `e8915772` (branch `worker/gpt/vnext-a1-finite-detector`).
-- v0.21.0 candidate worktree `<USER_HOME>/src/wrf_gpu2_wt/parallel-compile` @ `63032d24` (branch `worker/opus/vnext-parallel-compile`).
+- Main checkout `<USER_HOME>/src/wrf_gpu2` @ `e8915772` (branch `review-ref-5ee617f86081`).
+- v0.21.0 candidate worktree `evidence-46891004c91d` @ `63032d24` (branch `review-ref-2fbf0f10fac5`).
 
 **Per-branch difference (verified):** `git diff --stat e8915772 63032d24 -- src/gpuwrf` shows the v0.21 candidate differs from the main checkout ONLY in `runtime/` (AOT cheap-key cache, parallel-compile, autotune) plus minor touches to `dynamics/acoustic_wrf.py`, `dynamics/core/small_step_prep.py`, `dynamics/mu_t_advance.py`, `integration/nested_pipeline.py`, `integration/d02_replay.py`. **NO physics scheme or coupling adapter changed.** Therefore the main checkout's `src/gpuwrf/physics`, `src/gpuwrf/coupling`, and `tests/` are representative of the v0.21.0 *feature set*. v0.21.0 is a stability + compile-cache release, not a new-feature release (confirmed by `proofs/v021/RELEASE_NOTES_v0210_DRAFT.md`: "STABILITY > IDENTITY > SPEED > MEMORY ... should not claim a new warm forecast speedup").
 

@@ -234,14 +234,14 @@
       "compare": "proofs/v040/forecast_gate_kf2date6h_COMPARE.json",
       "cu0": "proofs/v040/forecast_gate_kf2date6h_cu0_BEFORE.json",
       "cu1": "proofs/v040/forecast_gate_kf2date6h_cu1_AFTER.json",
-      "origin": "worker/opus/v040k-kfwire b4aee4b; reused, not rerun in v0110"
+      "origin": "review-ref-fbf3e369f182 b4aee4b; reused, not rerun in v0110"
     },
     "stable_physical_no_blowups": true,
     "status": "PASS_REUSED_GPU_ARTIFACTS"
   },
   "generated_utc": "2026-06-05T13:40:22.984085+00:00",
   "git": {
-    "branch": "worker/gpt/v0110-integ-staging",
+    "branch": "review-ref-5b67c171580e",
     "head": "44c2360b8202b91d4fc0f555208ec38774456c9d",
     "head_short": "44c2360"
   },

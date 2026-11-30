@@ -1,4 +1,4 @@
-"""Branch-coverage SLUCM oracle regimes (rv-urban F2, from the critic's work/mkreg.py).
+"""Branch-coverage SLUCM oracle regimes (evidence-26c379f33a F2, from the critic's work/mkreg.py).
 
 gcov of the 25 base regimes left three admitted branches of module_sf_urban.F:urban unexecuted:
 IMP_SCHEME=2 roof saturation (:1045-1046), road saturation (:1310-1311) and the canopy-wind

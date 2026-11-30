@@ -15,7 +15,7 @@ SW_COMPILED=jax.jit(jax.vmap(tr.solar_transfer))
 
 ROOT=Path(__file__).resolve().parents[3]
 FIXTURE=ROOT/'tests/fixtures/s2_flg_column_v1.npz'
-spec=importlib.util.spec_from_file_location('flg_literal',ROOT/'proofs/s2_flggfdl/literal.py')
+spec=importlib.util.spec_from_file_location('flg_literal',ROOT/'proofs/evidence_8aac11ee8f/literal.py')
 literal=importlib.util.module_from_spec(spec);spec.loader.exec_module(literal)
 
 
@@ -109,19 +109,19 @@ def test_infrared_transport_literal(data,band):
         for j,value in enumerate(values):byte(value,data['transfer_flux'][i,:,j])
 
 
-# Exact strict failures independently reproduced by rv-s2-flggfdl RV01.
+# Exact strict failures independently reproduced by evidence-108a200d95 RV01.
 # Experimental CPU policy permits disclosure pending D6; assertions/bounds stay.
 # Independent per-band bounds, ten residual dispositions and fixture hashes:
-# proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json
+# proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json
 # Exact independent critic data: receipts/FG93_flg_native_bound.json.
 # Zero-output mutant MUST hard-fail the separate regression: this is a kill,
 # not an unmodified candidate failure (clean critic run:89PASS/17XFAIL/0FAIL).
 # Separate compiled-regression tests below remain hard failures for every band.
 IR_DIAGNOSTICS=[pytest.param(b,marks=pytest.mark.xfail(strict=True,raises=AssertionError,
-    reason=f'IR band {b}: disclosed strict compiler excess (RV01/FG80); per-band disposition proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json#/by_band/{b}; D6 pending'))
+    reason=f'IR band {b}: disclosed strict compiler excess (RV01/FG80); per-band disposition proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json#/by_band/{b}; D6 pending'))
     if b in {7,*range(9,19)} else b for b in range(7,19)]
 SW_DIAGNOSTICS=[pytest.param(b,marks=pytest.mark.xfail(strict=True,raises=AssertionError,
-    reason=f'SW band {b}: disclosed strict compiler excess (RV01/FG80); per-band disposition proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json#/by_band/{b}; D6 pending')) for b in range(1,7)]
+    reason=f'SW band {b}: disclosed strict compiler excess (RV01/FG80); per-band disposition proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json#/by_band/{b}; D6 pending')) for b in range(1,7)]
 
 @pytest.mark.parametrize('band',IR_DIAGNOSTICS)
 def test_infrared_transport_compiled(data,band):

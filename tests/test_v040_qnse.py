@@ -19,8 +19,8 @@ from gpuwrf.physics.qnse_edmf import mfshconvpbl_column
 from gpuwrf.physics import pbl_qnse, sfclay_qnse, qnse_edmf
 
 ROOT = Path(__file__).resolve().parents[1]
-ORACLE = ROOT / 'proofs/s2_qnse/oracle.json'
-sys.path.insert(0,str(ROOT/'proofs/s2_qnse'))
+ORACLE = ROOT / 'proofs/evidence_0dea03428e/oracle.json'
+sys.path.insert(0,str(ROOT/'proofs/evidence_0dea03428e'))
 from real4_literal import real4_backend
 FUNCTIONS = {'pbl': qnsepbl_column, 'sfc': qnsesfc_column, 'mf':mfshconvpbl_column}
 COMPILED = {name: jax.jit(fn) for name, fn in FUNCTIONS.items()}

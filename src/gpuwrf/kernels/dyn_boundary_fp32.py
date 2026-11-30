@@ -5,6 +5,7 @@ formed in relaxation. Normal CPU interpretation is a test-only RN emulation;
 production always uses explicit PTX RN32, with no fp64 arithmetic.
 """
 from functools import partial
+import os
 import jax
 import jax.numpy as jnp
 from gpuwrf.backends import pallas as pl
@@ -13,6 +14,46 @@ from gpuwrf.kernels.dyn_rk_fp32 import _rn as _literal_rn
 
 _INTERPRET = False
 BLOCK = 256
+
+
+def _retile_levels(raw):
+    """``GPUWRF_BOUNDARY_RETILE`` -> levels per program of the boundary ring kernels (0 = off).
+
+    off/0/empty -> 0 (released tiling: one warp, 32 x-cells, one level per program);
+    on/1 -> 8; 2, 4, 8, 16, 32 -> that many levels (32*levels lanes must be a power of two
+    for Triton). Anything else is refused at import, never silently ignored.
+    """
+    value = (raw or '0').strip().lower()
+    if value in ('0', 'off', 'false', 'no'):
+        return 0
+    if value in ('1', 'on', 'true', 'yes'):
+        return 8
+    if value in ('2', '4', '8', '16', '32'):
+        return int(value)
+    raise ValueError(f'GPUWRF_BOUNDARY_RETILE={raw!r}: use off, on, 2, 4, 8, 16 or 32')
+
+
+# GPUWRF_BOUNDARY_RETILE (default on = 8 levels since v0.5.3; 0/off restores the released
+# tiling; resolved at import, registered in aot_cheap_key.IMPORT_TIME_ENV_CONSTANTS).
+# The lateral-boundary ring kernels
+# (boundary_dry_relax_real, boundary_ring_update_real here; boundary_ring_relax_real,
+# boundary_spec_final_real in dyn_ring_relax_fp32) launch one 32-thread block per
+# (x tile, y, level) and are block-dispatch-bound on the GPU (evidence-67c3d64786 2026-11-28:
+# ~2,100 blocks/us whatever the work). With RETILE_KT > 0 one program covers 32
+# x-cells times RETILE_KT levels; levels >= nz are masked. Per-lane arithmetic and
+# loads/stores are unchanged, so outputs are bit-identical; only the launch geometry
+# changes. Off lowers the released program.
+RETILE_KT = _retile_levels(os.environ.get('GPUWRF_BOUNDARY_RETILE', 'on'))
+
+
+def retile_launch(nz, kt):
+    """``(level programs, num_warps)`` for ``nz`` levels at ``kt`` levels per program.
+
+    ``kt`` = 0 is the released launch: one level per program, one warp.
+    """
+    if not kt:
+        return nz, 1
+    return (nz+kt-1)//kt, min(4, kt)
 
 
 def _rn(op, a, b, *, interpret):
@@ -91,17 +132,26 @@ def interpolate_leaf(leaf, lead, cadence, window=None):
 
 
 def _dry_relax(field, mu, c1, c2, msf, leaf, lead, cadence, fcx, gcx, *refs,
-               nz, ny, nx, mu_ny, mu_nx, records, kind, coupled, spec, relax, windowed=False):
+               nz, ny, nx, mu_ny, mu_nx, records, kind, coupled, spec, relax, windowed=False, kt=0):
     """One boundary stencil; interior tiles only write the zero tendency."""
     window, (out,) = (refs[:2], refs[2:]) if windowed else (None, refs)
-    block = 32
-    i32 = jnp.int32
-    x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
-    # Explicit int32 vectors: under x64 a scalar where(c, 2, 3) lowers to an
-    # i64/i1 select that the Triton verifier rejects.
-    y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
-    k = jnp.broadcast_to(pl.program_id(2).astype(i32), (block,))
-    valid = x < nx
+    if not kt:
+        block = 32
+        i32 = jnp.int32
+        x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
+        # Explicit int32 vectors: under x64 a scalar where(c, 2, 3) lowers to an
+        # i64/i1 select that the Triton verifier rejects.
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
+        k = jnp.broadcast_to(pl.program_id(2).astype(i32), (block,))
+        valid = x < nx
+    else:  # GPUWRF_BOUNDARY_RETILE: 32 x-cells times kt levels per program
+        block = 32*kt
+        i32 = jnp.int32
+        lane = jnp.arange(block, dtype=i32)
+        x = pl.program_id(0)*32+lane % 32
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
+        k = pl.program_id(2).astype(i32)*kt+lane//32
+        valid = (x < nx) & (k < nz)
     dx, dy = jnp.minimum(x, nx-1-x), jnp.minimum(y, ny-1-y)
     y_side = (dy >= spec) & (dy < relax) & (x >= dy) & (x < nx-dy)
     x_side = (dx >= spec) & (dx < relax) & (y >= dx+1) & (y < ny-dx-1)
@@ -193,13 +243,14 @@ def dry_relax(field, mu, c1, c2, msf, leaf, lead, cadence, fcx, gcx,
     arrays += [jnp.asarray(v, jnp.float32) for v in (cadence, fcx, gcx)]
     arrays += list(_window_operands(window))
     nz, ny, nx = field.shape
+    levels, warps = retile_launch(nz, RETILE_KT)
     return pl.pallas_call(partial(_dry_relax, nz=nz, ny=ny, nx=nx,
         mu_ny=mu.shape[0], mu_nx=mu.shape[1], records=leaf.shape[0],
         kind=kind, coupled=bool(coupled), spec=int(spec), relax=int(relax),
-        **({'windowed': True} if window is not None else {})),
+        **({'windowed': True} if window is not None else {}), **({'kt': RETILE_KT} if RETILE_KT else {})),
         out_shape=jax.ShapeDtypeStruct(field.shape, jnp.float32),
-        grid=((nx+31)//32, ny, nz), interpret=_INTERPRET,
-        compiler_params=pt.CompilerParams(num_warps=1), name='boundary_dry_relax_real')(*arrays)
+        grid=((nx+31)//32, ny, levels), interpret=_INTERPRET,
+        compiler_params=pt.CompilerParams(num_warps=warps), name='boundary_dry_relax_real')(*arrays)
 
 
 def _coupled_work(leaf, save, mass, msf, out, *, nz, ny, nx, axis, zone):
@@ -230,7 +281,7 @@ def coupled_work_target(leaf, save, mass, msf, *, axis, zone):
 
 
 def _ring_update(field, leaf, base, lead, cadence, wf, wg, *refs, nz, ny, nx, records, spec, relax,
-                 do_relax, with_base, windowed=False):
+                 do_relax, with_base, windowed=False, kt=0):
     """End-of-step boundary VALUE update of one field in one launch.
 
     Spec rows (released order: S/N written after W/E, so they own corners) get
@@ -239,12 +290,21 @@ def _ring_update(field, leaf, base, lead, cadence, wf, wg, *refs, nz, ny, nx, re
     every other cell is copied. REAL arithmetic, storage dtype kept.
     """
     window, (out,) = (refs[:2], refs[2:]) if windowed else (None, refs)
-    block = 32
-    i32 = jnp.int32
-    x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
-    y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
-    k = jnp.broadcast_to(pl.program_id(2).astype(i32), (block,))
-    valid = x < nx
+    if not kt:
+        block = 32
+        i32 = jnp.int32
+        x = pl.program_id(0)*block+jnp.arange(block, dtype=i32)
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
+        k = jnp.broadcast_to(pl.program_id(2).astype(i32), (block,))
+        valid = x < nx
+    else:  # GPUWRF_BOUNDARY_RETILE: 32 x-cells times kt levels per program
+        block = 32*kt
+        i32 = jnp.int32
+        lane = jnp.arange(block, dtype=i32)
+        x = pl.program_id(0)*32+lane % 32
+        y = jnp.broadcast_to(pl.program_id(1).astype(i32), (block,))
+        k = pl.program_id(2).astype(i32)*kt+lane//32
+        valid = (x < nx) & (k < nz)
     dx, dy = jnp.minimum(x, nx-1-x), jnp.minimum(y, ny-1-y)
     spec_y = valid & (dy < spec)
     spec_x = valid & (dx < spec) & ~spec_y
@@ -314,9 +374,10 @@ def ring_update(field, leaf, lead, cadence, wf, wg, *, spec, relax, do_relax, ba
     arrays = [field, jnp.asarray(leaf), jnp.asarray(leaf if base is None else base), jnp.asarray(lead),
               jnp.asarray(cadence, jnp.float32), jnp.asarray(wf, jnp.float32), jnp.asarray(wg, jnp.float32)]
     arrays += list(_window_operands(window))
+    levels, warps = retile_launch(nz, RETILE_KT)
     return pl.pallas_call(partial(_ring_update, nz=nz, ny=ny, nx=nx, records=int(jnp.shape(leaf)[0]),
         spec=int(spec), relax=int(relax), do_relax=bool(do_relax), with_base=base is not None,
-        **({'windowed': True} if window is not None else {})),
-        out_shape=jax.ShapeDtypeStruct(field.shape, field.dtype), grid=((nx+31)//32, ny, nz),
-        interpret=_INTERPRET, compiler_params=pt.CompilerParams(num_warps=1),
+        **({'windowed': True} if window is not None else {}), **({'kt': RETILE_KT} if RETILE_KT else {})),
+        out_shape=jax.ShapeDtypeStruct(field.shape, field.dtype), grid=((nx+31)//32, ny, levels),
+        interpret=_INTERPRET, compiler_params=pt.CompilerParams(num_warps=warps),
         name='boundary_ring_update_real')(*arrays)

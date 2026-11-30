@@ -11,7 +11,7 @@ CPU-WRF dependency:
 * a ``wrfbdy``-equivalent :class:`gpuwrf.contracts.state.BoundaryState` carrying
   per-side specified values + tendencies over the forcing intervals (S3 LBC).
 
-LANE OWNERSHIP (v0.4.0 S0 freeze; see ``.agent/decisions/V0.4.0-S0-PLAN.md``):
+LANE OWNERSHIP (v0.4.0 S0 freeze; see ``evidence-a10d238d1d35``):
 
 * S1 (Opus) — :mod:`gpuwrf.init.real_init.vertical_coord`,
   :mod:`gpuwrf.init.real_init.base_state`,

@@ -1,9 +1,0 @@
-{
-  "numerical_assertions": 2,
-  "setup_errors": 0,
-  "mutant": "zero actual urban a_u/a_v/b_u/b_v/a_q/b_q at PBL entry",
-  "violations": {
-    "ysu": 340,
-    "boulac": 307
-  }
-}

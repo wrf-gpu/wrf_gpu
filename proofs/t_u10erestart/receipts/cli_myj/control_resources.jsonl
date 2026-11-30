@@ -1,1 +1,0 @@
-{"utc": "2026-10-15T00:01:32.257433+00:00", "pid": 729159, "cgroup": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/run-p729156-i642695.scope", "memory.max": "12884901888", "memory.swap.max": "0", "memory.current": "8638009344", "memory.peak": "8638009344", "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0"}

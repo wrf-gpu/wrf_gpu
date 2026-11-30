@@ -1,7 +1,0 @@
-{"arm": "S1_swiss_prior", "rc": 0, "wall_s": 456.1, "cache_files_before": 0, "cache_files_after": 1494, "controls": "<USER_HOME>/wrf_gpu2_lanes/w41-trackp/gpu_smoke/controls/swiss_prior.npz", "device": "gpu NVIDIA GeForce RTX 5090"}
-{"arm": "S2_swiss_T", "rc": 0, "wall_s": 42.8, "cache_files_before": 1494, "cache_files_after": 1494, "controls": "<USER_HOME>/wrf_gpu2_lanes/w41-trackp/gpu_smoke/controls/swiss_T.npz", "device": "gpu NVIDIA GeForce RTX 5090"}
-{"arm": "S0_swiss_off", "rc": 0, "wall_s": 299.8, "cache_files_before": 1494, "cache_files_after": 1501, "controls": "", "device": "gpu NVIDIA GeForce RTX 5090"}
-{"arm": "P0_prod_prior", "rc": 2, "wall_s": 4.0, "cache_files_before": 0, "cache_files_after": 0, "controls": "<USER_HOME>/wrf_gpu2_lanes/w41-trackp/gpu_smoke/controls/prod_prior.npz", "device": "gpu NVIDIA GeForce RTX 5090"}
-{"arm": "P1_prod_A", "rc": 0, "wall_s": 686.0, "cache_files_before": 0, "cache_files_after": 2746, "controls": "<USER_HOME>/wrf_gpu2_lanes/w41-trackp/gpu_smoke/controls/prod_A.npz", "device": "gpu NVIDIA GeForce RTX 5090"}
-{"arm": "P2_prod_B", "rc": 0, "wall_s": 52.6, "cache_files_before": 2746, "cache_files_after": 2746, "controls": "<USER_HOME>/wrf_gpu2_lanes/w41-trackp/gpu_smoke/controls/prod_B.npz", "device": "gpu NVIDIA GeForce RTX 5090"}
-{"arm": "P0_prod_prior", "rc": 0, "wall_s": 51.3, "cache_files_before": 2746, "cache_files_after": 2746, "controls": "<USER_HOME>/wrf_gpu2_lanes/w41-trackp/gpu_smoke/controls/prod_prior.npz", "device": "gpu NVIDIA GeForce RTX 5090"}

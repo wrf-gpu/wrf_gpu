@@ -21,7 +21,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-pristine-pbl-entry-closure-gpt"
+SPRINT = REPO / "evidence-f0a89f1e9b62"
 AUTHORITY_ROOT = Path("<DATA_ROOT>/wrf_gpu2/v0234_pristine_pbl_entry_closure_ac6712170cbe5084")
 COMPARATOR_ROOT = AUTHORITY_ROOT / "comparator"
 REFERENCE_MANIFEST = AUTHORITY_ROOT / "cpu-reference/pbl-sp2-reference-manifest.json"
@@ -30,7 +30,7 @@ CONTRACT_COMMIT = "5bbfe0416979eb41dd72bf80a8539191740f8eea"
 COORDINATION_COMMIT = "8231225573683dc56828caba2be3326508bdfd73"
 LEGACY_CONTRACT_ID = "2026-07-19-v0234-mynn-sp2-input-provenance-gpt"
 COMPARATOR = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-mynn-sp2-input-provenance/"
+    "evidence-181f1e395112"
     "scripts/v0234_mynn_sp2_compare.py"
 )
 COMPARATOR_SHA256 = "0eb3000d28783c0f9a259830dc88ff566d544a3fe7c69e4064e71a4fab67881b"

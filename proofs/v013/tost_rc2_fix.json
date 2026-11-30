@@ -2,7 +2,7 @@
   "schema": "V013TOSTrc2Fix",
   "schema_version": 1,
   "sprint": "v0.13 Tier-1 #2 — unblock powered n=15 TOST (KI-5): fix GPU run_one_case/daily_pipeline rc=2",
-  "branch": "worker/opus/v013-tost-rc2-fix",
+  "branch": "review-ref-33f934b7eb9f",
   "base_commit": "3240966",
   "diagnosis_platform": "cpu (JAX_PLATFORMS=cpu, no GPU context)",
   "rc2_root_cause": {

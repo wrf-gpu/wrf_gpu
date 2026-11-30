@@ -1,9 +1,0 @@
-{
-  "scope": "real native fill-cast deletion, no GPU",
-  "assertions": 1,
-  "setup_errors": 0,
-  "killed": true,
-  "reason": "P3 inline load operands must use typed REAL4 fill",
-  "wall_s": 3.0916998969987617,
-  "mutant_source_sha256": "b0b4c1205012545277eae1b63ddc0302c70a07618aee3991639edfeb593cdb6d"
-}

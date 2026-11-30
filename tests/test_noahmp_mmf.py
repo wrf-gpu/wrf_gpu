@@ -1,7 +1,7 @@
 """MMF host admission/restart and pristine REAL4 equations.
 
 Constructed restart packets test IO only; physical gates use original-WRF
-savepoints from the real NCAR-geography Swiss case (proofs/s2_mmf).
+savepoints from the real NCAR-geography Swiss case (proofs/evidence_d68d0cfe6b).
 """
 from dataclasses import replace
 from pathlib import Path

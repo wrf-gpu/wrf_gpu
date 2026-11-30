@@ -237,7 +237,7 @@ def test_advection_selector_static_and_hail_gated() -> None:
     assert _advected_scalar_species(_NL(10)) == _MOISTURE_SPECIES + ("Ns", "Ng")
     for mp in (14, 16):
         assert _advected_scalar_species(_NL(mp)) == _MOISTURE_SPECIES + ("Nc", "Nr", "Nn")
-    # v0.4.0 (o2-rootbdy): + the prognostic droplet number Nc (WRF thompsonaero scalar qnc is advected)
+    # v0.4.0 (evidence-77e41db934): + the prognostic droplet number Nc (WRF thompsonaero scalar qnc is advected)
     assert _advected_scalar_species(_NL(28)) == _MOISTURE_SPECIES + ("nwfa", "nifa", "Nc")
     assert _advected_scalar_species(_NL(38)) == _MOISTURE_SPECIES + ("qvolg", "Ng", "Nc", "nwfa", "nifa")
     assert _advected_scalar_species(_NL(18)) == _MOISTURE_SPECIES + ("qh", "qvolg", "qvolh")

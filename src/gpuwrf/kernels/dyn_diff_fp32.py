@@ -13,7 +13,7 @@ from jax.experimental.pallas import triton as pt
 
 
 def _sixth(q, mut, c1, c2, mx, my, coef, out, *, name, nz, ny, nx,
-           mass_ny, mass_nx, monotonic, block):
+           mass_ny, mass_nx, monotonic, block, species=(), initial=None):
     idx = pl.program_id(0) * block + jnp.arange(block, dtype=jnp.int32)
     x, y, k = idx % nx, idx // nx % ny, idx // (nx * ny)
     valid = idx < nz * ny * nx
@@ -33,7 +33,7 @@ def _sixth(q, mut, c1, c2, mx, my, coef, out, *, name, nz, ny, nx,
     def flux(axis):
         def load(offset):
             xx, yy = (x + offset, y) if axis == 2 else (x, y + offset)
-            return pt.load(q.at[k, yy, xx], mask=owned, other=zero)
+            return pt.load(q.at[(*species, k, yy, xx)], mask=owned, other=zero)
         m3, m2, m1, qi, p1, p2, p3 = [load(i) for i in range(-3, 4)]
         f0 = jnp.float32(10) * (qi - m1) - jnp.float32(5) * (p1 - m2) + (p2 - m3)
         f1 = jnp.float32(10) * (p1 - qi) - jnp.float32(5) * (p2 - m1) + (p3 - m2)
@@ -60,12 +60,17 @@ def _sixth(q, mut, c1, c2, mx, my, coef, out, *, name, nz, ny, nx,
     mapy = pt.load(my.at[y, x], mask=valid, other=zero)
     coefficient = pt.load(coef.at[()])
     result = coefficient * mapx * (x1 * fx1 - x0 * fx0)
+    if initial is not None:
+        result = initial + result
     result = result + coefficient * mapy * (y1 * fy1 - y0 * fy0)
     if name in ("u", "w"):
         result = result / mapy
     elif name == "v":
         result = result * (jnp.float32(1) / mapx)
-    pt.store(out.at[k, y, x], jnp.where(owned, result, zero), mask=valid)
+    result = jnp.where(owned, result, zero if initial is None else initial)
+    if out is None:
+        return result
+    pt.store(out.at[k, y, x], result, mask=valid)
 
 
 def sixth_order_fp32(field, mut, c1, c2, mapx, mapy, *, name, dt,
@@ -94,7 +99,7 @@ def sixth_order_fp32(field, mut, c1, c2, mapx, mapy, *, name, dt,
 
 
 def _horizontal(q, kh, mass, tx, ty, ux, uy, vx, vy, spacing, out, *,
-                name, nz, ny, nx, block):
+                name, nz, ny, nx, block, species=()):
     idx = pl.program_id(0) * block + jnp.arange(block, dtype=jnp.int32)
     x, y, k = idx % nx, idx // nx % ny, idx // (nx * ny)
     valid = idx < nz * ny * nx
@@ -104,7 +109,8 @@ def _horizontal(q, kh, mass, tx, ty, ux, uy, vx, vy, spacing, out, *,
     zero, half, quarter = jnp.float32(0), jnp.float32(.5), jnp.float32(.25)
 
     def load3(ref, dx=0, dy=0, dk=0):
-        return pt.load(ref.at[k+dk, y+dy, x+dx], mask=owned, other=zero)
+        prefix = species if ref is q else ()
+        return pt.load(ref.at[(*prefix, k+dk, y+dy, x+dx)], mask=owned, other=zero)
     def load2(ref, dx=0, dy=0):
         return pt.load(ref.at[y+dy, x+dx], mask=owned, other=jnp.float32(1))
     def quad(ref, offsets):
@@ -146,7 +152,10 @@ def _horizontal(q, kh, mass, tx, ty, ux, uy, vx, vy, spacing, out, *,
     qi = load3(q)
     value = maps * rdx * (x1*(load3(q,1)-qi) - x0*(qi-load3(q,-1)))
     value = value + maps * rdy * (y1*(load3(q,dy=1)-qi) - y0*(qi-load3(q,dy=-1)))
-    pt.store(out.at[k,y,x], jnp.where(owned,value,zero), mask=valid)
+    value = jnp.where(owned, value, zero)
+    if out is None:
+        return value
+    pt.store(out.at[k,y,x], value, mask=valid)
 
 
 def horizontal_diffusion_fp32(field, kh, mass, tx, ty, ux, uy, vx, vy, *,

@@ -11,7 +11,7 @@ from gpuwrf.io.netcdf_lock import Dataset
 from gpuwrf.io.wrfout_writer import prepare_wrfout_payload, write_prepared_wrfout
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 
-DATA = Path(__file__).resolve().parents[1] / 'proofs/t_icediag'
+DATA = Path(__file__).resolve().parents[1] / 'proofs/evidence_9b96f280b2'
 
 
 @pytest.mark.parametrize('case,mp', [('c21',50), ('c23',52), ('c87',55)])

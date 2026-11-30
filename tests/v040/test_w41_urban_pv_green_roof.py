@@ -1,7 +1,7 @@
 """BEP+BEM rooftop PV (PV_FRAC_ROOF>0) and green roofs (GR_FLAG=1): pristine oracle + writer gates.
 
 Reference: unmodified pristine WRF 4.7.1 BEP/BEM modules driven by the qualified v040 caller
-(proofs/w41_writergaps/pvgr_oracle.F90 = proofs/v040/urban_bep_bem/bep_bem_oracle.F90 + history
+(proofs/evidence_03514a3b0d/pvgr_oracle.F90 = proofs/v040/urban_bep_bem/bep_bem_oracle.F90 + history
 dumps), six regimes x six dt=6 s steps per arm, REAL4 and REAL8 builds.
 """
 import json
@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-PROOF = ROOT/'proofs/w41_writergaps'
+PROOF = ROOT/'proofs/evidence_03514a3b0d'
 SAVE = PROOF/'savepoints'
 sys.path.insert(0, str(PROOF))
 sys.path.insert(0, str(ROOT/'proofs/v040/urban_bep_bem'))
@@ -201,7 +201,7 @@ def test_table_admission(tmp_path):
 
 
 def test_table_values_reach_the_aot_key(tmp_path):
-    """t-aotkey rule: the urban bundle rides a content-hashed static holder; PV/GR table changes rekey."""
+    """evidence-d7924e632d rule: the urban bundle rides a content-hashed static holder; PV/GR table changes rekey."""
     from gpuwrf.runtime.aot_cheap_key import canonical_digest
     base = _geo('ctl_ac_on', tmp=tmp_path)[0]
     pv = _geo('pv04_ac_on', tmp=tmp_path)[0]
@@ -287,7 +287,7 @@ def test_writer_emits_computed_fields_with_cpu_metadata(tmp_path, full):
     from gpuwrf.io.wrfout_writer import prepare_wrfout_payload, write_prepared_wrfout
     sys.path.insert(0, str(ROOT/'tests'))
     from test_m7_netcdf_writer import synthetic_case, writer_authority
-    cpu = json.loads((ROOT/'proofs/t_classd/URBAN_CPU_ALL_FRAMES.json').read_text())['frames'][1]['fields']
+    cpu = json.loads((ROOT/'proofs/evidence_7a57fa3f6e/URBAN_CPU_ALL_FRAMES.json').read_text())['frames'][1]['fields']
     state, grid, nlist = synthetic_case()
     nlist.update(sf_urban_physics=3, urban_bundle=SimpleNamespace(
         bem=SimpleNamespace(params={'pv_frac_roof': np.float32(.3), 'gr_flag': 1, 'gr_frac_roof': np.float32(1.)})))

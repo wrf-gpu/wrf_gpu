@@ -5,7 +5,7 @@ qualified column or a single-domain smoke does not qualify a new nested option.
 
 | Option | Development admission | Evidence and missing gate |
 |---|---|---|
-| Extra microphysics species (`mp=18/24/26/28/40`) | Single domain only; admission depends on s1-mpfix | Ten optional REAL boundary records, coupled parent force-down, RK1-frozen tendencies, final specified-zone pinning and restart storage are staged. Pristine `bdy_interp1`/`SINTB` and scalar boundary routines exercise every extra species with signed, nonzero operands. Raw nest-start `SINT`, initialized-parent aerosol inheritance and input-stream precedence are implemented. The reviewed number lane is composed, including mp26 initialization and removal of duplicate WDM Nr transport. The real two-domain mp40 gate fails on a root Nc defect; default radius mediation also blocks 18/24/26/28. No new nested code is admitted. |
+| Extra microphysics species (`mp=18/24/26/28/40`) | Single domain only; admission depends on evidence-f28020e796 | Ten optional REAL boundary records, coupled parent force-down, RK1-frozen tendencies, final specified-zone pinning and restart storage are staged. Pristine `bdy_interp1`/`SINTB` and scalar boundary routines exercise every extra species with signed, nonzero operands. Raw nest-start `SINT`, initialized-parent aerosol inheritance and input-stream precedence are implemented. The reviewed number lane is composed, including mp26 initialization and removal of duplicate WDM Nr transport. The real two-domain mp40 gate fails on a root Nc defect; default radius mediation also blocks 18/24/26/28. No new nested code is admitted. |
 | RUC (`sf_surface_physics=3`) | Single domain only | The column/init/diagnostic oracles and single-domain smoke exist. RUC land initialization, held diagnostics and evolution through child subcycles lack the two-domain CPU-WRF comparison. Refused before model import in the CLI and before case building in the nested API. |
 | SLUCM (`sf_urban_physics=1`) | Single domain only | Column/coupling oracles and single-domain urbanized Swiss smoke exist. Child canopy initialization/carry and surface fluxes lack the two-domain CPU-WRF comparison. Same early refusal. |
 | LES TKE (`diff_opt=2/km_opt=2`) | Single domain only | Single-domain CPU-oracle-qualified. Child-boundary/halo advection and diffusion lack the two-domain CPU-WRF comparison. Registry `tke` is restart-only, without `d`/`f` flags; it must not be treated as another moist/scalar force-down species. Same early refusal. |
@@ -20,7 +20,7 @@ discards its optional radius diagnostics. The unchanged original predicate
 was compiled for all six schemes with `use_mp_re=0/1`; all 12 rows match this
 disposition. Morrison mp40 with the supported `aercu_opt=0` correctly retains
 WRF's default-radii behavior. A dry coupled case cannot qualify the missing
-active-cloud path. The extraction is [radius_admission_audit.py](../../proofs/s1_nestspec/radius_admission_audit.py).
+active-cloud path. The extraction is [radius_admission_audit.py](../../proofs/evidence_092be98b11/radius_admission_audit.py).
 
 The completed real WN3 mp40 comparison advances two parent and six child steps
 over 108 seconds. Scored core D6 regions pass and every sampled carry is finite, with
@@ -31,7 +31,7 @@ reaches 2.892441344e9 per kg. The original scheme skips its constant-droplet
 assignment in dry empty cells; the port currently performs it unconditionally.
 Eight negative Nc visits also appear before masks; their amplitudes were not
 retained in that arm and remain unknown. These findings are assigned to
-`s1-mpfix`, along with the radius mediation above. The references and failed
+`evidence-f28020e796`, along with the radius mediation above. The references and failed
 gate are retained; no tolerance or admission guard is relaxed.
 
 The nest-start helper follows `med_nest_initial`: interpolate raw Registry
@@ -72,7 +72,7 @@ code contains no explicit host transfer or host callback inside stepping.
 The GPU transfer audit remains pending. Active records survive pickle and
 NetCDF restart exactly; missing required records are refused.
 
-The [CPU evidence packet](../../proofs/s1_nestspec/CPU_QUALIFICATION.json) binds
+The [CPU evidence packet](../../proofs/evidence_092be98b11/CPU_QUALIFICATION.json) binds
 source hashes, test coverage, the genuine deletion mutant and the unchanged
-Swiss release program hash. The [oracle manifest](../../proofs/s1_nestspec/ORACLE_MANIFEST.yaml)
+Swiss release program hash. The [oracle manifest](../../proofs/evidence_092be98b11/ORACLE_MANIFEST.yaml)
 records source provenance, units, shapes and tolerances.

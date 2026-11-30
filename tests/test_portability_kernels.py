@@ -3,7 +3,7 @@
 These tests are NOT CPU-WRF fidelity or GPU performance evidence. Scale-aware
 REAL tolerances allow CPU contraction/summation order; all values must be finite.
 Existing pristine-oracle tests cover physics/radiation alongside this file.
-Old full acoustic/PD comparisons are retained as diagnostics under proofs/s1_port;
+Old full acoustic/PD comparisons are retained as diagnostics under proofs/evidence_18ed5b8e69;
 they are not portability acceptance references (manager decision 2026-10-13).
 """
 import os
@@ -193,7 +193,7 @@ def real_dycore(monkeypatch):
         monkeypatch.setattr(rk, name, getattr(native_rk, name), raising=False)
     monkeypatch.setattr(rk, "_inverse_density_from_theta_pressure", native_rk.inverse_density_fp32)
     jax.clear_caches()
-    path = Path(__file__).parent / "v025/b_core/test_root_scalar_stacking.py"
+    path = Path(__file__).parent / "v025/dynamics_core/test_root_scalar_stacking.py"
     spec = importlib.util.spec_from_file_location("port_real_operands", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -235,7 +235,7 @@ def test_large_step_uv_real_reference(real_dycore, monkeypatch, top_lid):
     # Release defaults carry GLUE_FUSED part "pin" (row-major with_layout_constraint on the fused operands,
     # layout only). XLA:CPU erases that LayoutConstraint custom call in algsimp, which this parity probe must
     # disable (E130) -> "no registered implementation ... LayoutConstraint for Host". Product programs never
-    # disable algsimp; drop only "pin" here, every other release glue part stays as resolved (w44-redfix B).
+    # disable algsimp; drop only "pin" here, every other release glue part stays as resolved (evidence-7b08a65303 B).
     parts = [p for p in os.environ.get("GPUWRF_DYN_GLUE_FUSED", "0").split("_") if p != "pin"]
     monkeypatch.setenv("GPUWRF_DYN_GLUE_FUSED", "_".join(parts) or "0")
     state, base, m, ns = real_dycore
@@ -444,7 +444,7 @@ def test_acoustic_facade_matches_native_interpreter(real_dycore, monkeypatch):
     from gpuwrf.kernels import dyn_acoustic_fp32 as fast
 
     # Rebuild a real work state through the production caller mapping. Historical
-    # b-core acoustic NPZs were cleaned; no hidden lane artifact dependency.
+    # dynamics-core acoustic NPZs were cleaned; no hidden lane artifact dependency.
     s, base, metrics, ns = real_dycore
     monkeypatch.setenv("GPUWRF_CARRY_REAL_ALL", "1")
     monkeypatch.setenv("GPUWRF_ACOUSTIC_W2PASS", "3")
@@ -480,7 +480,7 @@ def test_acoustic_facade_matches_native_interpreter(real_dycore, monkeypatch):
         expected = jax.jit(lambda w: fast.acoustic_substep_fp32(w, coefficients=ref_coef,
             cfg=cfg, interpret=True))(work)
     assert {"b_core_coef_fp32", "b_core_uv_fp32", "b_core_mass_fp32", "b_core_pressure_fp32"} <= set(calls)
-    assert any(str(name).startswith("b_core_w_") for name in calls)
+    assert any(str(name).startswith("dynamics_core_w_") for name in calls)
     for name in coef:
         equal(coef[name], ref_coef[name])
     for name, value in actual.to_dict().items():
@@ -529,7 +529,7 @@ def test_thompson_prep_facade_matches_native_interpreter(monkeypatch):
 
     monkeypatch.setenv("GPUWRF_THOMPSON_NATIVE_REAL", "1")
     monkeypatch.setenv("GPUWRF_THOMPSON_SED_FP32", "1")
-    root = Path(__file__).parent / "v025/b_thompson"
+    root = Path(__file__).parent / "v025/thompson_kernels"
     spec = importlib.util.spec_from_file_location("port_thompson_operands", root / "test_mixed_phase_wrf_oracle.py")
     fixtures = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(fixtures)

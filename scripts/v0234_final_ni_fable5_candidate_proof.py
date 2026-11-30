@@ -26,7 +26,7 @@ from typing import Any, Mapping
 
 SCHEMA = "gpuwrf.v0234.final-ni-fable5-candidate-cpu.v1"
 REPO = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT_DIR = REPO / "evidence-fde4583d795e"
 CPUAB_ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z/"
@@ -396,7 +396,7 @@ def main() -> int:
             "PYTHONPATH=.:src python scripts/v0234_final_ni_fable5_authority_proof.py",
             "PYTHONPATH=.:src python scripts/v0234_final_ni_fable5_carry_probe.py",
             "PYTHONPATH=.:src python scripts/v0234_final_ni_fable5_source_proof.py",
-            "python scripts/v0234_candidate_off_e0d0_proof.py --output .agent/sprints/2026-07-14-v0234-final-ni-fable5/interface-transfer-proof.json",
+            "python scripts/v0234_candidate_off_e0d0_proof.py --output evidence-6301ac8bddc0",
             "scripts/v0234_final_ni_fable5_cpu_ab_probe.py (both arms, env in command-log)",
             "PYTHONPATH=.:src python scripts/v0234_final_ni_fable5_candidate_proof.py",
         ],

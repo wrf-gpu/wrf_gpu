@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Touch V33/gate/extract_ok/<case> when release-docs posts 'extraction DONE <case>' on MAILBOX (manager 2026-10-06T09:49:33Z: per-case
+# Touch V33/gate/extract_ok/<case> when release-evidence posts 'extraction DONE <case>' on MAILBOX (manager 2026-10-06T09:49:33Z: per-case
 # frame deletion needs that line). A case counts only if its token (full name, YYYYMMDD or MMDD of the issue) appears within 60
-# characters after 'extraction DONE' (cut at ; ( : | and at pending/not/waiting/next/queued/later/still/failed) on a line from release-docs; the matched line is stored in the marker (audit). Cases = every
+# characters after 'extraction DONE' (cut at ; ( : | and at pending/not/waiting/next/queued/later/still/failed) on a line from release-evidence; the matched line is stored in the marker (audit). Cases = every
 # rc33g_* cases.txt (IC-perturbed members excluded: they need no extraction). Stops at 2026-10-08T00:00Z or on extract_watch.stop.
 set -uo pipefail
-G=<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate; MB=<USER_HOME>/src/wrf_gpu2/.agent/kernel/MAILBOX.md; mkdir -p $G/extract_ok
+G=<USER_HOME>/wrf_validation/run-evidence/V33/gate; MB=evidence-09dd18bdc928; mkdir -p $G/extract_ok
 end=$(date -d 2026-10-08T00:00:00Z +%s)
 while (( $(date +%s) < end )) && [[ ! -e $G/extract_watch.stop ]]; do
-  grep -E '^[^ ]+ release-docs[ :-].*extraction DONE' $MB | while IFS= read -r line; do
+  grep -E '^[^ ]+ release-evidence[ :-].*extraction DONE' $MB | while IFS= read -r line; do
     for c in $(cat $G/runs/rc33g_*/cases.txt 2>/dev/null | awk 'NF{print $1}' | grep -v _icp | sort -u); do
       [[ -e $G/extract_ok/$c ]] && continue
       issue=${c%_a[0-9]}; ymd=${issue%_18z}; mmdd=${ymd:4:4}

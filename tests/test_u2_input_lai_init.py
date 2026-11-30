@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
-SWISS=Path('<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu')
+SWISS=Path('<USER_HOME>/wrf_validation/release-evidence/RD11/cpu')
 
 
 @pytest.mark.parametrize('dveg',(7,8,9))
@@ -19,7 +19,7 @@ def test_real_loader_cold_lai_threshold_and_nonvegetated_cells(tmp_path,monkeypa
     from gpuwrf.io.netcdf_lock import Dataset
     from gpuwrf.physics.noahmp.phenology import noahmp_phenology_table
     # Retained CPU oracle harness solver; scoped and restored after this test.
-    spec=importlib.util.spec_from_file_location('input_lai_cpu_solver',ROOT/'proofs/o1_nlbind/cpu_safe.py')
+    spec=importlib.util.spec_from_file_location('input_lai_cpu_solver',ROOT/'proofs/evidence_d69ca80d5b/cpu_safe.py')
     solver=importlib.util.module_from_spec(spec);spec.loader.exec_module(solver)
     monkeypatch.setattr(jax.lax.linalg,'tridiagonal_solve',solver._thomas)
     monkeypatch.setenv('GPUWRF_NOAHMP_NATIVE_REAL','1')

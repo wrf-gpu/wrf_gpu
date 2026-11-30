@@ -326,7 +326,7 @@ def test_continuous_cloud_load_and_driver_wiring(tmp_path, monkeypatch, observat
     from gpuwrf.optimize import continuous
     from gpuwrf.io.netcdf_lock import Dataset
 
-    module = helper("tests/w41_optcont/test_continuous.py")
+    module = helper("tests/evidence_484e43aa11/test_continuous.py")
     path, raw = module.study_files.__wrapped__(tmp_path)
     config = facade(tmp_path)
     raw["scorer"] = {"kind": "cloud", "sigma": .2,

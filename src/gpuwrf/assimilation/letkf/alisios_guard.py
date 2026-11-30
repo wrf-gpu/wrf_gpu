@@ -33,11 +33,10 @@ from pathlib import Path
 import subprocess
 import sys
 
-ALISIOS_SRC = "<USER_HOME>/src/alisios/src"
-ALISIOS_REPO = "<USER_HOME>/src/alisios"
-DATA_ROOTS = tuple(Path(p).resolve() for p in ("<DATA_ROOT>/server/work/src/alisios", "<DATA_ROOT>/server/work/alisios", "<DATA_ROOT>/alisios"))
+# An explicit override supports callers that inject a protected root set.
+DATA_ROOTS: tuple[Path, ...] | None = None
 MODE = "CALIBRATION_READ"
-GUARD = Path(ALISIOS_REPO) / "ops/guards/blocklist_guard_v1_10.py"   # = guard_call.GUARD of the ALISIOS checkout
+_GUARD_FILE = "ops/guards/blocklist_guard_v1_10.py"
 FACADE_COMMIT = "80b076c9fb507aa9f8034b8fcc6effd1c3e2454f"         # ALISIOS main, guarded_read stage 1 (2026-10-17)
 FACADE_FILES = ("src/alisios/__init__.py", "src/alisios/guard_call.py", "src/alisios/guarded_read.py")
 FACADE_MODULES = ("duckdb", "pyarrow.parquet", "pandas", "netCDF4", "xarray", "numpy", "pyarrow.dataset")
@@ -104,19 +103,50 @@ def audit_open_path(path):
     return path
 
 
+def _absolute_directory(value, variable: str) -> Path:
+    path = Path(value) if value else None
+    if path is None or not path.is_absolute() or not path.is_dir():
+        raise PermissionError(f"{variable} must name an existing absolute directory")
+    return path.resolve()
+
+
+def _alisios_repo(repo=None) -> Path:
+    value = os.environ.get("GPUWRF_ALISIOS_REPO") if repo is None else repo
+    return _absolute_directory(value, "GPUWRF_ALISIOS_REPO")
+
+
+def _data_roots() -> tuple[Path, ...]:
+    if DATA_ROOTS is not None:
+        return DATA_ROOTS
+    roots = os.environ.get("GPUWRF_ALISIOS_DATA_ROOTS", "").split(os.pathsep)
+    return tuple(_absolute_directory(root, "GPUWRF_ALISIOS_DATA_ROOTS") for root in roots)
+
+
+def _guard_path() -> Path:
+    path = _alisios_repo() / _GUARD_FILE
+    if not path.is_file():
+        raise PermissionError("Configured ALISIOS repository is missing its guard")
+    return path
+
+
 def _guard_call():
-    if ALISIOS_SRC not in sys.path:
-        sys.path.insert(0, ALISIOS_SRC)
+    source = _alisios_repo() / "src"
+    if str(source) not in sys.path:
+        sys.path.insert(0, str(source))
     from alisios import guard_call
+
+    if Path(guard_call.__file__).resolve() != (source / "alisios" / "guard_call.py").resolve():
+        raise PermissionError("ALISIOS guard resolved outside the configured repository")
     return guard_call
 
 
 def is_alisios_data(path, *, roots=None) -> bool:
+    roots = _data_roots() if roots is None else roots
     try:
         p = resolve_path(path)
     except (TypeError, ValueError):
         return False
-    return any(p == root or root in p.parents for root in (DATA_ROOTS if roots is None else roots))
+    return any(p == root or root in p.parents for root in roots)
 
 
 def drop_deny_days(candidates, *, mode=MODE):
@@ -132,6 +162,7 @@ def drop_deny_days(candidates, *, mode=MODE):
 
 class _Session:
     def __init__(self, allowed, issue_days, receipt_dir, purpose):
+        self.roots = _data_roots()
         self.allowed = {str(resolve_path(p)): ([d] if isinstance(d, str) else sorted(set(d))) for p, d in allowed.items()}
         self.issue_days = sorted({str(d) for d in issue_days})
         self.receipt_dir = Path(receipt_dir)
@@ -140,7 +171,7 @@ class _Session:
         self.receipt = None
 
     def check(self, path, kind):
-        if not is_alisios_data(path):
+        if not is_alisios_data(path, roots=self.roots):
             return
         p = str(resolve_path(path))
         if p not in self.allowed:
@@ -206,7 +237,7 @@ def guarded_session(allowed: dict, issue_days, receipt_dir, *, purpose="A1 LETKF
         netCDF4.Dataset = original
         _ADMITTED_SESSION.reset(token)
         _ACTIVE = None
-        session.receipt = {"schema": "a1_da.guarded_session.v1", "purpose": session.purpose, "mode": mode,
+        session.receipt = {"schema": "letkf.guarded_session.v1", "purpose": session.purpose, "mode": mode,
                            "issue_days": session.issue_days, "valid_days": valid_days,
                            "guard_admit_receipt": str(admit_path), "guard_result": admitted.get("result"),
                            "spy": {"method": "python audit hook + netCDF4.Dataset wrapper", "observed": session.observed,
@@ -233,10 +264,11 @@ def _sha256(path) -> str:
     return digest.hexdigest()
 
 
-def seal_facade(sealed_root=None, *, repo=ALISIOS_REPO, commit=FACADE_COMMIT) -> tuple[Path, dict]:
+def seal_facade(sealed_root=None, *, repo=None, commit=FACADE_COMMIT) -> tuple[Path, dict]:
     """Write ``FACADE_FILES`` at ``commit`` from the git object store to ``sealed_root/<commit>/``.
 
     Returns (directory, {file: blob id}). A present file is reused only if it hashes to its blob id."""
+    repo = _alisios_repo(repo)
     base = Path(sealed_root) if sealed_root else (
         Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "gpuwrf" / "alisios_sealed")
     dest = base / commit
@@ -281,14 +313,15 @@ def _import_sealed(src: Path):
 def facade(sealed_root=None):
     """(guarded_read module, its guard_call module, info) of the sealed facade, or (None, None, info) with
     ``info['unavailable']`` = why the fallback (``guarded_session``) has to be used. Cached per sealed root."""
-    key = str(sealed_root)
+    repo = _alisios_repo()
+    key = (repo, str(sealed_root))
     if key not in _FACADE:
-        info = {"commit": FACADE_COMMIT, "repo": ALISIOS_REPO}
+        info = {"commit": FACADE_COMMIT, "repo": str(repo)}
         try:
             missing = [m for m in FACADE_MODULES if importlib.util.find_spec(m) is None]
             if missing:
                 raise ImportError(f"optional modules missing for alisios.guarded_read: {missing}")
-            dest, blobs = seal_facade(sealed_root)
+            dest, blobs = seal_facade(sealed_root, repo=repo)
             reader, guard = _import_sealed(dest / "src")
             info.update(sealed=str(dest), blobs=blobs)
             _FACADE[key] = (reader, guard, info)
@@ -297,10 +330,10 @@ def facade(sealed_root=None):
     return _FACADE[key]
 
 
-def stage_path(path, stage_root) -> Path:
+def stage_path(path, stage_root, *, roots=None) -> Path:
     """Stage location keeping the layout below its data root (a namelist stays next to its wrfout)."""
     p = resolve_path(path)
-    for k, root in enumerate(DATA_ROOTS):
+    for k, root in enumerate(_data_roots() if roots is None else roots):
         if p == root or root in p.parents:
             return Path(stage_root) / f"root{k}" / p.relative_to(root)
     raise ValueError(f"not ALISIOS data: {p}")
@@ -313,6 +346,7 @@ def facade_stage(targets: dict, stage_root, receipt_dir, *, purpose, mode=MODE, 
     The facade scans and admits every file before the first payload open (a DENY anywhere refuses the whole batch)
     and logs every open to READ_SPY; this module's refusing spy additionally covers all ``DATA_ROOTS``."""
     global _ACTIVE, _HOOKED
+    guard_path = _guard_path()
     reader_mod, guard_mod, info = facade(sealed_root)
     if reader_mod is None:
         raise RuntimeError(f"alisios.guarded_read unavailable: {info['unavailable']}")
@@ -324,7 +358,7 @@ def facade_stage(targets: dict, stage_root, receipt_dir, *, purpose, mode=MODE, 
     roots = sorted({str(Path(p).parent) for p in paths})
     session = reader_mod.GuardedRead(
         [reader_mod.Target(p, tuple(i), tuple(v), complete=True) for p, (i, v) in paths.items()],
-        protected_roots=roots, read_spy=receipt_dir / "READ_SPY.jsonl", mode=mode, guard=str(GUARD))
+        protected_roots=roots, read_spy=receipt_dir / "READ_SPY.jsonl", mode=mode, guard=str(guard_path))
     with _guard_setup():                       # scan + admit (guard metadata reads) run inside __enter__
         session.__enter__()
     staged, files = {}, {}
@@ -335,7 +369,7 @@ def facade_stage(targets: dict, stage_root, receipt_dir, *, purpose, mode=MODE, 
     try:
         _ACTIVE = spy
         for p in paths:
-            target = stage_path(p, stage_root)
+            target = stage_path(p, stage_root, roots=spy.roots)
             target.parent.mkdir(parents=True, exist_ok=True)
             digest, size = hashlib.sha256(), 0
             with open(p, "rb") as src, open(target, "xb") as dst:
@@ -358,7 +392,7 @@ def facade_stage(targets: dict, stage_root, receipt_dir, *, purpose, mode=MODE, 
     admits.write_text(json.dumps(session.receipts, indent=1, default=str) + "\n")
     receipt = {"schema": "gpuwrf.da.alisios_facade.v1", "purpose": purpose, "mode": mode,
                "facade": {k: info[k] for k in ("commit", "repo", "sealed", "blobs")},
-               "guard": {"path": str(GUARD), "sha256": _sha256(GUARD) if GUARD.is_file() else None},
+               "guard": {"path": str(guard_path), "sha256": _sha256(guard_path)},
                "protected_roots": roots, "read_spy": str(receipt_dir / "READ_SPY.jsonl"),
                "counters": dict(session.counters), "guard_admit_receipts": str(admits),
                "files": files, "spy": {"observed": spy.observed, "refused_paths": spy.refused},
@@ -381,9 +415,10 @@ def metadata_session(path, issue_day, receipt_dir, *, purpose, prefer_facade=Tru
     receipt_dir.mkdir(parents=True, exist_ok=True)
     resolved = str(Path(path).resolve())
     spy = _Session({resolved: [issue_day]}, [issue_day], receipt_dir, purpose)
+    guard_path = _guard_path()
     session = reader_mod.GuardedRead([reader_mod.Target(resolved, (issue_day,), (issue_day,), complete=True)],
                                      protected_roots=[str(Path(resolved).parent)],
-                                     read_spy=receipt_dir / "READ_SPY.jsonl", mode=mode, guard=str(GUARD))
+                                     read_spy=receipt_dir / "READ_SPY.jsonl", mode=mode, guard=str(guard_path))
     with _guard_setup():
         session.__enter__()
     if not _HOOKED:

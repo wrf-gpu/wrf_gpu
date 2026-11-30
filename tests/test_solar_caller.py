@@ -33,7 +33,7 @@ class HeldRadiation(NamedTuple):
 
 
 def other_source_group(group):
-    fixture = json.loads((Path(__file__).resolve().parents[1] / "proofs/u2_diag/solar_oracle.json").read_text())
+    fixture = json.loads((Path(__file__).resolve().parents[1] / "proofs/evidence_5bea44a8e2/solar_oracle.json").read_text())
     for record in reversed([values for case in fixture["cases"] for values in case["expected"]]):
         values = np.asarray(record, np.float32).reshape(12, 4, 4)
         if values[9].max() > 0 and not np.array_equal(values[7], group.fluxes.swdown):

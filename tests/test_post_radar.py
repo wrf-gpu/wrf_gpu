@@ -14,7 +14,7 @@ from gpuwrf.post.radar_thompson import thompson_reflectivity
 from gpuwrf.post.radar_rip import rip_reflectivity
 from gpuwrf.post.radar_scattering import mie_backscatter, dielectric, dry_table
 
-FIXTURE=Path(__file__).resolve().parents[1]/'proofs/u2_radar'
+FIXTURE=Path(__file__).resolve().parents[1]/'proofs/evidence_cf49b1f85b'
 
 
 def test_thompson_original_fortran():

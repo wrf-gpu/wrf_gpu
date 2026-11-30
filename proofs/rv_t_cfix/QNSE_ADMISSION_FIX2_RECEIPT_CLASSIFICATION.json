@@ -1,6 +1,0 @@
-{
-  "current": "QSF2/QF02-public-replay.json raw overwritten by QR04 Replay mutant; raw moved toQR04-Replay-receipt.json; healthy reconstructed solely from passing explicit assertion inQR02 XML",
-  "prior": "SFC3/SS05-sf0-ocean.json is also the ST06-SF0 mutant receipt (ocean_calls1); healthy ST03-ocean.xml passes explicit no-calls assertion, and ST09-two-step.json records healthy0. Sealed SFC3 bytes untouched; verdict unchanged.",
-  "prior_receipt_sha256": "cc075270f9a2eac40e6b92cc1995510caa3652a1ce0d3e85aa06f45d8241c59a",
-  "lesson": "copy/redirect every artifact-writing test per mutant, not only per review series; XML is authoritative for healthy vs mutant classification"
-}

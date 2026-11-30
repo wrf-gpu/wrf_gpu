@@ -29,6 +29,7 @@ so the M9 map / gates see the prognostic land flux, not the bulk path.
 from __future__ import annotations
 
 from typing import Any, NamedTuple
+from gpuwrf.kernels.layout_pin import surface_plane_layout
 
 import jax.numpy as jnp
 
@@ -185,7 +186,8 @@ def _build_column_view(state: Any, grid: Any = None) -> _NoahMPColumnView:
         sms_wspd=getattr(state,"sms_wspd",None),
         sms_ustm=getattr(state,"sms_ustm",None),
         dx_m=_grid_dx_m(grid),
-        exner=(_to_columns(_mynn_exner_from_pressure(jnp.asarray(state.p, phy_dtype)))
+        exner=((_mynn_exner_from_pressure(jnp.asarray(state.p, phy_dtype))[0] if surface_plane_layout(state.p.shape)
+                else _to_columns(_mynn_exner_from_pressure(jnp.asarray(state.p, phy_dtype))))
                if _mynn_env_bool("GPUWRF_MYNN_PHY_EXNER", False)
                and _mynn_column_uses_wrf_phy_prep(grid) else None),
     )
@@ -223,6 +225,7 @@ def noahmp_surface_step(
     rad_params: Any = None,
     first_timestep: Any = False,
     grid: Any = None,
+    root_noah_seam: bool = False,
     history: bool = False,
     land_history: bool = False,
     precipitation: Any = None,
@@ -268,6 +271,7 @@ def noahmp_surface_step(
         energy_params=energy_params, rad_params=rad_params,
         first_timestep=first_timestep, history=history,
         **({"land_history": True} if land_history else {}),
+        **({"root_noah_seam": True} if root_noah_seam else {}),
         **({"urban": urban} if urban is not None else {}),
         **({"lake_bundle": lake_bundle} if lake_bundle is not None else {}),
         **({"observation_aux": True} if observation_aux else {}),

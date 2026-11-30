@@ -1,7 +1,7 @@
 {
  "hours": 24,
  "annex": "NONE (strict)",
- "source": "<USER_HOME>/wrf_gpu2_lanes/mass-opus/SCIENCE_MON72_ROOT_ACTUAL_20261009/results/MON33W3/d6_72h",
+ "source": "<USER_HOME>/wrf_validation/evidence-f94e629c68/SCIENCE_MON72_ROOT_ACTUAL_20261009/results/MON33W3/d6_72h",
  "scorer_sha256": "ba1b5972f191edfdac825341bc39d855085a34d083f30740f9a114a6c3dff24d",
  "domains": {
   "d01": {

@@ -1,11 +1,11 @@
-"""Deletion-sensitive tests of the mp=18 wiring (rv-nssl F2/F3/F4).
+"""Deletion-sensitive tests of the mp=18 wiring (evidence-073ed62b0b F2/F3/F4).
 
 (a) State -> nssl2mom_adapter -> State vs the pristine-WRF fp64 column oracle on an active column (case 4).
     The fixture column was generated with DN = rho_d*(1+qv) (phy_prep form, a fixture convention); WRF's
-    microphysics caller passes the DRY moist_physics_prep_em density 1./(al+alb) (t-classd, 2026-10-15:
-    tests/test_t_classd_mp_rho_callers.py; original CPU-WRF c14/c15 REFL_10CM reproduced to 7.6e-6 dBZ only
+    microphysics caller passes the DRY moist_physics_prep_em density 1./(al+alb) (evidence-7a57fa3f6e, 2026-10-15:
+    tests/test_evidence_7a57fa3f6e_mp_rho_callers.py; original CPU-WRF c14/c15 REFL_10CM reproduced to 7.6e-6 dBZ only
     with the dry density). The fixture DN is therefore fed through the production density seam so the
-    State packing/unpacking/precipitation binding stay oracle-checked.  Template: rv-nssl adapter_probe.py.
+    State packing/unpacking/precipitation binding stay oracle-checked.  Template: evidence-073ed62b0b adapter_probe.py.
 (b) root lateral boundary routing of the NSSL extras: flow_only -> WRF flow_dep_bdy, have_bcs guard, mp gating,
     number scalars added to the transported species.
 (c) mp_physics=18 with supported WRF cumulus options is accepted after calcnfromcuten qualification.
@@ -89,14 +89,14 @@ def test_adapter_seam_matches_oracle_given_its_density(monkeypatch):
     monkeypatch.setattr(sa, "_wrf_moist_prep_den_delz", fixture_density)
     new, precip = _run_adapter(sp)
     w = _worst(new, precip, sp)
-    # remaining ~1e-4 is the shared pii/T convention (R_D_OVER_CP), rv-nssl F4
+    # remaining ~1e-4 is the shared pii/T convention (R_D_OVER_CP), evidence-073ed62b0b F4
     assert max(w.values()) <= 1e-3, w
     # Without metrics the production density is the dry EOS value: fixture DN / (1+qv).
     qv = np.asarray(sp["columns"]["QV_IN"], np.float64)
     dry = np.asarray(sp["columns"]["DN"], np.float64) / (1.0 + qv)
     rho, _ = production(_state(sp), None, jnp.float64)
     rho = np.asarray(rho, np.float64)[:, 0, 0]
-    # ~1.4e-4 is the fixture's own pii/T/R convention (rv-nssl F4 note above).
+    # ~1.4e-4 is the fixture's own pii/T/R convention (evidence-073ed62b0b F4 note above).
     np.testing.assert_allclose(rho, dry, rtol=5e-4)
     moist = qv > 3e-3
     assert moist.sum() >= 5

@@ -1,6 +1,6 @@
 """YSU (bl_pbl_physics=1) against pristine WRF 4.7.1 module_bl_ysu.F / bl_ysu.F90.
 
-Truth: proofs/t_ysuqc (unmodified lane build copies, public call mirroring
+Truth: proofs/evidence_6a03ccd90e (unmodified lane build copies, public call mirroring
 module_pbl_driver.F:1208-1251: QC3D/QI3D, FLAG_QC/QI, PSIM=fm, PSIH=fhh, CTOPO,
 RTHRATEN, YSU_TOPDOWN_PBLMIX; -O0 no-FMA REAL4, init zero == init inf on every
 consumed output). Columns: real 44-level CPU-WRF columns (c02 Kessler qc-only,
@@ -18,8 +18,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-FIX = ROOT / 'proofs/t_ysuqc/fixtures/ysu_wrf_oracle.npz'
-META = ROOT / 'proofs/t_ysuqc/fixtures/ysu_wrf_oracle.json'
+FIX = ROOT / 'proofs/evidence_6a03ccd90e/fixtures/ysu_wrf_oracle.npz'
+META = ROOT / 'proofs/evidence_6a03ccd90e/fixtures/ysu_wrf_oracle.json'
 FIELDS = (('u', 0), ('v', 1), ('theta', 2), ('qv', 3), ('qc', 4), ('qi', 5), ('exch_h', 6), ('exch_m', 7))
 SCALARS = (('pblh', 0), ('kpbl', 1), ('wstar', 2), ('delta', 3), ('u10', 4), ('v10', 5))
 # XLA:CPU flushes subnormal operands/results (FINDINGS E117); WRF keeps them.
@@ -382,7 +382,7 @@ def test_ssib_ysu_rates_enter_rk_once_and_restore_entry_state(monkeypatch, tmp_p
     import sys
     from types import SimpleNamespace
     sys.path.insert(0, str(ROOT / 'tests'))
-    from test_s2_ssib_wiring import _case
+    from test_evidence_3dbe242892_wiring import _case
     from gpuwrf.runtime import operational_mode as om
     from gpuwrf.coupling import ssib_surface_hook as hook
     from gpuwrf.coupling import scan_adapters as adapters

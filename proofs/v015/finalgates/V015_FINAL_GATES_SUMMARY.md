@@ -1,7 +1,7 @@
 # v0.15 FINAL 72h Field-Parity Gates + Identity-Proof Dashboards
 
 Date: 2026-06-13 UTC
-Branch/head: `worker/opus/v015-final-gates` from `worker/gpt/v013-close-manager` @ `8dc6b466`
+Branch/head: `review-ref-d90f765d920b` from `review-ref-031d57028021` @ `8dc6b466`
 Defaults exercised: `niter=16` (MYNN condensation), `GPUWRF_THOMPSON_COLD_COLLECTION=1`,
 dense BouLac (byte-identical to v0.14).
 Frozen tolerance manifest (NEVER moved): `proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json`

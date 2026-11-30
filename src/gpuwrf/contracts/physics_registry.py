@@ -7,7 +7,7 @@ physics menu so that scheme lanes, wrfout, restart, and nesting consume one
 field list instead of re-creating Thompson-era assumptions locally.
 
 WRF Registry lines verified against
-``/home/user/src/wrf_pristine/WRF/Registry/Registry.EM_COMMON`` on
+``WRF/Registry/Registry.EM_COMMON`` on
 2026-06-02:
 
 * Kessler(1): ``moist:qv,qc,qr``.
@@ -44,7 +44,7 @@ WRF Registry lines verified against
   fail-closed in the operational scan until traceable JAX kernels land.
 * EEPS(16)/KEPS(17): experimental REAL4 CPU-oracle-qualified kernels and
   Registry scalar transport, with material compiler-initialization sensitivity
-  disclosed in proofs/s2_keps; GPU/coupled-forecast qualification pending.
+  disclosed in proofs/evidence_831a5270ed; GPU/coupled-forecast qualification pending.
 * CAM-UW(9): v0.3.4 faithful r8 port of the CAM5 vertical-diffusion stack
   (``physics/bl_camuw.py``), parity-gated against ``proofs/v034/camuw_oracle``
   (the v023 F3 oracle never initialised WRF's saturation table and is superseded).
@@ -202,7 +202,7 @@ PBL_SCHEMES: Mapping[int, SchemeOption] = {
     # the operational PBL slot (PBL_SCAN_ADAPTERS[3]); savepoint-parity-proven
     # against the unmodified WRF source at fp64 (proofs/v017/gfs_oracle.py, ~1e-13).
     3: SchemeOption("bl_pbl_physics", 3, "GFS", "gfsscheme", "implemented", "pbl"),
-    # QNSE(4): paired native REAL columns; see proofs/s2_qnse for qualification.
+    # QNSE(4): paired native REAL columns; see proofs/evidence_0dea03428e for qualification.
     4: SchemeOption("bl_pbl_physics", 4, "QNSE-EDMF", "qnsepblscheme", "implemented", "pbl"),
     5: SchemeOption("bl_pbl_physics", 5, "MYNN", "mynnpblscheme", "implemented", "pbl"),
     7: SchemeOption("bl_pbl_physics", 7, "ACM2", "acmpblscheme", "implemented", "pbl"),
@@ -214,7 +214,7 @@ PBL_SCHEMES: Mapping[int, SchemeOption] = {
     10: SchemeOption("bl_pbl_physics", 10, "TEMF", "temfpblscheme", "implemented", "pbl"),
     # Shin-Hong(11): v0.18 scale-aware (grid-size-dependent) YSU-family PBL
     # (phys/module_bl_shinhong.F), scan-wired via coupling.scan_adapters.
-    # Pristine-WRF public-call oracle (proofs/t_shinhong): op-by-op REAL4 kernel
+    # Pristine-WRF public-call oracle (proofs/evidence_190079aad6): op-by-op REAL4 kernel
     # BYTE on TKE/EL/EXCH_H and u/v/theta/qv/qc/qi rates (36 columns x 3 modes,
     # qc/qi subnormal flush only); caller passes QC3D/QI3D/CORF like WRF.
     # Registry diag=0 holds cold REAL4 TKE=.005; mode1 diagnoses TKE (CAM-MG).
@@ -226,7 +226,7 @@ PBL_SCHEMES: Mapping[int, SchemeOption] = {
     # pristine-WRF oracle (proofs/v018/gbm_pbl12_jax_parity.json).
     12: SchemeOption("bl_pbl_physics", 12, "GBM TKE", "gbmpblscheme", "implemented", "pbl"),
     # EEPS/KEPS(16/17): experimental REAL4 kernels and Registry transport.
-    # Original WRF 4.7.1 zero-init references: proofs/s2_keps/full_zero.json.
+    # Original WRF 4.7.1 zero-init references: proofs/evidence_831a5270ed/full_zero.json.
     16: SchemeOption("bl_pbl_physics", 16, "EEPS epsilon", "eepsscheme", "accepted", "pbl"),
     17: SchemeOption("bl_pbl_physics", 17, "KEPS k-epsilon", "kepsscheme", "accepted", "pbl"),
     # MRF(99): v0.13 jit/vmap-traceable port of phys/module_bl_mrf.F, scan-wired
@@ -257,10 +257,10 @@ CU_SCHEMES: Mapping[int, SchemeOption] = {
     # slot (CU_SCAN_ADAPTERS[3], stateless State->State), savepoint-parity-gated
     # against unmodified module_cu_gf_*.F (proofs/v060/gf_gpubatch_savepoint_parity.json).
     3: SchemeOption("cu_physics", 3, "Grell-Freitas", "gfscheme", "implemented", "cumulus"),
-    # v0.3.4 o1-sas: scale-aware GFS SAS ported (bitwise vs the pristine WRF REAL
+    # v0.3.4 evidence-34c5621e3b: scale-aware GFS SAS ported (bitwise vs the pristine WRF REAL
     # build, proofs/v034/scalesas) and scan-wired (CU_SCAN_ADAPTERS[4]).
     4: SchemeOption("cu_physics", 4, "Scale-aware GFS SAS", "scalesasscheme", "accepted", "cumulus"),
-    # v0.3.4 o1-grell: line-faithful JAX G3DRV/conv_grell_spread3d port, scan-wired
+    # v0.3.4 evidence-066e507dc1: line-faithful JAX G3DRV/conv_grell_spread3d port, scan-wired
     # (CU_SCAN_ADAPTERS[5]); CPU-oracle-qualified (proofs/v034), GPU pending.
     5: SchemeOption("cu_physics", 5, "Grell-3D ensemble", "g3scheme", "implemented", "cumulus"),
     6: SchemeOption("cu_physics", 6, "Tiedtke", "tiedtkescheme", "accepted", "cumulus"),
@@ -275,7 +275,7 @@ CU_SCHEMES: Mapping[int, SchemeOption] = {
     # Kain-Fritsch(99) (cu-kfgrell lane) are v0.17/v0.18 reference-only: accepted
     # for isolated real-WRF oracle work, but NOT scan-wired until their candidate
     # JAX endpoints pass source-specific pristine-WRF savepoint parity.
-    # v0.3.4 o1-grell: line-faithful JAX GRELLDRV port, scan-wired (CU_SCAN_ADAPTERS[93]);
+    # v0.3.4 evidence-066e507dc1: line-faithful JAX GRELLDRV port, scan-wired (CU_SCAN_ADAPTERS[93]);
     # CPU-oracle-qualified (proofs/v034), GPU pending.
     93: SchemeOption("cu_physics", 93, "Grell-Devenyi ensemble", "gdscheme", "implemented", "cumulus"),
     94: SchemeOption("cu_physics", 94, "2015 GFS SAS / HWRF", "sasscheme", "accepted", "cumulus"),
@@ -292,7 +292,7 @@ SURFACE_SCHEMES: Mapping[int, SchemeOption] = {
     # radiation forcing + explicit TMN/THC/EMISS SlabStaticBundle).
     1: SchemeOption("sf_surface_physics", 1, "thermal-diffusion slab LSM", "slabscheme", "implemented", "land_surface"),
     2: SchemeOption("sf_surface_physics", 2, "Noah classic", "lsmscheme", "accepted", "land_surface"),
-    # ruc=3 (RUC multi-layer soil/snow LSM) is v0.3.4 "implemented" (lane o1-ruc): the
+    # ruc=3 (RUC multi-layer soil/snow LSM) is v0.3.4 "implemented" (lane evidence-bf4f97b13d): the
     # faithful JAX LSMRUC port physics.ruclsm (SFCTMP + SOIL/SNOWSOIL + SOILTEMP/
     # SNOWTEMP/SOILMOIST/SOILPROP/TRANSF/VILKA) matches the unmodified WRF oracle
     # (proofs/v034/oracle/ruclsm) and is scan-wired via coupling.ruc_surface_hook;

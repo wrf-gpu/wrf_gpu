@@ -1,5 +1,5 @@
 {
-  "benchmark_receipt": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINAL/bench/final_s1/extra24h/run/receipt.json",
+  "benchmark_receipt": "<USER_HOME>/wrf_validation/run-evidence/FINAL/bench/final_s1/extra24h/run/receipt.json",
   "src_tree": "28ba11d9b70488de538a8d8caec11fbe86608770",
   "arm": "extra24h",
   "hours": 24,

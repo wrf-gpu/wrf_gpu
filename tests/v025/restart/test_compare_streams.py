@@ -104,7 +104,7 @@ def test_whole_stream_compares_pre_branch_frames_of_a_resumed_stream(tmp_path):
     assert _run(tmp_path, ref, resumed, "edited", "--whole-stream", "--expect-differ", "d01")[0] == 1
 
 
-# ---- v50-branch FIX1 (critic 2026-11-11): completeness, independent inventory, seam from the generation -------
+# ---- evidence-e4df6e653f FIX1 (critic 2026-11-11): completeness, independent inventory, seam from the generation -------
 def test_edited_mode_requires_every_ref_frame_after_the_seam(tmp_path):
     ref = _stream(tmp_path / "ref")
     test = _stream(tmp_path / "test", delta={"d02": 0.5}, times=TIMES[1:])

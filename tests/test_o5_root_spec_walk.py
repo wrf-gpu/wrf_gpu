@@ -1,4 +1,4 @@
-"""CPU gates for the exact WRF spec-zone walk of a specified ROOT (o5-coast, GPUWRF_ROOT_SPEC_STAGE_CLOCK).
+"""CPU gates for the exact WRF spec-zone walk of a specified ROOT (evidence-816023abb4, GPUWRF_ROOT_SPEC_STAGE_CLOCK).
 
 Oracle = scripts/o5_root_spec_walk_oracle.py (pristine WRF formulas, no gpuwrf imports): real.exe couples every
 wrfbdy record with its own mass, spec_bdy_dry hands (rec[l+1]-rec[l])/interval to spec_bdyupdate, which adds
@@ -217,7 +217,7 @@ def test_production_wiring_uses_walk_rates_and_wrf_ring_kernels() -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Production-path numerics (critic cr-o5-coast 2026-10-24): call the NATIVE acoustic boundary adapters that the release
+# Production-path numerics (critic evidence-7693ff85d0 2026-10-24): call the NATIVE acoustic boundary adapters that the release
 # path executes, compiled, with fp32 operands; expected values from WRF's spec_bdyupdate / spec_bdyupdate_ph formulas.
 class _Fields(SimpleNamespace):
     def replace(self, **updates):

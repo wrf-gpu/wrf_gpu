@@ -16,7 +16,7 @@ import pytest
 
 jax.config.update('jax_enable_x64', True)
 ROOT=Path(__file__).resolve().parents[2]
-DATA=ROOT/'proofs/s2_mpmore/nssl22'
+DATA=ROOT/'proofs/evidence_96c1ce07ed/nssl22'
 NAMES={'th':'TH','qv':'QV','qc':'QC','qr':'QR','qi':'QI','qs':'QS','qg':'QH','qh':'QHL',
        'qndrop':'CCW','qnr':'CRW','qni':'CCI','qns':'CSW','qng':'CHW','qnh':'CHL','qnn':'CN',
        'qvolg':'VHW','qvolh':'VHL'}

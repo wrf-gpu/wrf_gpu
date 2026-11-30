@@ -179,7 +179,7 @@ def test_myj_public_reads_refuse_damaged_wind(cpu_pallas_interpret, tmp_path, fo
 
 @pytest.mark.parametrize('field', ['t2','q2','u10','v10','lh','psfc'])
 def test_ssib_inactive_winds_do_not_skip_other_history_checks(cpu_pallas_interpret, tmp_path, field):
-    from test_s2_ssib_wiring import _case
+    from test_evidence_3dbe242892_wiring import _case
     from gpuwrf.io.restart import write_restart
     grid, _, nml, carry = _case(tmp_path)
     carry = carry.replace(history_diagnostics=carry.history_diagnostics._replace(**{field: None}))

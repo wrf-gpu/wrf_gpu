@@ -4,11 +4,11 @@ JAX 0.10 lowers every Triton pallas_call to XLA's in-graph
 ``__gpu$xla.gpu.triton`` custom call (XLA CompileTritonToLLVM). For the native
 CAM-MG column that route miscompiles control flow on sm_120 (activity loop never
 taken: RAINNCV/SNOWNCV 0; independent of ptxas version/-O0, num_warps,
-num_stages and of the column's loop/branch structure; lanes t-rainnc/t-cammgws,
+num_stages and of the column's loop/branch structure; lanes evidence-8aed7e08f2/evidence-672e0b1147,
 2026-10-15). The defect sits in jaxlib/XLA's bundled Triton lowering: the
 plugin compiler (``jax._src.lib.triton.compile``) drops the same QC/QI/CMEI
 loads, while stock Python Triton compiles the identical TTIR correctly
-(t-rainnc RN56/RN57/RN59). Kernels opting in with KernelCallCompilerParams are
+(evidence-8aed7e08f2 RN56/RN57/RN59). Kernels opting in with KernelCallCompilerParams are
 lowered to the unchanged TTIR, compiled to PTX by the installed stock Triton
 (all stages, make_ttir first, as triton.compile does for Python sources), and
 launched by jaxlib ``triton_kernel_call`` (JAX's own non-default launch route in
@@ -34,7 +34,7 @@ from jax._src.pallas.triton import lowering
 from jax._src.pallas.triton.pallas_call_registration import avals_to_layouts, normalize_grid
 
 
-VALIDATED_TRITON=(3,6)  # GPU-qualified stock Triton release family (t-cammgws CG25/CG26/CG28/CG33)
+VALIDATED_TRITON=(3,6)  # GPU-qualified stock Triton release family (evidence-672e0b1147 CG25/CG26/CG28/CG33)
 _INSTALL='pip install "triton==3.6.*"'
 
 

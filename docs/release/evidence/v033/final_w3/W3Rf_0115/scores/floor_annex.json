@@ -111,12 +111,12 @@
     }
   ],
   "C_reference": {
-    "path": "<USER_HOME>/wrf_gpu2_lanes/mass-opus/MO13/pd/wave/20260115_18z_a1/pair_rule_d03.json",
+    "path": "<USER_HOME>/wrf_validation/evidence-f94e629c68/MO13/pd/wave/20260115_18z_a1/pair_rule_d03.json",
     "sha256": "a631f6e1e518f0ba6a555386ff77d0421c9a947550b536e3e4adeaa3c63cca25"
   },
   "C_source_semantics": "originalGPUICpairS b4-b2SLIM proxyNOTCPUspread",
   "candidate72_ref": {
-    "path": "<USER_HOME>/wrf_gpu2_lanes/mass-opus/SCIENCE_G2_FRESHR0115_ACTUAL_20261009/results/W3Rf_0115/d6_72h_verdict.json",
+    "path": "<USER_HOME>/wrf_validation/evidence-f94e629c68/SCIENCE_G2_FRESHR0115_ACTUAL_20261009/results/W3Rf_0115/d6_72h_verdict.json",
     "sha256": "66a9efcff40dd671588255ce61c8324fe0fbd269df248b787620f2409f49880f"
   },
   "rule": "originalA3 C>limit OR C/X>=.75; strict24noannex",

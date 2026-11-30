@@ -14,8 +14,8 @@ from gpuwrf.validation.savepoint_io import read_savepoint
 
 ROOT = Path(__file__).resolve().parents[1]
 SAVEPOINT_ROOTS = (
-    ROOT / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission/savepoints",
-    Path("/tmp/wrf_gpu2_m6b0r/.agent/sprints/2026-05-24-m6b0r-real-fortran-emission/savepoints"),
+    ROOT / 'validation_records/historical/evidence-cdaf195bf5cc/savepoints',
+    Path('/tmp/historical-validation/validation_records/historical/evidence-cdaf195bf5cc/savepoints'),
 )
 
 

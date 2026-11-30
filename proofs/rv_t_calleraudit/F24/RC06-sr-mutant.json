@@ -1,8 +1,0 @@
-{
-  "mode": "sr",
-  "rc": 1,
-  "failures": 1,
-  "errors": 0,
-  "assertion_kills": 1,
-  "scope": "actual caller/surface kernel inputs, in-memory mutation; source bytes unchanged"
-}

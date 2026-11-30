@@ -55,7 +55,7 @@ Full canopy comparisons: `bep_driver_parity.py`, `bem_driver_parity.py`;
 original urban PBL comparison: `pbl_parity.py`. Example:
 
 ```bash
-if [ -e /tmp/wrf_gpu2_quiet ]; then echo QUIET; exit 3; fi; JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 PYTHONPATH=src taskset -c 28 nice -n 19 timeout 600 python proofs/v040/urban_bep_bem/bem_driver_parity.py --save proofs/v040/urban_bep_bem/savepoints --budget proofs/v040/urban_bep_bem/evidence/ROUND01.npz --out <USER_HOME>/wrf_gpu2_lanes/s1-bepbem/bem.json
+if [ -e /tmp/wrf_gpu2_quiet ]; then echo QUIET; exit 3; fi; JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 PYTHONPATH=src taskset -c 28 nice -n 19 timeout 600 python proofs/v040/urban_bep_bem/bem_driver_parity.py --save proofs/v040/urban_bep_bem/savepoints --budget proofs/v040/urban_bep_bem/evidence/ROUND01.npz --out <USER_HOME>/wrf_validation/evidence-11564d1d37/bem.json
 ```
 
 Rebuild references with `build_oracle.py` and `pbl_oracle_build.py`, using

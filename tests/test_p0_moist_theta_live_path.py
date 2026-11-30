@@ -1,6 +1,6 @@
 """P0 gate 1: moist theta_m must reach Thompson/KF/GWD/rho as WRF dry thermodynamics.
 
-Contract: ``.agent/sprints/2026-09-23-v0250-endgame-frontrunner/P0_MOIST_THETA_CONTRACT.md``.
+Contract: ``evidence-0d9a6608b5c4``.
 
 The production step binds ``physics_couplers.thompson_adapter``, ``physics_couplers.gwdo_adapter`` and
 ``scan_adapters.kf_adapter`` (``runtime/operational_mode.py`` microphysics/GWD/cumulus slots). ``State.theta`` is

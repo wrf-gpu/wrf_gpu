@@ -1,5 +1,0 @@
-<DATA_ROOT>/wrf_gpu2/scratch/o5-9nest/twin_k5_trial/cpu/wrfout_d01_2026-10-18_18:00:00	9e8c8582131d219b871f05af41447f543f8b34efbd7f74bd889344c5aebd5d05	9325473
-<DATA_ROOT>/wrf_gpu2/scratch/o5-9nest/twin_k5_trial/cpu/wrfout_d02_2026-10-18_18:00:00	e1df196d13016cb76d54534a693d17de1d90dee2e2cac922050880076d81dc78	25823383
-<DATA_ROOT>/wrf_gpu2/scratch/o5-9nest/twin_k5_trial/cpu/wrfout_d03_2026-10-18_18:00:00	e4530794d85103670b0ad0d5ca33f4e7eb935eb13f4e9811c82ed035e1b4a579	5309687
-<DATA_ROOT>/wrf_gpu2/scratch/o5-9nest/twin_k5_trial/cpu/wrfout_d04_2026-10-18_18:00:00	5313ecc1136346ba81a1c28183d9d5e65a88c57ef7714d0e2bbb3244fd3754a5	4065451
-<DATA_ROOT>/wrf_gpu2/scratch/o5-9nest/twin_k5_trial/cpu/wrfout_d05_2026-10-18_18:00:00	60156d62e61c278210b35a780f9cde401416e433859e5ec22cef587a273fdbc4	4246392

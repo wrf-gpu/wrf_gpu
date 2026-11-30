@@ -220,7 +220,7 @@ ISSUE_DIR = re.compile(r"[0-9]{8}_(12|18)z")
 
 def scheduled_issue(now: float) -> str:
     """The 18z issue whose Nightly must already have run: the last 18z fallback start (~01:45Z) before now, minus a day
-    (port of v50-evert evert_tools nightly, critic NR2 PASS)."""
+    (port of evidence-bb98cccfdd evert_tools nightly, critic NR2 PASS)."""
     t = datetime.fromtimestamp(now, timezone.utc)
     fallback = t.replace(hour=1, minute=45, second=0, microsecond=0)
     last = fallback if t >= fallback else fallback - timedelta(days=1)
@@ -235,7 +235,7 @@ def _read_status(path: Path) -> dict:
 
 
 def nightly_gate(status_root, now: float) -> dict:
-    """ALISIOS rule 2026-11-11T03:39Z ('Nightly fertig') with the critic hardening (port of v50-evert 7face710):
+    """ALISIOS rule 2026-11-11T03:39Z ('Nightly fertig') with the critic hardening (port of evidence-bb98cccfdd 7face710):
     latest issue = newest [0-9]{8}_(12|18)z dir not older than the scheduled 18z issue (a SKIPPED 12z is the only issue
     passed over, never an 18z); its STATUS.json must exist, be an object with issue == dir, verdict exactly DONE or
     DEGRADED, a tz-aware ISO done_utc <= now, steps.gpu an object with status exactly DONE, and no step in a busy state.

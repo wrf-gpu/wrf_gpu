@@ -17,14 +17,14 @@ from netCDF4 import Dataset
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-12-v0234-grid-id-writer"
+SPRINT = ROOT / "evidence-3ac137f6837e"
 ROOT_PARENT = "8d82220dd03e1763f4a14c8f0fd5fb491a2a4a32"
 REPAIR_PARENT = "d957a57457d34becb502e99d6991fc16c6888dd1"
 CRITIC_COMMIT = "d8e9cbaf701c80ac595b9077d7f39b66cdc2218f"
 CRITIC_REPORT_SHA256 = "37ee8d38ed9df7760665cf0a453e837db2db369395609ce220f77c223c56a496"
 EVIDENCE_COMMIT = "ea4b6155312ae0c7b4816eded24e1f433dedc9c3"
 EVIDENCE_PATH = (
-    ".agent/sprints/2026-07-12-v0234-corrected-validation/"
+    "evidence-022e3bfe7d63"
     "retry3-frame-grid-metadata-failure.json"
 )
 EVIDENCE_SHA256 = "71213df12a155c2ca0049b2e4ef882b09826a6f5f689c222d1cd3da4aac60123"
@@ -67,7 +67,7 @@ HASHED_FILES = (
     "tests/test_daily_boundary_clock.py",
     "tests/test_v014_psfc_moist_hydrostatic.py",
     "tests/test_v0110_wrfrst_netcdf.py",
-    ".agent/sprints/2026-07-12-v0234-grid-id-writer/sprint-contract.md",
+    "evidence-1fa161287721",
     "ownership.md",
 )
 
@@ -294,7 +294,7 @@ def build_proof() -> dict[str, object]:
             "no forecast or model/GPU compile",
             "no runtime ref/nonce/workdir",
             "no retained evidence mutation",
-            "no manager/external repository write",
+            "no evidence-b6770cd19101 repository write",
             "no release action",
         ],
     }

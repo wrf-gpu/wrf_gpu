@@ -13,8 +13,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-continuation"
-KIMI_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi"
+SPRINT = REPO / "evidence-21758f05a769"
+KIMI_SPRINT = REPO / "evidence-6008695ff781"
 RUNS = Path("<DATA_ROOT>/wrf_gpu2/v0234_dycore_suboperator_kimi/runs")
 CONDITIONING_MEMBERS = Path("<DATA_ROOT>/wrf_gpu2/v0234_conditioning_ensemble_gpt/members")
 CONTROL_VERIFICATION = SPRINT / "control-verification.json"
@@ -313,7 +313,7 @@ def main() -> None:
     evidence_code = commit_identity("HEAD")
     plan_blob = git_blob_identity(
         "93be9cb5",
-        ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/discriminator-plan.md",
+        "evidence-38c04590ba19",
     )
     current_plan = file_identity(KIMI_SPRINT / "discriminator-plan.md")
     if plan_blob["sha256"] != current_plan["sha256"]:
@@ -464,7 +464,7 @@ def main() -> None:
             ),
             "exact_next_discriminator": (
                 "the single preregistered proof-only d03 L1-L5 ladder arm in "
-                ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+                "evidence-66775e425a9b"
                 "dycore-suboperator-ladder-exact-launch-command.sh"
             ),
             "coordination_required": (

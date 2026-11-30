@@ -12,7 +12,7 @@ import pytest
 
 from gpuwrf.physics.noahmp import groundwater as gw, water_hydro as water
 
-PROOF = Path(__file__).resolve().parents[1] / 'proofs/s2_mmf'
+PROOF = Path(__file__).resolve().parents[1] / 'proofs/evidence_d68d0cfe6b'
 spec = importlib.util.spec_from_file_location('mmf_literal', PROOF / 'literal_real4.py')
 literal = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(literal)

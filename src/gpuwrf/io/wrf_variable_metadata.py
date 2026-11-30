@@ -1,6 +1,6 @@
 """Original CPU-WRF v4.7.1 metadata corrections (host serialization only).
 
-Source inventory and audit SHA: proofs/t_writer/cpu_schema.json.
+Source inventory and audit SHA: proofs/evidence_940c5be611/cpu_schema.json.
 """
 
 WRF_VARIABLE_METADATA = {

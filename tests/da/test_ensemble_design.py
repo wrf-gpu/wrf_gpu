@@ -1,4 +1,4 @@
-"""Ensemble-design options through the public ``gpuwrf da analyse`` path (lane w41-da-ens).
+"""Ensemble-design options through the public ``gpuwrf da analyse`` path (lane evidence-665ffe5cd2).
 
 Reuses da-core's Swiss d01 synthetic-member case (``test_api_cli.case``: real wrfinput structure, 8 perturbed
 members, CSV surface + profile obs). Two chained cycles with the ``inflation`` section (adaptive debiased var×band
@@ -72,7 +72,7 @@ def test_cli_ensemble_design_two_chained_cycles(case):
 
 
 def test_inflated_prior_and_written_members_stay_hydrostatically_consistent(case):
-    """Critic cr-w41-da-ens P1 through the product calibration + analysis: the adaptive state inflation (rho ~ 4
+    """Critic evidence-f8ce12420a P1 through the product calibration + analysis: the adaptive state inflation (rho ~ 4
     forced by a confident prior) is carried into each member's P/PH (zero-additional-update case: inflated prior ==
     raw + rebalance_increment(raw, inflated) exactly), and the analysed member fields equal the one-step rebalance
     from the RAW member to round-off (before the fix the inflation increment was missing from written P/PH)."""
@@ -103,7 +103,7 @@ def test_inflated_prior_and_written_members_stay_hydrostatically_consistent(case
 
 
 def test_public_config_resolves_inflation_paths_against_the_config_directory(tmp_path, monkeypatch):
-    """Critic cr-w41-da-ens delta: the public config.validate(base_dir=...) / config.load must forward the config
+    """Critic evidence-f8ce12420a delta: the public config.validate(base_dir=...) / config.load must forward the config
     directory into the inflation section like member_files (state_in/out, obs_bias state, additive pool), also
     when launched from another working directory; absolute paths stay as given."""
     from test_config import minimal

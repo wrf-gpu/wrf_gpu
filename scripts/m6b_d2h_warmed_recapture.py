@@ -2,7 +2,7 @@
 """M6b D2H warmed Nsight re-capture orchestrator.
 
 Per the D2H grep verdict (sprint 2026-05-25-m6b-d2h-grep, commit
-``tester/opus/m6b-d2h-grep``) the 53 D2H transfers Nsight saw in the M6b
+``evidence-8abb8dcca0c5``) the 53 D2H transfers Nsight saw in the M6b
 honest-1h capture were XLA first-graph constant staging — visible because
 ``cudaProfilerStart`` fired before a true warm-up call had populated the
 compile cache for the exact ``(state, namelist, hours)`` signature that the
@@ -33,7 +33,7 @@ Run under nsys with the same flags as the M6b honest capture::
         --capture-range-end=stop \
         --trace=cuda,nvtx,osrt \
         --sample=none --cpuctxsw=none \
-        --output=.agent/sprints/2026-05-25-m6b-d2h-warmed-recapture/proof_warmed \
+        --output=evidence-64e29153becc \
         env PYTHONPATH=src XLA_PYTHON_CLIENT_PREALLOCATE=false \
             OMP_NUM_THREADS=4 GPUWRF_CUDA_PROFILER_RANGE=1 \
         python scripts/m6b_d2h_warmed_recapture.py
@@ -41,7 +41,7 @@ Run under nsys with the same flags as the M6b honest capture::
 The script is **read-only** with respect to all source files; it does not
 modify ``operational_mode.py`` or ``operational_state.py``. It only writes
 proof artefacts under
-``.agent/sprints/2026-05-25-m6b-d2h-warmed-recapture/``.
+``evidence-39ce05c78a06``.
 """
 
 from __future__ import annotations

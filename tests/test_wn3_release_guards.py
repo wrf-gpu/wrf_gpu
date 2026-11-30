@@ -1,9 +1,12 @@
-"""WN3 release guards (review-writer false passes): WRF globals on EVERY paired frame + the full CPU-WRF header (scorer);
+"""WN3 release guards (evidence-9ca8c6ca73 false passes): WRF globals on EVERY paired frame + the full CPU-WRF header (scorer);
 twin manifest attests the MEASURED source commit/tree and the actual CLI input files before writing anything."""
 from __future__ import annotations
 
+from datetime import datetime
+import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -278,3 +281,177 @@ def test_launcher_receipt_records_the_imported_source():
     assert Path(src["gpuwrf_path"]).resolve() == (REPO / "src" / "gpuwrf").resolve()
     if (REPO / ".git").exists():
         assert src["git_head"] == _git(REPO, "rev-parse", "HEAD") and src["src_tree"] == _git(REPO, "rev-parse", "HEAD:src/gpuwrf")
+
+
+@pytest.fixture
+def nightly(tmp_path):
+    issue = "20261120_18z"
+    status_dir = tmp_path / issue
+    status_dir.mkdir()
+    status = {
+        "schema": "alisios.nightly9.status.v1",
+        "issue": issue,
+        "verdict": "DONE",
+        "done_utc": "2026-11-21T04:32:55+00:00",
+        "updated_utc": "2026-11-21T04:33:00Z",
+        "run_id": "ops-nightly-9nest:20261120_18z:v033:a1",
+        "run_attempt": 1,
+        "family": "wn3_9nest_nightly",
+        "steps": {"gpu": {"status": "DONE"}, "cleanup": {"status": "DONE"}},
+    }
+    cross = tmp_path / "NIGHTLY_DONE.md"
+    cross.write_text("Dated control for 20261120_18z\n")
+    receipt = tmp_path / "ACCEPTED.json"
+
+    def seal(*, accepted_issue=issue, replaces=None, accepted_utc="2026-11-21T04:34:00Z"):
+        semantic = json.dumps({k: v for k, v in status.items() if k != "updated_utc"},
+                              separators=(",", ":"), sort_keys=True).encode()
+        receipt.write_text(json.dumps({
+            "schema": "wrf_gpu2.rw3_nightly_acceptance.v1", "by": "manager", "accepted": True,
+            "accepted_utc": accepted_utc, "issue": accepted_issue, "verdict": status["verdict"],
+            "done_utc": status["done_utc"], "status_semantic_sha256": hashlib.sha256(semantic).hexdigest(),
+            "cross_sha256": hashlib.sha256(cross.read_bytes()).hexdigest(),
+            **({"replaces_scheduled_issue": replaces} if replaces is not None else {}),
+        }))
+        return hashlib.sha256(receipt.read_bytes()).hexdigest()
+
+    def run(receipt_sha, *, next_nightly="2026-11-22T01:45:00Z", as_of="2026-11-21T04:35:00Z",
+            hard_end="2026-11-21T12:00:00Z", accepted_issue=issue):
+        path = tmp_path / accepted_issue / "STATUS.json"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps(status, indent=2))
+        return subprocess.run([
+            sys.executable, "-I", str(REPO / "scripts/release/rw3_nightly_admission.py"),
+            "--issue", accepted_issue, "--status-root", str(tmp_path), "--cross", str(cross),
+            "--acceptance", str(receipt), "--acceptance-sha256", receipt_sha,
+            "--as-of", as_of, "--budget-s", "7200",
+            "--hard-end", hard_end, "--next-nightly-start", next_nightly,
+            "--not-before-completion", "2026-11-21T01:45:00Z",
+        ], capture_output=True, text=True, check=False, timeout=10)
+
+    return tmp_path, status, cross, receipt, seal, run
+
+
+def test_rw3_nightly_allows_refresh_during_polling_window(nightly):
+    _, status, _, _, seal, run = nightly
+    pin = seal()
+    original = run(pin)
+    assert original.returncode == 0, original.stderr
+    status["updated_utc"] = "2026-11-21T04:35:01Z"
+    refresh = run(pin)
+    assert refresh.returncode == 0, refresh.stderr
+    before, after = json.loads(original.stdout), json.loads(refresh.stdout)
+    assert before["status_semantic_sha256"] == after["status_semantic_sha256"]
+    assert before["status_sha256"] != after["status_sha256"]
+    wrong_cutoff = run(pin, next_nightly="2026-11-21T04:40:00Z")
+    assert wrong_cutoff.returncode == 4 and "next actual Nightly start" in wrong_cutoff.stderr
+
+
+@pytest.mark.parametrize(("field", "replacement", "message"), [
+    ("issue", "20261119_18z", "schema or issue"),
+    ("verdict", "DEGRADED", "verdict differs"),
+    ("done_utc", "2026-11-21T04:36:00Z", "timestamp"),
+    ("family", "someone_else", "STATUS content"),
+    ("run_id", "different_producer", "STATUS content"),
+    ("run_attempt", 2, "STATUS content"),
+    ("steps", {"gpu": {"status": "FAILED"}}, "GPU status"),
+    ("steps", {"gpu": {"status": "DONE"}, "cleanup": {"status": "PENDING"}}, "active steps"),
+])
+def test_rw3_nightly_refuses_substantive_change(nightly, field, replacement, message):
+    _, status, _, _, seal, run = nightly
+    pin = seal()
+    status[field] = replacement
+    result = run(pin)
+    assert result.returncode == 4 and message in result.stderr and not result.stdout
+
+
+def test_rw3_nightly_accepts_accepted_degraded_and_refuses_fresh_future_receipt(nightly):
+    _, status, _, _, seal, run = nightly
+    status["verdict"] = "DEGRADED"
+    result = run(seal())
+    assert result.returncode == 0, result.stderr
+    status["done_utc"] = "2026-11-21T04:36:00Z"
+    result = run(seal())
+    assert result.returncode == 4 and "timestamp" in result.stderr
+
+
+def test_rw3_refuses_changed_receipt_cross_or_newer_issue(nightly):
+    root, _, cross, receipt, seal, run = nightly
+    pin = seal()
+    original = cross.read_bytes()
+    cross.write_bytes(original + b"changed")
+    refusal = run(pin)
+    assert refusal.returncode == 4 and "cross evidence" in refusal.stderr
+    cross.write_bytes(original)
+    receipt.write_bytes(receipt.read_bytes() + b" ")
+    refusal = run(pin)
+    assert refusal.returncode == 4 and "receipt digest" in refusal.stderr
+    (root / "20261121_18z").mkdir()
+    refusal = run(seal())
+    assert refusal.returncode == 4 and "newer Nightly issue" in refusal.stderr
+
+
+def test_rw3_scheduled_issue_advances_even_without_a_status_directory(nightly):
+    _, _, _, _, seal, run = nightly
+    pin = seal()
+    bounds = dict(hard_end="2026-11-22T12:00:00Z", next_nightly="2026-11-23T01:45:00Z")
+    prior_cycle = run(pin, as_of="2026-11-22T01:44:59Z", **bounds)
+    assert prior_cycle.returncode == 0, prior_cycle.stderr
+    due = run(pin, as_of="2026-11-22T01:45:00Z", **bounds)
+    assert due.returncode == 4 and "precedes scheduled issue 20261121_18z" in due.stderr
+
+
+def test_rw3_newer_empty_issue_veto_is_independent_of_recent_running_lookback(nightly):
+    root, _, _, _, seal, run = nightly
+    (root / "20261126_18z").mkdir()
+    result = run(seal())
+    assert result.returncode == 4 and "newer Nightly issue exists: 20261126_18z" in result.stderr
+
+
+def test_rw3_12z_requires_pinned_replacement_and_absent_18z_directory(nightly):
+    root, status, _, _, seal, run = nightly
+    scheduled, replacement = "20261120_18z", "20261120_12z"
+    (root / scheduled).rmdir()
+    status["issue"] = replacement
+    bad = run(seal(accepted_issue=replacement), accepted_issue=replacement)
+    assert bad.returncode == 4 and f"explicitly replace scheduled issue {scheduled}" in bad.stderr
+    digest = seal(accepted_issue=replacement, replaces=scheduled)
+    ok = run(digest, accepted_issue=replacement)
+    assert ok.returncode == 0, ok.stderr
+    assert json.loads(ok.stdout)["scheduled_issue"] == scheduled
+    (root / scheduled).mkdir()
+    superseded = run(digest, accepted_issue=replacement)
+    assert superseded.returncode == 4 and f"newer Nightly issue exists: {scheduled}" in superseded.stderr
+
+
+def test_rw3_adopter_passes_the_corrected_entry_clock(nightly):
+    root, status, cross, receipt, seal, run = nightly
+    # Both observations are after the accepted terminal status. A 50-minute
+    # lag changes the verdict only through the budget versus reservation.
+    status.update(done_utc="2026-11-21T03:30:00Z")
+    digest = seal(accepted_utc="2026-11-21T03:35:00Z")
+    assert run(digest).returncode == 0
+
+    tools = REPO / "scripts/release"
+    env = os.environ | {
+        "ROLE": "rw3", "W45R_PY": sys.executable, "W45R_TOOLS": str(tools), "CAP_MIN": "120",
+        "GA_END_UTC": "2026-11-21T12:00:00Z", "RUN": str(root),
+        "RW3_NIGHTLY_ISSUE": status["issue"], "RW3_NIGHTLY_STATUS_ROOT": str(root),
+        "RW3_NIGHTLY_CROSS": str(cross), "RW3_NIGHTLY_ACCEPTANCE": str(receipt),
+        "RW3_NIGHTLY_ACCEPTANCE_SHA256": digest,
+        "RW3_NIGHTLY_COMPLETION_FLOOR_UTC": "2026-11-21T01:45:00Z",
+        "RW3_NIGHTLY_NEXT_START_UTC": "2026-11-21T06:00:00Z",
+    }
+
+    def launch(at):
+        epoch = str(int(datetime.fromisoformat(at).timestamp()))
+        return subprocess.run(["bash", "-c", 'source "$1"', "rw3-entry", str(tools / "rw3_nightly_preflight.sh")],
+                              env=env | {"NOW": epoch}, capture_output=True, text=True, timeout=10)
+
+    corrected = launch("2026-11-21T04:35:00+00:00")
+    assert corrected.returncode == 4 and "next actual Nightly start" in corrected.stderr
+    assert not (root / "NIGHTLY.json").exists()
+    lagged = launch("2026-11-21T03:45:00+00:00")
+    assert lagged.returncode == 0, lagged.stderr
+    proof = json.loads((root / "NIGHTLY.json").read_text())
+    assert proof["clock_source"] == "entry_corrected_epoch" and proof["as_of_utc"] == "2026-11-21T03:45:00+00:00"

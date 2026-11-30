@@ -13,7 +13,7 @@ from gpuwrf.physics.stochastic import update_coefficients, spectral_field, skebs
 from gpuwrf.physics.stochastic_setup import initialize_spectrum
 from gpuwrf.physics.stochastic_rng import seed_array, gaussian_innovations
 
-FIXTURE = Path(__file__).with_name("fixtures") / "u2_stoch_real4.npz"
+FIXTURE = Path(__file__).with_name("fixtures") / "evidence_63791d3e12_real4.npz"
 
 
 @pytest.fixture(scope="module")

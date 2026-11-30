@@ -24,7 +24,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-late-ni-rootcause"
+SPRINT = ROOT / "evidence-230140b8156b"
 DEFAULT_OUTPUT = SPRINT / "THOMPSON_SEDIMENTATION_ROOT_CAUSE.json"
 EXACT_RESULT = SPRINT / "GPU_EXACT_FIRST_RED_RESULT.json"
 EXACT_DIR = Path(

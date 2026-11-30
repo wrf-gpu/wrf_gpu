@@ -55,11 +55,13 @@ def _write_case(
     case = tmp_path / "case"
     case.mkdir(parents=True, exist_ok=True)
     text = ""
-    if time_control:
-        text += time_control
+    # evidence-433e1dd668 locks: interval_seconds, diff_opt/km_opt and (nested) feedback must be explicit, as in WRF.
+    tc = time_control or "&time_control\n/\n"
+    text += tc.replace("&time_control\n", "&time_control\n interval_seconds = 21600,\n", 1)
     if max_dom is not None:
-        text += f"&domains\n max_dom = {max_dom},\n/\n"
+        text += f"&domains\n max_dom = {max_dom},\n feedback = 0,\n/\n"
     text += _PHYSICS
+    text += "&dynamics\n diff_opt = 1,\n km_opt = 4,\n/\n"
     (case / "namelist.input").write_text(text)
     return case
 

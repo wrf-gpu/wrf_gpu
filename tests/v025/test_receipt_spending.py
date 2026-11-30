@@ -31,8 +31,8 @@ if str(REPO / "scripts" / "v025") not in sys.path:
 
 import run_gpu_arm as rga  # noqa: E402
 
-REAL_RECEIPT = REPO / ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_receipt.json"
-REAL_LEDGER = REPO / ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_spent.json"
+REAL_RECEIPT = REPO / 'validation_records/historical/evidence-24a6d07db384/gpu_coordination_receipt.json'
+REAL_LEDGER = REPO / 'validation_records/historical/evidence-24a6d07db384/gpu_coordination_spent.json'
 
 # Captured at import, before any test runs, so a test that spends into the real
 # ledger is caught by the size comparison at the end of the module.

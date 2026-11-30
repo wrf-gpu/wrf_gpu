@@ -1,7 +1,7 @@
 {
   "sprint": "Noah-MP S6a — integrate 6 ported components into a working prognostic land surface",
   "branch": "noahmp-integrate",
-  "base": "0c3d90a (worker/opus/final-verdict tip)",
+  "base": "0c3d90a (review-ref-6843786e555a tip)",
   "merge": {
     "branches_merged": ["noahmp-energy-fix", "noahmp-soil", "noahmp-snow", "noahmp-pheno", "noahmp-water"],
     "result": "clean (zero conflicts; disjoint component files; energy-fix supersets types.py/tables.py/noahmp_state.py)"

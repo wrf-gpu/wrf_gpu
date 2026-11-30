@@ -55,7 +55,7 @@ from gpuwrf.kernels.fused_vertical_implicit import (  # noqa: E402
 @pytest.fixture(autouse=True)
 def _legacy_fp64_dycore(monkeypatch):
     """These tests pin the fp64 legacy dycore; GPUWRF_DYN_REAL_ALL (WRF REAL consumers)
-    has its own pristine REAL4 gates (tests/v025/b_diff). Flag-aware for the RC default flip."""
+    has its own pristine REAL4 gates (tests/v025/diffusion_kernels). Flag-aware for the RC default flip."""
     monkeypatch.setenv("GPUWRF_DYN_REAL_ALL", "0")
     monkeypatch.setenv("GPUWRF_CARRY_REAL_ALL", "0")  # the v0.3 release pairs them; CARRY_REAL_ALL alone is refused
 

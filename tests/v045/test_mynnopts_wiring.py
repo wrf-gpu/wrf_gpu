@@ -100,7 +100,7 @@ def test_selected_initial_tsq_cov_against_original_wrf_mym_initialize(tmp_path):
     import subprocess
     import gpuwrf
     root = Path(__file__).parents[2]
-    directory = root / "tests/data/w44_qsqseed"
+    directory = root / "tests/data/evidence_ecb9474921"
     path = directory / "original.npz"
     provenance = json.loads((directory / "provenance.json").read_text())
     assert hashlib.sha256(path.read_bytes()).hexdigest() == provenance["original_sha256"]
@@ -108,7 +108,7 @@ def test_selected_initial_tsq_cov_against_original_wrf_mym_initialize(tmp_path):
     env.update(JAX_PLATFORMS="cpu", GPUWRF_FAST_DEFAULTS="1", GPUWRF_JAX_CACHE="0",
                PYTHONPATH=str(Path(gpuwrf.__file__).resolve().parents[1]), XLA_FLAGS="--xla_cpu_max_isa=AVX")
     report = tmp_path / "cloudpdf_init.json"
-    run = subprocess.run([sys.executable, str(root / "proofs/v45_mynnopts/check_init.py"), str(path), str(report)],
+    run = subprocess.run([sys.executable, str(root / "proofs/evidence_671ddf4f0a/check_init.py"), str(path), str(report)],
                          env=env, capture_output=True, text=True, timeout=180)
     assert run.returncode == 0, run.stdout[-1000:] + run.stderr[-3000:]
     result = json.loads(report.read_text())

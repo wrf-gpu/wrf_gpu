@@ -1,9 +1,0 @@
-{
-  "receipt": "<USER_HOME>/wrf_gpu2_lanes/w44-budget/P57_day_launch_smoke/receipts/NIGHT_1792809609727590558_2351709/night_receipt.json",
-  "model_reached": true,
-  "gpu_rc": 1,
-  "gpu_elapsed_s": 20.05234610498883,
-  "gpu_executed": false,
-  "cause": "systemd-run expands ${RUN##*/} as an invalid environment variable; empty suffix makes shared probe output; repeat fails FileExistsError",
-  "fix": "basename -- \"$RUN\"; assert run-unique scratch path in exact launch smoke"
-}

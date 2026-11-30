@@ -12,14 +12,14 @@ def selected_adapter(namelist, default_adapter=thompson_adapter):
     """Return the original OFF function, never a wrapper with an extra frame."""
     parameters = getattr(namelist, "thompson_parameters", None)
     if parameters is None:
-        return default_adapter
+        return default_adapter if getattr(namelist, "thompson_table_operands", None) is None else _table_operand_selection(namelist, default_adapter)
     from gpuwrf.physics.thompson_parameters import require_native, require_runtime_qualified
     require_native(); require_runtime_qualified(parameters)
     import os
     if int(namelist.mp_physics) != 8 or not namelist.run_physics or os.environ.get("GPUWRF_MICROPHYSICS_WRF_ORDER", "1") != "1":
         raise ValueError("runtime Thompson adapter requires active WRF-ordered mp_physics=8")
     from functools import partial
-    return partial(thompson_runtime_adapter, parameters=parameters)
+    return partial(thompson_runtime_adapter, parameters=parameters) if getattr(namelist, "thompson_table_operands", None) is None else partial(_scoped_runtime_adapter, parameters=parameters, table_operands=namelist.thompson_table_operands)
 
 
 def thompson_runtime_adapter(state, dt, grid=None, *, parameters,
@@ -58,3 +58,41 @@ def thompson_runtime_adapter(state, dt, grid=None, *, parameters,
     if return_precipitation:
         return next_state, precip
     return next_state
+
+
+# GPUWRF_THOMPSON_TABLE_ARGS (physics/thompson_table_operands.py): the bound namelist operands
+# replace the baked table constants of thompson_full_column. Reached only with the flag on.
+def _table_operand_selection(namelist, default_adapter):
+    from functools import partial
+    if default_adapter is not thompson_adapter:
+        raise ValueError("Thompson table operands need the default mp_physics=8 adapter")
+    return partial(thompson_table_operand_adapter, table_operands=namelist.thompson_table_operands)
+
+
+def thompson_table_operand_adapter(state, dt, grid=None, *, table_operands, return_tendencies=False,
+                                   return_precipitation=False, return_radar_context=False):
+    """physics_couplers.thompson_adapter with the table operands as an argument of its jitted step."""
+    from gpuwrf.coupling.physics_couplers import step_thompson_column_with_precip
+    column = _thompson_column_from_state(state, grid)
+    if return_radar_context:
+        out, precip, (raw_qv, radar_ng) = step_thompson_column_with_precip(
+            column, dt, debug=False, return_radar_context=True, table_operands=table_operands)
+    else:
+        out, precip = step_thompson_column_with_precip(column, dt, debug=False, table_operands=table_operands)
+    next_state = _state_from_thompson_output(state, out, precip)
+    if return_radar_context:
+        from gpuwrf.diagnostics.thompson_radar import ThompsonRadarInputs
+        return next_state, precip, ThompsonRadarInputs(raw_qv, out.qr, out.Nr, out.qs, out.qg,
+                                                        radar_ng, out.T, out.p)
+    if return_tendencies:
+        return next_state, _thompson_tendency_side_channel(state, out, dt)
+    if return_precipitation:
+        return next_state, precip
+    return next_state
+
+
+def _scoped_runtime_adapter(state, dt, grid=None, *, parameters, table_operands, **kwargs):
+    """thompson_runtime_adapter calls full_column directly (no jit in between): scope it."""
+    from gpuwrf.physics.thompson_table_operands import table_scope
+    with table_scope(table_operands):
+        return thompson_runtime_adapter(state, dt, grid, parameters=parameters, **kwargs)

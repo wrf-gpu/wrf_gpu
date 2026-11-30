@@ -23,13 +23,13 @@ from typing import Any
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure"
+SPRINT = REPO / "evidence-98dacceeeb18"
 DRIVER = REPO / "scripts/v0234_fable_sp2_postfix_partition.py"
 COMPARATOR = REPO / "scripts/v0234_gpt_operand_attribution.py"
 READER = REPO / "scripts/v0234_gpt_adversarial_audit.py"
 BASELINE = (
     REPO
-    / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+    / "evidence-c2730c848085"
     / "final-accepted-partition-proof.json"
 )
 CAPTURE_ROOT = Path("/tmp/v0234_gpt_mf_seam_capture/endpoint-v2")

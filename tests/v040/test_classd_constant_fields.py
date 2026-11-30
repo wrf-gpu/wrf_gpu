@@ -17,7 +17,7 @@ import pytest
 from gpuwrf.io.producer_history import inactive_names
 
 ROOT = Path(__file__).resolve().parents[2]
-PROOF = json.loads((ROOT / 'proofs/t_classd/CONSTANT_CPU_ALL_FRAMES.json').read_text())['cases']
+PROOF = json.loads((ROOT / 'proofs/evidence_7a57fa3f6e/CONSTANT_CPU_ALL_FRAMES.json').read_text())['cases']
 CASES = {'c19': (28, ('QNBCA', 'TAOD5502D')), 'c65': (38, ('QNBCA', 'TAOD5502D')), 'c20': (40, ('MSKF_REFL_10CM',))}
 
 

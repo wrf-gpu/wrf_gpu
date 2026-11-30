@@ -18,7 +18,7 @@ import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-SPRINT = REPO / ".agent/sprints/2026-09-17-v0250-physics-convert-elimination"
+SPRINT = REPO / 'validation_records/historical/evidence-225b4cd58307'
 NZ = 44
 
 

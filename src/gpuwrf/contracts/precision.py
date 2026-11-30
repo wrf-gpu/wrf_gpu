@@ -23,7 +23,7 @@ INT32 = jnp.int32
 # B39: WRF stores these as REAL in every configuration. They are REAL-locked
 # (float32, never gated, never upcast): runtime.operational_mode's force_fp64
 # enforcement skips SURFACE_LAYER_CARRY_LEAVES; producers cast to the seeded
-# leaf dtype on write (b-carry REAL-carry seeding rule).
+# leaf dtype on write (state-carry REAL-carry seeding rule).
 FP32_REAL = jnp.float32
 SURFACE_LAYER_CARRY_LEAVES: tuple[str, ...] = ("mol", "hfx", "qfx", "qsfc", "pblh", "sfc_wspd")
 MYNN_DIAGNOSTIC_LEAVES: tuple[str, ...] = ("el_pbl", "maxmf", "maxwidth", "ztop_plume")
@@ -34,7 +34,7 @@ GWDO_SURFACE_DIAGNOSTIC_LEAVES: tuple[str, ...] = ("dusfcg", "dvsfcg")
 GWDO_DIAGNOSTIC_LEAVES = GWDO_VOLUME_DIAGNOSTIC_LEAVES + GWDO_SURFACE_DIAGNOSTIC_LEAVES
 # WRF diff_opt=2/km_opt=2 prognostic 3-D LES TKE (Registry ``state real tke ikj dyn_em 2 - r``: REAL,
 # restart-only, no history/nest interpolation/lateral data). Distinct from MYNN ``qke``; absent unless
-# km_opt=2 is selected (o1-smag3d).
+# km_opt=2 is selected (evidence-d984f1a8eb).
 LES_TKE_LEAVES: tuple[str, ...] = ("tke",)
 # Previous MYNN call's moments for cloudpdf=0 (TSQ/COV) or 1 (SH3D).
 # Restart-only WRF REAL fields; CASE(2) allocates none.

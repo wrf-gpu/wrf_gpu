@@ -1,8 +1,0 @@
-{
-  "status": "PASS",
-  "genuine_assertion_failures": 2,
-  "setup_failures": 0,
-  "mutant": "MG total ground precipitation zeroed",
-  "scope": "Original WRF public BYTE gate",
-  "GPU_execution": false
-}

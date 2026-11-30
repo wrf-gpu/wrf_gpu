@@ -103,18 +103,22 @@ def mass_cell_area_m2(grid: GridSpec) -> jnp.ndarray:
 def layer_dry_pressure_pa(state: State, grid: GridSpec) -> jnp.ndarray:
     """Return dry pressure thickness per layer, shape (nz, ny, nx), in Pa.
 
-    WRF hybrid-eta face coefficients define dry pressure on eta faces. The layer
-    pressure thickness is the absolute face difference; for sigma/flat metrics it
-    reduces to ``abs(deta) * mu_total`` and sums back to the WRF dry column mass.
+    WRF defines dry face pressure as ``C3F * (MUB + MU) + C4F + P_TOP``
+    (``module_initialize_real.F`` and ``module_big_step_utilities_em.F``).
+    Use the snapshot's total dry column pressure and subtract each upper face
+    from its lower face. For sigma/flat metrics this is ``-deta * mu_total``.
     """
 
     metrics = grid.metrics
     if metrics is None:
         raise ValueError("GridSpec.metrics is required for conservation budgets")
     mu = jnp.asarray(state.mu_total, dtype=jnp.float64)
-    dc1 = jnp.asarray(metrics.c1f[1:] - metrics.c1f[:-1], dtype=jnp.float64)
-    dc2 = jnp.asarray(metrics.c2f[1:] - metrics.c2f[:-1], dtype=jnp.float64)
-    return jnp.abs(dc1[:, None, None] * mu[None, :, :] + dc2[:, None, None])
+    c3f = jnp.asarray(metrics.c3f, dtype=jnp.float64)
+    c4f = jnp.asarray(metrics.c4f, dtype=jnp.float64)
+    # P_TOP cancels. Difference the 1-D coefficients before broadcasting.
+    dc3 = c3f[:-1] - c3f[1:]
+    dc4 = c4f[:-1] - c4f[1:]
+    return dc3[:, None, None] * mu[None, :, :] + dc4[:, None, None]
 
 
 def layer_dry_mass_kg(state: State, grid: GridSpec) -> jnp.ndarray:

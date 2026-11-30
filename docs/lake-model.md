@@ -38,7 +38,7 @@ Auxinput4 `sst_update`, DFI and other LSM/microphysics/PBL partners combined
 with lake physics are refused. Each nested domain binds its own bundle; nested lake runs are not validated.
 GPU memory use, launch counts and speed have not been measured.
 
-The [fixtures](../proofs/s1_lake/fixtures/manifest.json) come from the full original
+The [fixtures](../proofs/evidence_eaf4fadc34/fixtures/manifest.json) come from the full original
 WRF `Lake` wrapper after `lakeini`, retaining REAL32 forcing rounding and the
 surface-driver operand mapping. Error services and literal WRF `RCP` constants
 are the only stubs. Source/caller/compiler/driver hashes are recorded; no shared
@@ -85,7 +85,7 @@ eight warm calls had a 0.722 ms median, 18,049 bytes of compiler-reported
 temporary storage and 1,960 bytes of compiled output. These component values
 exclude the Noah-MP partition and full forecast work.
 
-Regenerate references with `proofs/s1_lake/generate.py` and `generate_helpers.py`,
+Regenerate references with `proofs/evidence_eaf4fadc34/generate.py` and `generate_helpers.py`,
 using your own `--out` directory and a CPU-only environment. Private builds clean
 up after use; small fixtures are tracked in the repository. `coupled_smoke.py` records the synthetic edits and original/
 modified input checksums.

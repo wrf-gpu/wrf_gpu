@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("mynn_operator_artifacts", ROOT / "proofs/v45_mynnopts/operator_artifacts.py")
+spec = importlib.util.spec_from_file_location("mynn_operator_artifacts", ROOT / "proofs/evidence_671ddf4f0a/operator_artifacts.py")
 A = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(A)
 
@@ -107,7 +107,7 @@ out.write_text(json.dumps({'args':args,'env':{key:os.environ.get(key) for key in
                WRF_GPU2_SEQ_SMOKE="1", MO_SOURCE_ROOT=str(ROOT), MO_OUTPUT_ROOT=str(output), JAX_PLATFORMS="cpu")
     for key in A.CACHE_DIRS:
         env[key] = str(tmp_path / "foreign" / key)
-    run = subprocess.run(["bash", str(ROOT / "proofs/v45_mynnopts/night_operators.sh"), "operators"],
+    run = subprocess.run(["bash", str(ROOT / "proofs/evidence_671ddf4f0a/night_operators.sh"), "operators"],
                          env=env, capture_output=True, text=True, timeout=30)
     assert run.returncode == 0, run.stdout + run.stderr
     records = []
@@ -143,13 +143,13 @@ out.write_text(json.dumps({'command':args,'env':values}))
     output = tmp_path / "output"
     env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ["PATH"],
                WRF_GPU2_SEQ_SMOKE="0", MO_SOURCE_ROOT=str(ROOT), MO_OUTPUT_ROOT=str(output), JAX_PLATFORMS="cpu")
-    run = subprocess.run(["bash", str(ROOT / "proofs/v45_mynnopts/night_operators.sh"), "operators"],
+    run = subprocess.run(["bash", str(ROOT / "proofs/evidence_671ddf4f0a/night_operators.sh"), "operators"],
                          env=env, capture_output=True, text=True, timeout=30)
     assert run.returncode == 0, run.stdout + run.stderr
     for option in (0, 1):
         record = json.loads((output / f"operators_gpu_pdf{option}.native_prefix.json").read_text())
         command = record["command"]
-        assert command[:4] == ["<USER_HOME>/src/wrf_gpu2/scripts/with_gpu_lock.sh", "--label", "v45-mynnopts", "--"]
+        assert command[:4] == ["<USER_HOME>/src/wrf_gpu2/scripts/with_gpu_lock.sh", "--label", "evidence-671ddf4f0a", "--"]
         arm = Path(command[command.index("--cache-root") + 1])
         assert record["env"]["GPUWRF_JAX_CACHE"] == "1"
         assert record["env"]["GPUWRF_AOT_KEEP_TRACE_METADATA"] == "1"

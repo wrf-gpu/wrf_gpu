@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """D1 — PGF incoming-input representation-floor verification (v0234 all-gaps).
 
-Preregistered in `.agent/sprints/2026-07-19-v0234-all-remaining-gaps-fable5/
+Preregistered in `evidence-1fa54f0b5053
 PREREGISTRATION-D1-D2.md` (commit 690d32b4) as amended by
 PREREGISTRATION-AMENDMENT-01.md (commit cca4a428) BEFORE execution.
 
@@ -24,8 +24,8 @@ import numpy as np
 # dependency) load for DESERIALIZATION ONLY under JAX_PLATFORMS=cpu; every
 # numeric result below is computed in NumPy fp64 after immediate conversion.
 
-SPRINT = Path(__file__).resolve().parent.parent / ".agent/sprints/2026-07-19-v0234-all-remaining-gaps-fable5"
-GPT_SPRINT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-s1-residual-closure-gpt/.agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt")
+SPRINT = Path(__file__).resolve().parent.parent / "evidence-0bbffd78fab0"
+GPT_SPRINT = Path("evidence-d7ea9d935555")
 DUMPS = Path("<DATA_ROOT>/wrf_gpu2/v0234_s1_residual_closure_gpt/operator_ledger1/dumps_pgf_inputs1")
 CARRY = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/tenerife_operational_v2_fullbuffer_111x93/20250228_18z/"

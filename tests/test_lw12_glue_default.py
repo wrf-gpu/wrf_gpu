@@ -1,4 +1,4 @@
-"""Independent literal contract for the LW12 fused-glue default (b-diff #15).
+"""Independent literal contract for the LW12 fused-glue default (diffusion-kernels #15).
 
 GPUWRF_DYN_GLUE_FUSED = "momuvn_rhsph_uvn_pin": the rhs_ph REAL stencil kernel (PROD branch: order >= 4,
 specified, non-hydrostatic, either lid setting) plus the fused large-step u/v PGF + Coriolis + curvature kernel

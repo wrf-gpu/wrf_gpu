@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 2x RTX 4090 test matrix for the wrf_gpu multi-GPU runtime (lane o2-multigpu). Run AFTER setup.sh:
+# 2x RTX 4090 test matrix for the wrf_gpu multi-GPU runtime (lane evidence-a480da131e). Run AFTER setup.sh:
 #   source <work>/env.sh ; bash scripts/runpod/test_matrix.sh <results-dir> [T1 T2 T3a ...]
 # Each test writes its own directory + receipt; failures do not stop later tests. Expected numbers: RUNBOOK.md.
 # Needs only the repo (bundled Swiss case). T6 additionally needs PROD inputs in $PROD_CASE (see RUNBOOK.md).

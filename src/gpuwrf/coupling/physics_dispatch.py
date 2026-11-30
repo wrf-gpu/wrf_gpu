@@ -386,7 +386,7 @@ _CU_ENTRIES: dict[int, SchemeEntry] = {
                    reads_state=("u", "v", "w", "theta", "qv", "qc", "qi", "p", "ph"),
                    writes_state=("theta", "qv", "qc", "qi"),
                    tendency_members=CUMULUS_TENDENCY_MEMBERS[4], accumulators=("rainc_acc",),
-                   notes="v0.3.4 o1-sas: faithful JAX port of module_cu_scalesas.F (ARW = "
+                   notes="v0.3.4 evidence-34c5621e3b: faithful JAX port of module_cu_scalesas.F (ARW = "
                    "mfdeepcnv only), bitwise vs the pristine WRF REAL build "
                    "(proofs/v034/scalesas; tests/test_v034_scalesas_parity.py); "
                    "held-rate WRF STEPCU cadence via coupling.scalesas_adapter. "
@@ -537,7 +537,7 @@ _SURFACE_ENTRIES: dict[int, SchemeEntry] = {
                    writes_state=("t_skin", "soil_moisture", "roughness_m", "ustar", "hfx", "qfx"),
                    carry_members=LAND_CARRY_MEMBERS[8],
                    notes="Experimental CPU-oracle-qualified SSiB; literal REAL4 BYTE, compiled small "
-                   "residuals disclosed in proofs/s2_ssib. Operational caller requires prepared soil, "
+                   "residuals disclosed in proofs/evidence_3dbe242892. Operational caller requires prepared soil, "
                    "revised-MM5/YSU, mp8, SW1/LW4 and explicit ssib_static/ssib_land. "
                    "GPU/coupled-forecast qualification pending."),
 }

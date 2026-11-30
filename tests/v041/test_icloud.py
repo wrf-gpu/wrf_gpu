@@ -1,8 +1,8 @@
 """WRF 4.7.1 radiation cloud fraction icloud=3 (cal_cldfra3) and icloud=2 (cal_cldfra2).
 
 Savepoint = verbatim pristine outputs + independently frozen FMA/input-ULP envelope
-(proofs/w41_icloud/oracle_gate.py) on regime-censused real columns
-(proofs/w41_icloud/fixtures/icloud3_columns_v1.npz).
+(proofs/evidence_941400d07f/oracle_gate.py) on regime-censused real columns
+(proofs/evidence_941400d07f/fixtures/icloud3_columns_v1.npz).
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ from gpuwrf.io.namelist_binding import icloud_refusals, namelist_honour_report  
 from gpuwrf.physics import cloud_fraction as cf_mod  # noqa: E402
 from gpuwrf.runtime import operational_mode as om  # noqa: E402
 
-PROOFS = Path(__file__).resolve().parents[2] / "proofs/w41_icloud"
+PROOFS = Path(__file__).resolve().parents[2] / "proofs/evidence_941400d07f"
 FIXTURE = PROOFS / "fixtures/icloud3_columns_v1.npz"
 SAVEPOINT = PROOFS / "fixtures/icloud3_savepoint_v1.npz"
 NAMES = ("qv", "qc", "qi", "qs", "dz", "p", "t")
@@ -267,11 +267,11 @@ def test_icloud_step_specs_are_registered():
                                      else "src/gpuwrf/physics/cloud_fraction.py")
         assert spec.wrf_slot == "first_rk_radiation_driver" and "CLDFRA" in spec.diagnostics
     assert not {"qc", "qi", "qs"} & set(scheme_step_spec("radiation", 4, "icloud=0").reads_state)
-    assert "proofs/w41_icloud/oracle_gate.py" in scheme_step_spec("radiation", 4, "icloud=3").oracle
+    assert "proofs/evidence_941400d07f/oracle_gate.py" in scheme_step_spec("radiation", 4, "icloud=3").oracle
 
 
 def test_real_call_path_icloud0_feeds_rrtmg_a_cloud_free_view(data, monkeypatch):
-    """w42-icloud0 (ALISIOS F7): radiation_driver.F:1309-1318 zeroes CLDFRA and runs no icloud branch; RRTMG LW/SW
+    """evidence-96ece36c39 (ALISIOS F7): radiation_driver.F:1309-1318 zeroes CLDFRA and runs no icloud branch; RRTMG LW/SW
     keep QC1D..QG1D = 0 and skip the radius block when ICLOUD = 0 (module_ra_rrtmg_lw.F:12032/:12180,
     module_ra_rrtmg_sw.F:10633/:10777).  Clouds, BL clouds and MP radii are all present in the state and must not leak."""
     from gpuwrf.physics import rrtmg_mp_re

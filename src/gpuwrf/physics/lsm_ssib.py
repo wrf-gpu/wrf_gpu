@@ -15,7 +15,7 @@ import jax.numpy as jnp
 from jax import lax
 from gpuwrf.physics._ssib_generated import _ssib, _ssib_seaice
 
-SSIB_ORACLE_DIR = 'proofs/s2_ssib'
+SSIB_ORACLE_DIR = 'proofs/evidence_3dbe242892'
 SSIB_SAVEPOINT_GLOB = 'proofs/v017/savepoints/ssib/fp64/ssib_case_*.json'
 SSIB_NUM_SOIL_LAYERS = 3
 SSIB_SCHEMA_VERSION = 1

@@ -170,9 +170,9 @@ Beyond the standalone headline, v0.12.0 lands a broad WRF-compatibility expansio
   equivalence is a v0.13 item).
 - **Namelist cadence handling** — `cudt/bldt>0` now WARN-and-run (conservative
   every-step approximation) rather than hard-reject.
-- **Test-hygiene** — CPU suite honestly green (GPU-required / purged-fixture tests
+- **evidence-21a237a5dd** — CPU suite honestly green (GPU-required / purged-fixture tests
   skip with reason); 24 genuine pre-existing failures triaged
-  (`proofs/v0120/test_hygiene_report.md`), not masked.
+  (`proofs/v0120/evidence_21a237a5dd_report.md`), not masked.
 
 **Reverted from v0.12.0 → v0.13:** a compile-speed infra lane (AOT precompile +
 persistent XLA autotune cache) was CPU-proven but its XLA-autotune flag injection

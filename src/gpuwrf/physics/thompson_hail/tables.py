@@ -2,7 +2,7 @@
 
 Original module_mp_thompson.F (:375-385) holds every table below as REAL(KIND=8).
 Read inside a trace, the cached host loaders become ~0.96 GB of f64 HLO constants
-(t-lowersweep c65). Bound once per run as an OperationalNamelist traced child,
+(evidence-b0ea076171 c65). Bound once per run as an OperationalNamelist traced child,
 they are device-resident parameters of the step program; the values are the
 SAME host loaders that aot_baked_tables keys for mp_physics=38, so the cheap key
 still changes with any table byte. Absent (None), HailContext keeps the baked

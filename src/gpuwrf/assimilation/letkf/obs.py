@@ -1,7 +1,7 @@
-"""Observation ingest, QC and super-obbing for the LETKF probe (lane a1-obs).
+"""Observation ingest, QC and super-obbing for the LETKF probe (lane assimilation-obs).
 
 Host-side NumPy only (fp64). Pure data handling: no JAX, no model imports. The
-batch layout is ``proofs/a1_da/DESIGN.md`` section 13 plus per-observation
+batch layout is ``proofs/letkf/DESIGN.md`` section 13 plus per-observation
 localisation scales ``lh_scale``/``lv_scale`` (multipliers of the domain L_h/L_v).
 
 Conventions
@@ -334,8 +334,8 @@ def concat(batches, meta=None):
 
 # -------------------------------------------------------------- observation errors
 DEFAULT_OBS_ERRORS = {
-    "schema": "a1_da.obs_error_table.v1",
-    "provenance": "proofs/a1_da/DESIGN.md section 4 starting values (conservative, NOT tuned)",
+    "schema": "letkf.obs_error_table.v1",
+    "provenance": "proofs/letkf/DESIGN.md section 4 starting values (conservative, NOT tuned)",
     "SONDE": {"T": {"sigma": 1.0, "units": "K"}, "QV": {"sigma_rh": 0.10, "units": "RH fraction -> kg/kg"},
               "U": {"sigma": 2.0, "units": "m/s"}, "V": {"sigma": 2.0, "units": "m/s"}},
     "SURFACE": {"T2": {"sigma": 1.75, "units": "K"}, "Q2": {"sigma_rh": 0.15, "units": "RH fraction -> kg/kg"},
@@ -813,7 +813,7 @@ def read_station_obs(source, t0, t1, bbox=None, *, analysis_time=None, networks=
 
     ``source`` = directory with ``stations.parquet`` (station_id, lat, lon, elevation_m,
     elevation_source) + ``observations.parquet`` (station_id, ts_utc, variable, value, qc_flag), or
-    ONE parquet with both column sets, written by ``proofs/a1_da/obs/extract_station_obs.py`` from
+    ONE parquet with both column sets, written by ``proofs/letkf/obs/extract_station_obs.py`` from
     the ALISIOS ObsDB snapshot. For every full hour in [t0, t1] (str/datetime/POSIX seconds) and
     station the record nearest to the hour within ``hourly_tolerance_s`` is used (instantaneous
     sampling, like history frames). ObsDB qc_flag != 0 rows are dropped and counted. Stations

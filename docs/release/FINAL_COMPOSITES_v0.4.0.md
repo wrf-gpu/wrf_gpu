@@ -5,7 +5,7 @@
 accepted6h scope**. Every case has complete registered-scope inventory,
 zero bounded misses and NF0 against original CPU-WRF with frozen limits.
 Unbounded fields remain REPORT_ONLY; F2 disclosures remain separate.
-[Exact sources, resolved work and report SHA](../../proofs/r_docs040/RELEASE_CHECKPOINT.json).
+[Exact sources, resolved work and report SHA](../../proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json).
 
 The raw aggregate stays33 PASS /32 FAIL /1 INCOMPLETE: E41/resource FAILs
 are retained, and c89's native E41 is UNKNOWN despite scientific PASS.
@@ -18,7 +18,7 @@ identities3356e249/196aed9f remain frozen. Source and tags are published;
 GitHub release-object creation and asset upload await owner authentication.
 Final scope totals:67 domain inventories and1656 paired frames. c49 DFL
 retains its natural24frames across24h; no synthetic25th frame or retiming.
-[Canonical final ledger](../../proofs/r_docs040/FINAL_RELEASE_LEDGER.json).
+[Canonical final ledger](../../proofs/evidence_de26a73ba4/FINAL_RELEASE_LEDGER.json).
 Options are MP/CU/PBL/SFCLAY/LSM/LW/SW.
 
 | Case | Options | Measured source | Raw D6 | Gate hours | Frames / inventory / NF | Raw E41 | Scientific gate |

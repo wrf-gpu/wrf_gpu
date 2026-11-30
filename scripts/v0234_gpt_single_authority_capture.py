@@ -27,7 +27,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-single-authority-attribution"
+SPRINT = REPO / "evidence-71eabc3cbdda"
 CAPTURE_ROOT = Path(
     "<DATA_ROOT>/wrf_gpu2/v0234_pristine_pbl_entry_closure_ac6712170cbe5084/"
     "capture/authentic-ac6712170cbe5084"

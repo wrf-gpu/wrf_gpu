@@ -20,7 +20,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-open-top-h5-complete-cpu-ab-proof.json"
 FAILURE = SPRINT / "nested-open-top-h5-complete-cpu-ab-blocker.json"
 STEP0 = Path(
@@ -189,7 +189,7 @@ def main() -> int:
     audits: dict[str, Any] = {}
     manifests: dict[str, Any] = {}
     for name, namelist in configs.items():
-        print(f"OPEN_TOP_H5_CPU_AB {name} lower/compile/dispatch", flush=True)
+        print(f"OPEN_TOP_H5_CPU_AB {name} lower/compile and dispatch", flush=True)
         result, audit = _run_arm(runtime, jax, jnp, carry, namelist, clock)
         arms[name] = result
         audits[name] = audit

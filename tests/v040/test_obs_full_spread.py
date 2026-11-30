@@ -9,7 +9,7 @@ from gpuwrf.assimilation.obs_nudging import SingleLevelObservations,SingleLevelN
 from gpuwrf.assimilation.obs_profiles import ProfileData
 
 jax.config.update('jax_enable_x64',True)
-SAVE=Path(__file__).resolve().parents[2]/'proofs/s1_obsnudge/full/savepoints'
+SAVE=Path(__file__).resolve().parents[2]/'proofs/evidence_a12d17c831/full/savepoints'
 MANIFEST=json.loads((SAVE/'SPREAD_MANIFEST.json').read_text())
 
 

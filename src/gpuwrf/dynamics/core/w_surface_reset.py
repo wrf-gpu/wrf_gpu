@@ -1,4 +1,4 @@
-"""GPUWRF_W_SURFACE_RESET (b-core LL01 Finding 5, default off): WRF's end-of-step kinematic surface w.
+"""GPUWRF_W_SURFACE_RESET (dynamics-core LL01 Finding 5, default off): WRF's end-of-step kinematic surface w.
 
 WRF ``solve_em.F:4818-4834`` ends EVERY time step -- after all RK stages, the microphysics and the
 lateral boundary updates -- with ``set_w_surface(fill_w_flag=.false.)`` (``module_bc_em.F:1196-1295``):

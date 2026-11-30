@@ -103,7 +103,7 @@ def normalize_command(command: Sequence[str]) -> list[str]:
     normalized: list[str] = []
     repo_prefix = f"{REPO.resolve()}{os.sep}"
     portable_repo_markers = (
-        "/.agent/",
+        "evidence-c1084b4121e8",
         "/proofs/",
         "/scripts/v025/",
         "/scripts/with_gpu_lock.sh",

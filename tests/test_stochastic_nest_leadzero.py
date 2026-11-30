@@ -1,4 +1,4 @@
-"""Child lead-zero stochastic history at original-WRF phase (critic FIX v50-stoch finding 2).
+"""Child lead-zero stochastic history at original-WRF phase (critic FIX evidence-2270df6687 finding 2).
 
 Original WRF writes a child's first history after the parent's first solve and force-down
 (frame/module_integrate.F:375,393-430): RAND-off WRF 4.7.1 dmpar on WN3 0227 writes d02/d03 lead-zero

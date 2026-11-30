@@ -71,6 +71,39 @@ published files are never touched.
 - `python -m gpuwrf.extract.legacy {sfc,cloud,wt1}` converts an extract to the older `dNN_sfc.npz`,
   `d03_cloud.npz` and profile-parquet formats.
 
+### Offline WT1 stations and MYNN cloud totals
+
+```bash
+JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 python -m gpuwrf.extract.wt1_d03 --issue 20260227_18z --points POINTS.parquet \
+  --out OFFLINE_D03 --sgs /path/to/wrfout_d03_2026-03-02_12:00:00
+```
+
+Use the frozen WT1 `POINTS.parquet`, a fresh output directory and explicit, retained d03 history files.
+The WRF start must be issue + 6 h. The adapter verifies `GRID_ID`, the file's `Times` and fixed grid
+geometry. It sorts the supplied frames by actual UTC and accepts distinct hourly leads with offsets
+in `[0, 60)` seconds. A retained slice with gaps is valid. The manifest lists the exact frames processed.
+
+`STATIONS_JOINTK.csv` preserves the Joint-K station header through `dir` and appends `U10,V10,T2,Q2,SWDOWN,GLW,PBLH,HFX,LH`.
+It samples the native surface fields, including grid-relative U10/V10, with the Joint-K bilinear operator.
+For `u10_east,v10_north` it rotates as the WT1 teacher does before interpolation. Stations outside Joint-K's
+d03 coverage have one `domain=NONE` row. Absent source fields leave the affected cells blank.
+If either rotation coefficient is absent for a frame, the native fields remain available and the
+earth-relative components, speed and direction are blank for that frame.
+
+`--sgs` also writes `d03_sgs_cloud.npz`. The four fields are on `(time, south_north, west_east)`:
+
+| Field | Definition |
+|---|---|
+| `LWP_TOT` | Float32 kg m⁻², full-column sum of `(QCLOUD+QC_BL) × [−(C1H×(MU+MUB)+C2H)×DNW/9.81]` in float64 |
+| `CLOUD_MASK_TOT` | Int8, 1 if any level has `QCLOUD+QC_BL ≥ 1e-5 kg kg⁻¹`, 0 if clear, −1 if unavailable |
+| `Z_BASE_TOT`, `Z_BASE_TOT_AGL` | Float32 metres MSL and AGL, lower interface of the first cloudy layer, with NaN for clear or unavailable |
+
+The NPZ also contains `lead_h` and `tau_h` (int16, hours since issue and model start),
+`actual_time_unix_s` (int64 UTC) and `time_offset_seconds` (float32). SGS channels require active MYNN
+and the relevant history inputs. `MANIFEST.json` records units, per-frame missing sources and SGS statuses,
+and SHA-256 hashes of inputs and outputs. On Linux, the adapter hashes and decodes each input through
+the same open file and refuses inputs that change during that read. It writes the manifest last.
+
 ## Cost and limits
 
 Host work per frame is about 0.2 s for the grid fields and 0.4 s for 1,751 points on a 267×117 nest (CPU

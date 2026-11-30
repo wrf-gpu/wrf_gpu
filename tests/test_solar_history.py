@@ -21,7 +21,7 @@ from test_m7_netcdf_writer import writer_authority
 from test_solar_restart import case  # Reuse the exact schema-state/original-Solar fixture.
 
 
-PROOFS = Path(__file__).resolve().parents[1] / "proofs/u2_diag"
+PROOFS = Path(__file__).resolve().parents[1] / "proofs/evidence_5bea44a8e2"
 NAMES = ("SWDOWN", "SWDDIR", "SWDDNI", "SWDDIF", "GSW")
 NEW_NAMES = NAMES[1:]
 ATTRS = ("FieldType", "MemoryOrder", "description", "units", "stagger", "coordinates")

@@ -8,7 +8,7 @@ operation is JAX-resident with no host transfer):
 
   * :func:`build_bilinear_weights` / :func:`interp_bilinear` -- the plain
     bilinear interpolation the validated v0.1.0 hourly replay used
-    (``integration/d02_replay._interp_parent_horizontal``), kept as the
+    (``evidence-0b91132a6ae5``), kept as the
     cross-check baseline.
 
   * :func:`build_sint_weights`, :func:`interp_sint_linear`, and

@@ -13,7 +13,7 @@ p.add_argument('--source',type=Path,required=True)
 p.add_argument('--out',type=Path,required=True)
 p.add_argument('--skip-restart',action='store_true',help='GPU arm: CPU RestartStore gate already covers record bytes')
 a=p.parse_args()
-sys.path[:0]=[str(a.source/'src'),str(a.source/'scripts'),str(a.source/'tests/v025/b_diff')]
+sys.path[:0]=[str(a.source/'src'),str(a.source/'scripts'),str(a.source/'tests/v025/diffusion_kernels')]
 import gpuwrf
 import jax
 import jax.numpy as jnp
@@ -33,7 +33,7 @@ from gpuwrf.runtime.restart_store import RestartStore
 assert jax.devices()[0].platform=='cpu'
 SPECIES=('qc','qr','qi','qs','qg','Ni','Nr')
 FIELDS=dict(qc='QCLOUD',qr='QRAIN',qi='QICE',qs='QSNOW',qg='QGRAUP',Ni='QNICE',Nr='QNRAIN')
-ART=Path('<USER_HOME>/wrf_gpu2_lanes/host-sync/B36')
+ART=Path('<USER_HOME>/wrf_validation/run-evidence/B36')
 force_so=build_force(ART/'oracle/force')
 consumer_so=build_consumer(ART/'oracle/consumer')
 cases=[]
@@ -49,7 +49,7 @@ def weather_state(state,file):
     mu=jnp.asarray(raw['mu_perturbation'],dtype=state.mu_total.dtype)
     updates.update(mu_total=mu+jnp.asarray(raw['mub'],dtype=mu.dtype),mu_perturbation=mu)
     return state.replace(**updates)
-inputs=Path('<USER_HOME>/wrf_gpu2_lanes/integrate/diagnose/common_inputs.pkl')
+inputs=Path('<USER_HOME>/wrf_validation/run-evidence/diagnose/common_inputs.pkl')
 with inputs.open('rb') as f:h,b,_,_,dts,_=pickle.load(f)
 edge=DomainTree.from_domains(h,b).edges['d01'][0]
 cpu=Path('<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/alisios_operational_d01_121x71_d02_268x118_oldgrid_v1/attempt_001/cpu_case')
@@ -63,7 +63,7 @@ for name in ['d01','d02']:
 cases.append(dict(name='PROD-d02',parent=states[0],child=states[1],pm=b['d01'].namelist.metrics,
     cm=b['d02'].namelist.metrics,weights=edge.weights,start=(edge.spec.i_parent_start,edge.spec.j_parent_start),ratio=3,
     dt=dts['d02'],cadence=dts['d01'],grid=b['d02'].grid,namelist=b['d02'].namelist))
-paths=[Path('<USER_HOME>/wrf_gpu2_lanes/wn3/W3/ni_probe/rain01')/f'd0{n}_first_exceed.pkl' for n in [2,3]]
+paths=[Path('<USER_HOME>/wrf_validation/run-evidence/W3/ni_probe/rain01')/f'd0{n}_first_exceed.pkl' for n in [2,3]]
 payload=[]
 for file in paths:
     with file.open('rb') as f:payload.append(pickle.load(f))
@@ -78,7 +78,7 @@ for role,name in [('parent','d01'),('child','d02')]:
     prod12[role]=weather_state(b[name].state,file)
     input_paths.append(file)
 cases.append(prod12)
-wn3cpu=Path('<USER_HOME>/wrf_gpu2_lanes/wn3/cases/20260227_18z_a1/wrfinput_d03').resolve().parent
+wn3cpu=Path('<USER_HOME>/wrf_validation/run-evidence/cases/20260227_18z_a1/wrfinput_d03').resolve().parent
 winter=dict(cases[1],name='WN3-d03-CPU-h18')
 for role,name,template in [('parent','d02',payload[0]),('child','d03',payload[1])]:
     file=wn3cpu/f'wrfout_{name}_2026-02-28_18:00:00'

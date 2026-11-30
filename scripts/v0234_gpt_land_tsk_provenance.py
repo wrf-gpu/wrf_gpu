@@ -35,7 +35,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+SPRINT = REPO / "evidence-c2730c848085"
 STAGED = Path("/tmp/v0234_gpt_sp2_residual_evidence")
 SEAM = STAGED / "seam-capture"
 INPUTS = STAGED / "inputs"
@@ -49,7 +49,7 @@ WRF_NOAHMP = WRF_SOURCE / "phys/noahmp/src/module_sf_noahmplsm.F"
 WRF_TABLES = WRF_SOURCE / "phys/noahmp/parameters"
 OLD_ENERGY_PROOF = REPO / "proofs/v014/noahmp_land_tile_energy_closure.json"
 RRTMG_PROOF = REPO / "proofs/v014/rrtmg_step1_forcing_parity.json"
-PRIOR_SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-sp2-residual-closure"
+PRIOR_SPRINT = REPO / "evidence-da148d77fbda"
 PRIOR_CAPTURE_PROOF = PRIOR_SPRINT / "tskin-capture-proof.json"
 PRIOR_CAPTURE = STAGED / "surface-fixed-cpu-adapter/tskin-v1/single-authority-capture.npz"
 AUDIT_READER = REPO / "scripts/v0234_gpt_adversarial_audit.py"

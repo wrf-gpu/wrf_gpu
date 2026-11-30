@@ -7,7 +7,7 @@ format for files from other producers.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from collections.abc import Mapping
 import hashlib
 import hmac
@@ -127,7 +127,10 @@ def _nested_output_policy(config, bundles):
     subset = pipeline._resolve_training_output_subset()
     full = pipeline._resolve_full_wrfout_variables()
     namelist_path = Path(config.input_dir) / "namelist.input"
-    if namelist_path.is_file():
+    selected = getattr(config, "namelist_input", None)
+    if selected is not None:
+        namelist = selected.options
+    elif namelist_path.is_file():
         from gpuwrf.io.gen2_accessor import parse_namelist
         namelist = parse_namelist(namelist_path)
     else:
@@ -169,7 +172,7 @@ def _nested_output_policy(config, bundles):
     }
 
 
-def nested_identity(config, bundles, run_start):
+def nested_identity(config, bundles, run_start, *, aux4_sources=None):
     """Bind inputs, output stream, model source, configuration and AOT policy.
 
     The forecast end (``hours``) is deliberately NOT part of the identity: it is
@@ -184,11 +187,29 @@ def nested_identity(config, bundles, run_start):
     for path in sorted(source.rglob("*.py")):
         source_hash.update(str(path.relative_to(source)).encode())
         source_hash.update(path.read_bytes())
-    inputs = {}
-    for pattern in ("wrfinput*", "wrfbdy*", "namelist*", "gpuwrf.streams.json", "windturbines*.txt", "wind-turbine-*.tbl"):
-        for path in sorted(Path(config.input_dir).glob(pattern)):
-            if path.is_file():
+    aux4_sources = aux4_sources or {}
+    inputs = {name: source.sha256 for name, source in aux4_sources.items()
+              if source.sha256 is not None}
+    selected = getattr(config, "namelist_input", None)
+    input_dir = Path(config.input_dir).resolve()
+    for pattern in ("wrfinput*", "wrfbdy*", "gpuwrf.streams.json", "windturbines*.txt", "wind-turbine-*.tbl"):
+        for path in sorted(input_dir.glob(pattern)):
+            if path.name not in aux4_sources and path.is_file():
                 inputs[path.name] = _hash_file(path)
+    # Only the effective namelist supplies runtime options, irrespective of
+    # what other variants or real.exe diagnostics are present in the case.
+    inline_namelist = input_dir / "namelist.input"
+    if selected is not None:
+        inputs["namelist.input"] = selected.sha256
+    elif inline_namelist.is_file():
+        inputs["namelist.input"] = _hash_file(inline_namelist)
+    # Source bytes, wrfinput, the effective namelist and source code bind aux4.
+    # Rebuild its device window and host owner for the requested horizon.
+    control_namelists = {
+        name: replace(bundle.namelist, record_windows=None, lower_boundary=None)
+        if aux4_sources else bundle.namelist
+        for name, bundle in bundles.items()
+    }
     from gpuwrf.physics.rrtmg_mp_re import mp_re_config
     from gpuwrf.io.topographic_shadow_schema import configuration as shadow_configuration
     from gpuwrf.diagnostics.solar_config import configuration as solar_configuration
@@ -210,13 +231,13 @@ def nested_identity(config, bundles, run_start):
     from gpuwrf.assimilation.fdda_surface import SurfaceGridFddaInputs
     identity = {
         "source_sha256": source_hash.hexdigest(), "inputs": inputs,
-        "input_dir": str(Path(config.input_dir).resolve()),
+        "input_dir": str(input_dir),
         "output_dir": str(Path(config.output_dir).resolve()),
         "run_start": run_start.isoformat(),
         "output_policy": _nested_output_policy(config, bundles),
         "runtime_data": runtime_data_identity(bundles),
         "feedback": config.feedback, "emit_initial_history": config.emit_initial_history,
-        "namelists": {name: canonical_digest(static_namelist(bundle.namelist)) for name, bundle in bundles.items()},
+        "namelists": {name: canonical_digest(static_namelist(nml)) for name, nml in control_namelists.items()},
         "online_diagnostics_config": {
             name: _diagnostic_restart_config(bundle.namelist) for name, bundle in bundles.items()
         },
@@ -300,6 +321,8 @@ def nested_identity(config, bundles, run_start):
                                          for name, bundle in bundles.items()}
     if any(getattr(bundle.namelist, "rad_diag", 0) for bundle in bundles.values()):
         identity["rad_diag_config"] = {name: int(bundle.namelist.rad_diag) for name, bundle in bundles.items()}
+    for observed in aux4_sources.values():
+        observed.verify()
     return json.loads(json.dumps(identity, allow_nan=False))
 
 

@@ -1,5 +1,5 @@
 """S0 G1 harness: production nested run with timing receipts.
-Bench-owned copy of .agent/sprints/2026-09-23-v0250-endgame-frontrunner/tools/s0_nested_harness.py;
+Bench-owned copy of evidence-a19d5beacf0f;
 the only change is REPO now honours $BENCH_SRC_REPO so one harness can measure any --src tree.
 
 Runs the real `gpuwrf.cli run` nested path in-process and adds observation only:
@@ -14,7 +14,7 @@ Numerics, executables and scheduling are untouched: every wrapper forwards argum
 and return values unchanged. XLA_PYTHON_CLIENT_ALLOCATOR must be set by the caller
 (production value cuda_async).
 
-Allocator (w42-harness): like `gpuwrf.cli run`, the launch process stays backend-dark until
+Allocator (evidence-7dffe4a7a7): like `gpuwrf.cli run`, the launch process stays backend-dark until
 the CLI's C-auto pool step has read free GPU memory and re-exec'd this script with the chosen
 pool; only the re-exec'd (measured) process touches the device. The receipt attests the pool
 (`allocator`: c_auto / demand / explicit, fraction, budget, JAX bytes_limit) and the launch

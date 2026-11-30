@@ -38,13 +38,13 @@ CANDIDATE_TERMINAL_IMPLEMENTATION = (
 FAST = Path("<DATA_ROOT>/wrf_gpu2/v025/m0/cpu_arms/fastbind_r1")
 LEDGER = (
     REPO
-    / ".agent/sprints/2026-07-27-v0250-m0-setup/"
+    / "evidence-6608f5db6bb4"
     "gpu_coordination_spent.json"
 )
 RETAINED_ARTIFACTS = {
     "receipt": (
         REPO
-        / ".agent/sprints/2026-07-27-v0250-m0-setup/"
+        / "evidence-6608f5db6bb4"
         "M0_CORE_W1_W2_W3_SESSION_RECEIPT.json"
     ),
     "held_wrapper_log": (
@@ -922,7 +922,7 @@ frozen W2 capture capability before any spend.
 - `proofs/v025/m0/m0_review10_fallback_cpu_evidence.json`
 - `proofs/v025/m0/m0_review10_fallback_cpu_evidence.json.sha256`
 - raw authority, real boundary, capability declaration, and JUnit XML under
-  `.agent/sprints/2026-07-30-v0250-m0-review10-fallback-assembly/`
+  `evidence-4450c7323ef0`
 
 ## Residual risk
 

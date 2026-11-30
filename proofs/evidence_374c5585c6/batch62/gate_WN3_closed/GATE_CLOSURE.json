@@ -1,0 +1,74 @@
+{
+  "UTC": "2026-10-16T12:02:25.498564+00:00",
+  "status": "C5prime integration gate CLOSED; main already FF/pushed by manager",
+  "frozen_main_commit": "5c15881ede6da26d5edbbf4afac8e374772c2eec",
+  "approved_source_commit": "353a85f8a11abf4a12dcd78bad77ec7dc682a019",
+  "source_tree": "5a2856b9864e8d91b3d7d44808b54e301087cc93",
+  "tests_tree": "8bc273ac893f4b63bd510288a5ef9d4d7bd4c9f6",
+  "whole_source_tests_BYTE_approved_and_frozen_main": true,
+  "manager_merge_authority": "2026-10-16T11:59:18Z manager: MERGED batch62 (C5' MYNN limit view, device-only) main=5c15881ede pushed; sanity 73 passed. DEFAULT-PATH FREEZE: release identities Swiss 3356e249\u2026 / PROD d01 196aed9f\u2026; C5' gate PASS (Swiss/PROD/WN3-0227 24 h D6, E41 3/3, host transfers == F20, timing \u22121.4 % matched nsys). evidence-689a1c6733: release ALL 31 bl5 composites on 5c15881ede now (preflight already PASS on the identical src 353a). Any further src change that touches defaults needs manager approval.",
+  "timing_authority": "manager2026-10-16T11:52:03Z, accepted matched nsys hour3 -1.4%; ABAB recipe dropped with0 valid samples",
+  "WN3_full24": {
+    "d01": {
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "verdict": "PASS",
+      "nonfinite": 0,
+      "incomplete": 0,
+      "failures": 0,
+      "reference": "original CPU-WRF; GPU-vs-GPU is never fidelity evidence",
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc"
+    },
+    "d02": {
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "verdict": "PASS",
+      "nonfinite": 0,
+      "incomplete": 0,
+      "failures": 0,
+      "reference": "original CPU-WRF; GPU-vs-GPU is never fidelity evidence",
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc"
+    },
+    "d03": {
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "verdict": "PASS",
+      "nonfinite": 0,
+      "incomplete": 0,
+      "failures": 0,
+      "reference": "original CPU-WRF; GPU-vs-GPU is never fidelity evidence",
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc"
+    }
+  },
+  "paired_frames_total": 75,
+  "actual_GPU": {
+    "rc": 0,
+    "E41": "PASS",
+    "E41_coverage": "PASS",
+    "source": "353a85f8a11abf4a12dcd78bad77ec7dc682a019"
+  },
+  "prior_Swiss_PROD": "reviewed exact353 full24 originalCPU D6PASS 25Swiss+50PROD, all3 E41 and host transfer/sync/callback equality source-bound",
+  "fresh_CPU_reused": {
+    "tests": 330,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_runs": 0
+  },
+  "identities_reused": {
+    "swiss": "3356e24924a9207b2264cec1dc8df0591cd85e1a856097251b6f2efeb7327c57",
+    "prod": "196aed9f9973499c5610fdf9965223503a61944156b8cd41357fd8c6e911911e"
+  },
+  "prior_sealed_bytes_preserved": {
+    "proofs/evidence_374c5585c6/batch62/QUALIFICATION.json": "d900411a1258ee8707bd7d7bd7ada6cec893946a3744384fce02e9b724bc89f3",
+    "proofs/evidence_374c5585c6/batch62/ARCHIVE.json": "9f7550e7018b3387436411c840148c5ba084a407bd6bcd165a1b586e53e0ae81",
+    "proofs/evidence_374c5585c6/batch62/gate_115203/GATE_UPDATE.json": "67149062908f22e08679439843d7b9ffa2088a97a27ce7ba456a0b2de13e6e88",
+    "proofs/evidence_374c5585c6/batch62/gate_115203/ARCHIVE.json": "2dc28eb3a8fda5759063ea682669400ccd1e55af650452a245266b77691d4bca"
+  },
+  "source_change": false,
+  "tests_change": false,
+  "GPU_runs_by_integrator": 0,
+  "new_model_runs": 0,
+  "new_cache_snapshot_pytest": "NONE",
+  "limits": "Matched profiled hour is NOT warm-cache ABAB or final S1 benchmark. Original ABAB INCOMPLETE/zero samples stays preserved. Scientific CPU reference and frozen D6 thresholds unchanged. Final-tree S1/F2/resources/other release gates remain separate. Default-path frozen: later source changes touching defaults need manager approval."
+}

@@ -1,6 +1,6 @@
 """Scientific nonchem CAMMGMP public column, preserving the WRF REAL4 seam.
 
-Full public literal and native CPU column gates: proofs/s2_cammg.
+Full public literal and native CPU column gates: proofs/evidence_b13acb22c5.
 The retained WRF DOUBLE island contains macrophysics, activation and MG. Unused
 CAM-history-only diagnostics are omitted; every public CAMMGMP return is retained.
 """

@@ -55,7 +55,7 @@ def phenology(land, static, z, clock):
 def frame_error(port, ref, mask):
     """max |port - ref| over the masked cells; inf if any masked port or reference value is non-finite.
 
-    E200: Python max(worst, nan) keeps worst, so a NaN candidate/reference would otherwise pass (review-b RB138).
+    E200: Python max(worst, nan) keeps worst, so a NaN candidate/reference would otherwise pass (evidence-7b6f111491 RB138).
     """
     p = np.asarray(port, np.float64)[mask]
     r = np.asarray(ref, np.float64)[mask]

@@ -14,7 +14,7 @@ from gpuwrf.io.wrfout_writer import (
 )
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 
-PROOF = Path(__file__).resolve().parents[1] / "proofs/t_mpout"
+PROOF = Path(__file__).resolve().parents[1] / "proofs/evidence_fbb21e9388"
 SCHEMA = json.loads((PROOF / "cpu_history_schema.json").read_text())
 # Independently audited adapter -> WRF caller names; do not use the writer's map
 # to construct its own expected values (a swapped alias must fail this gate).

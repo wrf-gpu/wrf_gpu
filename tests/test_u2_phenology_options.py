@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def matrix(dveg,engine=jnp):
     from gpuwrf.physics.noahmp.phenology import noahmp_phenology_table
     filename="phenology_dynamic_oracle.json" if dveg in (2,5,6) else "phenology_oracle.json"
-    fx=json.loads((ROOT/"proofs/u2_land"/filename).read_text())
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700"/filename).read_text())
     cases=[case for case in fx["cases"] if case["dveg"]==dveg]
     r=lambda key:engine.asarray([case[key] for case in cases],engine.float32).reshape(1,-1)
     # Pre-gathered monthly tables are a supported original phenology interface.

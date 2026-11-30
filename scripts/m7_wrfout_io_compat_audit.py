@@ -22,7 +22,7 @@ from netCDF4 import Dataset
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO_ROOT / ".agent/sprints/2026-05-27-m7-wrfout-io-compat"
+SPRINT_DIR = REPO_ROOT / "evidence-285fc4cd0548"
 DRIVER_PATH = REPO_ROOT / "src/gpuwrf/coupling/driver.py"
 D02_REPLAY_PATH = REPO_ROOT / "src/gpuwrf/integration/d02_replay.py"
 GEN2_ACCESSOR_PATH = REPO_ROOT / "src/gpuwrf/io/gen2_accessor.py"

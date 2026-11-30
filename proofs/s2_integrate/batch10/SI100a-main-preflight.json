@@ -1,5 +1,0 @@
-{
-  "id": "SI100a",
-  "preflight": "Main advanced from00eb to9c6e kernel-only t-p3fix contract; original main==HEAD precondition refused before any merge/test",
-  "result": "No measurement, no mutation, no failure attributed to product"
-}

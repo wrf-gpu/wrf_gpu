@@ -1,4 +1,4 @@
-"""Independent NumPy oracle of WRF's specified-ROOT ring-0 walk (o5-coast, no gpuwrf imports).
+"""Independent NumPy oracle of WRF's specified-ROOT ring-0 walk (evidence-816023abb4, no gpuwrf imports).
 
 Pristine WRF 4.7.1 references:
   * real.exe stores the lateral boundary records mass-COUPLED (dyn_em/module_big_step_utilities_em.F:524 ``couple``):

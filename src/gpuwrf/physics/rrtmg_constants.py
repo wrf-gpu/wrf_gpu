@@ -143,3 +143,7 @@ def rrtmg_cloud_water_path(q, layer_mass, pressure_interfaces=None, *, entry_dty
     product = barrier(jnp.nextafter(product, product))
     product = barrier(product * jnp.float32(100))
     return barrier(product / barrier(jnp.float32(9.81))) * jnp.float32(1000)
+
+
+# Gather coefficient rows with clamp-to-edge indexing in a single XLA operation.
+CLIP_COEFFICIENT_ROWS = os.environ.get("GPUWRF_RRTMG_CLIP_COEFFICIENT_ROWS", "0") == "1"

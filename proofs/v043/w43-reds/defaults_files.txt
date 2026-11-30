@@ -1,7 +1,0 @@
-tests/a1_da/test_member_driver.py
-tests/test_fast_defaults.py
-tests/test_release_default_caveats.py
-tests/test_full_history_default.py
-tests/test_host_suspend.py
-tests/test_mp_fp64_island.py
-tests/test_aot_output_work_key.py

@@ -1,6 +1,6 @@
 """scripts/branch_qualification.py: evidence gates, stop paths, admission and journaled cleanup (CPU, structural).
 
-FIX1 for the v50-branch critic (2026-11-11): the old lane gate passed with empty arm/counter arrays, no GPU_DONE, no
+FIX1 for the evidence-e4df6e653f critic (2026-11-11): the old lane gate passed with empty arm/counter arrays, no GPU_DONE, no
 backend assertion and an optional E41; it started consumers without forwarding TERM and had no window deadline or
 continuous disk floor. Every test here fails if the corresponding check is removed (see HANDOFF_FIX1 mutants).
 """
@@ -473,7 +473,7 @@ def test_expected_programs_come_from_the_namelist():
 
 
 # ---- ALISIOS Nightly rule 2026-11-11T03:39Z ('Nightly fertig'), hardened per the critic Nightly-rule delta ----------
-# Cases 1-27 are ported from the critic-PASSed reference (v50-evert gpu/test_nightly_gate.py, evert_tools 7face710).
+# Cases 1-27 are ported from the critic-PASSed reference (evidence-bb98cccfdd gpu/test_nightly_gate.py, evert_tools 7face710).
 from datetime import datetime as _dt, timezone as _tz
 
 NOW = int(_dt(2026, 11, 11, 6, 0, tzinfo=_tz.utc).timestamp())  # scheduled issue = 20261110_18z
@@ -524,7 +524,7 @@ NIGHTLY_CASES = [  # name, {issue_dir: text or None (dir without STATUS.json)}, 
     ("deeply nested STATUS.json", {"20261110_18z": "[" * 100000 + "]" * 100000}, False),
     ("12z SKIPPED alongside, 18z DEGRADED ok",
      {"20261110_18z": _st("DEGRADED", steps=DEG_STEPS), "20261110_12z": _st("SKIPPED", done=None, steps={}, issue="20261110_12z")}, True),
-    # v50-branch additions (12z pass-over, busy states, tz-aware done_utc)
+    # evidence-e4df6e653f additions (12z pass-over, busy states, tz-aware done_utc)
     ("newer 12z SKIPPED is passed over",
      {"20261110_18z": _st("DEGRADED", steps=DEG_STEPS), "20261111_12z": _st("SKIPPED", done=None, steps={}, issue="20261111_12z")}, True),
     ("newer 12z WAITING_SOURCE decides (not finished)",

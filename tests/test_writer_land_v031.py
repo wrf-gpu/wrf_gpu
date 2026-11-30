@@ -19,12 +19,12 @@ from gpuwrf.io.wrfout_writer import bind_wrfout_domain_authority, prepare_wrfout
 from gpuwrf.runtime.history_accumulators import LAND_FLUX_FIELDS
 
 TABLE = Path('<USER_HOME>/src/wrf_pristine/WRF/run')
-WN3 = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/cases/20260227_18z_a1')
+WN3 = Path('<USER_HOME>/wrf_validation/run-evidence/cases/20260227_18z_a1')
 WN3_CPU = Path('<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run')
-WN3_GPU = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/wrfout')
+WN3_GPU = Path('<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/wrfout')
 SWISS = Path(__file__).resolve().parents[1]/'examples/switzerland_d01'
-SWISS_CPU = Path('<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu')
-SWISS_GPU = Path('<USER_HOME>/wrf_gpu2_lanes/writer-land/WL22/swiss/wrfout')
+SWISS_CPU = Path('<USER_HOME>/wrf_validation/release-evidence/RD11/cpu')
+SWISS_GPU = Path('<USER_HOME>/wrf_validation/run-evidence/WL22/swiss/wrfout')
 
 
 def _read(path, names):

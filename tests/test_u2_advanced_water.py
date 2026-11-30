@@ -6,7 +6,7 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 ROOT=Path(__file__).resolve().parents[1]
-FIXTURE=json.loads((ROOT/'proofs/u2_land/advanced_water_oracle.json').read_text())
+FIXTURE=json.loads((ROOT/'proofs/evidence_31f125b700/advanced_water_oracle.json').read_text())
 MODES=sorted({tuple(c[k] for k in ('opt_run','opt_inf','opt_infdv','opt_tdrn','drain_layer_opt')) for c in FIXTURE['cases']})
 
 
@@ -25,7 +25,7 @@ def wrf_real(monkeypatch):
 def matrix(mode,engine=jnp):
     from gpuwrf.physics.noahmp.runoff_options import RunoffParameters,HydrologyParameters,_advanced_soilwater
     from gpuwrf.physics.noahmp.tile_drain import TileParameters,equivalent_depth
-    fx=json.loads((ROOT/'proofs/u2_land/advanced_water_oracle.json').read_text())
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/advanced_water_oracle.json').read_text())
     keys=('opt_run','opt_inf','opt_infdv','opt_tdrn','drain_layer_opt')
     cases=[c for c in fx['cases'] if tuple(c[k] for k in keys)==mode]
     run,inf,infdv,tdrn,layer=mode
@@ -54,7 +54,7 @@ def matrix(mode,engine=jnp):
 @pytest.mark.parametrize('mode',MODES)
 def test_whole_original_advanced_soilwater_literal_byte(mode,wrf_real):
     import importlib.util
-    spec=importlib.util.spec_from_file_location('u2_advanced_literal',ROOT/'proofs/u2_land/literal_real32.py')
+    spec=importlib.util.spec_from_file_location('u2_advanced_literal',ROOT/'proofs/evidence_31f125b700/literal_real32.py')
     literal=importlib.util.module_from_spec(spec);spec.loader.exec_module(literal)
     with literal.source_backend():
         actual,cases,_=matrix(mode,literal.NumpyReal())
@@ -78,7 +78,7 @@ def test_whole_original_advanced_soilwater_compiled_bounds(mode,wrf_real):
     if np.any(excess>0):
         # This comparison is regression evidence only. The original bound is
         # still violated, so report XFAIL, never a widened-tolerance PASS.
-        previous=json.loads((ROOT/'proofs/u2_land/receipts/LAND48_advanced_water.json').read_text())['results'][str(mode)]
+        previous=json.loads((ROOT/'proofs/evidence_31f125b700/receipts/LAND48_advanced_water.json').read_text())['results'][str(mode)]
         assert raw['excess_indices']==previous['excess_indices'],raw
         assert raw['max_excess']==previous['max_excess'],raw
         pytest.xfail(f"Disclosed compiled deviation outside frozen original bounds: {json.dumps(raw)}; D6 pending")

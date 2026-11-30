@@ -7,7 +7,7 @@ writes real wrfouts (T2/U10/V10/Q2/PBLH + P/PB/PH/PHB/PSFC/T/HFX/LH/TSK/GLW/
 SWDOWN), then scores them against the corpus CPU-WRF wrfout_d02 truth and runs
 the SAME Exner pressure-vs-theta decomposition + surface-energy-budget table the
 d03 RCA used (``scripts/diag/d03_psfc_t2_check.py`` /
-``.agent/reviews/2026-06-01-gpt-t2bias-energy-budget.md``).
+``evidence-88903ad477c3``).
 
 This is DIAGNOSIS ONLY: no production ``src/`` edits.  CPU pinned 0-3.
 

@@ -1,0 +1,532 @@
+{
+ "program": "bcd156d19a0babb376f0f2976833e76f0f4c470a",
+ "src_tree": "0270426b58dffe8e0e90114cc5d059f65b179e5e",
+ "gpuwrf_tree": "fb10553c9c67a2fe0504e50b12bd06e9a23d501d",
+ "gpu_minutes": 52,
+ "session_arms": [
+  "S1 arm prime rc=0",
+  "WN3 arm cold3 rc=0",
+  "WN3 arm warm3 rc=0",
+  "WN3 arm par24 rc=0",
+  "S1 arm warm1 rc=0",
+  "S1 arm warm2 rc=0",
+  "S1 arm whole24 rc=0"
+ ],
+ "quiet_waits_s": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "E41": {
+  "prod": {
+   "gate": "INCOMPLETE",
+   "hard_stack_gate": "PASS",
+   "coverage": "PASS",
+   "conservative_flags": false,
+   "wave_gate": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/e41_prod/wave_gate.json",
+   "run_proof": null
+  },
+  "wn3": {
+   "gate": "INCOMPLETE",
+   "hard_stack_gate": "PASS",
+   "coverage": "PASS",
+   "conservative_flags": false,
+   "wave_gate": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/e41_wn3/wave_gate.json",
+   "run_proof": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/wn3_runs/par24/wn3_0227/wrfout/proofs/nested_pipeline_run.json"
+  }
+ },
+ "D6": {
+  "verdicts": {
+   "WN3-0227": {
+    "d01": "PASS",
+    "d02": "PASS",
+    "d03": "PASS"
+   },
+   "WN3-0502": {
+    "d01": "PASS",
+    "d02": "PASS",
+    "d03": "PASS"
+   },
+   "WN3-0614": {
+    "d01": "PASS",
+    "d02": "PASS",
+    "d03": "PASS"
+   }
+  },
+  "cases": {
+   "WN3-0227": {
+    "par24_rc": 0,
+    "gpu_frames": {
+     "d01": 25,
+     "d02": 25,
+     "d03": 25
+    },
+    "domains": {
+     "d01": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     },
+     "d02": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     },
+     "d03": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     }
+    },
+    "scorer_rc": 0
+   },
+   "WN3-0502": {
+    "par24_rc": 0,
+    "gpu_frames": {
+     "d01": 25,
+     "d02": 25,
+     "d03": 25
+    },
+    "domains": {
+     "d01": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     },
+     "d02": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     },
+     "d03": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     }
+    },
+    "scorer_rc": 0
+   },
+   "WN3-0614": {
+    "par24_rc": 0,
+    "gpu_frames": {
+     "d01": 25,
+     "d02": 25,
+     "d03": 25
+    },
+    "domains": {
+     "d01": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     },
+     "d02": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     },
+     "d03": {
+      "verdict": "PASS",
+      "paired_frames": 25,
+      "coverage_complete": true,
+      "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
+      "bounded_misses": 0,
+      "nonfinite": 0,
+      "incomplete": 0,
+      "missing_vs_cpu_frames": 0,
+      "schema_mismatch_frames": 0,
+      "header_missing_frames": 0
+     }
+    },
+    "scorer_rc": 0
+   }
+  },
+  "scorer": {
+   "tools": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/tools",
+   "pins": {
+    "score.py": "4c025af8382c9626e7f7e0de1e888a91bd0270376f5c837431d1000c70c2c21d",
+    "score_with_handles.py": "7407b0ddc611640b318e930f29b62673015f894fbc39d76f34d42856f92d8d19"
+   },
+   "source": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-689a1c6733/F20-e7e37390cc-tools"
+  },
+  "gate": "PASS"
+ },
+ "identities": {
+  "swiss": "b977712fe325c953f3ebbf8f83ea1ca0b9260833ef70981e48bd8a49410e142a",
+  "prod": "321aa651067f1d074b25ebe164536bf27fea5dca151a80c2861dcbab8b58f96b"
+ },
+ "identities_expected_v041_default": {
+  "swiss": {
+   "expected": "b977712fe325c953f3ebbf8f83ea1ca0b9260833ef70981e48bd8a49410e142a",
+   "equal": true
+  },
+  "prod": {
+   "expected": "321aa651067f1d074b25ebe164536bf27fea5dca151a80c2861dcbab8b58f96b",
+   "equal": true
+  }
+ },
+ "S1_proxy": {
+  "bench_json": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/S1/bench.json",
+  "s1_warm_s_per_fc_h": 4.425,
+  "aa": {
+   "a": 5.061,
+   "b": 3.79,
+   "aa_floor_pct": 25.11,
+   "historical_floor_pct": 6.77,
+   "within_historical_floor": false
+  },
+  "headline_valid": true,
+  "reject_reasons": [],
+  "cold_arm_t_end_s": 580.297,
+  "cold_arm_segments_s_per_fc_h": [
+   407.237,
+   3.586,
+   5.464
+  ],
+  "vs_RC2_3.088": 1.433,
+  "vs_LW9_5.633": 0.7855
+ },
+ "S1_arms_missing": [],
+ "S1_whole": {
+  "endpoint": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/S1/whole24/endpoint.json",
+  "valid": true,
+  "end_reason": "completed",
+  "wall_s_t0_to_last_file": 100.86690187454224,
+  "s_per_fc_h": 4.203,
+  "launch_to_t0_s": 3.831,
+  "n_files": 48,
+  "n_outputs_receipt": 48,
+  "pre_step_s": 20.6127,
+  "first_segment_s_per_fc_h": 4.762,
+  "median_seg2_24_s_per_fc_h": 3.259,
+  "output_s_per_fc_h_seg2plus": 0.116,
+  "n_segments": 24,
+  "vs_RC2_3.604": 1.1661,
+  "vs_LW9_6.457": 0.6509
+ },
+ "WN3": {
+  "cold3": {
+   "start_utc": "2026-10-18T10:54:15Z",
+   "end_utc": "2026-10-18T11:07:46Z",
+   "wall_s": 810.912,
+   "case_hours": 3,
+   "wall_s_per_case_hour": 270.304,
+   "peak_concurrency": 1,
+   "stop_reason": null,
+   "cases": {
+    "wn3_0227": {
+     "rc": 0,
+     "wall_s": 809.495,
+     "aot_cache_warm": false,
+     "aot_cold_executables": [
+      "d01",
+      "fused/d02"
+     ],
+     "concurrent_at_start": 0,
+     "vmhwm_gb": 12.900396,
+     "vram_peak_mib": 4384,
+     "allocator": [
+      "gpuwrf: C-auto unavailable ([Errno 2] No such file or directory: '<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/cache_wn3/jax/cli_memory_plans/1e0172a25123e27a466965ffe3b9249efc992aaaeeca50f409623f08a2bf4aa3.json'); using demand allocation and recording this case for later runs",
+      "gpuwrf: nested run -- re-exec with XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async (GPUWRF_ALLOCATOR=cuda_async (default); stream-ordered pool by default, GPUWRF_ALLOCATOR=platform for the no-fragment cudaMalloc fallback)"
+     ],
+     "cli_summary": {
+      "effective_hours": 3,
+      "effective_max_dom": 3,
+      "all_domains_finite": true,
+      "all_outputs_present": true
+     },
+     "frames": {
+      "d01": 4,
+      "d02": 4,
+      "d03": 4
+     }
+    }
+   },
+   "last_file_unix": 1792321659.418844,
+   "last_file_s_per_case_hour": 268.14,
+   "vs_cpu_3x4core": {
+    "cpu_s_per_case_h": 123.385,
+    "speedup_whole_run": 0.46,
+    "speedup_stepping_I": null,
+    "vs_D28_whole_run": 20.0374
+   }
+  },
+  "warm3": {
+   "start_utc": "2026-10-18T11:07:59Z",
+   "end_utc": "2026-10-18T11:08:55Z",
+   "wall_s": 55.441,
+   "case_hours": 3,
+   "wall_s_per_case_hour": 18.48,
+   "peak_concurrency": 1,
+   "stop_reason": null,
+   "cases": {
+    "wn3_0227": {
+     "rc": 0,
+     "wall_s": 54.218,
+     "aot_cache_warm": true,
+     "aot_cold_executables": [],
+     "concurrent_at_start": 0,
+     "vmhwm_gb": 5.920484,
+     "vram_peak_mib": 5204,
+     "allocator": [
+      "gpuwrf: C-auto case pool 4.15 GiB, fraction=0.132227",
+      "gpuwrf: nested run -- re-exec with XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async (GPUWRF_ALLOCATOR=cuda_async (default); stream-ordered pool by default, GPUWRF_ALLOCATOR=platform for the no-fragment cudaMalloc fallback)"
+     ],
+     "cli_summary": {
+      "effective_hours": 3,
+      "effective_max_dom": 3,
+      "all_domains_finite": true,
+      "all_outputs_present": true
+     },
+     "frames": {
+      "d01": 4,
+      "d02": 4,
+      "d03": 4
+     }
+    }
+   },
+   "last_file_unix": 1792321731.437281,
+   "last_file_s_per_case_hour": 17.479,
+   "vs_cpu_3x4core": {
+    "cpu_s_per_case_h": 123.385,
+    "speedup_whole_run": 6.68,
+    "speedup_stepping_I": null,
+    "vs_D28_whole_run": 1.3699
+   }
+  },
+  "par24": {
+   "start_utc": "2026-10-18T11:24:40Z",
+   "end_utc": "2026-10-18T11:32:01Z",
+   "wall_s": 441.432,
+   "case_hours": 72,
+   "wall_s_per_case_hour": 6.131,
+   "peak_concurrency": 3,
+   "stop_reason": null,
+   "cases": {
+    "wn3_0502": {
+     "rc": 0,
+     "wall_s": 422.064,
+     "aot_cache_warm": true,
+     "aot_cold_executables": [],
+     "concurrent_at_start": 1,
+     "vmhwm_gb": 5.893228,
+     "vram_peak_mib": 5236,
+     "allocator": [
+      "gpuwrf: C-auto case pool 4.17 GiB, fraction=0.132998",
+      "gpuwrf: nested run -- re-exec with XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async (GPUWRF_ALLOCATOR=cuda_async (default); stream-ordered pool by default, GPUWRF_ALLOCATOR=platform for the no-fragment cudaMalloc fallback)"
+     ],
+     "cli_summary": {
+      "effective_hours": 24,
+      "effective_max_dom": 3,
+      "all_domains_finite": true,
+      "all_outputs_present": true
+     },
+     "frames": {
+      "d01": 25,
+      "d02": 25,
+      "d03": 25
+     }
+    },
+    "wn3_0614": {
+     "rc": 0,
+     "wall_s": 434.192,
+     "aot_cache_warm": true,
+     "aot_cold_executables": [],
+     "concurrent_at_start": 2,
+     "vmhwm_gb": 6.03224,
+     "vram_peak_mib": 5236,
+     "allocator": [
+      "gpuwrf: C-auto case pool 4.17 GiB, fraction=0.132998",
+      "gpuwrf: nested run -- re-exec with XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async (GPUWRF_ALLOCATOR=cuda_async (default); stream-ordered pool by default, GPUWRF_ALLOCATOR=platform for the no-fragment cudaMalloc fallback)"
+     ],
+     "cli_summary": {
+      "effective_hours": 24,
+      "effective_max_dom": 3,
+      "all_domains_finite": true,
+      "all_outputs_present": true
+     },
+     "frames": {
+      "d01": 25,
+      "d02": 25,
+      "d03": 25
+     }
+    },
+    "wn3_0227": {
+     "rc": 0,
+     "wall_s": 440.213,
+     "aot_cache_warm": true,
+     "aot_cold_executables": [],
+     "concurrent_at_start": 0,
+     "vmhwm_gb": 6.029836,
+     "vram_peak_mib": 5236,
+     "allocator": [
+      "gpuwrf: C-auto case pool 4.17 GiB, fraction=0.132998",
+      "gpuwrf: nested run -- re-exec with XLA_PYTHON_CLIENT_ALLOCATOR=cuda_async (GPUWRF_ALLOCATOR=cuda_async (default); stream-ordered pool by default, GPUWRF_ALLOCATOR=platform for the no-fragment cudaMalloc fallback)"
+     ],
+     "cli_summary": {
+      "effective_hours": 24,
+      "effective_max_dom": 3,
+      "all_domains_finite": true,
+      "all_outputs_present": true
+     },
+     "frames": {
+      "d01": 25,
+      "d02": 25,
+      "d03": 25
+     }
+    }
+   },
+   "last_file_unix": 1792323116.7127247,
+   "last_file_s_per_case_hour": 6.065,
+   "d01_cadence_s_per_sim_h_hours2_24": {
+    "wn3_0502": 15.534,
+    "wn3_0614": 15.894,
+    "wn3_0227": 16.245
+   },
+   "stepping_throughput_s_per_case_h_I": 5.295,
+   "vs_cpu_3x4core": {
+    "cpu_s_per_case_h": 123.385,
+    "speedup_whole_run": 20.12,
+    "speedup_stepping_I": 23.3,
+    "vs_D28_whole_run": 0.4545
+   }
+  },
+  "note": "warm3 = solo warm 3 h reference (0227) that recorded the warm host peak for the par24 admission; par24 is the release benchmark row"
+ },
+ "core_gate": {
+  "arms": {
+   "wn3_warm3": {
+    "utc": "2026-10-18T11:07:57Z",
+    "state": "free",
+    "checks": 1
+   },
+   "wn3_par24": {
+    "utc": "2026-10-18T11:24:36Z",
+    "state": "free",
+    "checks": 4
+   },
+   "warm1": {
+    "utc": "2026-10-18T11:32:11Z",
+    "state": "free",
+    "checks": 1
+   },
+   "warm2": {
+    "utc": "2026-10-18T11:33:12Z",
+    "state": "free",
+    "checks": 1
+   },
+   "whole24": {
+    "utc": "2026-10-18T11:34:02Z",
+    "state": "free",
+    "checks": 1
+   }
+  },
+  "refusals": 3,
+  "disclosed_offenders": [
+   [
+    {
+     "pid": 3093180,
+     "tid": 3093180,
+     "cpu_now": 19,
+     "cpus_seen": [
+      4,
+      11,
+      19
+     ],
+     "pct": 101.3,
+     "comm": "FreeCADCmd",
+     "args": "FreeCADCmd _run.py "
+    }
+   ],
+   [
+    {
+     "pid": 3102657,
+     "tid": 3102657,
+     "cpu_now": 4,
+     "cpus_seen": [
+      4,
+      8,
+      29
+     ],
+     "pct": 96.2,
+     "comm": "FreeCADCmd",
+     "args": "FreeCADCmd _run.py "
+    }
+   ],
+   [
+    {
+     "pid": 3123057,
+     "tid": 3123057,
+     "cpu_now": 19,
+     "cpus_seen": [
+      16,
+      19
+     ],
+     "pct": 88.2,
+     "comm": "FreeCADCmd",
+     "args": "FreeCADCmd _run.py "
+    }
+   ]
+  ],
+  "host_load": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-9da73978a9/b1_bcd156d19a0b/HOST_LOAD.txt"
+ }
+}

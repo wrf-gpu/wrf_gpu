@@ -18,7 +18,7 @@ import traceback
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-rootcause"
+SPRINT = ROOT / "evidence-e88ef7b8d279"
 OUT = SPRINT / "QKE_CPU_ORACLE.json"
 BLOCKER = SPRINT / "QKE_CPU_ORACLE_BLOCKER.json"
 SOURCE = Path("/tmp/v0234-current-cpu-qke.npy")

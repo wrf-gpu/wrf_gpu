@@ -113,17 +113,17 @@ source per domain, history SHA-256) and the CLI payload.
 
 ## Evidence
 
-* `tests/a1_da/test_member_driver.py` (CPU, no model run): the driver passes each member to the CLI unchanged,
+* `tests/letkf/test_member_driver.py` (CPU, no model run): the driver passes each member to the CLI unchanged,
   pins namelist/environment, records receipts and failures; the process registry hands a later member's tree
   the first tree's loaded executable (three member trees, one load) and never shares an in-process `Compiled`;
   restart-seam increments are exact (zero increment keeps the stored bits, including -0.0; θm uses the
   moisture factor; a moved MU is refused); the loop runs window 0 once, keeps one record count, resumes
   restart streams with `--extend-run`; a process whose `gpuwrf` import took the offline path (`gpuwrf da check`)
-  is refused. 15 single-file mutants (`proofs/w41_da_cycle/mutants.py`, passing baseline first) each make a
+  is refused. 15 single-file mutants (`proofs/evidence_242efd7251/mutants.py`, passing baseline first) each make a
   named test fail.
 * Existing advance-factory consumers (`tests/test_aot_executable.py` Step-C/alias/verify tests,
   `tests/test_v024_nested_runtime_reuse.py`) pass unchanged: the registry is off by default.
-* CPU end-to-end, Swiss d01, 2 members x 2 windows x 3 h (`proofs/w41_da_cycle/cpu_proof2.sh`): zero-update
+* CPU end-to-end, Swiss d01, 2 members x 2 windows x 3 h (`proofs/evidence_242efd7251/cpu_proof2.sh`): zero-update
   restart arm, LETKF file-seam arm and LETKF restart-seam arm (synthetic sonde, `gpuwrf.da.v1` file). The
   zero-update restart stream equals a continuous separate 6 h `gpuwrf run` (7/7 history files byte-identical),
   window 1 of the LETKF file seam equals a separate run of its case (4/4), two in-process runs of the same
@@ -132,12 +132,12 @@ source per domain, history SHA-256) and the CLI payload.
   that loads the exported blob keeps two step executables in memory (12.5 GB for Swiss d01; the primed loop
   peaked at 8.3 GB).
 * GPU arm, 9 km Canary Islands domain (120×70, release defaults, RTX 5090), N=10 x 2 windows x 6 h
-  (`proofs/w41_da_cycle/gpu_arm.sh`). First session (cold cache): all 10 window-0 members `PIPELINE_GREEN` in
+  (`proofs/evidence_242efd7251/gpu_arm.sh`). First session (cold cache): all 10 window-0 members `PIPELINE_GREEN` in
   one process; member 1 took 415 s (step compile), members 2–10 took 11.0–14.1 s each for 6 h (median 11.7 s)
   on the shared executable, with no recompile; host memory stayed at 5.7 GiB over all 28 member runs. A
   separate warm `gpuwrf run` process (same cache) took 38 s for a 6 h member. The first lock session hit its
   900 s bound before the separate runs, which ran in a second 2-minute session on the same cache
-  (`proofs/w41_da_cycle/gpu_separate.sh`); 16.9 GPU-minutes in total. Every history file was
+  (`proofs/evidence_242efd7251/gpu_separate.sh`); 16.9 GPU-minutes in total. Every history file was
   byte-identical to separate fresh processes: window 0 of member m01 (7 frames), the window-1 file-seam case
   (7 frames), and the zero-update restart seam against a continuous 12 h run (6 frames after the seam).
 

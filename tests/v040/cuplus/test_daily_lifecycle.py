@@ -85,7 +85,7 @@ def test_daily_preserves_nonzero_cloud_rates_timer_clock_and_checkpoint(
         carry=_carry(state,cu,bl)
         if nml.sf_sfclay_physics==2:
             from gpuwrf.coupling.myj_surface import initial_myj_memory
-            # Resident MYJSFC memory, as _initial_carry_for_run seeds it (t-cfix-sfc F12, restart E78).
+            # Resident MYJSFC memory, as _initial_carry_for_run seeds it (evidence-5ce7d7ceeb F12, restart E78).
             carry=carry.replace(history_diagnostics=seed_history_diagnostics(state,myjsfc=True),
                                 qnse=initial_myj_memory(state))
         return carry

@@ -72,7 +72,7 @@ def _namelist_from_small_grid(monkeypatch):
 
 @pytest.mark.parametrize("dyn_real_all,carry_fp32,refused", (("0", "1", True), ("1", "1", False), ("0", "0", False)))
 def test_real_carry_without_real_dycore_refused(monkeypatch, dyn_real_all, carry_fp32, refused):
-    """b-carry G10: CARRY_REAL_ALL runs only paired with DYN_REAL_ALL (inert without the REAL carry)."""
+    """state-carry G10: CARRY_REAL_ALL runs only paired with DYN_REAL_ALL (inert without the REAL carry)."""
     for name in ("GPUWRF_DYN_FP32", "GPUWRF_DYN_RK_FP32"):
         monkeypatch.setenv(name, "1")
     monkeypatch.setenv("GPUWRF_DYN_CARRY_FP32", carry_fp32)

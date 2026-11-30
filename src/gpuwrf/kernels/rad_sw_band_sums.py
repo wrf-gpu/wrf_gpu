@@ -38,7 +38,7 @@ def _c(x):
     return F32(x)
 
 
-# module_ra_rrtmg_sw.F:1229/:4755 bpade = 1.0_rb/pade, pade = 0.278_rb: a REAL (rb = 4) fold in WRF (w44-constfold).
+# module_ra_rrtmg_sw.F:1229/:4755 bpade = 1.0_rb/pade, pade = 0.278_rb: a REAL (rb = 4) fold in WRF (evidence-59c80ecaa4).
 _BPADE_REAL = R4(1.0) / R4(0.278)
 
 
@@ -208,7 +208,7 @@ def _kernel(tau_gas, tau_ray, cloud, incloud, cfac, gmask, sflux, colf, band_ref
         def layer(k, nodel=False):
             j = nlay - 1 - k            # inputs are bottom-up layers; the solve is top-down
             tg, tr = taus(j)
-            c = cloud[rows, j, band, gin]
+            c = cloud[rows, j, band, gin]; c = c if c.dtype == F32 else c.astype(F32)  # int8 McICA operand (GPUWRF_MCICA_FUSED_MASK)
             # clear (gas + Rayleigh), delta-scaled with g = 0 (WRF :8330-8360)
             tco = tg + tr
             oco = jnp.clip(tr / jnp.maximum(tco, tiny), zero, _c(_ssa_upper()))
@@ -345,7 +345,7 @@ def _launch(tau_gas, tau_ray, cloud_amount, incloud, cloud_coeffs, gpoint_mask, 
     ng = 1 << (ngin - 1).bit_length()
 
     def pack(value, suffix):
-        a = jnp.broadcast_to(value, leading + suffix).reshape((ncol,) + suffix).astype(F32)
+        a = jnp.broadcast_to(value, leading + suffix).reshape((ncol,) + suffix).astype(jnp.int8 if value.dtype == jnp.int8 else F32)
         return a if npad == ncol else jnp.pad(a, ((0, npad - ncol),) + ((0, 0),) * len(suffix))
 
     tau_shape = (nlay, nbands, ngin) if all_bands else (nlay, ngin)
@@ -472,7 +472,7 @@ def _kernel_mp_re(tau_gas, tau_ray, cloud, incloud, cfac, gmask, sflux, colf, ba
             sd, so, sa = scale_coeff(sssa, sasy, jnp.minimum(sasy, sfwd + _c(.5) / sssa))
             lx, ix, sx = lx[:, None], ix[:, None], sx[:, None]
             tg, tr = taus(j)
-            c = cloud[rows, j, band, gin]
+            c = cloud[rows, j, band, gin]; c = c if c.dtype == F32 else c.astype(F32)  # int8 McICA operand (GPUWRF_MCICA_FUSED_MASK)
             # clear (gas + Rayleigh), delta-scaled with g = 0 (WRF :8330-8360)
             tco = tg + tr
             oco = jnp.clip(tr / jnp.maximum(tco, tiny), zero, _c(_ssa_upper()))

@@ -1,4 +1,4 @@
-"""Restart admission binds stochastic presence and controls per domain (critic FIX v50-stoch finding 5)."""
+"""Restart admission binds stochastic presence and controls per domain (critic FIX evidence-2270df6687 finding 5)."""
 from dataclasses import replace
 from datetime import datetime
 

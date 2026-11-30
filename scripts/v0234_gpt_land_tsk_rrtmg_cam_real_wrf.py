@@ -19,7 +19,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+SPRINT = REPO / "evidence-c2730c848085"
 REAL_SCRIPT = REPO / "scripts/v0234_gpt_land_tsk_rrtmg_interface_real_wrf_proof.py"
 CAM_SCRIPT = REPO / "scripts/v0234_gpt_land_tsk_rrtmg_co2_year.py"
 INTERFACE_PROOF = SPRINT / "rrtmg-interface-real-wrf-proof.json"

@@ -1,9 +1,0 @@
-{
-  "removed": [
-    "<USER_HOME>/wrf_gpu2_lanes/v45-cloudscore/archive",
-    "<USER_HOME>/wrf_gpu2_lanes/v45-cloudscore/pytest"
-  ],
-  "cache": "NONE",
-  "full_DATA_archive": false,
-  "lane_remaining_bytes": 18180866
-}

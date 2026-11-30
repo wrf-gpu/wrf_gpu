@@ -98,7 +98,7 @@ explanation. The origin of those input differences remains unproved.
 
 `PRESERVED.json` and `COPY_LIST.tsv`: exactly 13 d03 GPU frames, 60–72 h,
 836,482,803 B = **0.779035 GiB**, copied and SHA-verified by 02:35:14Z to
-`<USER_HOME>/wrf_gpu2_lanes/v45-graupel/RC_N72_20261029/d03/`.
+`<USER_HOME>/wrf_validation/evidence-a5ca739eaa/RC_N72_20261029/d03/`.
 Minimum ROOT free after copying was 22.357 GiB. No other raw frame was copied.
 Completed disposable own caches subsequently freed 954,467,719 B; the old
 recoverable source snapshot and driver were also retired. This packet adds

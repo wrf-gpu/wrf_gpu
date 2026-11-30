@@ -40,11 +40,11 @@ from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-conditioning-ensemble-gpt"
+SPRINT = REPO / "evidence-51262257cd2a"
 PLAN_PATH = SPRINT / "ensemble-plan.json"
 CPU_PLACEMENT = SPRINT / "cpu-rank-placement.txt"
 
-KIMI_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi"
+KIMI_SPRINT = REPO / "evidence-0f53b9b1b120"
 KIMI_PROOF = KIMI_SPRINT / "proof.json"
 KIMI_RETAINED = KIMI_SPRINT / "retained-evidence-manifest.json"
 

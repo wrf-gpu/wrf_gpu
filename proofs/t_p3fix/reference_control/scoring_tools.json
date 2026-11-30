@@ -1,9 +1,0 @@
-{
-  "git_revision": "9c6e0d792",
-  "files": {
-    "scripts/compare_wrfout_grid.py": "5d87d80c8bc50372ce6699ee23163d1e1ba1a253c9fd91b43a2ecf40aa7f1dfd",
-    "proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
-    "proofs/v040/final_validation/score.py": "4c025af8382c9626e7f7e0de1e888a91bd0270376f5c837431d1000c70c2c21d"
-  },
-  "score_origin": "<USER_HOME>/wrf_gpu2_lanes/v-prep/VP81-tools/proofs/v040/final_validation/score.py"
-}

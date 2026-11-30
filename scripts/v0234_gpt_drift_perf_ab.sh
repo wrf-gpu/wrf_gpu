@@ -14,11 +14,11 @@ fi
 
 nonce=$1
 short_nonce=${nonce:0:16}
-current_repo=<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-drift-perf-bisect
+current_repo=evidence-e5dd19e483c4
 prechain_repo=/tmp/v0234-gpt-perf-prechain-6045ff02
 fixture=<DATA_ROOT>/canairy_meteo/runs/wrf_l2/20260501_18z_l2_72h_20260519T173026Z
 wrf_root=<USER_HOME>/src/wrf_pristine/WRF
-sprint_dir=${current_repo}/.agent/sprints/2026-07-20-v0234-gpt-drift-perf-bisect
+sprint_dir=${current_repo}/evidence-feba105129ed
 probe=${current_repo}/scripts/v0234_gpt_drift_perf_probe.py
 current_namespace=<DATA_ROOT>/wrf_gpu2/v0234_gpt_drift_perf_current_replacement_${short_nonce}
 prechain_namespace=<DATA_ROOT>/wrf_gpu2/v0234_gpt_drift_perf_prechain_6045_replacement_${short_nonce}

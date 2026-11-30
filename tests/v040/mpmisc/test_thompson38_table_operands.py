@@ -1,4 +1,4 @@
-"""w41-hailtables: mp38 DOUBLE tables as traced program operands, not baked HLO constants.
+"""evidence-fd5ed0efb4: mp38 DOUBLE tables as traced program operands, not baked HLO constants.
 
 Light tests: released treedef, round trip, abstract lowering (no table load). The
 BYTE gate loads the real ~0.97 GB tables and compiles the baked control (>6 GB RSS):
@@ -119,7 +119,7 @@ def test_lowering_gate_kills_a_baked_table_mutant(monkeypatch):
 
 
 def test_cheap_key_covers_table_bytes_while_hlo_takes_them_as_operands(monkeypatch):
-    """t-aotkey rule: one changed table byte changes the full key; the HLO does not bake it."""
+    """evidence-d7924e632d rule: one changed table byte changes the full key; the HLO does not bake it."""
     from gpuwrf.physics.thompson_hail import context
     from gpuwrf.runtime import aot_cheap_key as ck, aot_executable as ax
     nl = replace(_nl(38), thompson_hail_tables=_tiny_tables(2.))

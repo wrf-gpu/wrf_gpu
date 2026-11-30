@@ -205,7 +205,7 @@ def test_lorenz96_mutant_without_square_root_is_caught():
     assert not rmse < 0.25
 
 
-# --- critic cr-w41-da-core items 2 (case boundary width) and 3 (observation roles, cloud) ----------------------------
+# --- critic evidence-68f446b410 items 2 (case boundary width) and 3 (observation roles, cloud) ----------------------------
 
 def test_namelist_without_spec_bdy_width_runs_the_wrf_registry_default(tmp_path):
     from gpuwrf.assimilation.letkf.state_io import _namelist_spec_bdy_width

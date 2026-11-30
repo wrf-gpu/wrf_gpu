@@ -6,7 +6,7 @@ set -euo pipefail
 
 nonce=$1
 run_dir=$2
-repo=<USER_HOME>/src/wrf_gpu2_wt/v0234-opus-late-ni-fix
+repo=evidence-ee475412baec
 lineage=<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/tenerife_operational_v2_fullbuffer_111x93/20250228_18z/corrected_ni_rca_max_22c2bd7a
 runtime_authority=$lineage/v0234_v10_runtime_authority_complete1_5a6298fb
 autotune_pin=$lineage/v0234_gpt_v10_replay_c17fca1e201ae106_reference/autotune-results.pb

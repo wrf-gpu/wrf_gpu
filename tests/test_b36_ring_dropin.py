@@ -1,4 +1,4 @@
-"""b-diff ring stencil == B36 REAL4 nest-scalar source oracle (CPU interpreter).
+"""diffusion-kernels ring stencil == B36 REAL4 nest-scalar source oracle (CPU interpreter).
 
 The released B36 path couples with couple_scalar_real4, scatters a full-ring
 target, applies the relax_bdytend row scatter and adds the spec_bdytend

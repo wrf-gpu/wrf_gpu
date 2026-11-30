@@ -97,7 +97,7 @@ def test_registry_records_supported_active_suite() -> None:
     # scan-wired no-kernel-change endpoint (savepoint-parity-proven against the
     # unmodified phys/module_ra_hs.F at fp64).
     assert SUPPORTED_OPTIONS["ra_lw_physics"].supported_values == frozenset({0, 1, 3, 4, 5, 7, 31, 99})
-    # v0.4.0 (o2-urban): 1 = single-layer UCM with Noah-MP is operationally wired.
+    # v0.4.0 (evidence-3166974836): 1 = single-layer UCM with Noah-MP is operationally wired.
     assert SUPPORTED_OPTIONS["sf_urban_physics"].supported_values == frozenset({0, 1, 2, 3})
     assert SUPPORTED_OPTIONS["sf_lake_physics"].supported_values == frozenset({0, 1})
 
@@ -296,7 +296,7 @@ def test_recognized_but_unimplemented_dynamics_option() -> None:
     # parity proofs/v090/diffopt1_smagorinsky_parity.json) -- accepted, no raise.
     validate_supported_namelist({"dynamics": {"diff_opt": 1, "km_opt": 4}})
     validate_supported_namelist({"dynamics": {"diff_opt": 2, "km_opt": 3}})
-    # v0.4.0 (o2-km2): km_opt=2 is the wired literal WRF 3-D TKE closure -> accepted.
+    # v0.4.0 (evidence-64806df90f): km_opt=2 is the wired literal WRF 3-D TKE closure -> accepted.
     validate_supported_namelist({"dynamics": {"diff_opt": 2, "km_opt": 2}})
     # S1 literal SMS operator is admitted; CLI honour checks enforce legal pairings.
     validate_supported_namelist({"dynamics": {"diff_opt": 2, "km_opt": 5}})
@@ -391,7 +391,7 @@ def test_operational_validator_accepts_wired_dudhia_sw() -> None:
 
 @pytest.mark.parametrize("key", ["ra_sw_physics", "ra_lw_physics"])
 def test_operational_validator_accepts_cam_radiation(key: str) -> None:
-    """v0.3.4 (lane o1-camrad): CAM radiation (3) is operationally scan-wired."""
+    """v0.3.4 (lane evidence-8d4abd7d4f): CAM radiation (3) is operationally scan-wired."""
 
     validate_namelist({"physics": {key: [3]}})
     validate_operational_namelist({"physics": {key: [3]}})
@@ -511,7 +511,7 @@ def test_real_wrf_namelist_input_is_consumable() -> None:
     from pathlib import Path
 
     oracle = Path(
-        "/home/user/src/wrf_pristine/WRF/test/em_real/oracle_run/namelist.input"
+        "<USER_HOME>/src/wrf_pristine/WRF/test/em_real/oracle_run/namelist.input"
     )
     if oracle.is_file():
         from gpuwrf.io.namelist_check import _parse_wrf_namelist

@@ -1,7 +1,0 @@
-{
-  "rc": 1,
-  "failures": 2,
-  "errors": 0,
-  "intended_variant_assertion_kills": 2,
-  "mutation": "mp21 incorrectly dispatches variant19, process-local only"
-}

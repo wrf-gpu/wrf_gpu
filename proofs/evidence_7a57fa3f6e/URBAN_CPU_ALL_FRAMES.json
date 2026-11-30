@@ -1,0 +1,1362 @@
+{
+ "summary": {
+  "case": "<USER_HOME>/wrf_validation/evidence-689a1c6733/c57",
+  "frames": 25,
+  "isurban": 13,
+  "urban_columns": 31,
+  "qgr_t0_nonzero": 1764,
+  "all_match": true
+ },
+ "frames": [
+  {
+   "file": "wrfout_d01_2026-10-13_00:00:00",
+   "sha256": "351a5cc4b638fc1d6c2a3f423a34d1a2b4d8da98ab78ab62c6f0aab46f1d0cf8",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1764,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_01:00:00",
+   "sha256": "68256dbfd42218022f784d6f3cae17c2273948045b13a2edf64e8f7d36a5775f",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_02:00:00",
+   "sha256": "ec8c94cbb9991ac5e9a6b5f69836f60a1e06989a562aa510a8a857800d86edc8",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_03:00:00",
+   "sha256": "c08e1a5757e9838594ceaffcab35c3a8f092f79dd84e64d25b8dbc147f33a4a5",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_04:00:00",
+   "sha256": "0874bd27ba0de29e7dd8b20045e590959149cfff1d45099200f37c4be841702b",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_05:00:00",
+   "sha256": "7feb067418491c7d1c2bee2a61bb1831eb628f20d677376baf3c205ab73df490",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_06:00:00",
+   "sha256": "4d5cf57f0c585b5cc0249116c3cb344eb8cf1ca5b4b32c00106bbdcd0b704412",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_07:00:00",
+   "sha256": "69dee0d951e664be9cec97a23b343b843333ffa3673a85479fa56a484e021709",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_08:00:00",
+   "sha256": "f6fcb63fc91896110bbcf2de54bea0411e44b9e36c6a6b39b40b29e02131a715",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_09:00:00",
+   "sha256": "7c5fbaf530bc6ccf6040ea60f9a554e8c33f83d532eade42a43aefc478788c65",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_10:00:00",
+   "sha256": "b1d5ea7a4d0da25118290d8ba3595b85fcecb421f43a4c90a459b125552d1849",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_11:00:00",
+   "sha256": "aab0cac5d53abdb15b353c9056ba8654d264c314357593536b379bf263e20558",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_12:00:00",
+   "sha256": "92229ca954aff6ddc80e6d8f7384289f9ea978c4419c445c9d5af754a538bbe2",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_13:00:00",
+   "sha256": "464e55ace61cddbd395d8123c37d32461c36b06cbee88fee2456fda3d06c785f",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_14:00:00",
+   "sha256": "ace1fd1d24d71b85bf2f9bce2e77777ec27bfe3882e9a0cbf1d8bd8d404c860e",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_15:00:00",
+   "sha256": "ef47cfdee91eaea01c2e1b41263f7493fc8c6c72f8df8e4ccbe3ec3720e6643b",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_16:00:00",
+   "sha256": "678020cc37e8629f8777ed7d4b8c950c929d9f5355cd50dc2df477c48b89cdde",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_17:00:00",
+   "sha256": "080cb9f0d6515a5f820b2a75445bd46d002ea1cfc7959345cb14c688c872e925",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_18:00:00",
+   "sha256": "bf87fe060bee0170eae45480675000bc60c8624affd4569d806d038924c1e6e4",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_19:00:00",
+   "sha256": "5091b3b311d7c00386655e9c0b8a93ab436bd60238c0b154014321f224c7d268",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_20:00:00",
+   "sha256": "d73eec3a9d1316adfb7c9502608f356ffcbfbf197184422f2182302b6a80ed27",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_21:00:00",
+   "sha256": "a36a4f7fec91464e93bef04e12ed8e908da068591115ba1ed2e76b200e1ae730",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_22:00:00",
+   "sha256": "ece88f3e43f17d1b529b1ca5c964e58f8507b4ca40e1d75542e7a35c5802773d",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-13_23:00:00",
+   "sha256": "b488681ff25d0c64a4c36e35df1b58f6cb20d3d80edb4f37816597ae6a85eb86",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  },
+  {
+   "file": "wrfout_d01_2026-10-14_00:00:00",
+   "sha256": "f54d809d08749fbd7486870a6509eeba02afa59ff80cb14fe4a2960c749ea4fb",
+   "fields": {
+    "TGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "dimensionless",
+     "stagger": "Z"
+    },
+    "DRAINGR_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "mm",
+     "stagger": ""
+    },
+    "EP_PV_URB3D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 0,
+     "units": "W m{-2}",
+     "stagger": ""
+    },
+    "QGR_URB4D": {
+     "match": true,
+     "dims": [
+      "Time",
+      "south_north",
+      "west_east"
+     ],
+     "dtype": "float32",
+     "nonzero": 1733,
+     "units": "dimensionless",
+     "stagger": "Z"
+    }
+   }
+  }
+ ]
+}

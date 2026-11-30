@@ -1,0 +1,514 @@
+{
+  "schema": "wrf_gpu2.evidence_7cfdd8498c.p75_f1_rescore.v1",
+  "recorded_real_utc": "2026-10-24T23:30:00Z",
+  "critic": "evidence-d6adfe57ec VERDICT 6da22cbb74 FIX F1 (21:55Z)",
+  "preregistered_commit": "49a3636970dd375127055d78d43eb36ab8098146",
+  "rule": "PBL terms: |cand-ref| <= max(0.05*max_col|ref|, floor_col); floor_col = max_k(max_member-min_member) over the same original-only 25-member one-ULP ensemble as the approved Dtke floor (nominal included), measured per actual step",
+  "tools": {
+    "history_gate.py": "39be9bae0cfc0b8afcbde7f83bf78b5bc6b3ba109433ef644d3df29a318bcd8d",
+    "pristine_conditioning.py": "d8dae98b0e8544bee693d2c85b1e029784478ddbc88c2474adf220aec8c45a3a",
+    "twin_oracle.py": "79dce604b6ae5826eff755213fad3e420137bec77a1a7ad58d946d89039c0f7e",
+    "gate_controls.py": "a09135fb7a6ff6bf571244f6992d2b8df9f3bcad02b101d8f6d7a3aa77977084"
+  },
+  "source_for_original_driver": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/snapshot_p68",
+  "floor_protocol": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P25_original_conditioning",
+  "runs": {
+    "P75_day_oracle": {
+      "case": "wn3_d03_day",
+      "edmf": 1,
+      "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P26_twin_day_final",
+      "verdict": "ORIGINAL_TERM_GATE_PASS",
+      "result_sha256": "81a29f56df3c792baf214fd8715d17966c32a7de0d12e80c019edcd07cc55e61",
+      "references_identical_to": "P28_twin_day_oracle",
+      "steps": {
+        "1": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.6666669845581055,
+            "RQVBLTEN": 0.07766990291262135,
+            "RQCBLTEN": 0.04145486813022012,
+            "RQIBLTEN": 1.788139289971015e-06,
+            "RUBLTEN": 0.06773933501704578,
+            "RVBLTEN": 0.060120242319362915
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 12,
+            "RQVBLTEN": 0,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        },
+        "2": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.5882353807403166,
+            "RQVBLTEN": 0.05171308948388761,
+            "RQCBLTEN": 0.04679237131317606,
+            "RQIBLTEN": 2.6822089349565225e-06,
+            "RUBLTEN": 0.037998734844369046,
+            "RVBLTEN": 0.06319163534878554
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 12,
+            "RQVBLTEN": 0,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        }
+      }
+    },
+    "P75_night_oracle": {
+      "case": "wn3_d03_night",
+      "edmf": 1,
+      "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P29_twin_night_final",
+      "verdict": "ORIGINAL_TERM_GATE_PASS",
+      "result_sha256": "89b6b584ddaf6a424d2db0671d9628f990dd48ca9750bdff3eb9a784d7e6af33",
+      "references_identical_to": "P30_twin_night_oracle",
+      "steps": {
+        "1": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.6666669845581055,
+            "RQVBLTEN": 0.03690064949230885,
+            "RQCBLTEN": 0.0025962569858337214,
+            "RQIBLTEN": 2.0435878904747244e-06,
+            "RUBLTEN": 0.021941518545931696,
+            "RVBLTEN": 0.021448375010198435
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 9,
+            "RQVBLTEN": 0,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        },
+        "2": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.6666668256123481,
+            "RQVBLTEN": 0.04874011615371726,
+            "RQCBLTEN": 0.0029080679933453897,
+            "RQIBLTEN": 2.0435878904747244e-06,
+            "RUBLTEN": 0.011306167134815614,
+            "RVBLTEN": 0.028958411818149763
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 10,
+            "RQVBLTEN": 0,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        }
+      }
+    },
+    "P75_edmf0_day_oracle": {
+      "case": "wn3_d03_day",
+      "edmf": 0,
+      "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P32_edmf0_day",
+      "verdict": "ORIGINAL_TERM_GATE_PASS",
+      "result_sha256": "61fe6b76c3ed0c0a5a67d0365bb4de5d4f3a2cc372df37126a8d749249ce38da",
+      "references_identical_to": "P33_edmf0_day_oracle",
+      "steps": {
+        "1": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.6666667461395264,
+            "RQVBLTEN": 0.022988681135506464,
+            "RQCBLTEN": 6.314621308623934e-08,
+            "RQIBLTEN": 1.788139289971015e-06,
+            "RUBLTEN": 0.004948967903210838,
+            "RVBLTEN": 0.010660330462435998
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 11,
+            "RQVBLTEN": 1,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        },
+        "2": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.33333349227905273,
+            "RQVBLTEN": 0.033222083583538176,
+            "RQCBLTEN": 4.5831228938406144e-05,
+            "RQIBLTEN": 2.6822089349565225e-06,
+            "RUBLTEN": 0.01447679683258686,
+            "RVBLTEN": 0.032921308352623455
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 11,
+            "RQVBLTEN": 2,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        }
+      }
+    },
+    "P75_edmf0_night_oracle": {
+      "case": "wn3_d03_night",
+      "edmf": 0,
+      "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P34_edmf0_night",
+      "verdict": "ORIGINAL_TERM_GATE_PASS",
+      "result_sha256": "250e0f3abc918e4467944b311949489510bcca8344f663fe56f92753c43a5822",
+      "references_identical_to": "P35_edmf0_night_oracle",
+      "steps": {
+        "1": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.5,
+            "RQVBLTEN": 0.040983595504648314,
+            "RQCBLTEN": 1.8975519303036765e-06,
+            "RQIBLTEN": 2.0435878904747244e-06,
+            "RUBLTEN": 0.010893079969618054,
+            "RVBLTEN": 0.021965868979741555
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 13,
+            "RQVBLTEN": 0,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        },
+        "2": {
+          "passed": true,
+          "terms_passed": 21,
+          "terms": 21,
+          "closure_passed": true,
+          "pbl_worst_fraction_of_bound": {
+            "RTHBLTEN": 0.49999986588955325,
+            "RQVBLTEN": 0.03194839350914529,
+            "RQCBLTEN": 1.1221352168447757e-06,
+            "RQIBLTEN": 2.0435878904747244e-06,
+            "RUBLTEN": 0.0077334800065255215,
+            "RVBLTEN": 0.022284293334766895
+          },
+          "pbl_floor_dominant_columns": {
+            "RTHBLTEN": 11,
+            "RQVBLTEN": 0,
+            "RQCBLTEN": 0,
+            "RQIBLTEN": 0,
+            "RUBLTEN": 0,
+            "RVBLTEN": 0
+          }
+        }
+      }
+    }
+  },
+  "term_step_pass": 168,
+  "term_step_total": 168,
+  "closure_pass": 8,
+  "controls": {
+    "verdict": "CONTROLS_PASS",
+    "killed": 64,
+    "vacuous": 0,
+    "total": 64,
+    "receipt_sha256": "b2d1ab1321e67e8ed4a028c7c4037394b269274e72efb8609089d974345557c0",
+    "pairs": [
+      {
+        "oracle": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P75_day_oracle",
+        "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P26_twin_day_final",
+        "case": "wn3_d03_day",
+        "edmf": 1,
+        "steps": {
+          "1": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 2.034509088844061e-05,
+              "RQVBLTEN": 7.450580596923828e-09,
+              "RQCBLTEN": 1.8189894035458565e-09,
+              "RQIBLTEN": 2.9773208095988657e-19,
+              "RUBLTEN": 2.86102294921875e-06,
+              "RVBLTEN": 4.291534423828125e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.0625,
+              "RQVBLTEN": 0.003883495145631068,
+              "RQCBLTEN": 0.002072743406511006,
+              "RQIBLTEN": 8.940696449855076e-08,
+              "RUBLTEN": 0.003386966750852289,
+              "RVBLTEN": 0.003006012115968146
+            }
+          },
+          "2": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 2.034509088844061e-05,
+              "RQVBLTEN": 8.381903171539307e-09,
+              "RQCBLTEN": 1.7268177998630563e-09,
+              "RQIBLTEN": 2.956144985917508e-19,
+              "RUBLTEN": 2.864748239517212e-06,
+              "RVBLTEN": 4.291534423828125e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.041666656732559204,
+              "RQVBLTEN": 0.0025856544741943805,
+              "RQCBLTEN": 0.002339618565658803,
+              "RQIBLTEN": 1.3411044674782612e-07,
+              "RUBLTEN": 0.0018999367422184521,
+              "RVBLTEN": 0.0031595817674392773
+            }
+          }
+        },
+        "verdict": "CONTROLS_PASS"
+      },
+      {
+        "oracle": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P75_night_oracle",
+        "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P29_twin_night_final",
+        "case": "wn3_d03_night",
+        "edmf": 1,
+        "steps": {
+          "1": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 2.0345061784610152e-05,
+              "RQVBLTEN": 1.0244548320770264e-08,
+              "RQCBLTEN": 2.4814053034560857e-09,
+              "RQIBLTEN": 2.4530074152484538e-18,
+              "RUBLTEN": 5.0067901611328125e-06,
+              "RVBLTEN": 7.748603820800781e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.0625,
+              "RQVBLTEN": 0.0018450324746154426,
+              "RQCBLTEN": 0.0001298128492916861,
+              "RQIBLTEN": 1.0217939452373623e-07,
+              "RUBLTEN": 0.0010970759272965849,
+              "RVBLTEN": 0.0010724187505099217
+            }
+          },
+          "2": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 2.0345052234915784e-05,
+              "RQVBLTEN": 9.93409798866196e-09,
+              "RQCBLTEN": 2.433807821944356e-09,
+              "RQIBLTEN": 2.4665599424045226e-18,
+              "RUBLTEN": 5.0067901611328125e-06,
+              "RVBLTEN": 7.768510840833187e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.1176470656295963,
+              "RQVBLTEN": 0.002437005807685863,
+              "RQCBLTEN": 0.0001454033996672695,
+              "RQIBLTEN": 1.0217939452373623e-07,
+              "RUBLTEN": 0.0005653083567407807,
+              "RVBLTEN": 0.0014479205909074882
+            }
+          }
+        },
+        "verdict": "CONTROLS_PASS"
+      },
+      {
+        "oracle": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P75_edmf0_day_oracle",
+        "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P32_edmf0_day",
+        "case": "wn3_d03_day",
+        "edmf": 0,
+        "steps": {
+          "1": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 1.5258796338457614e-05,
+              "RQVBLTEN": 1.3504177331924438e-08,
+              "RQCBLTEN": 1.8189894035458565e-09,
+              "RQIBLTEN": 2.9773208095988657e-19,
+              "RUBLTEN": 2.9007605917286128e-06,
+              "RVBLTEN": 4.291534423828125e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.1666666865348816,
+              "RQVBLTEN": 0.0017574826055843143,
+              "RQCBLTEN": 3.157310654311967e-09,
+              "RQIBLTEN": 8.940696449855076e-08,
+              "RUBLTEN": 0.0002474483951605419,
+              "RVBLTEN": 0.0005330165231218
+            }
+          },
+          "2": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 1.5258792700478807e-05,
+              "RQVBLTEN": 1.1331081850585178e-08,
+              "RQCBLTEN": 1.7268177998630563e-09,
+              "RQIBLTEN": 2.956144985917508e-19,
+              "RUBLTEN": 3.655746695585549e-06,
+              "RVBLTEN": 3.9736623875796795e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.1250000558793528,
+              "RQVBLTEN": 0.001661104179176909,
+              "RQCBLTEN": 2.2915614469203076e-06,
+              "RQIBLTEN": 1.3411044674782612e-07,
+              "RUBLTEN": 0.0007238398416293431,
+              "RVBLTEN": 0.0016460654176311729
+            }
+          }
+        },
+        "verdict": "CONTROLS_PASS"
+      },
+      {
+        "oracle": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P75_edmf0_night_oracle",
+        "probe": "<USER_HOME>/wrf_validation/evidence-7cfdd8498c/P34_edmf0_night",
+        "case": "wn3_d03_night",
+        "edmf": 0,
+        "steps": {
+          "1": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 1.5258790881489404e-05,
+              "RQVBLTEN": 5.432714722530818e-09,
+              "RQCBLTEN": 2.5283952709287405e-09,
+              "RQIBLTEN": 2.4530074152484538e-18,
+              "RUBLTEN": 3.4570693969726562e-06,
+              "RVBLTEN": 7.728696800768375e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.0625,
+              "RQVBLTEN": 0.002049179775232416,
+              "RQCBLTEN": 9.487759651518384e-08,
+              "RQIBLTEN": 1.0217939452373623e-07,
+              "RUBLTEN": 0.0005446539984809028,
+              "RVBLTEN": 0.0010982934489870777
+            }
+          },
+          "2": {
+            "healthy": true,
+            "mutants": {
+              "G1_RQV_x1.5": "KILLED",
+              "G2_RQV_zero": "KILLED",
+              "G3_RQC_signflip": "KILLED",
+              "P1_Dtke_x2": "KILLED",
+              "P2_qBUOY_x1.1": "KILLED",
+              "P3_RTH_zero": "KILLED",
+              "P4_RU_signflip": "KILLED",
+              "P5_RV_x0.5": "KILLED"
+            },
+            "pbl_floor_max": {
+              "RTHBLTEN": 1.5258796338457614e-05,
+              "RQVBLTEN": 5.432714722530818e-09,
+              "RQCBLTEN": 1.6685817172401585e-09,
+              "RQIBLTEN": 2.4665599424045226e-18,
+              "RUBLTEN": 3.496803401503712e-06,
+              "RVBLTEN": 7.728696800768375e-06
+            },
+            "pbl_ratio_max": {
+              "RTHBLTEN": 0.06666666269302368,
+              "RQVBLTEN": 0.0015974196754572647,
+              "RQCBLTEN": 5.6106760842238784e-08,
+              "RQIBLTEN": 1.0217939452373623e-07,
+              "RUBLTEN": 0.0003866740003262761,
+              "RVBLTEN": 0.0011142146667383447
+            }
+          }
+        },
+        "verdict": "CONTROLS_PASS"
+      }
+    ]
+  },
+  "gpu_offline_rescore": "pre-registered: twin_oracle.py at 49a3636970 on <GPU run>/probe/components/* with --floors P25_original_conditioning and --source snapshot_p68; sealed in-launcher PBL verdict (history_gate 1599cdc3) does not qualify"
+}

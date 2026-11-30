@@ -7,6 +7,14 @@ WRF v4 GPU port — see `PROJECT_PLAN.md`).
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.6.0]
+
+- Acoustic pressure now uses the selected WRF hypsometric option. The first
+  RRTMG call uses WRF cloud fraction for supported inputs with hydrometeors.
+- Native nests use the selected `--namelist` for initialization and stepping.
+- Selected boundary, scalar, Thompson and radiation paths use revised GPU kernels.
+- [Release notes](release_notes/RELEASE_NOTES_v0.6.0.md)
+
 ## [0.5.2] — 2026-11-21
 
 - Scheduled SST and nudging files now follow the WRF domain clock for
@@ -171,7 +179,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 - [Release notes](release_notes/RELEASE_NOTES_v0.4.0.md) ·
   [Support matrix](docs/release/SUPPORT_MATRIX_v0.4.0.md) ·
   [Upgrade](docs/release/UPGRADE_v0.4.0.md) ·
-  [Source/receipt inventory](proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  [Source/receipt inventory](proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 
 ## [0.3.4] - 2026-10-10
 

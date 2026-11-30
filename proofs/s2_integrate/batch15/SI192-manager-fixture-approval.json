@@ -1,7 +1,0 @@
-{
-  "UTC": "2026-10-15T00:42:28.882688+00:00",
-  "verdict": "OK",
-  "authority": "Manager direct message",
-  "approved_commit": "4c866cec771f1b81a20df9bf7c433101c0904a49",
-  "message": "appends 53 approved NTU/CAM/boundary fields to the frozen NetCDF fixture, 174-field prefix + tail equality kept; post READY when green"
-}

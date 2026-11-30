@@ -1960,6 +1960,6 @@
   },
   "schema": "wrf_gpu2.v025.econ.loop_conversion_census.v1",
   "seconds_total": 81.52572485498968,
-  "source_tree": "<USER_HOME>/src/wrf_gpu2_wt/loop-launch-economy/src",
+  "source_tree": "evidence-8afd67138468",
   "source_tree_python_sha256": "b54a790d3a44e11b4ebd0efe0c9fbe478385192bfcf4e29847bc86b31415e389"
 }

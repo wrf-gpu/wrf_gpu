@@ -7,8 +7,8 @@ Answers: per-step totals, source/sink and boundary terms when provided, and
 relative drift from the first sample.
 Expected output schema: JSON with top-level `schema_version`, `diagnostic`,
 `input`, `measurements`, `units`, `status`, and `source_citations`.
-Source citations: `.agent/milestones/ROADMAP.md:78-88` names M4 invariants,
-and `.agent/milestones/ROADMAP.md:89-98` carries those checks into M6.
+Source citations: `evidence-560623fafd4d:78-88` names M4 invariants,
+and `evidence-560623fafd4d:89-98` carries those checks into M6.
 """
 
 from __future__ import annotations
@@ -100,7 +100,7 @@ def build_payload(input_path: Path) -> dict[str, Any]:
         "units": {"mass": "kg or Pa-column equivalent", "water": "kg", "kinetic_energy": "J", "dry_static_energy": "J"},
         "artifacts": {},
         "status": "OK" if states else "NO_STATES",
-        "source_citations": [".agent/milestones/ROADMAP.md:78-88", ".agent/milestones/ROADMAP.md:89-98"],
+        "source_citations": ["evidence-560623fafd4d:78-88", "evidence-560623fafd4d:89-98"],
     }
 
 

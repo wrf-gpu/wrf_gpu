@@ -19,11 +19,11 @@ from typing import Any
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-gpt-single-authority-attribution"
+SPRINT = REPO / "evidence-71eabc3cbdda"
 CONTRACT = SPRINT / "CONTRACT.md"
 CONTRACT_SHA256 = "08a2db93015a056133520bf1132acb4b0868969ff2eb215b297b924da6db2ed1"
 CONTRACT_COMMIT = "68d30d515d7cc4ce157de33528d97364d85dad55"
-AMENDMENT = REPO / ".agent/patches/2026-07-19-v0234-gpt-postfix-sp2-corrected-arm.md"
+AMENDMENT = REPO / "evidence-3ba068061220"
 AMENDMENT_SHA256 = "d60a18f69e7f0d5a231ce047483924ca3f24a217b67ff1d9ecb5d5cc3365fd71"
 AMENDMENT_COMMIT = "b7ef240c0c4f9916419f4dfa660c4a04fde51275"
 ACCEPTED_COMPONENT_HEAD = "672f55c0e6ac5ede82c288cdcaed63fd71a5e9a6"

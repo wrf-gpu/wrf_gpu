@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-17-v0234-pristine-wrf-step15-savepoint"
+SPRINT = ROOT / 'validation_records/historical/evidence-1d8dcc6e6aa7'
 WRF = Path("<USER_HOME>/src/wrf_pristine/WRF")
 WRF_COMMIT = "f52c197ed39d12e087d02c50f412d90d418f6186"
 

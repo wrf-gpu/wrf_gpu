@@ -45,11 +45,11 @@ no threshold or frozen rule was changed.
   branches, with each tool's actual scope. Implemented experimental tools are
   not collectively upgraded to full forecast qualification by this release check.
 
-Scope and original-WRF evidence: [terrain](../proofs/w44_topo/TOPO.md),
-[MYNN initialization](../proofs/w44_qsqseed/QSQSEED.md),
-[clock repair](../proofs/w44_e84fix/E84_FIX.md),
-[final composition](../proofs/w44_rc/FINAL_GATE_TABLE.json),
-[MYNN parameter scope](../proofs/w44_docs/receipts/DOC44_MYNN_SCOPE.json).
+Scope and original-WRF evidence: [terrain](../proofs/evidence_7ab4d5c114/TOPO.md),
+[MYNN initialization](../proofs/evidence_ecb9474921/QSQSEED.md),
+[clock repair](../proofs/evidence_fc23705177/E84_FIX.md),
+[final composition](../proofs/evidence_e357e673af/FINAL_GATE_TABLE.json),
+[MYNN parameter scope](../proofs/evidence_6a2b88c24d/receipts/DOC44_MYNN_SCOPE.json).
 
 ## What is not included
 
@@ -75,8 +75,8 @@ The five native-first comparisons against v0.4.3 are DIFFERENT. These are
 full-constant compiler-input SHA256 prefixes, not output checksums and not a
 fidelity comparison. The final registry-only composition carries the exact
 reviewed compiler inputs/native records. Full values and attribution are in
-[the identity table](../proofs/w44_rc/IDENTITY_TABLE.json) and
-[attribution](../proofs/w44_rc/IDENTITY_ATTRIBUTION.json).
+[the identity table](../proofs/evidence_e357e673af/IDENTITY_TABLE.json) and
+[attribution](../proofs/evidence_e357e673af/IDENTITY_ATTRIBUTION.json).
 
 | Program | v0.4.3 | v0.4.4 |
 |---|---|---|
@@ -115,7 +115,7 @@ The two cache-test failures reproduced on the exact baseline with persistent
 cache disabled and passed on both sources with the test cache enabled. A new
 reader-registry coverage failure was fixed by the reviewed metadata-only change.
 Test bodies and scientific tolerances were not weakened. See
-[CPU classification](../proofs/w44_rc/FINAL_GATE_TABLE.json).
+[CPU classification](../proofs/evidence_e357e673af/FINAL_GATE_TABLE.json).
 
 ### RW3: 72 hours against original CPU-WRF
 
@@ -149,7 +149,7 @@ maximum is 6.5775e-12 kg/kg. The exact frame/values match the registered
 v0.4.2 exception class. The Owner-approved manager decision explicitly applies
 that exception here; it is not a general waiver for zero-valued trace fields.
 
-The [separate approved decision](../proofs/w44_docs/receipts/MANAGER_DECISION_RW3_20261027.md)
+The [separate approved decision](../proofs/evidence_6a2b88c24d/receipts/MANAGER_DECISION_RW3_20261027.md)
 records RW3 PASS. The original `RW3_VERDICT.json` and raw D6 failures are
 unchanged; the disposition is recorded separately. Tenerife programs change
 through terrain shading, QSQ initialization and E84 clock work; no per-item
@@ -187,11 +187,11 @@ allocator/session/harness. The v0.3.2 repeats differed by 8.71%, above the
 registered 5% noise limit; the overall headline is invalid. These observations
 cannot support a resolved relative-speed claim. They are not the historical
 3.3 versus 4.8 s whole-process measurements, which used different conditions.
-[Original measured packet](../proofs/w44_perf/receipts/GPU_BENCH_OCT23.json).
+[Original measured packet](../proofs/evidence_7a473a75c5/receipts/GPU_BENCH_OCT23.json).
 
 ## Known issues and limits
 
-The [RC diagnostic ledger](../proofs/w44_rc/KNOWN_ISSUES_RC.md) remains binding:
+The [RC diagnostic ledger](../proofs/evidence_e357e673af/KNOWN_ISSUES_RC.md) remains binding:
 
 - A large kInput transpose fusion belongs to the component root graph without
   writer/output cadence. It has not been demonstrated as a canonical default
@@ -213,7 +213,7 @@ The [RC diagnostic ledger](../proofs/w44_rc/KNOWN_ISSUES_RC.md) remains binding:
 ## Evidence
 
 A compact source-bound snapshot of the numbers is in
-[release facts](../proofs/w44_docs/receipts/V044_RELEASE_FACTS.json). The authoritative
+[release facts](../proofs/evidence_6a2b88c24d/receipts/V044_RELEASE_FACTS.json). The authoritative
 owner report is `receipts/RW3D_20261027/RW3_VERDICT.json` under the RC artifact
 root; its SHA256, the CPU/identity tables and original performance packet hashes
 are recorded there. The raw source report remains distinct from the separate approved decision above.

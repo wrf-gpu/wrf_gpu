@@ -1,5 +1,5 @@
 {
-  "branch": "worker/gpt/v018-mp",
+  "branch": "review-ref-d6460f76f8cc",
   "date": "2026-06-16",
   "endpoint_classes": {
     "operational": "Operational GPU scan-wired and accepted by the runtime.",

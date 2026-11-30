@@ -5,7 +5,7 @@ wrfinput_d01..d03 by copies edited with its A1 operator (ALISIOS W1c build contr
 MU fixed, local theta/qv, incremental P/PH/AL/P_HYD, THM closed, PSFC diagnosed, all other fields
 preserved, land and outer zones bit-equal). Everything else is the base case byte for byte.
 
-v2/v3 trust model (critic cr-w44-launchers 2026-10-31T00:24:10Z F1-F5; 01:20:33Z R1/R2 in v3):
+v2/v3 trust model (critic evidence-89eeaefaf8 2026-10-31T00:24:10Z F1-F5; 01:20:33Z R1/R2 in v3):
   * the admission is read ONCE as pinned bytes and that parsed object is used throughout (F2);
   * the base case entry comes from a pinned manager admission and every base input byte is verified
     against its inventory before use (F1);
@@ -65,7 +65,7 @@ MOIST = ('QVAPOR', 'QCLOUD', 'QRAIN', 'QICE', 'QSNOW', 'QGRAUP')
 KEY_ENV = ('JAX_PLATFORMS', 'GPUWRF_FAST_DEFAULTS', 'PYTHONPATH', 'GPUWRF_JAX_CACHE', 'JAX_ENABLE_COMPILATION_CACHE')
 # Frozen R10 execution context (v3, critic R1): the released engine bundle 32ea753a, its traced-source
 # fingerprint [M: KEYS smoke + KP1, identical for all 4 programs], the exact key-relevant environment, CPU, dt.
-ENGINE_SRC = '<USER_HOME>/wrf_gpu2_lanes/v45-rc/runtime/bundle/src/src'
+ENGINE_SRC = '<USER_HOME>/wrf_validation/evidence-e28d0cd072/runtime/bundle/src/src'
 EXPECTED_CONTEXT = {
     'platform': 'cpu',
     'engine': {'gpuwrf_file': ENGINE_SRC + '/gpuwrf/__init__.py',
@@ -146,7 +146,7 @@ def load_base_case(admission_path, admission_sha, case_id):
 
 def check_admission(a, base_case, *, now=None):
     """R1-R3 on the already pinned+parsed admission object. Returns {name: row}."""
-    refuse_unless(a.get('schema') == SCHEMA and a.get('status') == 'ISSUED' and a.get('issued_by') == 'alisios_mgr',
+    refuse_unless(a.get('schema') == SCHEMA and a.get('status') == 'ISSUED' and a.get('issued_by') == 'release_operator',
                   'R1', 'schema/status/issuer')
     refuse_unless(isinstance(a.get('variant_id'), str) and bool(_ID_RE.match(a['variant_id'])), 'R1', 'variant_id syntax')
     refuse_unless(a.get('policy') in POLICIES, 'R1', 'unknown edit policy')

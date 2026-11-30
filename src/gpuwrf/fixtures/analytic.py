@@ -218,7 +218,7 @@ def _manifest(payload: FixturePayload, sample_path: Path, seed: int) -> dict[str
         "generation_command": f"python scripts/generate_analytic_fixtures.py --seed {seed} --out fixtures/samples/",
         "external_uri": None,
         "sample_slice_path": rel_sample,
-        "git_commit": "worker/gpt/m1-analytic-fixtures",
+        "git_commit": "review-ref-d9ca9525f672",
         "license_notes": "Analytic synthetic fixture generated in-repository; no external data license.",
         "variables": [
             {

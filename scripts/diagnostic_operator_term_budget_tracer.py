@@ -8,7 +8,7 @@ for buoyancy, pressure restoring, density coupling, theta transport, Rayleigh,
 smdiv, and boundary forcing terms.
 Expected output schema: JSON with top-level `schema_version`, `diagnostic`,
 `input`, `measurements`, `units`, `status`, and `source_citations`.
-Source citations: `.agent/sprints/2026-05-23-m6x-warm-bubble-failure-diagnostic/diagnostic-report.md:71-90`
+Source citations: `evidence-b1862fd90490:71-90`
 records the first-substep RHS decomposition, and `src/gpuwrf/dynamics/acoustic_wrf.py:735-747`
 contains the current named recurrence terms.
 """
@@ -86,7 +86,7 @@ def build_payload(input_path: Path) -> dict[str, Any]:
         "artifacts": {},
         "status": "OK" if terms else "NO_TERMS",
         "source_citations": [
-            ".agent/sprints/2026-05-23-m6x-warm-bubble-failure-diagnostic/diagnostic-report.md:71-90",
+            "evidence-b1862fd90490:71-90",
             "src/gpuwrf/dynamics/acoustic_wrf.py:735-747",
         ],
     }

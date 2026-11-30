@@ -6,6 +6,7 @@ from dataclasses import replace
 import jax
 import jax.numpy as jnp
 import numpy as np
+import pytest
 
 from gpuwrf.contracts.grid import BCMetadata, GridSpec, Projection, TerrainProvenance, VerticalCoord
 from gpuwrf.contracts.state import State, _state_field_shapes
@@ -17,6 +18,7 @@ from gpuwrf.diagnostics.conservation_budget import (
     compute_conservation_budget,
     dry_column_mass_kg,
     layer_dry_mass_kg,
+    layer_dry_pressure_pa,
     mass_cell_area_m2,
 )
 
@@ -107,6 +109,29 @@ def _scalar(value) -> float:
     return float(np.asarray(value))
 
 
+@pytest.mark.parametrize("hybrid", [False, True], ids=["wrf-sigma", "wrf-hybrid"])
+def test_dry_layer_pressure_uses_wrf_face_pressures(hybrid):
+    grid = _grid(nx=3, ny=2)
+    eta = np.asarray(grid.eta_levels)
+    top = grid.vertical.top_pressure_pa
+    c3f = np.array([1.0, 0.5, 0.125, 0.0, 0.0]) if hybrid else eta
+    c4f = (eta - c3f) * (100000.0 - top)
+    eta_mass = 0.5 * (eta[:-1] + eta[1:])
+    c3h = 0.5 * (c3f[:-1] + c3f[1:])
+    c1f = np.concatenate(([1.0], np.diff(c3h) / np.diff(eta_mass), [float(not hybrid)]))
+    c2f = (1.0 - c1f) * (100000.0 - top)
+    grid = replace(grid, metrics=replace(grid.metrics, c1f=c1f, c2f=c2f, c3f=c3f, c4f=c4f))
+    state = _state(grid)
+
+    mu = np.asarray(state.mu_total)
+    face_pressure = c3f[:, None, None] * mu + c4f[:, None, None] + top
+    expected = face_pressure[:-1] - face_pressure[1:]
+    dp = np.asarray(layer_dry_pressure_pa(state, grid))
+    np.testing.assert_allclose(dp, expected, rtol=0, atol=1e-10)
+    assert (dp > 0).all()
+    np.testing.assert_allclose(dp.sum(axis=0), mu, rtol=0, atol=1e-10)
+
+
 def test_budget_terms_use_wrf_mass_area_units_and_precip_evap():
     grid = _grid()
     state = _state(grid)
@@ -127,6 +152,8 @@ def test_budget_terms_use_wrf_mass_area_units_and_precip_evap():
     area = mass_cell_area_m2(grid)
     layer_mass = layer_dry_mass_kg(state, grid)
     dry_mass = dry_column_mass_kg(state, grid)
+    expected_basic_dp = -np.diff(np.asarray(grid.eta_levels))[:, None, None] * np.asarray(state.mu_total)
+    np.testing.assert_array_equal(layer_dry_pressure_pa(state, grid), expected_basic_dp)
     expected_qtot = state.qv + state.qc + state.qr + state.qi + state.qs + state.qg
     expected_precip = jnp.sum(
         (state.rain_acc + state.snow_acc + state.graupel_acc + state.ice_acc) * area

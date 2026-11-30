@@ -35,7 +35,7 @@ from scripts import v0234_first_interval_momentum_wrf_reassemble as wrf  # noqa:
 from scripts import v0234_s1_dyn_attribution_fable5 as s1  # noqa: E402
 
 SCHEMA = "gpuwrf.v0234.s1-authentic-operator-ledger.v1"
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 OUTPUT = SPRINT / "operator-ledger-proof.json"
 FIXED_RUN = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Analytic cost model for multi-GPU wrf_gpu (lane o2-multigpu M4). Pure Python; every output number is [I].
+"""Analytic cost model for multi-GPU wrf_gpu (lane evidence-a480da131e M4). Pure Python; every output number is [I].
 
 Deep-halo decomposition (stage 1, src/gpuwrf/parallel): each of P = px*py tiles runs the unmodified step on
 (owned + 2H per internal axis) columns, H = k*R + 5 + 1 with R = 24 + 1 + ns//2 + ns + 1 (tile_driver.required_halo);
@@ -116,7 +116,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--bcol", type=float, default=7892.0,
                     help="exchanged carry bytes per column (default 7892 [M CPU]: release carry, live-leaf set, PROD d01 "
-                         "nz=44, proofs/o2_multigpu/release_bytes_probe.py; all horizontal leaves 10184)")
+                         "nz=44, proofs/evidence_a480da131e/release_bytes_probe.py; all horizontal leaves 10184)")
     ap.add_argument("--halo", type=int, default=None, help="per-step halo override (e.g. a measured radius); default analytic")
     ap.add_argument("--shadow-length-m", type=float, default=None, help="enabled topographic shadow length (omit if disabled)")
     ap.add_argument("--dx-m", type=float, default=3000.0, help="dx of the selected shadow configuration")

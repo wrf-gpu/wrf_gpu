@@ -44,7 +44,7 @@ def _table(tmp_path: Path) -> Path:
 # v0.25 S3 calendar amendment (2026-09-23): the expected values below are the
 # compiled WRF ``read_CAMgases`` on this table (WRF's preprocessed
 # module_ra_clWRF_support.f90 sha256 b8e02d7e..., WRF gfortran flags, julian =
-# REAL(dayOfYear_r8) - 1.0; oracle in .agent/sprints/2026-09-23-v0250-s3-date-
+# REAL(dayOfYear_r8) - 1.0; oracle in evidence-05e472ad1ea2
 # correct-ghg-cache/wrf_clwrf_oracle).  The ORIGINAL host values pinned before
 # the amendment came from a one-based-calendar replay that ran 12 h ahead of WRF.
 _WRF_ORACLE_2025_03_01T00Z = (

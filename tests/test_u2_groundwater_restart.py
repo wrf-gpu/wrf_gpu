@@ -65,7 +65,7 @@ def test_run_options_reach_actual_noah_driver(monkeypatch,run):
     monkeypatch.setenv("GPUWRF_NOAHMP_NATIVE_REAL","1")
     monkeypatch.setenv("GPUWRF_NOAHMP_COLUMN_KERNELS","0")
     jax.clear_caches()
-    path=ROOT/"tests/v025/b_noahmp/test_snow_wrf_order_oracle.py"
+    path=ROOT/"tests/v025/noahmp_kernels/test_snow_wrf_order_oracle.py"
     spec=importlib.util.spec_from_file_location("groundwater_columns",path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     columns=json.loads((path.parent/"fixtures/swiss_snow_wrf_order.json").read_text())["columns"][:1];c=module._build(columns)
     from gpuwrf.physics.noahmp.groundwater_options import GroundwaterState

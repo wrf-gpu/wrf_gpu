@@ -1,8 +1,0 @@
-c18 rc=1 wall=33s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 32.12377405166626}
-c19 rc=1 wall=43s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 40.85836148262024}
-c20 rc=1 wall=40s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 39.31162452697754}
-c22 rc=1 wall=45s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 43.0199236869812}
-c23 rc=1 wall=34s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 32.999807596206665}
-c24 rc=1 wall=48s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 46.19972848892212}
-c65 rc=1 wall=55s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 53.774102449417114}
-c88 rc=1 wall=51s {"lowered": false, "error": "nested forecast failed (TypeError: float() argument must be a string or a real number, not 'dict')", "wall_s": 49.2859320640564}

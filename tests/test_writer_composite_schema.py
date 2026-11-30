@@ -14,7 +14,7 @@ from gpuwrf.io.wrfout_writer import (
 )
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 
-ORIGINAL = json.loads((Path(__file__).parents[1] / 'proofs/t_writer/cpu_schema.json').read_text())['variables']
+ORIGINAL = json.loads((Path(__file__).parents[1] / 'proofs/evidence_940c5be611/cpu_schema.json').read_text())['variables']
 
 
 @pytest.mark.parametrize('mp',[17,18,19,21,22])
@@ -223,7 +223,7 @@ def test_stochastic_spectral_history_copies_pristine_coefficients_in_host_batch(
     import jax
     from gpuwrf.physics.stochastic_driver import StochasticCarry,PatternCarry
     from gpuwrf.io.stochastic_schema import history_fields,SPECTRAL_FIELDS
-    with np.load(Path(__file__).parent/'fixtures/u2_stoch_real4.npz') as reference:
+    with np.load(Path(__file__).parent/'fixtures/evidence_63791d3e12_real4.npz') as reference:
         expected={f'SPFORC{part}{suffix}':reference[f'{kind}_{step}'].copy()
             for suffix,step in ((2,0),(3,1),(4,2)) for part,kind in (('C','cosine'),('S','sine'))}
     assert all(np.count_nonzero(v) for v in expected.values())

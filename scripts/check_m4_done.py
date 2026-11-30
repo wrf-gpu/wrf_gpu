@@ -4,7 +4,7 @@
 Mirrors check_m1/m2/m3_done.py. Prints JSON `{ok, errors, sprints_closed}`.
 Exit 0 if ok, 1 otherwise.
 
-Assertions documented in .agent/goals/M4-DONE.md.
+Assertions documented in evidence-40388f180bdd.
 """
 
 from __future__ import annotations
@@ -166,7 +166,7 @@ def check_m4_artifacts(errors: list[str]) -> None:
 def check_milestone_closeout(errors: list[str]) -> None:
     closeout = ROOT / ".agent" / "decisions" / "MILESTONE-M4-CLOSEOUT.md"
     if not closeout.exists():
-        errors.append("missing .agent/decisions/MILESTONE-M4-CLOSEOUT.md")
+        errors.append("missing evidence-1412cbd93b04")
     plan = ROOT / ".agent" / "milestones" / "M4-minimal-dycore.md"
     if plan.exists():
         text = plan.read_text()

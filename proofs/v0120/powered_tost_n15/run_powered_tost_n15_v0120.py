@@ -39,7 +39,7 @@ import numpy as np
 from netCDF4 import Dataset
 
 # ── Path bootstrap — MUST come before any gpuwrf import ────────────────────────
-ROOT = Path(__file__).resolve().parents[3]   # .../worktrees/v0120-tostprep
+ROOT = Path(__file__).resolve().parents[3]   # .../evidence-d33d1a32a779
 SRC = ROOT / "src"
 for _p in [str(SRC), str(ROOT)]:
     if _p not in sys.path:

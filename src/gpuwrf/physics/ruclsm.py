@@ -5,7 +5,7 @@ internal ``SOILVEGIN``, ``SFCTMP``, ``SOIL``, ``SNOWSOIL``, ``SOILTEMP``,
 ``SNOWTEMP``, ``SOILMOIST``, ``SOILPROP``, ``TRANSF``, ``VILKA``, ``QSN``) plus
 ``RUCLSMINIT`` and the ``RUCLSM_SOILVEGPARM`` table reader.
 
-Design (wave O1, lane o1-ruc):
+Design (wave O1, lane evidence-bf4f97b13d):
 
 * column-vectorised: every per-point scalar of the Fortran is a ``(ncol,)`` array,
   every soil profile ``(ncol, nzs)``; all ``if`` branches are ``jnp.where`` so the

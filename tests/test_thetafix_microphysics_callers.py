@@ -19,7 +19,7 @@ from gpuwrf.contracts.state import State, _state_field_shapes
 from gpuwrf.coupling import scan_adapters as adapters
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT/"proofs/t_thetafix"
+PROOF = ROOT/"proofs/evidence_4eb1506c8c"
 SCHEMES = {1:"kessler",3:"wsm3",4:"wsm5",6:"wsm6",10:"morrison",13:"sbu_ylin",14:"wdm5",97:"goddard"}
 FIELDS = ("theta","qv","qc","qr","qi","qs","qg","Ni","Ns","Nr","Ng","Nn","Nc")
 

@@ -1,6 +1,6 @@
 """Fused Pallas kernels for the implicit vertical w/phi solve (M2 bake-off).
 
-Sprint ``.agent/sprints/2026-09-17-v0250-m2-fused-bakeoff``: ONE fused module
+Sprint ``evidence-9a70fa0f05d8``: ONE fused module
 for the #1 launch family of the operational timestep (M2 census
 ``<DATA_ROOT>/wrf_gpu2/v025/m2/census/m2_launch_census.json``):
 ``dycore.vertical_implicit``.  Per timestep (RK3, ``acoustic_substeps=10``)

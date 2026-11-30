@@ -1,9 +1,0 @@
-{
-  "UTC": "2026-10-14T23:23:48.772071+00:00",
-  "approved_commit": "32c105f21bdba069fbdc3f5a11ff50c3e8922868",
-  "verdict": "OK",
-  "authority": "Manager direct message",
-  "message": "integration-fix 32c105f21 reviewed \u2014 OK (stub kethl for scheme 12 only, no assertion change). Finish batch 14 and post READY-FOR-MERGE.",
-  "test_receipt": "SI165-focus.json:64PASS",
-  "product_change": false
-}

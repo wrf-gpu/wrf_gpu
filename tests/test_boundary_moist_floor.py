@@ -1,4 +1,4 @@
-"""Root lateral boundary moist/scalar floor: WRF has none (review-f2b RFB02).
+"""Root lateral boundary moist/scalar floor: WRF has none (evidence-0d2fa3d1db RFB02).
 
 Pristine WRF applies moist/scalar boundaries only as tendencies
 (relax_bdy_scalar / spec_bdy_scalar -> rk_update_scalar) with no positivity

@@ -24,7 +24,7 @@ sys.path.insert(0, str(REPO / "src"))
 from scripts import v0234_first_interval_momentum_wrf_reassemble as wrf  # noqa: E402
 from scripts import v0234_s1_operator_ledger as parent  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 OUTPUT = SPRINT / "pgf-component-ledger.json"
 DUMPS = parent.LEDGER / "dumps_pgf_inputs1"
 RUN = parent.LEDGER / "run_pgf_inputs1"

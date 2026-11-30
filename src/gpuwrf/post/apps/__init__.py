@@ -9,7 +9,7 @@ PRODUCT_NAMES = ("app_wind", "app_solar", "app_icing", "app_fire", "app_fwi", "a
 
 
 def register_products():
-    """Register with the u1-post core; safe to call more than once."""
+    """Register with the evidence-fd31ab6e03 core; safe to call more than once."""
     from ..registry import PRODUCTS, register
     from . import dataset as d
 

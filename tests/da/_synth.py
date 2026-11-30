@@ -78,7 +78,7 @@ PARAMS = an.LetkfParams(stride_h=1, stride_v=1, rtps_alpha=0.0, rebalance=False,
 
 
 def hydrostatic_case(nz=20, ny=12, nx=14, p_top=5000.0, seed=0):
-    """Hybrid-coordinate geometry + a near-hydrostatic control frame (the tests/a1_da synthetic_geo construction),
+    """Hybrid-coordinate geometry + a near-hydrostatic control frame (the tests/letkf synthetic_geo construction),
     enough for ``state_io.rebalance_increment`` and ``analysis_mean_fields``."""
     from gpuwrf.assimilation.letkf.state_io import balance_state
     from gpuwrf.init.real_init.types import CP, CVPM, P1000MB, R_D, T0

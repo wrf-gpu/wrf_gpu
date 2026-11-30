@@ -20,7 +20,7 @@ from jax.experimental.pallas import triton as pt
 from gpuwrf.dynamics.core.acoustic import AcousticCoreConfig, AcousticCoreState
 from gpuwrf.kernels import fused_vertical_implicit as vi
 
-# GPUWRF_ACOUSTIC_NO_MU_FLOOR (b-core ledger row 7, default off): drop the non-WRF dry-mass floor of the mass kernel
+# GPUWRF_ACOUSTIC_NO_MU_FLOOR (dynamics-core ledger row 7, default off): drop the non-WRF dry-mass floor of the mass kernel
 # (specified/nested domains scale the mu tendency when mu would fall below max(1, .5*mut); its scale 0 for a nonfinite
 # tendency never masked it, NaN*0 = NaN).
 # WRF advance_mu_t has no floor; release-case census counted 0 events (native_mass_guard_events) -> bit-neutral there.
@@ -134,7 +134,7 @@ def _check(state, cfg,*,apply_boundary_forcing=False):
         raise ValueError("w_damping must be 0 or 1")
 
 
-def _uv_kernel(r, out, *, nz, ny, nx, block, cfg):
+def _uv_kernel(r, out, *, nz, ny, nx, block, cfg, fuse_boundary=False, interpret=False):
     uv_masked = os.environ.get("GPUWRF_ACOUSTIC_UV_MASKED", "0") == "1"
     flat = pl.program_id(0)*block + jnp.arange(block, dtype=jnp.int32)
     dt, dx, dy, emdiv = (r["s"][i] for i in range(4))
@@ -201,13 +201,26 @@ def _uv_kernel(r, out, *, nz, ny, nx, block, cfg):
         mu_r = _load(r["mu_work"], (yr,xr),valid)
         bracket = _load(r["rdnw"],(k,),valid)*(dpn(k+1)-dpn(k)) - .5*(c1*mu_l+c1*mu_r)
         grad = grad + ratio/dd*(right("php_stage")-left("php_stage"))*bracket
-        val = _load(r[axis],(k,y,x),valid) + dt*_load(r[axis+"_tend"],(k,y,x),valid)
+        if "u_ref" in r:
+            from gpuwrf.kernels.acoustic_stage import initial_uv
+            previous = initial_uv(r, axis, k, y, x, valid, interpret)
+        else:
+            previous = _load(r[axis],(k,y,x),valid)
+        val = previous + dt*_load(r[axis+"_tend"],(k,y,x),valid)
         val = val - dt*_load(r["cq"+axis],(k,y,x),valid)*grad
         mudf_diff = _load(r["mudf"],(yr,xr),valid)-_load(r["mudf"],(yl,xl),valid)
         damping = (-emdiv*dd*mudf_diff / _load(r["msfuy"],(y,x),valid,1.) if axis == "u" else
                    -emdiv*dd*mudf_diff * _load(r["msfvx_inv"],(y,x),valid))
         val = val + c1*damping
-        val = jnp.where(active,val,_load(r[axis],(k,y,x),valid))
+        if "u_ref" in r:
+            val = jnp.where(active,val,previous)
+        else:
+            val = jnp.where(active,val,_load(r[axis],(k,y,x),valid))
+        if fuse_boundary and axis + "_work_bdy" in r:
+            width = cfg.spec_zone
+            ring = (y < width) | (y >= fy-width) | (x < width) | (x >= fx-width)
+            rate = _load(r[axis + "_work_bdy"], (k,y,x), valid & ring)
+            val = jnp.where(ring, previous + dt*rate, val)
         _store(out[axis],(k,y,x),val,valid)
         accum = "ru_m" if axis == "u" else "rv_m"
         _store(out[accum],(k,y,x),_load(r[accum],(k,y,x),valid)+val,valid)
@@ -533,7 +546,7 @@ def _w_p2_kernel(r, out, *, nz, ny, nx, block, cfg):
 
 def _dampmag(dts, dampcoef, *, precomputed=None):
     """WRF advance_w ``dampmag = dts*config_flags%dampcoef`` (module_small_step_em.F:1284), a REAL product at run
-    time; the Python product is float64 rounded once (w44-constfold)."""
+    time; the Python product is float64 rounded once (evidence-59c80ecaa4)."""
     return real_scalar_product(dts, dampcoef) if precomputed is None else precomputed
 
 
@@ -746,7 +759,7 @@ def _w_boundaries(before,after,cfg):
 def acoustic_substep_fp32(state: AcousticCoreState, *, coefficients: dict,
                           cfg: AcousticCoreConfig, emdiv=.01, smdiv=.1,
                           interpret=False, return_guard_events=False,
-                          apply_boundary_forcing=False):
+                          apply_boundary_forcing=False, fuse_uv=False, first_prep=None):
     """Four kernels, no domain-wide vertical loops and no host transfers."""
     _check(state,cfg,apply_boundary_forcing=apply_boundary_forcing)
     before=state
@@ -756,11 +769,17 @@ def acoustic_substep_fp32(state: AcousticCoreState, *, coefficients: dict,
             raise TypeError(f"{name} coefficients must be fp32")
     args={name:value for name,value in state.to_dict().items() if value is not None}
     args["s"]=jnp.asarray([cfg.dt,cfg.dx,cfg.dy,emdiv],jnp.float32)
-    uv=_call(lambda r,o:_uv_kernel(r,o,nz=nz,ny=ny,nx=nx,block=128,cfg=cfg),
+    if first_prep is not None:
+        # Pass saved velocities in the work slots so opaque operands cannot keep the
+        # materialized coupled_work arrays live. initial_uv rebuilds exactly those values.
+        args.update(u=state.u_1, v=state.v_1, u_ref=first_prep.u_1, v_ref=first_prep.v_1,
+                    muus=first_prep.muus, muvs=first_prep.muvs)
+    uv=_call(lambda r,o:_uv_kernel(r,o,nz=nz,ny=ny,nx=nx,block=128,cfg=cfg,
+                                   fuse_boundary=fuse_uv, interpret=interpret),
              args,{name:_shape(getattr(state,name)) for name in ("u","v","ru_m","rv_m")},
              ((max(state.u.size,state.v.size)+127)//128,),name="b_core_uv_fp32",interpret=interpret)
     state=state.replace(**uv)
-    if apply_boundary_forcing:state=_uv_boundaries(before,state,cfg)
+    if apply_boundary_forcing and not fuse_uv:state=_uv_boundaries(before,state,cfg)
     args={name:value for name,value in state.to_dict().items() if value is not None}
     args["s"]=jnp.asarray([cfg.dt,1./cfg.dx,1./cfg.dy,cfg.epssm],jnp.float32)
     outs={name:_shape(getattr(state,name)) for name in ("mu","mu_work","muts","mudf","muave","ww","ww_m","theta_coupled_work","t_2ave")}

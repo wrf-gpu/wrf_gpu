@@ -30,7 +30,7 @@ _STREAMS = {"skebs": ("iseed_skebs",), "sppt": ("iseed_sppt",),
             "spp": ("iseed_spp_conv", "iseed_spp_pbl", "iseed_spp_lsm")}
 _GAUSSIAN = {"sppt": ("sppt",), "spp": ("spp_conv", "spp_pbl", "spp_lsm")}
 _EVIDENCE = "v0.4.0 final validation, Swiss d01 3 km 24 h, GPU vs original CPU-WRF frozen D6 PASS"
-# Rows are complete &physics edits of one D6-PASS v0.4.0 composite (v-prep case id), all with
+# Rows are complete &physics edits of one D6-PASS v0.4.0 composite (evidence-689a1c6733 case id), all with
 # Noah-MP (sf_surface_physics=4) and otherwise the default Swiss namelist. e41 = that composite's
 # cubin-gate verdict (FAIL rows are D6-PASS but carry the disclosed opt-in E41 flags).
 MULTIPHYSICS = (
@@ -126,7 +126,7 @@ def check_spectra(config):
 
     Original WRF 4.7.1 does not refuse: for a Gaussian scale far above the domain size its REAL
     normalization underflows, the spectral coefficients become NaN and the clipped pattern is the
-    constant +cutoff (v-prep c41, Swiss 126 km domain: PATTERN_SPP_PBL = 0.3, RAND_PERT = 0.09).
+    constant +cutoff (evidence-689a1c6733 c41, Swiss 126 km domain: PATTERN_SPP_PBL = 0.3, RAND_PERT = 0.09).
     """
     cfg = bind_stochastic(config, "d01")
     if cfg is None:
@@ -218,7 +218,7 @@ def build_members(mode, base_text, config, *, members=None, schemes=None, length
             text = _set_keys(text, "physics", {k: [v]*max_dom for k, v in physics.items()})
             info["physics_row"] = row[0]
             info["physics"] = dict(physics)
-            info["evidence"] = f"{_EVIDENCE} (v-prep {row[2]}); E41 {row[3]}"
+            info["evidence"] = f"{_EVIDENCE} (evidence-689a1c6733 {row[2]}); E41 {row[3]}"
             if sf_surface != 4:
                 info["qualification_note"] = (f"row qualified with Noah-MP sf_surface_physics=4; this case uses "
                                               f"{sf_surface}: UNQUALIFIED combination")

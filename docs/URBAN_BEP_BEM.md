@@ -50,9 +50,9 @@ other `GR_TYPE` values are refused at load.
 With both extensions off, BEM history writes WRF's `QGR_URB4D` (held
 Noah-MP-initialized top-layer soil moisture, reset to 0 on urban columns) and
 +0 `TGR_URB4D`/`DRAINGR_URB3D`/`EP_PV_URB3D`, bit-identical to original CPU-WRF
-(proofs/t_classd/URBAN_CPU_ALL_FRAMES.json); checkpoints carry `QGR_URB3D`.
+(proofs/evidence_7a57fa3f6e/URBAN_CPU_ALL_FRAMES.json); checkpoints carry `QGR_URB3D`.
 The PV and green-roof branches are checked against pristine WRF column by column
-(proofs/w41_writergaps/README.md), including a constructed green-soil/roof
+(proofs/evidence_03514a3b0d/README.md), including a constructed green-soil/roof
 temperature contrast that exercises `wall_gr`. A 9 h GPU run with both
 extensions on finishes with finite output and writes all four fields every hour;
 that shows the branches run, not that the forecast matches CPU-WRF, which has not

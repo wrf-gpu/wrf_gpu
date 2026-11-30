@@ -20,7 +20,7 @@ from v0234_wrf_sint_source_oracle import sint_full
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-13-v0234-nested-boundary-science-repair"
+SPRINT = REPO / "evidence-75432ae8c9c2"
 ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z"
@@ -36,13 +36,13 @@ WRF = Path("<USER_HOME>/src/wrf_pristine/WRF")
 RETRY20 = ROOT / "gpu_validation_retry20_relative_rmse_3ee02c19"
 SEALED_NI_V10_AUTHORITY = (
     REPO
-    / ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/authority-proof.json"
+    / "evidence-cc940215f189"
 )
 WRF_SOURCE_AUTHORITY = SPRINT / "wrf-source-authority.json"
 CANDIDATE_OFF_AUTHORITY = SPRINT / "candidate-off-e0d0-proof.json"
 FINAL_P1_REVIEW_DIR = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-corrected-validation-review/"
-    ".agent/sprints/2026-07-14-v0234-nested-boundary-science-repair-rereview"
+    "evidence-c1444353ee9b"
+    "evidence-b46038d179f8"
 )
 FINAL_P1_REVIEW = {
     "independent_rereview": FINAL_P1_REVIEW_DIR / "independent-rereview.md",

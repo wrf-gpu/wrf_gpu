@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# RunPod (or any multi-GPU Linux box) setup for the wrf_gpu multi-GPU tests (lane o2-multigpu).
+# RunPod (or any multi-GPU Linux box) setup for the wrf_gpu multi-GPU tests (lane evidence-a480da131e).
 #   bash scripts/runpod/setup.sh [WORKDIR]          (run from a checkout of the branch under test)
 # Installs into a venv: JAX 0.10 CUDA 13 (same pins as the release workstation), this checkout (-e), WRF v4.7.1
 # runtime tables (GPUWRF_WRF_ROOT), and records the hardware/topology facts the tests depend on.

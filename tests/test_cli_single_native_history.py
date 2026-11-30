@@ -63,7 +63,7 @@ def test_shared_swiss_header_and_initialized_surface_match_original_cpu_wrf():
     from gpuwrf.io.gen2_accessor import Gen2Run
     from gpuwrf.io.wrf_history_metadata import wrf_history_global_attributes
     source = Path(__file__).resolve().parents[1]/'examples/switzerland_d01'
-    truth = Path('<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_00:00:00')
+    truth = Path('<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_00:00:00')
     if not truth.exists():
         pytest.skip('original Swiss CPU-WRF reference not mounted')
     attrs = wrf_history_global_attributes(source/'wrfinput_d01', Gen2Run(source).namelist, 'd01', 18)

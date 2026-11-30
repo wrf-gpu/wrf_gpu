@@ -11,7 +11,7 @@ from gpuwrf.io import cammg_config
 
 @pytest.fixture
 def refused_mp11(monkeypatch):
-    # mp11 is GPU-admitted since the stock-Triton column (t-cammgws); keep the
+    # mp11 is GPU-admitted since the stock-Triton column (evidence-672e0b1147); keep the
     # admission-order infrastructure covered with a refused set of {11}.
     monkeypatch.setattr(cammg_config, "GPU_REFUSED_MP_PHYSICS", frozenset({11}))
 

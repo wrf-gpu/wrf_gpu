@@ -1,4 +1,4 @@
-"""Generated literal Milbrandt-Yau local processes; regenerate with proofs/s2_milbrandt/generate_point.py.
+"""Generated literal Milbrandt-Yau local processes; regenerate with proofs/evidence_3814186382/generate_point.py.
 Pristine source SHA256: 76d11c00976f3c7dac30ff6ebb3efac1698bf43c13131b3aae43e464f22d23e5
 """
 import jax.numpy as jnp

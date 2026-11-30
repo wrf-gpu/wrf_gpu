@@ -27,7 +27,7 @@ from gpuwrf.validation.savepoint_io import read_savepoint, write_savepoint
 from gpuwrf.validation.savepoint_schema import Savepoint, SavepointMetadata, VariableMetadata, load_tolerance_ladder
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-25-m6b5-full-dycore-step-parity"
+SPRINT = ROOT / "evidence-6acc59ba4012"
 WRF_COMMIT = "115e5756f98ee2370d62b6709baac6417d8f7338"
 COMPARE_FIELDS = FULL_STATE_FIELDS
 SOURCE_WRFOUT = DEFAULT_GEN2_WRFOUT

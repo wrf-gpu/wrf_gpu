@@ -2,7 +2,7 @@
 
 The daily product loop currently blocks the GPU compute loop on the synchronous
 NetCDF write of every hour (``execute_daily_pipeline`` -> ``write_wrfout_netcdf``).
-The GPT wall-clock analysis (``.agent/reviews/2026-06-01-gpt-wallclock-
+The GPT wall-clock analysis (``evidence-157af3d88063
 optimization.md`` idea #3) measured this synchronous output/CPU work at ~110 s on
 the d02 24h path and ~176 s on d03 24h -- all of it serialized in front of the
 next forecast hour.

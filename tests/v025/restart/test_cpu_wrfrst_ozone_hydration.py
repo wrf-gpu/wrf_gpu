@@ -24,7 +24,7 @@ def original_restart(tmp_path_factory):
     if os.environ.get('GPUWRF_DYN_RK_FP32') != '1' or os.environ.get('GPUWRF_NEST_O3_FROM_PARENT') != '1':
         pytest.skip('requires native release carries; set GPUWRF_FAST_DEFAULTS=1')
     directory = Path(os.environ.get('GPUWRF_P0227_RESTART_DIR',
-        '<USER_HOME>/wrf_gpu2_lanes/wn3/V33/p0227/run'))
+        '<USER_HOME>/wrf_validation/run-evidence/V33/p0227/run'))
     paths = {name: directory / f'wrfrst_{name}_2026-02-28_12:00:00'
              for name in ('d01', 'd02', 'd03')}
     if not all(path.is_file() for path in paths.values()):

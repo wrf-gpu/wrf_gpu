@@ -1,1 +1,0 @@
-RW3T runs view for bytes_vs_v042.py (4th arg): N72 -> <DATA_ROOT>/wrf_gpu2/scratch/w43-release/rw3t/runs/N72, O72 -> <DATA_ROOT>/wrf_gpu2/scratch/w43-release/rw3t_topup/runs/O72 (symlinks; top-up root, manager grant 16:47Z)

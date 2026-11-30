@@ -1,4 +1,4 @@
-"""Operational scan-wiring of WRF CAM radiation (ra_lw_physics = 3 / ra_sw_physics = 3), lane o1-camrad.
+"""Operational scan-wiring of WRF CAM radiation (ra_lw_physics = 3 / ra_sw_physics = 3), lane evidence-8d4abd7d4f.
 
 Wiring only (kernel parity vs pristine WRF: tests/test_ra_cam_lw_oracle.py, tests/test_ra_cam_sw_oracle.py):
 
@@ -138,7 +138,7 @@ def test_column_tiling_is_value_identical(grid, monkeypatch):
 
 
 # --------------------------------------------------------------------------------------------------------------------- #
-# F1 (rv-camrad): WRF cam_abs_freq_s cadence of the held absorptivities, carry + restart                                 #
+# F1 (evidence-2d1f5f4ca0): WRF cam_abs_freq_s cadence of the held absorptivities, carry + restart                                 #
 # --------------------------------------------------------------------------------------------------------------------- #
 def test_cam_doabsems_follows_wrf_stepabs():
     """module_radiation_driver.F:1601: STEPABS = nint(cam_abs_freq_s/(dt*STEPRA))*STEPRA; doabsems at itimestep 1 and

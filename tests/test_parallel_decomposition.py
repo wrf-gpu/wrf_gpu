@@ -1,7 +1,7 @@
-"""Deep-halo decomposition bookkeeping (lane o2-multigpu M2): partition, halo exchange plan, boundary strips, gather.
+"""Deep-halo decomposition bookkeeping (lane evidence-a480da131e M2): partition, halo exchange plan, boundary strips, gather.
 
 Pure NumPy except the jitted pack/unpack round trip; the real-operator virtual-rank check is
-proofs/o2_multigpu/virtual_rank_check.py (minutes of CPU per arm, not a unit test)."""
+proofs/evidence_a480da131e/virtual_rank_check.py (minutes of CPU per arm, not a unit test)."""
 from __future__ import annotations
 
 from pathlib import Path

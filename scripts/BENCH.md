@@ -11,7 +11,7 @@ Usage: `scripts/bench_prod.sh [--hours 3] [--cold] [--arms N] [--nsys] [--extra-
   with_gpu_lock (a nested flock would deadlock; the script refuses). GPU arms nice 10, CPU work nice 19, OMP_NUM_THREADS=2.
   `S0_MIN_FREE_MIB` guards free VRAM (default 26000; the desktop holds ~3.6 GB, so 28672 refuses).
 - Output `$BENCH_ROOT/<tag>/{cold,warm1..,nsys}/` + `bench.json`; cache `…/cache/<src_tree12>` (path printed).
-  `$BENCH_ROOT` default `<USER_HOME>/wrf_gpu2_lanes/bench` (disk). Disk only: never `/tmp` (RAM tmpfs) or `<DATA_ROOT>`;
+  `$BENCH_ROOT` default `<USER_HOME>/wrf_validation/run-evidence` (disk). Disk only: never `/tmp` (RAM tmpfs) or `<DATA_ROOT>`;
   `TMPDIR=$S/tmp`. `--cold` needs that cache empty; warm needs it filled.
 - GPU-arm wall cap (AGENTS.md): warm/nsys 1800 s; cold 3000 s (cold compile exempt; raise `ARM_TIMEOUT_COLD` for a
   first cold-setup arm). `--extra-hours H` adds one extra WARM arm of H hours (`extra${H}h`, wrfout kept for scoring).
@@ -27,4 +27,4 @@ How to read `bench.json`: `s1_warm_s_per_fc_h` = mean over warm arms of the mean
   `jax_memory_stats`, `src` (`path`,`rev`,`tree_hash`).
 - `aa.aa_floor_pct` = |warm1−warm2|/warm1 vs historical 6.77 % (FINDINGS A5) / main's contention floor 13 % (FINDINGS A1b).
 - `nsys` (with `--nsys`): `per_step_class_kernels_htod_dtoh` = kernels + HtoD/DtoH/DtoD per d01/d02 step class; `gpu_idle_frac_in_segment` uses one window (`device_span_s` = same op set as `device_union_s`).
-Noise: single GPU shared with the desktop (~3.6 GB VRAM); ALISIOS owns cores 0-11 + SMT 16-27, so wrf_gpu2 is limited to 12,13,28,29.  Test: `pytest --basetemp <USER_HOME>/wrf_gpu2_lanes/bench/pytest tests/test_bench_summary.py`.
+Noise: single GPU shared with the desktop (~3.6 GB VRAM); ALISIOS owns cores 0-11 + SMT 16-27, so wrf_gpu2 is limited to 12,13,28,29.  Test: `pytest --basetemp <USER_HOME>/wrf_validation/run-evidence/pytest tests/test_bench_summary.py`.

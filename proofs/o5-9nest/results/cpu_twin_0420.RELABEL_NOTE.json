@@ -1,3 +1,0 @@
-{
- "note": "cpu_twin_0420.json lead keys relabelled by -6 h on 2026-10-24: the first T0420/T0420b run used T0 = 2026-04-20 18Z (issue time) instead of the WRF start 2026-04-21 00Z; values unchanged (same files), script fixed (T0 = 2026-04-21 00Z)"
-}

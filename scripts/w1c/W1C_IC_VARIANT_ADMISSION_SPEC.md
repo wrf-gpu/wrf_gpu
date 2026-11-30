@@ -1,6 +1,6 @@
-# W1c IC-variant admission package — spec v3 (wrf_gpu2 lane v46-icvariant, 2026-10-31)
+# W1c IC-variant admission package — spec v3 (wrf_gpu2 lane evidence-be18207bc4, 2026-10-31)
 
-v3 = v2 (F1–F5 closed by cr-w44-launchers 01:20:33Z) + host-only residuals R1/R2 fixed. The admission schema the
+v3 = v2 (F1–F5 closed by evidence-89eeaefaf8 01:20:33Z) + host-only residuals R1/R2 fixed. The admission schema the
 ALISIOS side writes is unchanged from v2 (`alisios.ic_variant_admission.v2`).
 Validator `scripts/w1c/icvariant.py` (rules R1–R10, commands `preflight`, `stage`, `keys`). Schema id
 `alisios.ic_variant_admission.v2`, edit policy `A1_THETA_QV_REBALANCE_V1`, bound to your W1c build contract
@@ -18,7 +18,7 @@ cache, runtime-parameter JSONs, cold / NO_RESUME / STOP_ON_FIRST_FAIL. gpuwrf ne
 
 ## 2. Package (one JSON in cross + the files it names)
 ```
-schema            "alisios.ic_variant_admission.v2"      status "ISSUED"      issued_by "alisios_mgr"
+schema            "alisios.ic_variant_admission.v2"      status "ISSUED"      issued_by "release_operator"
 policy            "A1_THETA_QV_REBALANCE_V1"             contract_sha256 "c466dd3415c42a1761f77a57b2b30065515fab1b8459e2bebfb4e3a54c17887f"
 variant_id        [A-Za-z0-9][A-Za-z0-9_.-]{0,31}
 issued_utc / valid_until_utc (date -u) · truth_allowed false · GPU_launch_authorized false
@@ -85,7 +85,7 @@ passes on d01–d03 with P 1.2e-4 Pa, PH 4.9e-4 m²/s², AL 1.9e-9, EOS ≤ 5.6e
   binds base authority + inventory digest, variant admission + identity, staged facade inventory + dir, parameter JSON
   SHA + schema, hours, max_dom, dt, engine file + source fingerprint, environment; the launcher recomputes the binding
   (`verify_key_receipt`) and refuses stale, foreign, partial or mismatching receipts. v3 also freezes the execution
-  context and refuses a receipt (and refuses to produce one) unless: platform CPU; engine `…/v45-rc/runtime/bundle/src/src/gpuwrf`
+  context and refuses a receipt (and refuses to produce one) unless: platform CPU; engine `…/evidence-e28d0cd072/runtime/bundle/src/src/gpuwrf`
   with traced-source fingerprint `dd4b8008…` in every program component; env exactly JAX_PLATFORMS=cpu,
   GPUWRF_FAST_DEFAULTS=1, PYTHONPATH=<bundle src>, GPUWRF_JAX_CACHE=0, JAX_ENABLE_COMPILATION_CACHE=false; dt 27/9/3.
 - [M] real 0530 facade (CPU probe, product key functions): θ/qv edit of wrfinput d01–d03 (+ wrfbdy in the probe) → all
@@ -108,7 +108,7 @@ extractor did not take them. If you want them launcher-enforced, the W1c seal ad
 
 ## 7. Launcher integration (W1c seal = SCREEN6 seal + these steps)
 `TMPDIR` must be a private existing lane directory on ROOT (not /tmp; the CLI refuses otherwise, S0).
-CPU (`JAX_PLATFORMS=cpu`, nice 19, on the lane cores of the current core plan — today SMT 24,25,28; never ALISIOS or v46-9nest cores), per variant, stop at the first refusal (rc 2):
+CPU (`JAX_PLATFORMS=cpu`, nice 19, on the lane cores of the current core plan — today SMT 24,25,28; never ALISIOS or evidence-db2f67185f cores), per variant, stop at the first refusal (rc 2):
 1. `python -P scripts/w1c/icvariant.py stage --base-admission <manager admission> --base-admission-sha <pin> --base-case-id <id> --admission A.json --admission-sha <pin> --facade <DATA>/w1c_facade_<variant_case_id> --out STAGE.json`
    → R1–R9 on the snapshot, atomic publish, `VARIANT_FACADE_RECEIPT.json`; STAGE.json = `cases[<variant_case_id>]`
    (input_dir, inputs[], model clocks, base bundle/metadata SHA, case_admission_sha256 = variant admission SHA,

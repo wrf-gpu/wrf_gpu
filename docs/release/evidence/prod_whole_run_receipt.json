@@ -1,5 +1,5 @@
 {
- "source_path": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/run",
+ "source_path": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/run",
  "schema": "wrf_gpu2.v025.s0.nested_harness.v1",
  "tag": "finalb_s1_extra24h",
  "name": null,

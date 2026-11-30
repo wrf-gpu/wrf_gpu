@@ -1,6 +1,6 @@
 {
   "proof": "v0.13 RRTMG leading-column tiling CPU inertness",
-  "branch": "worker/gpt/v013-rrtmg-coltile",
+  "branch": "review-ref-a7f4361e09dd",
   "mode": "inertness",
   "platform": "cpu",
   "leading_shape": [

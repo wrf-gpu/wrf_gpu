@@ -7506,7 +7506,7 @@
   }
  },
  "created_utc": "2026-10-31T05:32:12Z",
- "layer": "<DATA_ROOT>/wrf_gpu2/scratch/v45-waveops/w1a32_v7_35afd9707970/bundle_layer",
+ "layer": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-fd8a73b828/w1a32_v7_35afd9707970/bundle_layer",
  "prime_entries": 1863,
  "prime_sha256": "1ad806178ef63b5fb867d4049c787198703ed3eaaf1d56f6836c083eec302b17",
  "schema": "wrf_gpu2.w1c.cache_inventory.v1"

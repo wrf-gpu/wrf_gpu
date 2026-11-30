@@ -2,7 +2,7 @@
 
 VALIDATES P1-4a POST-TAG. This harness is the acceptance gate for the v0.1.1
 item P1-4a (MYNN/HFX full surface-layer parity; closes GPT review findings G1/G3
-in .agent/reviews/2026-05-31-gpt-hfx-and-proof-review.md). It is intentionally
+in evidence-2799701c89b7). It is intentionally
 written and committed NOW, during the v0.1.0 prep freeze, but **must not be the
 gate for v0.1.0**: the current src/gpuwrf/physics/surface_layer.py (commit
 d1c373b) is an empirical PARTIAL MYNN repair, so this harness is EXPECTED to flag
@@ -299,7 +299,7 @@ def run() -> dict:
             "column inputs -> GPU surface_layer -> vs SAME-STEP WRF outputs "
             "(NOT a self-compare, NOT a GPU forecast re-run)"
         ),
-        "spec": str((ROOT / ".agent/decisions/P1-4a-MYNN-PARITY-SPEC.md")),
+        "spec": str((ROOT / "evidence-2085efd9b527")),
         "reconstructed_inputs": {
             "znt": "land 0.10 m / water 2.85e-3 m (not in wrfout)",
             "mavail": 1.0, "lakemask": 0.0, "snowh": 0.0,

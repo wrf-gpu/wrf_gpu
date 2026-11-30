@@ -49,7 +49,7 @@ register("freezing", thermo.freezing, PROFILE_THERMO)
 
 
 def load_application_products():
-    """Optional u1-app extension: apps.register_products() registers once itself."""
+    """Optional evidence-bbda467378 extension: apps.register_products() registers once itself."""
     if importlib.util.find_spec("gpuwrf.post.apps") is not None:
         importlib.import_module("gpuwrf.post.apps").register_products()
     if importlib.util.find_spec("gpuwrf.post.radar") is not None:

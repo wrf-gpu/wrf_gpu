@@ -240,7 +240,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         family="surface_nudging", option=1, name="PSU surface analysis nudging",
         wrf_slot="first_rk_fdda_driver",
         owner_module="src/gpuwrf/assimilation/fdda_surface.py",
-        oracle="Pristine WRF FDDAGD/SFDDAGD savepoint + caller lifetime: proofs/s2_sfdda/savepoints/MANIFEST.json",
+        oracle="Pristine WRF FDDAGD/SFDDAGD savepoint + caller lifetime: proofs/evidence_c1e79d53f8/savepoints/MANIFEST.json",
         reads_state=("u", "v", "theta", "qv", "p", "pb", "ph", "phb"),
         writes_state=("u", "v", "theta", "qv"),
         reads_carry=("fdda", "pblh", "surface_layer.regime", "noahmp.znt"),
@@ -255,7 +255,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         family="surface_nudging", option=2, name="FASDAS surface analysis nudging",
         wrf_slot="first_rk_fdda_driver",
         owner_module="src/gpuwrf/assimilation/fdda_surface.py",
-        oracle="Pristine WRF FDDAGD/SFDDAGD savepoint + caller lifetime: proofs/s2_sfdda/savepoints/MANIFEST.json",
+        oracle="Pristine WRF FDDAGD/SFDDAGD savepoint + caller lifetime: proofs/evidence_c1e79d53f8/savepoints/MANIFEST.json",
         reads_state=("u", "v", "theta", "qv", "p", "pb", "ph", "phb"),
         writes_state=("u", "v", "theta", "qv"),
         reads_carry=("fdda", "pblh", "surface_layer.regime", "noahmp.znt"),
@@ -412,7 +412,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         17,
         "NSSL legacy alias of 18 (WRF 4.7.1)",
         "src/gpuwrf/physics/microphysics_nssl2mom.py",
-        "Pristine-WRF normalization (proofs/s2_mpmore/normalization.json) resolves mp=17 "
+        "Pristine-WRF normalization (proofs/evidence_96c1ce07ed/normalization.json) resolves mp=17 "
         "to the default mp=18 configuration; stage + end-to-end savepoint parity vs "
         "proofs/v034/f2_oracles/nssl_2mom (17 cases, fp64 <=1e-12, fp32 dual-reference band). "
         "CPU-oracle-qualified; GPU/coupled-forecast qualification pending; root domains only.",
@@ -433,7 +433,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "NSSL 2-moment without hail",
         "src/gpuwrf/physics/nssl2mom/adapter.py",
         "Pristine-WRF legacy22 caller and REAL4/REAL8 full-column savepoints "
-        "(proofs/s2_mpmore/nssl22/STATUS22.json); frozen NSSL rounding bands "
+        "(proofs/evidence_96c1ce07ed/nssl22/STATUS22.json); frozen NSSL rounding bands "
         "and independently measured original22 input-ULP CCN controls. "
         "CPU-oracle-qualified; GPU/coupled-forecast qualification pending; root domains only.",
         extra_state=("qvolg",),
@@ -483,7 +483,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "physics.myj_adapters.myj_pbl_adapter; host-NumPy reference in pbl_myj.py). "
         "Mandatory pair with sf_sfclay_physics=2; the TKE carry rides State.qke (q^2 "
         "convention). Pairing enforced by namelist_check and dispatcher resolution. "
-        "t-cfix-sfc F12: reads THIS step's MYJSFC AKHS/AKMS/THZ0/QZ0/UZ0/VZ0/CT/UST/QSFC "
+        "evidence-5ce7d7ceeb F12: reads THIS step's MYJSFC AKHS/AKMS/THZ0/QZ0/UZ0/VZ0/CT/UST/QSFC "
         "(held in the Janjic-family qnse carry), ELFLX = post-LSM LH, CHKLOWQ = 1 after "
         "an LSM, SNOW = Noah-MP SWE; returns THZ0/QZ0/QSFC (module_bl_myjpbl.F:540-563).",
     ),
@@ -512,7 +512,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         wrf_slot="first_rk_pbl_driver",
         owner_module="src/gpuwrf/physics/pbl_qnse.py",
         oracle="Pristine WRF 4.7.1 REAL4/REAL8 savepoints from module_bl_qnsepbl.F "
-        "and module_bl_mfshconvpbl.F: proofs/s2_qnse/oracle.json, mf_oracle.json; "
+        "and module_bl_mfshconvpbl.F: proofs/evidence_0dea03428e/oracle.json, mf_oracle.json; "
         "literal REAL4 BYTE, compiled PBL independent input-ULP enclosure; "
         "EDMF compiled-spread excess disclosed in compiler_rounding.json.",
         reads_state=("u", "v", "theta", "qv", "qc", "qke", "p", "ph", "mu", "ustar", "hfx", "qfx", "qsfc", "xland"),
@@ -632,7 +632,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         name="TEMF",
         wrf_slot="first_rk_pbl_driver",
         owner_module="src/gpuwrf/physics/bl_temf.py",
-        oracle="Unmodified WRF REAL savepoint gate phys/module_bl_temf.F; proofs/s2_temf/pbl_oracle.npz",
+        oracle="Unmodified WRF REAL savepoint gate phys/module_bl_temf.F; proofs/evidence_6c0e108d78/pbl_oracle.npz",
         reads_state=("u", "v", "theta", "qv", "qc", "qi", "p", "pb", "ph", "mu", "ustar", "theta_flux", "qv_flux", "t_skin"),
         writes_state=("u", "v", "theta", "qv", "qc"),
         reads_carry=PBL_CARRY_MEMBERS[10],
@@ -647,7 +647,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         wrf_slot="first_rk_pbl_driver",
         owner_module="src/gpuwrf/physics/pbl_eeps.py",
         oracle="Unmodified WRF 4.7.1 REAL4 full-column savepoint gate "
-        "phys/module_bl_eepsilon.F; proofs/s2_keps/full_zero.json (30 carried records)",
+        "phys/module_bl_eepsilon.F; proofs/evidence_831a5270ed/full_zero.json (30 carried records)",
         reads_state=("u", "v", "theta", "qv", "qc", "qi", "p", "pb", "ph", "mu", "ustar", "theta_flux", "qv_flux"),
         writes_state=("u", "v", "theta", "qv", "qc", "qi", "qke", "epsilon_pbl", "pek_adv", "pep_adv"),
         reads_carry=PBL_CARRY_MEMBERS[16],
@@ -656,7 +656,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         notes="EXPERIMENTAL: CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
         "Requires sfclay=1 and full carry/history; State.qke holds physical TKE. "
         "Registry scalars transported; compiler-zero upstream undefined reads materially sensitive "
-        "(proofs/s2_keps/UPSTREAM_WRF_BUGS.md).",
+        "(proofs/evidence_831a5270ed/UPSTREAM_WRF_BUGS.md).",
     ),
     PhysicsStepSpec(
         family="pbl",
@@ -665,7 +665,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         wrf_slot="first_rk_pbl_driver",
         owner_module="src/gpuwrf/physics/pbl_keps.py",
         oracle="Unmodified WRF 4.7.1 REAL4 full-column savepoint gate "
-        "phys/module_bl_keps.F; proofs/s2_keps/full_zero.json (30 carried records)",
+        "phys/module_bl_keps.F; proofs/evidence_831a5270ed/full_zero.json (30 carried records)",
         reads_state=("u", "v", "theta", "qv", "qc", "p", "pb", "ph", "mu", "ustar", "theta_flux", "qv_flux"),
         writes_state=("u", "v", "theta", "qv", "qc", "qke", "epsilon_pbl", "tpe_pbl", "pr_pbl", "tke_adv", "diss_adv", "tpe_adv"),
         reads_carry=PBL_CARRY_MEMBERS[17],
@@ -674,7 +674,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         notes="EXPERIMENTAL: CPU-oracle-qualified; GPU/coupled-forecast qualification pending. "
         "Requires sfclay=1 and full carry/history; State.qke holds physical TKE with Z-staggered history. "
         "Registry scalars transported; compiler-zero upstream undefined reads materially sensitive "
-        "(proofs/s2_keps/UPSTREAM_WRF_BUGS.md); strict 1x PD compiler-interval audit OPEN, frozen C05 passes.",
+        "(proofs/evidence_831a5270ed/UPSTREAM_WRF_BUGS.md); strict 1x PD compiler-interval audit OPEN, frozen C05 passes.",
     ),
     PhysicsStepSpec(
         family="pbl",
@@ -719,9 +719,9 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "traceable sfclay_janjic kernel, scan-wired via physics.myj_adapters."
         "janjic_sfclay_adapter). Mandatory pair with bl_pbl_physics=2; runs FIRST in "
         "the WRF call chain and supplies the MYJ PBL coupling. Pairing enforced by "
-        "namelist_check and dispatcher resolution. t-cfix-sfc F3/F12: ONE MYJSFC call per step "
+        "namelist_check and dispatcher resolution. evidence-5ce7d7ceeb F3/F12: ONE MYJSFC call per step "
         "(coupling.myj_surface) with carried THZ0/QZ0/UZ0/VZ0/AKHS/AKMS (NTSD==1 cold start) "
-        "feeds Noah-MP, MYJPBL and history; pristine REAL4 oracle proofs/t_cfix_sfc.",
+        "feeds Noah-MP, MYJPBL and history; pristine REAL4 oracle proofs/evidence_5ce7d7ceeb.",
     ),
     PhysicsStepSpec(
         family="surface_layer",
@@ -730,7 +730,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         wrf_slot="first_rk_surface_driver",
         owner_module="src/gpuwrf/physics/sfclay_qnse.py",
         oracle="Pristine WRF 4.7.1 QNSESFC/QNSESFCINIT REAL4/REAL8 savepoints: "
-        "proofs/s2_qnse/oracle.json and surface_tables.json; literal REAL4 BYTE "
+        "proofs/evidence_0dea03428e/oracle.json and surface_tables.json; literal REAL4 BYTE "
         "and compiled independent input-ULP enclosure in enclosures.json.",
         reads_state=("u", "v", "theta", "qv", "qc", "qke", "p", "ph", "mu", "t_skin", "xland", "roughness_m", "ustar", "mavail", "qsfc", "hfx", "qfx"),
         writes_state=("ustar", "theta_flux", "qv_flux", "tau_u", "tau_v", "rhosfc", "fltv", "hfx", "qfx", "qsfc", "roughness_m"),
@@ -766,7 +766,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         writes_state=("ustar", "theta_flux", "qv_flux", "tau_u", "tau_v", "rhosfc", "fltv", "roughness_m",
                       "mol", "qsfc", "hfx", "qfx"),
         diagnostics=("U10", "V10", "PSFC", "HFX", "LH", "UST"),
-        notes="The operational call is coupling.sfclay_selected (t-cfix-sfc F3/F19): ONE call per step on WRF phy_prep operands with carried UST/ZNT/MOL/QSFC/HFX/QFX/PBLH memory, handed to Noah-MP/PBL/history; pristine REAL4 public-call oracle proofs/t_cfix_sfc. PXSFCLAY returns no T2/Q2.",
+        notes="The operational call is coupling.sfclay_selected (evidence-5ce7d7ceeb F3/F19): ONE call per step on WRF phy_prep operands with carried UST/ZNT/MOL/QSFC/HFX/QFX/PBLH memory, handed to Noah-MP/PBL/history; pristine REAL4 public-call oracle proofs/evidence_5ce7d7ceeb. PXSFCLAY returns no T2/Q2.",
     ),
     PhysicsStepSpec(
         family="surface_layer",
@@ -785,12 +785,12 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "coupling.scan_adapters.gfs_sfclay_adapter -> B2 kinematic flux handles). "
         "NCEP Monin-Obukhov bulk-Richardson exchange-coefficient solve; the GFS "
         "land/soil/canopy blocks are bypassed in standalone surface-layer mode. "
-        "The operational call is coupling.sfclay_selected (t-cfix-sfc F3/F19): ONE call per step on WRF phy_prep operands with carried UST/ZNT/MOL/QSFC/HFX/QFX/PBLH memory, handed to Noah-MP/PBL/history; pristine REAL4 public-call oracle proofs/t_cfix_sfc.",
+        "The operational call is coupling.sfclay_selected (evidence-5ce7d7ceeb F3/F19): ONE call per step on WRF phy_prep operands with carried UST/ZNT/MOL/QSFC/HFX/QFX/PBLH memory, handed to Noah-MP/PBL/history; pristine REAL4 public-call oracle proofs/evidence_5ce7d7ceeb.",
     ),
     PhysicsStepSpec(
         family='surface_layer',option=10,name='TEMF surface layer',wrf_slot='first_rk_surface_driver',
         owner_module='src/gpuwrf/physics/sf_temf.py',
-        oracle='Unmodified WRF REAL savepoint gate phys/module_sf_temfsfclay.F; proofs/s2_temf/surface_oracle.npz',
+        oracle='Unmodified WRF REAL savepoint gate phys/module_sf_temfsfclay.F; proofs/evidence_6c0e108d78/surface_oracle.npz',
         reads_state=('u','v','theta','qv','t_skin','mavail','roughness_m','hfx'),
         writes_state=('ustar','theta_flux','qv_flux','tau_u','tau_v','rhosfc','fltv','hfx','qfx','qsfc'),
         reads_carry=('temf',),writes_carry=('temf',),
@@ -812,7 +812,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         notes="v0.13 OPERATIONAL (jit/vmap-batched sfclay_old_mm5_columns, scan-wired via "
         "coupling.scan_adapters.sfclay_old_mm5_adapter -> B2 kinematic flux handles). "
         "Classic MM5 4-regime Monin-Obukhov surface layer (predecessor of sfclayrev=1). "
-        "The operational call is coupling.sfclay_selected (t-cfix-sfc F3/F19): ONE call per step on WRF phy_prep operands with carried UST/ZNT/MOL/QSFC/HFX/QFX/PBLH memory, handed to Noah-MP/PBL/history; pristine REAL4 public-call oracle proofs/t_cfix_sfc.",
+        "The operational call is coupling.sfclay_selected (evidence-5ce7d7ceeb F3/F19): ONE call per step on WRF phy_prep operands with carried UST/ZNT/MOL/QSFC/HFX/QFX/PBLH memory, handed to Noah-MP/PBL/history; pristine REAL4 public-call oracle proofs/evidence_5ce7d7ceeb.",
     ),
     PhysicsStepSpec(
         family="cumulus",
@@ -1109,7 +1109,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         name="SSiB LSM",
         wrf_slot="first_rk_surface_driver",
         owner_module="src/gpuwrf/physics/lsm_ssib.py",
-        oracle="proofs/s2_ssib: original WRF SSIB surface-caller savepoints, 400 REAL4 literal BYTE calls; "
+        oracle="proofs/evidence_3dbe242892: original WRF SSIB surface-caller savepoints, 400 REAL4 literal BYTE calls; "
         "compiled residuals disclosed, GPU/coupled-forecast qualification pending",
         reads_state=("u", "v", "theta", "qv", "p", "ph", "t_skin", "xland", "mavail", "roughness_m"),
         writes_state=("t_skin", "soil_moisture", "ustar", "hfx", "qfx", "theta_flux", "qv_flux", "fltv", "tau_u", "tau_v"),
@@ -1119,7 +1119,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         notes="Experimental opt-in SSiB, three soil/four snow layers. Full INOUT carry and "
         "Registry history, pristine embedded DATA tables, revised-MM5/YSU, SW1/LW4. "
         "Direct State caller also updates roughness/WSPD (outside PhysicsTendency keys). "
-        "Original UPDAT1 undefined read uses compiler-defined zero. See proofs/s2_ssib.",
+        "Original UPDAT1 undefined read uses compiler-defined zero. See proofs/evidence_3dbe242892.",
     ),
     # Radiation (RRTMG, ra_lw/ra_sw option 4). Unlike the other families, the
     # radiation drivers write a HELD-RATE potential-temperature tendency
@@ -1166,7 +1166,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         wrf_slot="first_rk_radiation_driver",
         owner_module="src/gpuwrf/physics/wrf_tegen_aerosol.py",
         oracle="Pristine WRF 4.7.1 savepoints: aerosol_in/aer_time_int/aer_p_int + RRTMG_SWRAD aer_opt=1 on 186 real WN3 0227 "
-        "columns x 5 dates (proofs/w41_aerosol/ae01_*); unit chain bitwise",
+        "columns x 5 dates (proofs/evidence_b19f705e0d/ae01_*); unit chain bitwise",
         reads_state=("theta", "qv", "qc", "qr", "qi", "qs", "qg", "p", "pb", "ph", "phb"),
         writes_state=("theta",),
         reads_carry=("aerod",),
@@ -1185,7 +1185,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         wrf_slot="first_rk_radiation_driver",
         owner_module="src/gpuwrf/physics/wrf_aer_opt3.py",
         oracle="Pristine WRF 4.7.1 savepoints: gt_aod + calc_aerosol_rrtmg_sw + RRTMG_SWRAD aer_opt=3 on 186 real WN3 0227 "
-        "columns with WRF-default QNWFA/QNIFA profiles (proofs/w41_aerosol/ae07_*)",
+        "columns with WRF-default QNWFA/QNIFA profiles (proofs/evidence_b19f705e0d/ae07_*)",
         reads_state=("theta", "qv", "qc", "qr", "qi", "qs", "qg", "nwfa", "nifa", "p", "pb", "ph", "phb"),
         writes_state=("theta",),
         reads_carry=("taod5502d",),
@@ -1317,7 +1317,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
     PhysicsStepSpec(
         family="radiation",option=99,name="GFDL-Eta LW",variant="lw",
         wrf_slot="first_rk_radiation_driver",owner_module="src/gpuwrf/physics/ra_gfdleta.py",
-        oracle="pristine WRF REAL4 full-call savepoint gates proofs/s2_flggfdl/receipts; "
+        oracle="pristine WRF REAL4 full-call savepoint gates proofs/evidence_8aac11ee8f/receipts; "
         "literal BYTE and disclosed CPU compiler spread; independent native routine reference",
         reads_state=("theta","qv","qc","qr","qi","qs","qg","p","pb","ph","phb","t_skin"),
         writes_state=("theta",),reads_carry=("radiation_diagnostics","gfdl_radiation"),
@@ -1331,7 +1331,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
     PhysicsStepSpec(
         family="radiation",option=99,name="GFDL-Eta SW",variant="sw",
         wrf_slot="first_rk_radiation_driver",owner_module="src/gpuwrf/physics/ra_gfdleta.py",
-        oracle="pristine WRF REAL4 full-call savepoint gates proofs/s2_flggfdl/receipts; "
+        oracle="pristine WRF REAL4 full-call savepoint gates proofs/evidence_8aac11ee8f/receipts; "
         "literal BYTE and disclosed CPU compiler spread; independent native routine reference",
         reads_state=("theta","qv","qc","qr","qi","qs","qg","p","pb","ph","phb","t_skin"),
         writes_state=("theta",),reads_carry=("radiation_diagnostics","gfdl_radiation"),
@@ -1342,7 +1342,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "native GPU column kernel pending; GPU refused pre-JAX. "
         "Original WRF REAL4 carry, native DOUBLE islands only; one held-rate refresh; E78 restart.",
     ),
-    # CAM radiation pair (ra_lw_physics=3 / ra_sw_physics=3) -- v0.3.4 (lane o1-camrad) faithful
+    # CAM radiation pair (ra_lw_physics=3 / ra_sw_physics=3) -- v0.3.4 (lane evidence-8d4abd7d4f) faithful
     # float64 JAX port of WRF's CAMRAD (phys/module_ra_cam.F + module_ra_cam_support.F, NCAR CAM 3.0
     # radiation): physics.ra_cam{,_common,_lw,_lw_abs,_sw}, scan-wired via coupling.cam_radiation
     # (held-rate RTHRATEN; CAM GLW / SWDOWN feed the land surface). WRF calls camrad separately for LW
@@ -1385,7 +1385,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
     PhysicsStepSpec(
         family="radiation",option=7,name="FLG LW",variant="lw",
         wrf_slot="first_rk_radiation_driver",owner_module="src/gpuwrf/physics/ra_flg.py",
-        oracle="pristine WRF REAL4 full-call savepoint gates proofs/s2_flggfdl/receipts; "
+        oracle="pristine WRF REAL4 full-call savepoint gates proofs/evidence_8aac11ee8f/receipts; "
         "literal BYTE and disclosed CPU compiler spread; independent native routine reference",
         reads_state=("theta","qv","qc","qr","qi","qs","qg","p","pb","ph","phb","t_skin"),
         writes_state=("theta",),reads_carry=("radiation_diagnostics","gfdl_radiation"),
@@ -1399,7 +1399,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
     PhysicsStepSpec(
         family="radiation",option=7,name="FLG SW",variant="sw",
         wrf_slot="first_rk_radiation_driver",owner_module="src/gpuwrf/physics/ra_flg.py",
-        oracle="pristine WRF REAL4 full-call savepoint gates proofs/s2_flggfdl/receipts; "
+        oracle="pristine WRF REAL4 full-call savepoint gates proofs/evidence_8aac11ee8f/receipts; "
         "literal BYTE and disclosed CPU compiler spread; independent native routine reference",
         reads_state=("theta","qv","qc","qr","qi","qs","qg","p","pb","ph","phb","t_skin"),
         writes_state=("theta",),reads_carry=("radiation_diagnostics","gfdl_radiation"),
@@ -1442,7 +1442,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "NSSL one-moment with hail and predicted graupel density",
         "src/gpuwrf/physics/nssl2mom/adapter.py",
         "Original WRF4.7.1 legacy19 ipconc0 caller and REAL4/REAL8 active-column savepoints "
-        "proofs/s2_mpmore/nssl1mom/fixtures/manifest.json; independently measured "
+        "proofs/evidence_96c1ce07ed/nssl1mom/fixtures/manifest.json; independently measured "
         "same-input original REAL4 FMA/noFMA spread at case16 QC(k1). "
         "CPU-oracle-qualified; GPU/coupled-forecast qualification pending; single domains.",
         extra_state=("qvolg",),
@@ -1453,7 +1453,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         "NSSL one-moment without hail",
         "src/gpuwrf/physics/nssl2mom/adapter.py",
         "Original WRF4.7.1 legacy21 ipconc0 caller and REAL4/REAL8 active-column savepoints "
-        "proofs/s2_mpmore/nssl1mom/fixtures/manifest.json; independently measured "
+        "proofs/evidence_96c1ce07ed/nssl1mom/fixtures/manifest.json; independently measured "
         "same-input original REAL4 FMA/noFMA spread at case16 QC(k1). "
         "CPU-oracle-qualified; GPU/coupled-forecast qualification pending; single domains.",
     ),
@@ -1466,7 +1466,7 @@ SCHEME_STEP_SPECS: tuple[PhysicsStepSpec, ...] = (
         owner_module="src/gpuwrf/physics/noahmp/groundwater.py",
         oracle="pristine WRF 4.7.1 REAL4 savepoint gates: GROUNDWATER_INIT/EQSMOISTURE, "
                "SOILWATER/SRT/SSTEP/SHALLOWWATERTABLE and WTABLE_mmf_noahmp; "
-               "real WPS/real Swiss MMF geography (proofs/s2_mmf)",
+               "real WPS/real Swiss MMF geography (proofs/evidence_d68d0cfe6b)",
         reads_state=(),
         writes_state=("soil_moisture",),
         reads_carry=("SMOIS", "SH2O", "SMCWTD", "ZWT", "SMOISEQ", "DEEPRECH", "RECH",
@@ -1489,7 +1489,7 @@ SCHEME_STEP_SPECS += (
     _mp_spec(
         9, "Milbrandt-Yau two-moment", "src/gpuwrf/physics/milbrandt2mom/adapter.py",
         "Pristine WRF REAL4 savepoints: literal 3168-value BYTE, actual wrapper and "
-        "independent input-ULP envelopes in proofs/s2_milbrandt; CPU-oracle-qualified, "
+        "independent input-ULP envelopes in proofs/evidence_3814186382; CPU-oracle-qualified, "
         "GPU/coupled-forecast qualification pending. Native single-domain only.",
         diagnostics=("REFL_10CM",),
         accumulators=("rain_acc", "snow_acc", "graupel_acc", "ice_acc", "hail_acc"),
@@ -1504,8 +1504,8 @@ SCHEME_STEP_SPECS += tuple(
         wrf_slot="solve_em_microphysics_driver",
         owner_module="src/gpuwrf/physics/p3/adapter.py",
         oracle="Pristine WRF module_mp_p3.F wrapper REAL4 savepoints for mp50/51/52/53 "
-        "(proofs/s2_p3/columns_manifest.json): literal no-FMA BYTE; compiled WRF "
-        "contraction/cancellation bounds in proofs/s2_p3/COMPILED_BOUND.md.",
+        "(proofs/evidence_4081f2790a/columns_manifest.json): literal no-FMA BYTE; compiled WRF "
+        "contraction/cancellation bounds in proofs/evidence_4081f2790a/COMPILED_BOUND.md.",
         reads_state=("theta", "p", "ph", "Nc", "rain_acc", "snow_acc",
                      *(leaf for leaf in state_leaves_for_mp(mp)
                        if leaf not in ("Nc", "re_cloud", "re_ice"))),
@@ -1527,7 +1527,7 @@ SCHEME_STEP_SPECS += (
         owner_module="src/gpuwrf/physics/jensen_ishmael/adapter.py",
         oracle="Pristine WRF module_mp_jensen_ishmael.F savepoints: 34 REAL4/REAL8 public "
         "columns and evolved two-step columns; literal no-FMA BYTE. Independent "
-        "original input-ULP/FMA controls in proofs/s2_mpmore/jensen55/column_controls.",
+        "original input-ULP/FMA controls in proofs/evidence_96c1ce07ed/jensen55/column_controls.",
         reads_state=("theta", "p", "ph", "rain_acc", "snow_acc",
                      *(leaf for leaf in state_leaves_for_mp(55)
                        if leaf not in ("re_cloud", "re_ice"))),
@@ -1572,7 +1572,7 @@ _NOAHMP_CONTROL_STEP_SPECS = tuple(
         family="land_surface",option=4,variant=f"noahmp.{control}={value}",
         name=f"Noah-MP {control}={value}",wrf_slot="first_rk_surface_driver",
         owner_module=f"src/gpuwrf/physics/noahmp/{module}",
-        oracle=f"pristine WRF REAL4 savepoint oracle: proofs/u2_land/{oracle}",
+        oracle=f"pristine WRF REAL4 savepoint oracle: proofs/evidence_31f125b700/{oracle}",
         reads_state=("u","v","theta","qv","p_total","ph_total","t_skin","xland","ustar","hfx","qfx"),
         writes_state=_NOAHMP_SURFACE_WRITES,
         reads_carry=("noahmp_land","noahmp_rad") + (
@@ -1588,7 +1588,7 @@ _NOAHMP_CONTROL_STEP_SPECS = tuple(
         diagnostics=diagnostics,
         notes="Opt-in native prognostic Noah-MP, WRF caller order and REAL4 state. "
               "Actual MPTABLE constants are restart identity. CPU original-source oracle qualification; "
-              "small compiled deviations are disclosed in the u2-land precision receipts. "
+              "small compiled deviations are disclosed in the evidence-31f125b700 precision receipts. "
               "GPU/coupled-original-WRF forecast qualification pending. "
               "Retained surface writeback also owns roughness_m/mol/hfx/qfx/qsfc/sfc_wspd. "
               + ("GROUNDWATER S_NODE retains its explicit WRF DOUBLE island; all carry fields remain REAL4. " if control=='opt_run' and value==1 else '')
@@ -1600,7 +1600,7 @@ _NOAHMP_CONTROL_STEP_SPECS = tuple(
     PhysicsStepSpec(
         family="land_surface",option=4,variant="sst_skin=1",name="WRF SST skin",
         wrf_slot="first_rk_surface_driver",owner_module="src/gpuwrf/coupling/sst_skin_hook.py",
-        oracle="pristine WRF REAL4 savepoint oracle: proofs/u2_land/skin_oracle.json, 24 evolving skin steps",
+        oracle="pristine WRF REAL4 savepoint oracle: proofs/evidence_31f125b700/skin_oracle.json, 24 evolving skin steps",
         reads_state=("t_skin","xland","ustar","hfx","qfx","rhosfc"),writes_state=("t_skin",),
         reads_carry=("sst_skin","radiation_diagnostics","noahmp_land"),
         writes_carry=("sst_skin","noahmp_land"),diagnostics=("SST","SSTSK","DTW"),
@@ -1616,7 +1616,7 @@ SCHEME_STEP_SPECS += (
         family="ocean", option=1, name="WRF one-dimensional ocean mixed layer",
         wrf_slot="first_rk_surface_driver",
         owner_module="src/gpuwrf/physics/ocean_mixed_layer.py",
-        oracle="Unmodified WRF REAL savepoint phys/module_sf_oml.F; proofs/s2_oml/fixtures/oml.npz",
+        oracle="Unmodified WRF REAL savepoint phys/module_sf_oml.F; proofs/evidence_c771ae7c66/fixtures/oml.npz",
         reads_state=("u", "v", "xland", "hfx", "ustar", "t_skin"),
         writes_state=("t_skin",),
         reads_carry=("ocean", "history_diagnostics.lh", "radiation_diagnostics", "solar_interpolation", "noahmp_land"),
@@ -1631,7 +1631,7 @@ SCHEME_STEP_SPECS += (
         wrf_slot="first_rk_surface_driver",
         owner_module="src/gpuwrf/coupling/hurricane_surface_hook.py",
         oracle="Unmodified WRF REAL savepoint SFCLAYREV/SFCLAY/MYNNSFCLAY; "
-               "proofs/s2_oml/fixtures/flux.json and cold_flux.json",
+               "proofs/evidence_c771ae7c66/fixtures/flux.json and cold_flux.json",
         reads_state=("u", "v", "theta", "qv", "p", "pb", "ph", "t_skin", "xland", "roughness_m", "ustar", "mol", "hfx", "qfx", "qsfc"),
         writes_state=("ustar", "theta_flux", "qv_flux", "tau_u", "tau_v", "rhosfc", "fltv", "hfx", "qfx", "qsfc", "mol", "roughness_m"),
         reads_carry=("hurricane_ustm", "noahmp_land.snowh"),
@@ -1645,7 +1645,7 @@ SCHEME_STEP_SPECS += (
 SCHEME_STEP_SPECS += tuple(PhysicsStepSpec(
     family='land_surface',option=4,variant=f'opt_gla={option}',name=f'Noah-MP glacier opt_gla={option}',
     wrf_slot='first_rk_surface_driver',owner_module='src/gpuwrf/physics/noahmp/glacier.py',
-    oracle='Pristine WRF 4.7.1 module_sf_noahmp_glacier.F complete-call REAL4 savepoint gate; proofs/s2_glacier/oracle_manifest.json',
+    oracle='Pristine WRF 4.7.1 module_sf_noahmp_glacier.F complete-call REAL4 savepoint gate; proofs/evidence_8750572d2b/oracle_manifest.json',
     reads_state=('u','v','theta','qv','p','ph','mu','t_skin'),writes_state=('t_skin',),
     reads_carry=('noahmp_land','glacier_qsnow','noahmp_rad'),writes_carry=('noahmp_land','glacier_qsnow'),
     diagnostics=('HFX','LH','QFX','GRDFLX','T2','Q2','QSNOWXY','RUNSF','RUNSB','SOILENERGY','SNOWENERGY'),
@@ -1705,7 +1705,7 @@ SCHEME_STEP_SPECS += (
     PhysicsStepSpec(
         "microphysics", 56, "NTU multi-moment aerosols/ice", "solve_em_microphysics_driver",
         "src/gpuwrf/physics/ntu/adapter.py",
-        "Pristine WRF module_mp_ntu.F REAL4/REAL8 public columns and scalar/activation/init savepoints; literal no-FMA BYTE (proofs/s2_ntu).",
+        "Pristine WRF module_mp_ntu.F REAL4/REAL8 public columns and scalar/activation/init savepoints; literal no-FMA BYTE (proofs/evidence_d4647f4d81).",
         reads_state=("theta", "p", "ph", "w", *state_leaves_for_mp(56), "ntu_rainnc", "ntu_snownc",
                      "rain_acc", "snow_acc", "ice_acc", "graupel_acc", "hail_acc"),
         writes_state=("theta", *state_leaves_for_mp(56), "ntu_rainnc", "ntu_snownc", "ntu_sr"),
@@ -1720,7 +1720,7 @@ SCHEME_STEP_SPECS += _NOAHMP_CONTROL_STEP_SPECS
 
 SCHEME_STEP_SPECS += (PhysicsStepSpec(family="microphysics",option=11,name="CAM Morrison-Gettelman",
     wrf_slot="solve_em_microphysics_driver",owner_module="src/gpuwrf/physics/cammg/adapter.py",
-    oracle="proofs/s2_cammg: original CAMMGMP savepoints, literal 48calls/all52publicfields BYTE; native compiled 48calls/all27modifiedoutputs within preregistered original FMA/input-ULP enclosure",
+    oracle="proofs/evidence_b13acb22c5: original CAMMGMP savepoints, literal 48calls/all52publicfields BYTE; native compiled 48calls/all27modifiedoutputs within preregistered original FMA/input-ULP enclosure",
     reads_state=("theta","p","ph",*state_leaves_for_mp(11)),writes_state=("theta",*state_leaves_for_mp(11)),
     returns_accumulators=("rain_acc","snow_acc"),notes="CPU-oracle-qualified; GPU/coupled-forecast qualification pending. WRF DOUBLE CAM island, REAL4 public/held carry. No WRF mp11/bl9/ra3 pairing requirement; driver warns/zeros unsupported convection inputs."),)
 
@@ -1741,13 +1741,13 @@ SCHEME_STEP_SPECS += tuple(
     for value, name, oracle, notes in (
         (3, "WRF icloud=3 cal_cldfra3 radiation cloud fraction",
          "verbatim pristine cal_cldfra3/find_cloudLayers/adjust_* + Thompson RSLF/RSIF savepoint oracle: "
-         "proofs/w41_icloud/oracle_gate.py on fixtures/icloud3_columns_v1.npz",
+         "proofs/evidence_941400d07f/oracle_gate.py on fixtures/icloud3_columns_v1.npz",
          "icloud=3 replaces cal_cldfra1 and the icloud_bl merge; radiation-only qc/qi. CPU-oracle-qualified; "
-         "GPU-qualified: WN3 0227 3-nest 24 h D6 PASS vs original CPU-WRF (proofs/w41_icloud)."),
+         "GPU-qualified: WN3 0227 3-nest 24 h D6 PASS vs original CPU-WRF (proofs/evidence_941400d07f)."),
         (2, "WRF icloud=2 cal_cldfra2 radiation cloud fraction",
          "verbatim pristine cal_cldfra2 savepoint (binary qc+qi>1e-6): tests/v041/test_icloud.py",
          "icloud=2 replaces cal_cldfra1 and the icloud_bl merge. CPU-oracle-qualified; GPU-qualified: WN3 0227 "
-         "3-nest 24 h D6 PASS vs original CPU-WRF (proofs/w41_icloud2)."),
+         "3-nest 24 h D6 PASS vs original CPU-WRF (proofs/evidence_517c0b02b1)."),
     )
 )
 # icloud=0: CLDFRA = 0 and RRTMG skips every condensate/radius input (IF ICLOUD .ne. 0), so radiation reads no
@@ -1757,12 +1757,12 @@ SCHEME_STEP_SPECS += (PhysicsStepSpec(
     wrf_slot="first_rk_radiation_driver",
     owner_module="src/gpuwrf/coupling/physics_couplers.py",
     oracle="actual pristine radiation_driver ICLOUD=0 vs ICLOUD=1 savepoint on 16 real WN3 columns: "
-           "proofs/w42_icloud0/fixtures/z01_radiation_driver_icloud.json (tests/v041/test_icloud0_oracle.py)",
+           "proofs/evidence_96ece36c39/fixtures/z01_radiation_driver_icloud.json (tests/v041/test_icloud0_oracle.py)",
     reads_state=("theta", "qv", "p", "pb", "ph", "phb", "xland"),
     writes_state=("theta",),
     diagnostics=("CLDFRA",),
     notes="icloud=0 runs no cloud-fraction branch (no icloud_bl merge); history CLDFRA = 0. CPU-oracle-qualified; "
-          "GPU-qualified: WN3 0227 3-nest 24 h D6 PASS vs original CPU-WRF (proofs/w42_icloud0).",
+          "GPU-qualified: WN3 0227 3-nest 24 h D6 PASS vs original CPU-WRF (proofs/evidence_96ece36c39).",
 ),)
 
 SCHEME_STEP_SPECS_BY_KEY: Mapping[tuple[str, int, str], PhysicsStepSpec] = {

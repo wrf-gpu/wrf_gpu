@@ -1,4 +1,4 @@
-"""(A)+(B) dry-run evidence, CPU only: the lane/wn3 launcher (warm/cold admission per required executable + one-compile host
+"""(A)+(B) dry-run evidence, CPU only: the evidence-542ffe98a51a operator launcher (warm/cold admission per required executable + one-compile host
 headroom) on a SCRATCH cache whose sidecar is written by record_peaks() from the REAL FINAL-b proofs (cold sizing 0227:
 VmHWM 14,761,780 kB / 3,928 MiB; warm R3 0614: VmHWM 6,248,212 kB / 4,972 MiB, its real AOT blobs + .meta in W9/cache).
 Six WN3 72 h cases, --max-parallel 8, idle VRAM of the FINAL-b session-2 start (30.27 GB free); MemAvailable injected:
@@ -8,9 +8,9 @@ import contextlib, importlib.util, io, json, os, sys
 from pathlib import Path
 
 D = Path(__file__).resolve().parent
-LANE = Path("<USER_HOME>/src/wrf_gpu2_wt/wn3")
-W9 = Path("<USER_HOME>/wrf_gpu2_lanes/wn3/W9")
-CASES = [f"<USER_HOME>/wrf_gpu2_lanes/wn3/cases/{c}" for c in ("20260227_18z_a1", "20260502_18z_a1", "20260614_18z_a1",
+LANE = Path("evidence-1630ad734243")
+W9 = Path("<USER_HOME>/wrf_validation/run-evidence/W9")
+CASES = [f"<USER_HOME>/wrf_validation/run-evidence/cases/{c}" for c in ("20260227_18z_a1", "20260502_18z_a1", "20260614_18z_a1",
                                                              "20260220_18z_a1", "20260608_18z_a1", "20260120_18z_a1")]
 CLI = ["--max-dom", "3", "--emit-initial-history", "--hours", "72"]
 idle = json.loads((W9 / "finalb_meta/admission_r3_s2.json").read_text())

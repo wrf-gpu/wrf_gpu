@@ -61,7 +61,7 @@ REFERENCE_WITH_ORACLE = {5, 7, 9, 18, 27, 29, 38, 40, 50, 51, 52, 53, 56, 95}
 V023_REFERENCE_ONLY_MP = {18, 40}
 # v0.3.4 O1: mp=40 graduated to IMPLEMENTED (aercu_opt=0 scan-wired); the v018
 # manifest/status JSONs are historical evidence and keep its old endpoint.
-V034_GRADUATED_MP = {18, 40}  # 18 NSSL (lane o1-nssl, physics.nssl2mom)
+V034_GRADUATED_MP = {18, 40}  # 18 NSSL (lane evidence-73fc107bfb, physics.nssl2mom)
 PROVEN_IRRELEVANT = {11, 17, 19, 21, 22, 30, 32, 55, 96}
 STILL_OPEN: set[int] = set()
 STANDALONE_ORACLE = {5, 7, 38, 95}
@@ -119,7 +119,7 @@ def test_v018_mp_operational_set_is_preserved() -> None:
     # v0.23 F2: accepted = operational + the two reference-only oracle-backed
     # MP options (18 NSSL, 40 Morrison-aero); only OPERATIONAL_MP is scan-wired.
     assert set(ACCEPTED_MP_PHYSICS) == OPERATIONAL_MP | V023_REFERENCE_ONLY_MP | V040_GRADUATED_MP
-    # v0.3.4 (o1-nlbind): scan-wired codes the CLI cannot run under the release
+    # v0.3.4 (evidence-d69ca80d5b): scan-wired codes the CLI cannot run under the release
     # defaults are demoted to REFERENCE_ONLY with the measured reason.
     from gpuwrf.io.scheme_catalog import _RELEASE_CARRY_UNRUNNABLE
 
@@ -135,7 +135,7 @@ def test_v018_mp_operational_set_is_preserved() -> None:
         assert support.status is SupportStatus.REFERENCE_ONLY
         assert "release defaults" in support.reason
 
-    # WSM7/WDM7 hail schemes: v0.4.0 o2-rootbdy routes the root qh boundary (WRF flow_dep_bdy)
+    # WSM7/WDM7 hail schemes: v0.4.0 evidence-77e41db934 routes the root qh boundary (WRF flow_dep_bdy)
     # -> WSM7 IMPLEMENTED; WDM7 stays refused (no REAL32 island, Nc/Nn/Nr not transported).
     assert classify_scheme("mp_physics", 24).status is SupportStatus.IMPLEMENTED
     assert "qh" in classify_scheme("mp_physics", 24).reason
@@ -153,7 +153,7 @@ def test_v018_open_mp_family_fails_closed_with_named_reason(
     assert mp not in ACCEPTED_MP_PHYSICS
     for token in expected_tokens:
         assert token in support.reason
-    # v0.4.0 (o2-rootbdy): 24/28/40 operational again (single domains); 26 stays refused.
+    # v0.4.0 (evidence-77e41db934): 24/28/40 operational again (single domains); 26 stays refused.
     assert "mp_physics=0/1/2/3/4/6/8/9/10/13/14/16/17/18/19/21/22/24/26/28/40/97" in support.alternative
 
 
@@ -238,7 +238,7 @@ def test_v018_endpoint_manifest_matches_catalog_status() -> None:
         if mp in V034_GRADUATED_MP:
             assert entry["endpoint"] == "reference_only_accepted"
             # scan-wired in v0.3.4; refused by the CLI under the release defaults
-            # when the root boundary cannot carry its scalars (o1-nlbind demotion)
+            # when the root boundary cannot carry its scalars (evidence-d69ca80d5b demotion)
             assert support.status is (SupportStatus.REFERENCE_ONLY if mp in demoted
                                       else SupportStatus.IMPLEMENTED)
             continue

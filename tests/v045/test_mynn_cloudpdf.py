@@ -2,8 +2,8 @@
 
 The frozen fixture holds 384 real CPU-WRF restart columns (night 2026-05-04 03Z d01/d02/d03,
 day Swiss 2023-01-15 12Z with ice) and the outputs of the unedited pristine mym_condensation
-and mym_predict objects (generator proofs/o5_n333/oracle/make_fixture.py, provenance JSON next
-to the npz).  Gates were pre-registered in proofs/o5_n333/oracle/cloudpdf_oracle.py:
+and mym_predict objects (generator proofs/evidence_3e6041e0d3/oracle/make_fixture.py, provenance JSON next
+to the npz).  Gates were pre-registered in proofs/evidence_3e6041e0d3/oracle/cloudpdf_oracle.py:
 
 * sigma (formed before erf, a WRF output argument): <= 2 REAL ulps;
 * cldfra: |d| <= 2.4e-7 + 1e-6 cf;  qc_bl/qi_bl: |d| <= alp*sgm*(|q1|+1)*2.4e-7 + 1e-5 |q|
@@ -22,7 +22,7 @@ import pytest
 
 from gpuwrf.physics import mynn_sgs_cloud as S
 
-FIXTURE = Path(__file__).parents[1] / "fixtures" / "o5_n333" / "mynn_cloudpdf_pristine_v1.npz"
+FIXTURE = Path(__file__).parents[1] / "fixtures" / "evidence_3e6041e0d3" / "mynn_cloudpdf_pristine_v1.npz"
 ERF_ULP_TOL = 2.4e-7
 SGM_REL_TOL = 2.4e-7
 TINY = float(np.finfo(np.float32).tiny)
@@ -118,7 +118,7 @@ def _isolated_compiled_gate(tmp_path, option, *, delete_barrier=False):
     env.update(JAX_PLATFORMS="cpu", GPUWRF_FAST_DEFAULTS="1", GPUWRF_JAX_CACHE="0",
                PYTHONPATH=str(root / "src"), XLA_FLAGS="--xla_cpu_max_isa=AVX", JAX_DISABLE_JIT="0")
     report = tmp_path / "compiled.json"
-    command = [sys.executable, str(root / "proofs/v45_mynnopts/check_compiled.py"),
+    command = [sys.executable, str(root / "proofs/evidence_671ddf4f0a/check_compiled.py"),
                "--option", str(option), "--out", str(report)]
     if delete_barrier:
         command.append("--delete-barrier")

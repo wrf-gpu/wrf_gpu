@@ -1,8 +1,0 @@
-{
-  "mutant": "production SFDDAGD rates deleted",
-  "killed": true,
-  "numerical_failures": 1,
-  "errors": 0,
-  "model_source_edited": false,
-  "pytest_returncode": 1
-}

@@ -12,11 +12,11 @@ fi
 
 nonce=$1
 short_nonce=${nonce:0:16}
-repo=<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-drift-perf-bisect
+repo=evidence-e5dd19e483c4
 input_dir=<DATA_ROOT>/canairy_meteo/runs/wrf_l2/20260501_18z_l2_72h_20260519T173026Z
 truth_dir=<DATA_ROOT>/canairy_meteo/runs/wrf_l2_backfill_output/20260501_18z_l2_72h_20260519T173026Z
 wrf_root=<USER_HOME>/src/wrf_pristine/WRF
-sprint_dir=${repo}/.agent/sprints/2026-07-20-v0234-gpt-drift-perf-bisect
+sprint_dir=${repo}/evidence-feba105129ed
 validator=${repo}/scripts/v0234_gpt_drift_validation.py
 harness_anchor=c86f5328f037e385c724d4748276d2ae0916a730
 namespace=<DATA_ROOT>/wrf_gpu2/v0234_drift24_${short_nonce}

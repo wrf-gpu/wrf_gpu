@@ -51,7 +51,7 @@ def test_active_neutral_ysu_matches_pristine_caller(monkeypatch):
     monkeypatch.setattr(adapters, "surface_layer_with_diagnostics", forbidden)
     monkeypatch.setattr(adapters, "sfclay_revised_mm5_adapter", forbidden)
     _, output = jax.jit(lambda st, sf: ysu_pbl_adapter(st, 60., surface_forcing=sf, _with_sources=True))(state, forcing)
-    expected = json.loads((ROOT / "proofs/t_c02nan/savepoints/active_neutral.json").read_text())
+    expected = json.loads((ROOT / "proofs/evidence_64dbec8c76/savepoints/active_neutral.json").read_text())
     names = {"u": "RUBLTEN", "v": "RVBLTEN", "theta": "RTHBLTEN", "qv": "RQVBLTEN", "exch_h": "EXCH_H", "exch_m": "EXCH_M"}
     for key, original in names.items():
         actual = np.asarray(output[key]).reshape(-1)
@@ -118,7 +118,7 @@ def test_each_sf1_pbl_consumes_selected_contract(monkeypatch,scheme,kernel,resis
             out.update({key:zero for key in ('rublten','rvblten','rthblten','rqvblten','rqcblten','rqiblten')})
         return out
     monkeypatch.setattr(adapters,kernel,columns)
-    if scheme == 3:  # with surface forcing: the WRF BL_GFS call (t-cfix-sfc F13)
+    if scheme == 3:  # with surface forcing: the WRF BL_GFS call (evidence-5ce7d7ceeb F13)
         monkeypatch.setattr(adapters,'bl_gfs_wrf_columns',columns)
     def forbidden(*args,**kwargs):
         raise AssertionError('PBL recomputed surface forcing')
@@ -147,7 +147,7 @@ def test_selected_sf1_pbl_rates_enter_rk_once(monkeypatch,scheme):
     ns=_namelist(grid,dt_s=18.,mp_physics=0,cu_physics=0,bl_pbl_physics=scheme,
         sf_sfclay_physics=1,sf_surface_physics=0,use_noahmp=False,
         ra_lw_physics=0,ra_sw_physics=0,rad_rk_tendf=1)
-    original=json.loads((ROOT/'proofs/t_c02nan/savepoints/active_neutral.json').read_text())
+    original=json.loads((ROOT/'proofs/evidence_64dbec8c76/savepoints/active_neutral.json').read_text())
     values={key:np.float32(original['columns'][name][0]) for key,name in
         (('theta','RTHBLTEN'),('qv','RQVBLTEN'),('u','RUBLTEN'),('v','RVBLTEN'))}
     rates={key:jnp.full((9,12),value,jnp.float32) for key,value in values.items()}
@@ -176,7 +176,7 @@ def test_gbm_writes_reconstructed_ust_to_state(monkeypatch):
     """Pristine GBM2D :539/:835 updates UST on this retained real c08 column."""
     from gpuwrf.coupling import scan_adapters as adapters
     from test_v013_operational_smoke import _grid, _base_state
-    data = json.loads((ROOT/'proofs/t_c02nan/savepoints/gbm_c08_col0.json').read_text())
+    data = json.loads((ROOT/'proofs/evidence_64dbec8c76/savepoints/gbm_c08_col0.json').read_text())
     d = data['input']; nz = len(d['u'])
     grid = _grid(nz=nz, ny=1, nx=1)
     col = lambda key: jnp.asarray(d[key], jnp.float32).reshape(1, nz)

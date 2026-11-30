@@ -88,7 +88,7 @@ def validate_parameters(values):
 
 
 def bind_parameters(namelist, values):
-    """Shared runtime-parameter registry entry, following w44-params' binder API."""
+    """Shared runtime-parameter registry entry, following evidence-a442cefdbf' binder API."""
     from dataclasses import replace
     if int(namelist.mp_physics) != 8 or not namelist.run_physics:
         raise ValueError("thompson_parameters requires active mp_physics=8")

@@ -12,7 +12,7 @@ import json
 import os
 from pathlib import Path
 
-FROZEN = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate/tools_src/scripts/wn3_score.py')
+FROZEN = Path('<USER_HOME>/wrf_validation/run-evidence/V33/gate/tools_src/scripts/wn3_score.py')
 FROZEN_SHA = 'ba1b5972f191edfdac825341bc39d855085a34d083f30740f9a114a6c3dff24d'
 
 

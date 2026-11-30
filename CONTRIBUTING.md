@@ -5,7 +5,7 @@ system (a clean JAX rewrite validated against WRF as an oracle, not a Fortran
 port). This guide is for external contributors. The project was developed by a
 team of AI agents under human direction; the agent-side process is documented
 separately in `CONTRIBUTING_AGENT.md` and the
-[`.agent/`](.agent/) development log.
+`evidence-0df4244e3049` development log.
 
 ## Ground rules
 

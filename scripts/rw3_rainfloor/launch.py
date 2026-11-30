@@ -16,8 +16,8 @@ import time
 
 HERE = Path(__file__).resolve().parent
 REPO = Path("<USER_HOME>/src/wrf_gpu2")
-LANE = Path("<USER_HOME>/wrf_gpu2_lanes/v45-rainfloor")
-CASE = Path("<DATA_ROOT>/wrf_gpu2/scratch/w43-release/cases/wn3_0227")
+LANE = Path("<USER_HOME>/wrf_validation/evidence-d17e3bd79a")
+CASE = Path("<DATA_ROOT>/wrf_gpu2/scratch/evidence-6e0e0c30aa/cases/wn3_0227")
 
 
 def git(*args):
@@ -87,7 +87,7 @@ def main():
     else:
         # A lease alone is not a booking. Manager supplies paths, resource
         # approval and private immutable snapshots for the actual booked arm.
-        booking_path = Path(os.environ["V45_RAINFLOOR_BOOKING"])
+        booking_path = Path(os.environ["EVIDENCE_D17E3BD79A_BOOKING"])
         booking = json.loads(booking_path.read_text())
         if booking["approved_by"] != "manager" or booking["disk_approved"] is not True:
             raise ValueError("manager booking and DISK-PLAN required")
@@ -114,7 +114,7 @@ def main():
                TRITON_CACHE_DIR=str(cache / "triton"))
     command = argv(source, case, out, hours, smoke)
     if not smoke:
-        command = [str(REPO / "scripts/with_gpu_lock.sh"), "--timeout", "30", "--label", "v45-rainfloor", "--",
+        command = [str(REPO / "scripts/with_gpu_lock.sh"), "--timeout", "30", "--label", "evidence-d17e3bd79a", "--",
                    "timeout", str(cap), *command]
     started = time.monotonic()
     rc = 2

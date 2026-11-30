@@ -1136,7 +1136,7 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
     tolerances, tolerance_meta = load_tolerances(args.tolerance_json)
     pairs, pairing = build_pairs(args.cpu_dir, args.gpu_dir, args.domain, args.init, args.min_lead, args.max_lead)
 
-    # Bounded handles (w42-scorer; was E69 "every wrfout held open for the whole run", ~18 MB native per open + chunk
+    # Bounded handles (evidence-f3846c2625; was E69 "every wrfout held open for the whole run", ~18 MB native per open + chunk
     # cache, which OOMed 72 h scores): ONE frame pair is open at a time. One pass builds the inventory, then the fields
     # stream through in batches sized by --field-batch-mib, each batch in one pass over the frames (lead order inside
     # every field is unchanged, so every statistic is bit-identical to the field-by-field loop). Every open goes through

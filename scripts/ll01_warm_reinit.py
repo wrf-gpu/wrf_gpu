@@ -303,7 +303,7 @@ def main():
     parser.add_argument('--lead', type=int, default=36)
     args = parser.parse_args()
     quiet_check()
-    assert args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_gpu2_lanes/mass-sol'))
+    assert args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_validation/evidence-7811dd6211'))
     assert not subprocess.check_output(['git', '-C', str(args.model), 'status', '--porcelain', '--untracked-files=no'], text=True).strip()
     sys.path.insert(0, str(args.model/'src'))
     if args.mode == 'cpu_gate':

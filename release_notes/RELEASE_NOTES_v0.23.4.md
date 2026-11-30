@@ -28,7 +28,7 @@ evidence, or proven irrelevant. As of this writing:
   schedule or proven payoff. **This regression ships as a known, understood
   limitation, not an open question.**
 
-Full evidence trail: `.agent/decisions/VERSION-SPRINT-LEDGER.md`, entries dated
+Full evidence trail: `evidence-afa262225843`, entries dated
 2026-07-20 through 2026-07-24.
 
 ## Correctness fixes
@@ -194,4 +194,4 @@ Correctness changes include the V10 scalar-transport ordering fix and Thompson
 limited-stage species batch. The correctness-sealed source is merged into
 `main`; this release-prep branch adds documentation and packaging only.
 Canonical per-commit evidence and proof hashes are indexed in
-`.agent/decisions/VERSION-SPRINT-LEDGER.md`.
+`evidence-afa262225843`.

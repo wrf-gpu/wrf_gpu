@@ -33,7 +33,7 @@ uses cores 12/13, nice 19, JAX CPU and QUIET. Observed extraction peaks are
 458,740 KiB (three-nest) and 358,888 KiB (Monica); they are analysis RSS,
 not forecast admission sizes. Estimated refresh after frame readiness:
 5–10 minutes per case on the shared two cores [I]. Final model/scorer ETA
-belongs to integrate/wn3; it is not inferred from image-render timing.
+belongs to review-ref-fa0b36a86f8f; it is not inferred from image-render timing.
 
 ## Exact refresh commands
 

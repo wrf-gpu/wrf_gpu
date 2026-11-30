@@ -1,6 +1,6 @@
 """Original WRF Registry defaults for optional history header controls.
 
-Generated from pristine Registry files by proofs/t_writer.
+Generated from pristine Registry files by proofs/evidence_940c5be611.
 """
 
 WRF_HEADER_CONTROLS = {'BL_PBL_PHYSICS': ('physics', 'integer', True, 0),

@@ -74,6 +74,6 @@
   ],
   "profiler_opt_out": "GPUWRF_AOT_KEEP_TRACE_METADATA=1 before export/load; compact cached blob refused for rich request; unsupported format/version retains original",
   "cost_accounting": "CPU compaction seconds exposed in serialization status and added to precompile compile_seconds",
-  "artifacts": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2",
+  "artifacts": "<USER_HOME>/wrf_validation/run-evidence/phase2",
   "tests": "7 metadata structural/production policy tests + GPU 130/121 raw leaves both ordinary/radiation; all finite"
 }

@@ -1,4 +1,4 @@
-"""O2 root lateral boundary for the extra moist/number species of mp=24/26/28/40 (lane o2-rootbdy).
+"""O2 root lateral boundary for the extra moist/number species of mp=24/26/28/40 (lane evidence-77e41db934).
 
 Pristine solve_em.F on a SPECIFIED root (real cases: have_bcs_moist = have_bcs_scalar = .false., Registry default):
   * moist array members other than QV (QHAIL of WSM7/WDM7) -> flow_dep_bdy after every stage's rk_update_scalar
@@ -12,7 +12,7 @@ GPUWRF_ROOT_SCALAR_BDY_RK1 (B43), the same path qc..qg/Ni/Nr already take.
 
 Tests: (1) the static map covers exactly the transported extras of each code; (2) routing + fail-closed rules;
 (3) one large step on REAL PROD d01 operands with the unchanged pristine routines (rk_update_scalar + flow_dep_bdy,
-tests/v025/b_diff/pristine_boundary.py) vs the port helpers for qv + every extra; (4) the real Swiss production step
+tests/v025/diffusion_kernels/pristine_boundary.py) vs the port helpers for qv + every extra; (4) the real Swiss production step
 (CLI loader, mp edited in namelist.input) dispatches the per-stage flow_dep for the extras.
 """
 
@@ -29,8 +29,8 @@ import jax.numpy as jnp
 import numpy as np
 import pytest
 
-_B_DIFF = Path(__file__).resolve().parents[2] / "v025" / "b_diff"
-sys.path[:0] = [str(_B_DIFF), str(_B_DIFF.parent / "b_core")]
+_DIFFUSION_KERNELS = Path(__file__).resolve().parents[2] / "v025" / "diffusion_kernels"
+sys.path[:0] = [str(_DIFFUSION_KERNELS), str(_DIFFUSION_KERNELS.parent / "dynamics_core")]
 
 from gpuwrf.coupling import boundary_apply as bd  # noqa: E402
 from gpuwrf.runtime import operational_mode as op  # noqa: E402
@@ -228,7 +228,7 @@ def test_gate_sees_a_missing_flow_dep(prod_operands, pristine_lib, mp):
 # (4) the real production step (Swiss RD11 single root through the CLI loader) dispatches the extras' flow_dep
 # --------------------------------------------------------------------------------------------------------------
 
-SWISS = Path(os.environ.get("O2_SWISS_CASE", "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu"))
+SWISS = Path(os.environ.get("O2_SWISS_CASE", "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu"))
 
 
 def _swiss_root(mp, tmp_path, monkeypatch):

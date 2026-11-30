@@ -49,7 +49,7 @@ from gpuwrf.validation.savepoint_io import write_savepoint
 from gpuwrf.validation.savepoint_schema import Savepoint, SavepointMetadata, VariableMetadata, load_tolerance_ladder
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-25-m6b6-coupled-step-parity"
+SPRINT = ROOT / "evidence-b1d22a2dfb00"
 WRF_REFERENCE_FIXTURE_ROOT = ROOT / "tests/savepoint/fixtures/wrf_b6_100step"
 WRF_COMMIT = "115e5756f98ee2370d62b6709baac6417d8f7338"
 SOURCE_WRFOUT = DEFAULT_GEN2_WRFOUT

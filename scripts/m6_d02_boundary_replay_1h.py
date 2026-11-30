@@ -37,7 +37,7 @@ from gpuwrf.integration.d02_replay import DEFAULT_OUTPUT_FIELD_PATH, DEFAULT_REP
 config.update("jax_enable_x64", True)
 _log("imports complete")
 
-DEFAULT_PROOF = ROOT / ".agent/sprints/2026-05-23-m6x-adr023-d02-boundary-replay-1h/proof_d02_replay.json"
+DEFAULT_PROOF = ROOT / "evidence-22b1db606168"
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:

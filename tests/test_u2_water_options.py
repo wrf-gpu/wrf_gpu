@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(run,inf,engine=jnp):
     from gpuwrf.physics.noahmp.water_hydro import _soilwater
-    fx=json.loads((ROOT/"proofs/u2_land/water_oracle.json").read_text())
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/water_oracle.json").read_text())
     cases=[c for c in fx["cases"] if (c["opt_run"],c["opt_inf"])==(run,inf)]
     p=fx["parameters"]
     values=engine.asarray([[c[k] for k in ("dt","qinsur","qseva")] for c in cases],engine.float32).T[:,None,:]

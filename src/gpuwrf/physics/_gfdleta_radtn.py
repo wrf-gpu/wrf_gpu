@@ -1,5 +1,5 @@
 """Generated GFDL WRF-ARW RADFS column reference, qualification pending.
-Regenerate with proofs/s2_flggfdl/transcribe_gfdl_lw.py. No runtime source parsing.
+Regenerate with proofs/evidence_8aac11ee8f/transcribe_gfdl_lw.py. No runtime source parsing.
 Native source SHA256: b6b2e9e006eff0b61f637a30e31a70f21b3c2bd8275182acb3c49aaf3fac0b4a
 The CO2 provider is grid-dependent; native fixture tables are oracle inputs,
 not an operational substitute for generic CO2 initialization.

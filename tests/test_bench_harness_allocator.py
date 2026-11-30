@@ -1,4 +1,4 @@
-"""CPU tests for the s0_nested_harness launch phase (w42-harness): no device touch before the CLI C-auto
+"""CPU tests for the s0_nested_harness launch phase (evidence-7dffe4a7a7): no device touch before the CLI C-auto
 pool step, the pool attested in the receipt. No GPU: the CUDA target and the NVML probe are stubbed."""
 import importlib.util
 import json

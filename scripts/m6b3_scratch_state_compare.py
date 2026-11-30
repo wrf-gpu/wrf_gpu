@@ -27,7 +27,7 @@ from gpuwrf.validation.savepoint_schema import Savepoint, SavepointMetadata, Var
 from m6b1_advance_mu_t_compare import SOURCE_WRFOUT, WRF_COMMIT, _advance, _load_initial_arrays, _sha256_path
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-25-m6b3-scratch-state-parity"
+SPRINT = ROOT / "evidence-5b83acfb8c4b"
 SCRATCH_BOUNDARIES = {
     "t_2ave_update": ("t_2ave",),
     "ww_update": ("ww",),

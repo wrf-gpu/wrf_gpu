@@ -1,8 +1,0 @@
-{
-  "source": "3b2941a84f69400fd69d6f215cc5a0e4a7809239",
-  "status": "PASS",
-  "rows": 4,
-  "row_payload_EXACT": true,
-  "scope": "Clean git archive of sealed full-grid science operands and actual original-source replay; no model execution/GPU",
-  "tar_sha256": "83db0ff30cbaf77d1b00991dacfde7db7b4a2945e527fca851c2846260011a20"
-}

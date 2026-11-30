@@ -19,7 +19,7 @@ quiet_guard
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WRF="<USER_HOME>/src/wrf_pristine/WRF"
-BUILD_ROOT="${URBAN_ORACLE_BUILD:-<USER_HOME>/wrf_gpu2_lanes/o2-urban/oracle_build}"
+BUILD_ROOT="${URBAN_ORACLE_BUILD:-<USER_HOME>/wrf_validation/evidence-3166974836/oracle_build}"
 PIN="taskset -c 8 nice -n 19"
 SAVE="${HERE}/savepoints"
 

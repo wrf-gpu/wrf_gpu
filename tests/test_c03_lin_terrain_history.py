@@ -15,7 +15,7 @@ from gpuwrf.physics.microphysics_lin import lin_run
 from gpuwrf.runtime.operational_state import HistoryDiagnostics
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / 'proofs/t_c03rain'
+PROOF = ROOT / 'proofs/evidence_894e4308c2'
 
 
 def test_lin_terrain_matches_original_wrf_all_six_regimes():
@@ -57,7 +57,7 @@ def test_lin_caller_matches_original_wrf_moist_prep_and_finish(monkeypatch):
     from test_non_thompson_precipitation import state_for
     from gpuwrf.coupling import scan_adapters as adapters
     from gpuwrf.contracts.physics_interfaces import PhysicsTendency
-    data=json.loads((ROOT/'proofs/t_mprain/thermo_oracle.json').read_text())
+    data=json.loads((ROOT/'proofs/evidence_c2e6c4cbbf/thermo_oracle.json').read_text())
     state=state_for(option=2,nz=len(data['theta_m_in']))
     col=lambda key:jnp.asarray(data[key],jnp.float32)[:,None,None].repeat(2,axis=2)
     state=state.replace(theta=col('theta_m_in'),qv=col('qv_in'),
@@ -143,7 +143,7 @@ def test_special_winds_restart_roundtrip(tmp_path):
     grid=_grid();state=_state(grid);zero=jnp.zeros_like(state.t_skin,dtype=jnp.float32)
     history=seed_history_diagnostics(state)._replace(u10e=zero+4.5,v10e=zero-2.5)
     from gpuwrf.coupling.myj_surface import initial_myj_memory
-    # MYJSFC INOUT memory is resident restart state with sf=2 (t-cfix-sfc F12, E78).
+    # MYJSFC INOUT memory is resident restart state with sf=2 (evidence-5ce7d7ceeb F12, E78).
     carry=initial_operational_carry(state).replace(history_diagnostics=history,qnse=initial_myj_memory(state))
     nml=_namelist(grid,bl_pbl_physics=2,sf_sfclay_physics=2)
     write_restart(carry,nml,grid,7,tmp_path/'carry.pkl')

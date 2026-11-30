@@ -15,7 +15,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-t-source-cadence-cpu-ab-proof.json"
 STEP0 = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
@@ -153,11 +153,11 @@ def main() -> int:
         parent_namelist = dataclass_replace(candidate_namelist, rad_rk_tendf=0)
         clock = runtime.build_clock_base(candidate_namelist)
 
-        print("NESTED_T_SOURCE_AB legacy lower/compile/dispatch", flush=True)
+        print("NESTED_T_SOURCE_AB legacy lower/compile and dispatch", flush=True)
         parent, parent_audit = _run_arm(
             runtime, jax, jnp, carry, parent_namelist, clock
         )
-        print("NESTED_T_SOURCE_AB wrf lower/compile/dispatch", flush=True)
+        print("NESTED_T_SOURCE_AB wrf lower/compile and dispatch", flush=True)
         candidate, candidate_audit = _run_arm(
             runtime, jax, jnp, carry, candidate_namelist, clock
         )

@@ -8,14 +8,14 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'proofs/s2_ntu'))
+sys.path.insert(0,str(ROOT/'proofs/evidence_d4647f4d81'))
 from literal_numpy import LiteralNumpy
 from gpuwrf.physics.ntu.column import step, PROGNOSTICS, SURFACE
 
 
 @pytest.mark.parametrize('kind',('r4','r8'))
 def test_literal_original_two_step_columns(kind):
-    folder=ROOT/'proofs/s2_ntu/fixtures'
+    folder=ROOT/'proofs/evidence_d4647f4d81/fixtures'
     file=folder/f'columns_{kind}.npz'; meta=json.loads((folder/f'columns_{kind}.json').read_text())
     assert hashlib.sha256(file.read_bytes()).hexdigest()==meta['npz_sha256']
     data=np.load(file); xp=LiteralNumpy(); cases=(3,8,11)  # full12-case qualification receipts are retained separately
@@ -39,4 +39,4 @@ def test_all_runtime_and_oracle_assets_are_tracked():
     for kind in ('r4','r8'):
         assert f'src/gpuwrf/physics/ntu/data/aerosol_{kind}.npz' in files
         for family in ('columns','scalars','activation','initialization'):
-            assert f'proofs/s2_ntu/fixtures/{family}_{kind}.npz' in files
+            assert f'proofs/evidence_d4647f4d81/fixtures/{family}_{kind}.npz' in files

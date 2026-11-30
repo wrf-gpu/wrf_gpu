@@ -1,6 +1,6 @@
 """Content-addressed AOT store keyed by the lowered program (v0.5.0 item 0.d). CPU only.
 
-Covers the pre-registered gate of lane v50-detab and the critic's FIX list:
+Covers the pre-registered gate of lane evidence-36e945ef2e and the critic's FIX list:
 
 * OFF: no key work, same files, same cheap key whether or not the switches exist;
   an unusable store root is an unset store;
@@ -391,7 +391,7 @@ def test_target_and_export_switches_are_key_components(monkeypatch):
     assert store.content_key(lowered).key != base.key
     monkeypatch.delenv("GPUWRF_AOT_SLIM_MODULE")
     live = dict(aotx.target_fingerprint(), jaxlib_version="0.0.0")
-    monkeypatch.setattr(aotx, "target_fingerprint", lambda dev=None: dict(live))
+    monkeypatch.setattr(aotx, "target_fingerprint", lambda dev=None, **kwargs: dict(live))
     assert store.content_key(lowered).key != base.key
 
 
@@ -535,10 +535,10 @@ def test_unusable_store_root_is_an_unset_store(monkeypatch, tmp_path):
     from tests.test_init_kernel_cache import _kernel
     from gpuwrf.integration.init_kernels import InitKernelCache
 
-    monkeypatch.setenv(store.STORE_ENV, "~no_such_user_v50_detab/store")
-    monkeypatch.setenv(store.SEEDS_ENV, f"relative/seed{os.pathsep}~no_such_user_v50_detab/seed")
+    monkeypatch.setenv(store.STORE_ENV, "~no_such_user_evidence_36e945ef2e/store")
+    monkeypatch.setenv(store.SEEDS_ENV, f"relative/seed{os.pathsep}~no_such_user_evidence_36e945ef2e/seed")
     assert store.store_roots() == (None, ()) and not store.enabled()
-    assert len(store.CONFIG_ERRORS) == 3 and "no_such_user_v50_detab" in store.CONFIG_ERRORS[0]
+    assert len(store.CONFIG_ERRORS) == 3 and "no_such_user_evidence_36e945ef2e" in store.CONFIG_ERRORS[0]
     lowered = jax.jit(_mul0).lower(jnp.ones((2,), jnp.float32))
     assert store.prepare("d01", lowered, "f" * 64) == (None, None)
     assert not aot._content_store_enabled() and not store.autotune_seed_enabled()

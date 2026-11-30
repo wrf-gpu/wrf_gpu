@@ -39,7 +39,7 @@ of margin per step. Disk arithmetic uses integer **bytes**, without rounding.
   "disk_need_bytes": 46170898432,
   "cpu_lease": {
     "command": ["bash", "/private/cpu_lease.sh"],
-    "directory": "/private/manager/leases",
+    "directory": "/private/evidence-1d41260238f8",
     "cpus": "3,19,13,29"
   },
   "cross_names": {"DONE": "DONE.md", "STOPPED": "STOPPED.md", "NOSTART": "NOSTART.md"},
@@ -129,7 +129,7 @@ Missing/duplicate phases, a non-CPU device, a real-lock claim or a missing
 registry proof fail closed. A schema smoke command is mandatory and runs
 before the launcher; it must use the real registry parser with private or
 intercepted storage, retaining exactly the production payload/argv. The
-v05-registry helper accepts `start METADATA.json --atlas-dir PRIVATE_ATLAS`;
+evidence-7216696a68 helper accepts `start METADATA.json --atlas-dir PRIVATE_ATLAS`;
 the exported WRF_GPU2_SEQ_SMOKE flag activates its smoke mode. `{smoke_dir}`
 in schema argv is replaced with the private sequence result directory (no
 shell evaluation). Use a separate schema atlas from the launcher's own
@@ -149,7 +149,7 @@ implicitly. No background watcher survives the gate.
 
 ## Private verification
 
-`tests/v05/test_gpu_gate.py` preserves the 29 cr-w44-launchers controls by
+`tests/v05/test_gpu_gate.py` preserves the 29 evidence-89eeaefaf8 controls by
 name and intent, plus RD078 and CPU-lease regression controls. It requires
 neither a model backend nor operational data. Run CPU-pinned with a private
 pytest basetemp and the repository's QUIET guard. The shell entrypoints must

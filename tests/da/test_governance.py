@@ -229,7 +229,7 @@ def test_max_members_limits_the_admitted_set_after_deny_filtering(tmp_path, monk
     assert calls["admit"][-1] == (["20260430", "20260501", "20260503"], ["20260501", "20260503", "20260504"])
 
 
-# --- complete valid-day coverage from the run's admitted namelist (critic cr-w41-da-core item 1) -------------------
+# --- complete valid-day coverage from the run's admitted namelist (critic evidence-68f446b410 item 1) -------------------
 
 def _template_plan(tmp_path, monkeypatch, verdicts, *, start=(2026, 5, 2, 0), extra=""):
     root = tmp_path / "alisios"

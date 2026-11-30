@@ -1,6 +1,6 @@
-# W1c-1L sealed launcher (lane v46-icvariant) — sources
+# W1c-1L sealed launcher (lane evidence-be18207bc4) — sources
 
-Sealed dir: `<USER_HOME>/wrf_gpu2_lanes/v46-icvariant/W1C_SEALED_01` = these three files (`w1c.py`, `w1c_inputs.py`,
+Sealed dir: `<USER_HOME>/wrf_validation/evidence-be18207bc4/W1C_SEALED_01` = these three files (`w1c.py`, `w1c_inputs.py`,
 `make_seal.py`) + `scripts/w1c/icvariant.py` (v3.1) + the SCREEN6_SEALED_03 modules copied byte-identical
 (`screen4.py screen4_member.py screen4_inputs.py w1a_*.py gpu_gate.py night_seq_v10.sh`; `make_seal.py` refuses any drift).
 
@@ -57,9 +57,9 @@ Per member (only the four our_ids of the admission; old SCREEN6 directives of ot
 - inventory {row_id, our_id, raw_root, only_files[54 {path,bytes,sha256}], total_bytes, authorization == standing ref,
   no_directories_or_metadata_may_be_unlinked true}; raw_root == GO row raw_wrfout_dir == `<output_root>/<our_id>/wrfout`
   (hard rule); only_files == the native-PASS member receipt's wrfout_files; every path lexically `<root>/<id>/wrfout/<name>`;
-- standing JSON `alisios.w1c.standing_raw_disposition.v1`: ISSUED by alisios_mgr, inside its window, members == admission
+- standing JSON `alisios.w1c.standing_raw_disposition.v1`: ISSUED by release_operator, inside its window, members == admission
   rows (our_id order + row_id), 0444, SHA pinned.
 Deletion: root and every component down to wrfout real directories (no symlink), one O_NOFOLLOW dirfd, hash from an
 O_NOFOLLOW fd, dir + file inode re-checked right before unlinkat, size + SHA before each unlink, a journal line fsync'd to
 `<output_root>/RAW_DELETE_JOURNAL_W1C_1L.jsonl` (O_NOFOLLOW) BEFORE each unlink; never directories/root/receipts/logs/inputs/
-namelists/ledgers/compacts/extracts/journal. Output root literal for the GO: `<DATA_ROOT>/wrf_gpu2/scratch/v46-icvariant/W1C_1L_20261031`.
+namelists/ledgers/compacts/extracts/journal. Output root literal for the GO: `<DATA_ROOT>/wrf_gpu2/scratch/evidence-be18207bc4/W1C_1L_20261031`.

@@ -1,7 +1,0 @@
-{
-  "UTC": "2026-10-15T01:01:20.298187+00:00",
-  "verdict": "OK",
-  "authority": "Manager direct message",
-  "approved_commit": "612fe5a5f8dcd540548fca00edc952fd7a673fdb",
-  "message": "same kethl stub pattern for CAM-GBM producer, bl12 only, no assertion change; post READY"
-}

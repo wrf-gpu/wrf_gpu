@@ -42,7 +42,7 @@ def test_source_sint_all_fields_child_holds_no_rng(vertical,batched):
     pc,cc=(bind_stochastic({"stoch":control},d) for d in ("d01","d02"))
     parent=initial_stochastic(pc,parent_grid,54,datetime(2026,10,13,18))
     child=initial_stochastic(cc,child_grid,18,datetime(2026,10,13,18))
-    fixture=np.load(repo/"tests/fixtures/u2_stoch_real4.npz")
+    fixture=np.load(repo/"tests/fixtures/evidence_63791d3e12_real4.npz")
     patterns=[]
     for index,p in enumerate(parent.patterns):
         fields=[]

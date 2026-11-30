@@ -1,9 +1,0 @@
-{
-  "commit": "33190f5ba45d2ab329163f37cd674568c5f884dc",
-  "fixture_git_archive_sha256": "148f2396b5aaaf81f22976c6446a2d47a4a99a83a1e11dd0d243a7509909289c",
-  "size_bytes": 380225,
-  "regression_only": true,
-  "purpose": "CPU compiled regression baseline ONLY; NOT fidelity or tolerance authority",
-  "existing_runtime_archive_reuse": "FG75 assets unchanged",
-  "physics_diff": "only paired_radiation caller; source/table/restart/default route proof in REPAIR_SOURCE_REUSE.json"
-}

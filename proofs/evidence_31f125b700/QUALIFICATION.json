@@ -1,0 +1,109 @@
+{
+  "scope": "CPU original-source/caller-qualified opt-in Noah-MP controls; GPU/full-forecast D6 pending",
+  "source_commit": "1f0250a4521a203a91202e913ab09c8e7bab6a94",
+  "main_rebased": "9b210eef25ba85b1fb3ed5f200de5e5797f46ca6",
+  "spec_variants": 50,
+  "fixtures": 20,
+  "precision_auxiliaries": 1,
+  "changed_literal_values": 10152,
+  "changed_literal_byte": 10152,
+  "original_reference": "pristine WRF4.7.1 f52c197ed39d12e087d02c50f412d90d418f6186",
+  "composed_smokes": {
+    "A": {
+      "nonfinite": 0,
+      "guards": 0,
+      "restart_byte": true,
+      "receipt": "LAND41c_smoke_A.json"
+    },
+    "B": {
+      "nonfinite": 0,
+      "guards": 0,
+      "restart_byte": true,
+      "receipt": "critic_fixes/LAND59_smoke_B.json"
+    },
+    "C": {
+      "nonfinite": 0,
+      "guards": 0,
+      "restart_byte": true,
+      "receipt": "LAND45_smoke_C.json"
+    },
+    "D": {
+      "nonfinite": 0,
+      "guards": 0,
+      "restart_byte": true,
+      "receipt": "LAND46b_smoke_D.json"
+    }
+  },
+  "default_identity": {
+    "critic_fixes/LAND61_swiss_identity.json": "f672a5739cb96e388b6b7a40ef80337bf81bdc14ef15268f3476e09d79fe055d",
+    "critic_fixes/LAND62_prod_identity.json": "6fc715a2bd630934c4cf0f94427df19a527cbf429011c9ba5efe4d712744d27b"
+  },
+  "deletion_mutant": {
+    "numeric_assertions": 1,
+    "errors": 0,
+    "receipt": "LAND52_crop_mutant.json"
+  },
+  "dispositions": {
+    "mosaic": "manager-approved v0.4.x deferral, precisely refused",
+    "crop2": "main GECROS upstream-broken refusal retained",
+    "run5": "approved main MMF port preserved, combinations refused",
+    "soil4": "undefined WRF branch refused",
+    "dynamic_vic": "experimental original unassignedYD sensitivity disclosed"
+  },
+  "pending": [
+    "whole GPU executable E41/S2",
+    "GPU wall/launches/traffic/peak memory/readiness",
+    "full coupled forecast D6/stations"
+  ],
+  "numerical_claims_exclude": [
+    "JAX-vs-JAX regression/restart/program-identity proofs",
+    "short Swiss controlled-map smokes",
+    "PROD WN2 default code-identity check"
+  ],
+  "composed_mmf_consumer_unique_passes": 185,
+  "precritic_shared_unique_passes": 406,
+  "precritic_seal": {
+    "archive_passes": 1,
+    "archive_seconds": 0.19,
+    "original_receipts_verified": 53,
+    "manifest_ok": true,
+    "bound_production_files": 44,
+    "all_source_sha_match": true,
+    "default_shared_candidate_source_byte": true,
+    "artifact": "<USER_HOME>/wrf_validation/evidence-31f125b700/LAND57_source_seal.json"
+  },
+  "critic_fixes": {
+    "receipt": "critic_fixes/FIX_METRICS.json",
+    "source_seal": "receipts/source_binding.json",
+    "source_reuse": "critic_fixes/LAND60_source_reuse.json",
+    "affected_passes": 187,
+    "expected_compiled_xfails": 8,
+    "failures": 0,
+    "errors": 0
+  },
+  "prognostic_carry_bytes_per_cell": {
+    "sst_skin": 12,
+    "irrigation": 48,
+    "carbon": 24,
+    "crop": 36,
+    "groundwater": 12,
+    "tile_drain": 4
+  },
+  "additional_bound_crop_parameter_bytes_per_cell_inferred": 524,
+  "final_seal": {
+    "affected_passes": 222,
+    "explicit_known_compiled_xfails": 8,
+    "failures": 0,
+    "errors": 0,
+    "final_archive_and_consumers_passes": 35,
+    "final_archive_and_consumers_seconds": 8.69,
+    "original_fixture_count": 20,
+    "precision_auxiliary_count": 1,
+    "original_receipts": 53,
+    "correction_receipts": 8,
+    "production_files_sealed": 45,
+    "source_byte_to_all_final_correction_measurements": true,
+    "source_seal_artifact": "<USER_HOME>/wrf_validation/evidence-31f125b700/LAND63_source_seal.json",
+    "private_snapshots_caches_cleaned": true
+  }
+}

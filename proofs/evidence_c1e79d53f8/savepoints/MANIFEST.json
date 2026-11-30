@@ -1,0 +1,2150 @@
+{
+  "pristine": "1d8aaf15a102ffe30ef25c96663c237cdfc16905b9c002064e9b8b387bc10648  <USER_HOME>/wrf_validation/evidence-c1e79d53f8/SF02-build/module_fdda_psufddagd.F\n5b80377fecdc18a5f0ad38d3b6c15cfc86ad5d76701adbbbb08a08698d0f7062  <USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.F\n",
+  "cases": {
+    "swiss_sfc1_plain_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "13104730a1b7a172410122ee7b3f245195372340ac8bef032069cacc4f45975a",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 180,
+          "unc_rqv": 475
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_plain_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "140bcff33078b786bce1e6f258bbd96ebde7dcdbb688e83b31179667e17892c5",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 180,
+          "unc_rqv": 351
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_ramp_pos_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": 30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "c0d2d7a6f486499a22bfa77771b89d058b37e7b877f6b0c3900ca91da8630e3d",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 180,
+          "unc_rqv": 475
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        }
+      ]
+    },
+    "swiss_sfc1_ramp_pos_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": 30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "761b6a32f65437e2f2ad51d927ee2dae528d09c441a0cf29d1ba3c6cfaea5ee4",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 180,
+          "unc_rqv": 351
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        }
+      ]
+    },
+    "swiss_sfc1_ramp_neg_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": -30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "cbdc4402278d5650fc582b9d3a989f157cd50620a35ac2d1b9139dab5d7b2fb4",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 180,
+          "unc_rqv": 475
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_ramp_neg_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": -30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "7f6a309f17321f208cfa242ae201eec43ebadecac27cd89c9635db1e5ddba2aa",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 180,
+          "unc_rqv": 351
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_hold_zero_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 5,
+        "fgdtzero": 1,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "fbd3bf9ae592758a3657fbb7649b4f499b8795c811d5a3e8fe2f64a88a912507",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 180,
+          "unc_rqv": 475
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_hold_zero_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 5,
+        "fgdtzero": 1,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "196bc8b6c3b050b3addcb2c062e563d5a6d53d39e6cefc1fc7edf088d59a4edc",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 180,
+          "unc_rqv": 351
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_zfac_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 1,
+        "k_zfac_uv": 1,
+        "if_zfac_t": 1,
+        "k_zfac_t": 2,
+        "if_zfac_q": 1,
+        "k_zfac_q": 1,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "d444257b86c2b8773c52c43d295cf0ead2a3419a2c2d09c7feef621ecbec2eef",
+      "nonzero": [
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 120,
+          "unc_rqv": 150
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 349,
+          "unc_rvn": 351,
+          "unc_rth": 120,
+          "unc_rqv": 445
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 120,
+          "unc_rqv": 150
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_zfac_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 1,
+        "k_zfac_uv": 1,
+        "if_zfac_t": 1,
+        "k_zfac_t": 2,
+        "if_zfac_q": 1,
+        "k_zfac_q": 1,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "c25696996092b1de7cbb6d47da6605d0c406d434b47eb70d923e233446a0d826",
+      "nonzero": [
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 120,
+          "unc_rqv": 150
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 250,
+          "unc_rvn": 247,
+          "unc_rth": 120,
+          "unc_rqv": 321
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 120,
+          "unc_rqv": 150
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1260,
+          "unc_rqv": 1290
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_plain_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "4b343e12cb1ac01b10e17698d689ff03f020697372ec9d64a6c2c72f524ab584",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 30,
+          "unc_rqv": 329
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_plain_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "4432d5196f735b9880aba177404367f4c72e900bc035b3bf4dc758a2c4e7e7c6",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 30,
+          "unc_rqv": 204
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_ramp_pos_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": 30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "6ae9522873589d7e4d8653f913807246c91dc156ab992f2e66e818cf31c17cd7",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 30,
+          "unc_rqv": 329
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        }
+      ]
+    },
+    "swiss_sfc2_ramp_pos_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": 30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "41f63bb781117e2da88dad02b42858d7061755cb4d90d4140905f2b574e2b5e3",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 30,
+          "unc_rqv": 204
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        }
+      ]
+    },
+    "swiss_sfc2_ramp_neg_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": -30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "c30e3a7ef7e23eba1107c324f2b189a8653e1a7544196df1effd8e4fe00d8748",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 30,
+          "unc_rqv": 329
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_ramp_neg_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 1,
+        "dtramp_min": -30.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "d4192132b7821ae6ce09e7d6f8ac09ffb7cb1946097311d890382d7379bd8c44",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 30,
+          "unc_rqv": 204
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 975,
+          "unc_rvn": 912,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_hold_zero_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 5,
+        "fgdtzero": 1,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "372616b77dd8ba573fa470d2fd8a2f08fc83e8ee785f1ae6f443d752dc13e936",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 30,
+          "unc_rqv": 329
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_hold_zero_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 5,
+        "fgdtzero": 1,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "037486967909d145b18d2efaf94be6274930ca4298f4614b237957806753d3a1",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 30,
+          "unc_rqv": 204
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_zfac_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 1,
+        "k_zfac_uv": 1,
+        "if_zfac_t": 1,
+        "k_zfac_t": 2,
+        "if_zfac_q": 1,
+        "k_zfac_q": 1,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "f8bab6167575d72d762082da382426ac8fd02e9e930ade5398b7085fe0d9abd2",
+      "nonzero": [
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 349,
+          "unc_rvn": 351,
+          "unc_rth": 0,
+          "unc_rqv": 299
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_zfac_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 1,
+        "k_zfac_uv": 1,
+        "if_zfac_t": 1,
+        "k_zfac_t": 2,
+        "if_zfac_q": 1,
+        "k_zfac_q": 1,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "eab3f70cf47284ff7e9bba283fa575c4736c30cd8e4310e2cbe33b1b41c88076",
+      "nonzero": [
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 250,
+          "unc_rvn": 247,
+          "unc_rth": 0,
+          "unc_rqv": 174
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 125,
+          "unc_rvn": 144,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 1075,
+          "unc_rvn": 1032,
+          "unc_rth": 1170,
+          "unc_rqv": 1170
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_wind_census_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "c70925d38b7649d09f8f29c656c0bcd9d904a53f9140da821ed58acb45fe9423",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 180,
+          "unc_rqv": 475
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc1_wind_census_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 1
+      },
+      "sha256": "0255ac362adeb58a3956046f24c67a4bc9d15491e244afe50fb17b62fe3856f0",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 180,
+          "unc_rqv": 351
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 180,
+          "unc_rqv": 180
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1320,
+          "unc_rqv": 1320
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_wind_census_r4.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "b30586e33c1ce4feeb9974c42dc7adb2f47c258b80dc02a42431b7ad83ca5a67",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 374,
+          "unc_rvn": 375,
+          "unc_rth": 30,
+          "unc_rqv": 329
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    },
+    "swiss_sfc2_wind_census_r8.npz": {
+      "opts": {
+        "guv": 0.0003,
+        "gt": 0.0003,
+        "gq": 0.0003,
+        "if_no_pbl_nudging_uv": 0,
+        "if_no_pbl_nudging_t": 0,
+        "if_no_pbl_nudging_q": 0,
+        "if_zfac_uv": 0,
+        "k_zfac_uv": 0,
+        "if_zfac_t": 0,
+        "k_zfac_t": 0,
+        "if_zfac_q": 0,
+        "k_zfac_q": 0,
+        "if_ramping": 0,
+        "dtramp_min": 0.0,
+        "interval_m": 60,
+        "end_h": 2,
+        "end_h_sfc": 1,
+        "stepfg": 1,
+        "fgdtzero": 0,
+        "specified": 1,
+        "dt": 18.0,
+        "dx": 3000.0,
+        "interval_m_sfc": 60,
+        "guv_sfc": 0.0003,
+        "gt_sfc": 0.0003,
+        "gq_sfc": 0.0003,
+        "rinblw": 100.0,
+        "surface_code": 2
+      },
+      "sha256": "683eb885585a29b43e672518ff6520239c751cc1cb0a8904ff9c56c5f818f1c6",
+      "nonzero": [
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 275,
+          "unc_rvn": 271,
+          "unc_rth": 30,
+          "unc_rqv": 204
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 150,
+          "unc_rvn": 168,
+          "unc_rth": 30,
+          "unc_rqv": 30
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 1100,
+          "unc_rvn": 1056,
+          "unc_rth": 1200,
+          "unc_rqv": 1200
+        },
+        {
+          "unc_run": 0,
+          "unc_rvn": 0,
+          "unc_rth": 0,
+          "unc_rqv": 0
+        }
+      ]
+    }
+  },
+  "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu",
+  "crop": [
+    14,
+    19,
+    16,
+    22
+  ],
+  "regimes": "Swiss real columns + explicit stable/free, roughness, PBL, density, supersaturation perturbations",
+  "wind_census": "4 additional cases: 2-cell stable/free blocks, both roughness branches, first half-layer >10m; existing20 unchanged"
+}

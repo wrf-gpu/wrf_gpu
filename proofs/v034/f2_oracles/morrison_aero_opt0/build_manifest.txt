@@ -1,4 +1,4 @@
-== morraero aercu_opt=0 oracle build: mode=fp32 2026-10-10T16:24:40+01:00 host=user-battlestation ==
+== morraero aercu_opt=0 oracle build: mode=fp32 2026-10-10T16:24:40+01:00 host=user-reference_host ==
 compiler : GNU Fortran (conda-forge gcc 14.3.0-19) 14.3.0
 FFLAGS   : -O2 -ffree-form -ffree-line-length-none -ffpe-summary=none -cpp 
 WRF tree : <USER_HOME>/src/wrf_pristine/WRF (sources copied verbatim; sha256 in wrf_source_checksums.txt)
@@ -6,7 +6,7 @@ driver   : proofs/v023/oracle/morraero/morraero_oracle_driver.f90 + build-copy p
 entry    : MORR_TWO_MOMENT_INIT_AERO(0); MP_MORR_TWO_MOMENT_AERO (aercu_opt=0)
 cases    : 1-7 -> morr_aero_opt0_case_{1..7}.json
 
-== morraero aercu_opt=0 oracle build: mode=fp64 2026-10-10T16:24:53+01:00 host=user-battlestation ==
+== morraero aercu_opt=0 oracle build: mode=fp64 2026-10-10T16:24:53+01:00 host=user-reference_host ==
 compiler : GNU Fortran (conda-forge gcc 14.3.0-19) 14.3.0
 FFLAGS   : -O2 -ffree-form -ffree-line-length-none -ffpe-summary=none -cpp -fdefault-real-8 -fdefault-double-8
 WRF tree : <USER_HOME>/src/wrf_pristine/WRF (sources copied verbatim; sha256 in wrf_source_checksums.txt)
@@ -14,7 +14,7 @@ driver   : proofs/v023/oracle/morraero/morraero_oracle_driver.f90 + build-copy p
 entry    : MORR_TWO_MOMENT_INIT_AERO(0); MP_MORR_TWO_MOMENT_AERO (aercu_opt=0)
 cases    : 1-7 -> morr_aero_opt0_fp64_case_{1..7}.json
 
-== morraero aercu_opt=2 oracle build: mode=fp32 2026-10-10T16:25:04+01:00 host=user-battlestation ==
+== morraero aercu_opt=2 oracle build: mode=fp32 2026-10-10T16:25:04+01:00 host=user-reference_host ==
 compiler : GNU Fortran (conda-forge gcc 14.3.0-19) 14.3.0
 FFLAGS   : -O2 -ffree-form -ffree-line-length-none -ffpe-summary=none -cpp 
 WRF tree : <USER_HOME>/src/wrf_pristine/WRF (sources copied verbatim; sha256 in wrf_source_checksums.txt)
@@ -22,7 +22,7 @@ driver   : proofs/v023/oracle/morraero/morraero_oracle_driver.f90 + build-copy p
 entry    : MORR_TWO_MOMENT_INIT_AERO(0); MP_MORR_TWO_MOMENT_AERO (aercu_opt=2)
 cases    : 1-7 -> morr_aero_opt2_case_{1..7}.json
 
-== morraero aercu_opt=2 oracle build: mode=fp64 2026-10-10T16:25:18+01:00 host=user-battlestation ==
+== morraero aercu_opt=2 oracle build: mode=fp64 2026-10-10T16:25:18+01:00 host=user-reference_host ==
 compiler : GNU Fortran (conda-forge gcc 14.3.0-19) 14.3.0
 FFLAGS   : -O2 -ffree-form -ffree-line-length-none -ffpe-summary=none -cpp -fdefault-real-8 -fdefault-double-8
 WRF tree : <USER_HOME>/src/wrf_pristine/WRF (sources copied verbatim; sha256 in wrf_source_checksums.txt)

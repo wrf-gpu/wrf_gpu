@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(engine=jnp):
     from gpuwrf.physics.noahmp import energy
-    fx=json.loads((ROOT/'proofs/u2_land/surface_caps_oracle.json').read_text())
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/surface_caps_oracle.json').read_text())
     tree=ast.parse(Path(energy.__file__).read_text());outputs=[]
     for kind,name in ((1,'_vege_flux'),(2,'_bare_flux')):
         fn=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name==name)

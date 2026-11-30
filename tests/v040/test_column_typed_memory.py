@@ -1,4 +1,4 @@
-"""Typed global memory of the NTU mp56 / Jensen mp55 column kernels (t-ntucompile).
+"""Typed global memory of the NTU mp56 / Jensen mp55 column kernels (evidence-05d4ef6786).
 
 Triton 3.6 Coalesce stalled >250 s on each kernel while any tensor-of-pointer
 load/store remained (FINDINGS E157). The typed primitives must (1) interpret

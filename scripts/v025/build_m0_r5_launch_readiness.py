@@ -41,7 +41,7 @@ SCRIPT_DIR = SCRIPT.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-SPRINT = ".agent/sprints/2026-08-09-v0250-m0-r5-kernel-lock-authority"
+SPRINT = "evidence-a4577a06715d"
 CONTRACT_PATH = REPO / SPRINT / "CONTRACT.md"
 PACKET_PATH = REPO / SPRINT / "M0_R5_LAUNCH_PACKET.json"
 PROOF_DIR = REPO / "proofs/v025/m0"
@@ -86,7 +86,7 @@ R5_RECEIPT_SHA256 = (
 )
 
 CANONICAL_LEDGER = (
-    ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_spent.json"
+    "evidence-9e7a77859d14"
 )
 CANONICAL_LOCK_WRAPPER = "scripts/with_gpu_lock.sh"
 SESSION_LABEL = "m0-core-w1-w2-w3-session"
@@ -96,12 +96,12 @@ SESSION_LABEL = "m0-core-w1-w2-w3-session"
 #: frozen; the R5 terminal evidence is retained alongside R3/R4.
 RETAINED_EVIDENCE_ROOTS = (
     "proofs/v025/m0/autotune0_three_window",
-    ".agent/sprints/2026-07-27-v0250-m0-setup",
+    "evidence-24a6d07db384",
     "proofs/perf/v015",
     "proofs/v025/m0/autotune0_three_window_r4",
-    ".agent/sprints/2026-08-01-v0250-m0-r4-final-readiness",
+    "evidence-06a78c9e5884",
     "proofs/v025/m0/autotune0_three_window_r5",
-    ".agent/sprints/2026-08-09-v0250-m0-r5-kernel-lock-authority",
+    "evidence-a4577a06715d",
 )
 
 #: The three economical retained analyser inputs (R2).
@@ -131,7 +131,7 @@ REVIEW10_RULE = (
     "whose Range names a jitted source program (contains 'name=jit(')"
 )
 REVIEW10_SOURCE = (
-    ".agent/sprints/2026-07-30-v0250-management-review-10/"
+    "evidence-f78e5e05c484"
     "OPUS_MANAGEMENT_REVIEW_10.md:345-354"
 )
 
@@ -149,7 +149,7 @@ PRODUCTION_RELATIONS = (
 #: authority.  Exact source authority is main e7d78373 and its patch record.
 CURRENT_GPU_POLICY_COMMIT = "e7d78373ebae2b530e496df01ed58f50a0158419"
 CURRENT_GPU_POLICY_PATCH = (
-    ".agent/patches/2026-08-02-gpu-default-owner-server-preempt.md"
+    "evidence-fafce8232253"
 )
 RETIRED_CLOCK_POLICY_COMMIT = "c1e446bb"
 PRELOCK_CPU_MAXIMUM_SECONDS = 420
@@ -169,10 +169,10 @@ OVERRIDE_PROVENANCE = {
         "erst auf Server-Anfrage, nicht nach lokaler Uhrzeit."
     ),
     "encoded_authority": [
-        ".agent/skills/locking-gpu/SKILL.md",
-        ".agent/skills/managing-sprints/SKILL.md",
+        "evidence-e21d4028229f",
+        "evidence-38383824e4f0",
         CURRENT_GPU_POLICY_PATCH,
-        ".agent/decisions/V0250-ROADMAP.md",
+        "evidence-ec7e3664fb43",
     ],
     "replaces": (
         "the recurring local-clock Nightly boundary encoded at c1e446bb"
@@ -1896,7 +1896,7 @@ def build_packet(
             "implementation_commit": implementation_commit,
             "scripts_v025_tree": _git("rev-parse", "HEAD:scripts/v025"),
             "src_gpuwrf_tree": _git("rev-parse", "HEAD:src/gpuwrf"),
-            "is_worker_worktree": branch.startswith("worker/"),
+            "is_worker_worktree": branch.startswith("evidence-d5c2e7a9d6b8"),
             "authorized_head": AUTHORIZED_PRODUCTION_HEAD,
             "descends_from_authorized_head": _is_ancestor(
                 AUTHORIZED_PRODUCTION_HEAD, implementation_commit

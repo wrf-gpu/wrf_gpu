@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Release showcase (release-docs PLAN R3+R4) inside ONE GPU lock on the FINAL tree, QUIET held by us. Every R3/R4 forecast runs
+# Release showcase (release-evidence PLAN R3+R4) inside ONE GPU lock on the FINAL tree, QUIET held by us. Every R3/R4 forecast runs
 # through the FINAL tree's scripts/run_parallel_cases.sh (README recipe == what is measured). Arg: base name (dirs W7/<base>_*).
 # idle 30 s dmon -> sizing run 0227 1 h (cold compile; records the C-auto plan + host peak) -> launcher --dry-run over the 6
 # cases = N -> R3 N x 72 h (--compress) -> R4 N=1..N x 4 h -> R07 restart (harness checkpoint path, W7/r07_pair.sh).
 # Env SHOWCASE_MPS=1 adds --mps (only if the SI41 MPS A/B is positive and the FINAL launcher has the option).
 set -uo pipefail
-W=<USER_HOME>/wrf_gpu2_lanes/wn3/W7; base=$W/${1:?}; C=<USER_HOME>/wrf_gpu2_lanes/wn3/cases
+W=<USER_HOME>/wrf_validation/run-evidence/W7; base=$W/${1:?}; C=<USER_HOME>/wrf_validation/run-evidence/cases
 own=0; [[ -e /tmp/wrf_gpu2_quiet ]] || { echo "wn3-W7 $(date -u +%FT%TZ)" > /tmp/wrf_gpu2_quiet; own=1; }
 cleanup() { [[ $own == 1 ]] && grep -q "^wn3-W7" /tmp/wrf_gpu2_quiet 2>/dev/null && rm -f /tmp/wrf_gpu2_quiet; }
 trap cleanup EXIT; trap "cleanup; exit 143" TERM INT

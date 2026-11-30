@@ -23,7 +23,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-late-ni-rootcause"
+SPRINT = ROOT / "evidence-230140b8156b"
 DEFAULT_OUTPUT = SPRINT / "RETAINED_PRECURSOR_PROOF.json"
 
 CASE_ROOT = Path(
@@ -51,7 +51,7 @@ TERMINAL_RUNNER = ROOT / "scripts/v0234_h5_terminal_step9000.py"
 
 HISTORICAL_COMPARATOR = (
     ROOT
-    / ".agent/sprints/2026-07-17-v0234-final-holistic-fable5-xhigh2"
+    / "evidence-597be61a63a5"
     / "amendment-01-late-window-corner-discriminator.json"
 )
 

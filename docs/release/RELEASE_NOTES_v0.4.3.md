@@ -106,7 +106,7 @@ second CPU-WRF run, and on the cold-low case the 1 km 10 m wind differs from CPU
 two CPU-WRF runs differ from each other (still within the limit).
 
 The full table, per domain and field class, with every identity and input checksum:
-[`proofs/v043/w43-teacher/TEACHER_QUAL.md`](../../proofs/v043/w43-teacher/TEACHER_QUAL.md).
+[`proofs/v043/evidence-42b1147c51/TEACHER_QUAL.md`](../../proofs/v043/evidence-42b1147c51/TEACHER_QUAL.md).
 
 ## Status of the reported items
 

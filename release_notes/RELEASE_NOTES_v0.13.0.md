@@ -198,7 +198,7 @@ See [`docs/KNOWN_ISSUES.md`](../docs/KNOWN_ISSUES.md) for full detail.
 
 The next roadmap is **Tier 3 (the scheme long-tail toward v1.0.0) + the v0.13.0
 carry-overs**. See [`PROJECT_PLAN.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.14.0/PROJECT_PLAN.md) and
-[`.agent/decisions/V0130-ROADMAP.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.14.0/.agent/decisions/V0130-ROADMAP.md).
+`evidence-f52f6b3470f3`.
 
 - **24 h forecast-skill closure (T2/U10/V10) vs CPU-WRF** (KI-9) — the credibility
   gate for any "operational / replacement" claim; hard dycore/MYNN/`*_tendf` GPU work.

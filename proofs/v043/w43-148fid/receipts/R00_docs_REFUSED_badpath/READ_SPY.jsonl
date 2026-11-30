@@ -1,3 +1,0 @@
-{"event": "start", "mode": "CALIBRATION_READ", "targets": 49, "utc": "2026-10-20T10:33:36.001010+00:00", "values_logged": false}
-{"event": "refused", "path": "<DATA_ROOT>/alisios<DATA_ROOT>/alisios/scratch/n148-cpuref-20261018_12z/cpu_reference_a2_a3/MANIFEST.json", "reason": "invalid_target: [Errno 2] No such file or directory: '<DATA_ROOT>/alisios<DATA_ROOT>/alisios/scratch/n148-cpuref-20261018_12z/cpu_reference_a2_a3/MANIFEST.json'", "utc": "2026-10-20T10:33:36.001106+00:00"}
-{"body_error": "ReadRefused", "cleanup_error": null, "counters": {"authorized_attempts": 0, "denied_targets": 0, "refused": 1}, "event": "end", "utc": "2026-10-20T10:33:36.001124+00:00"}

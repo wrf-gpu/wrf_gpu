@@ -1,12 +1,12 @@
-"""topo_wind 1/2 (WRF 4.7.1 start_em CTOPO/CTOPO2 -> YSU/Shin-Hong), lane w41-topowind.
+"""topo_wind 1/2 (WRF 4.7.1 start_em CTOPO/CTOPO2 -> YSU/Shin-Hong), lane evidence-b44797f4c2.
 
 Truth: pristine WRF 4.7.1 (never the port itself, E98).
-* start_em.F:1535-1628 compiled verbatim (proofs/w41_topowind/build_ctopo_oracle.py): real WN3 d03
+* start_em.F:1535-1628 compiled verbatim (proofs/evidence_b44797f4c2/build_ctopo_oracle.py): real WN3 d03
   (1 km Tenerife) + Swiss RD11 (3 km Alps) HGT/XLAND/VAR, VAR_SSO from a lane geogrid run with
   the NCAR varsso_10m dataset, plus a sigma-small variant so every branch is active.
-* the unmodified YSU public call (t-ysuqc oracle) on 147 real CPU-WRF columns (Swiss c02/c07, c40,
+* the unmodified YSU public call (evidence-6a03ccd90e oracle) on 147 real CPU-WRF columns (Swiss c02/c07, c40,
   c85, WN3 0227 d02/d03) carrying the CTOPO/CTOPO2 start_em gives their cells
-  (proofs/w41_topowind/build_ysu_ctopo_oracle.py); Shin-Hong likewise on 80 c07 rows.
+  (proofs/evidence_b44797f4c2/build_ysu_ctopo_oracle.py); Shin-Hong likewise on 80 c07 rows.
 """
 import ctypes
 import dataclasses
@@ -21,7 +21,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-FIX = ROOT / "tests/fixtures/w41_topowind"
+FIX = ROOT / "tests/fixtures/evidence_b44797f4c2"
 EPS32 = float(np.finfo(np.float32).eps)
 Q_SUBNORMAL_FLOOR = 1.0e-30
 FIELDS = (("u", 0), ("v", 1), ("theta", 2), ("qv", 3), ("qc", 4), ("qi", 5), ("exch_h", 6), ("exch_m", 7))
@@ -49,7 +49,7 @@ def test_start_em_ctopo_is_byte_identical_to_pristine_wrf(case, key):
 
 def test_ctopo_oracle_census_covers_every_start_em_branch():
     """E154: land log / land sigma<=e / water, all four lap_hgt regimes, vfac capped+uncapped."""
-    report = json.loads((ROOT / "proofs/w41_topowind/CTOPO_ORACLE.json").read_text())
+    report = json.loads((ROOT / "proofs/evidence_b44797f4c2/CTOPO_ORACLE.json").read_text())
     assert report["PASS_byte_exact_wrf_and_O0"] and report["variants"]["wrf_fcoptim"]["fma_instructions"] == 0
     runs = [r["census"] | {"key": k} for c in report["cases"].values() for k, r in c["runs"].items()]
     tw1 = [r for r in runs if r["key"].startswith("tw1")]
@@ -140,7 +140,7 @@ def _ysu_run(d, idxs, flag_qi, topdown, eager):
 
 @pytest.fixture
 def glibc_transcendentals(monkeypatch):
-    """exp/tanh through glibc expf/tanhf, as gfortran -O0 calls them (t-ysuqc rule)."""
+    """exp/tanh through glibc expf/tanhf, as gfortran -O0 calls them (evidence-6a03ccd90e rule)."""
     import gpuwrf.physics.pbl_ysu as ysu
     libm = ctypes.CDLL("libm.so.6")
     for name in ("expf", "tanhf"):
@@ -355,8 +355,8 @@ def test_topo_wind_is_honoured_and_cataloged():
         # Notes state exactly the recorded GPU qualification (test_v034_implemented_notes convention).
         reason = support.reason
         assert "GPU-qualified vs CPU-WRF 24 h" in reason and "E41 robustness flag" in reason
-        assert "proofs/w41_topowind/GPU_ARMS.json" in reason and "qualification pending" not in reason
-    arms = json.loads((ROOT / "proofs/w41_topowind/GPU_ARMS.json").read_text())["arms"]
+        assert "proofs/evidence_b44797f4c2/GPU_ARMS.json" in reason and "qualification pending" not in reason
+    arms = json.loads((ROOT / "proofs/evidence_b44797f4c2/GPU_ARMS.json").read_text())["arms"]
     for case, domains in (("c02tw1", ("d01",)), ("c07tw1", ("d01",)), ("wn3tw", ("d01", "d02", "d03"))):
         assert arms[case]["rc"] == 0 and arms[case]["platform"] == "gpu" and arms[case]["hours"] == 24
         for d in domains:

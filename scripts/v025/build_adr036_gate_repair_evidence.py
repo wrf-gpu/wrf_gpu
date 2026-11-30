@@ -35,7 +35,7 @@ VALIDATOR_PATH = PROOF_ROOT / "m0_instrumentation_diff_validation.json"
 BENCHMARK_PATH = PROOF_ROOT / "m0_default_path_overhead.json"
 JUNIT_PATH = PROOF_ROOT / "adr036_gate_repair_cpu_tests.xml"
 DEFAULT_OUTPUT = PROOF_ROOT / "adr036_gate_repair_cpu_evidence.json"
-ADR_PATH = REPO / ".agent/decisions/ADR-036-v025-m0-evidence-hook.md"
+ADR_PATH = REPO / "evidence-b0c12d5fc3fb"
 
 
 def _sha256(path: Path) -> str:

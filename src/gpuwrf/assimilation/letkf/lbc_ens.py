@@ -1,4 +1,4 @@
-"""Perturbed-LBC ensemble prototype — OPT-IN (lane w41-da-ens; R3 item 6, PLAN2 W3 boundary pilot).
+"""Perturbed-LBC ensemble prototype — OPT-IN (lane evidence-665ffe5cd2; R3 item 6, PLAN2 W3 boundary pilot).
 
 R3 (2): with one shared wrfbdy (and the IC taper) the outer 15 rows (57 % of the ALISIOS d01) carry 0.36–0.90 of the
 interior spread and the specified zone none, and the trade-wind inflow brings that unperturbed air into the interior
@@ -11,7 +11,7 @@ within 6–12 h [I]. This module gives every member its OWN wrfbdy whose boundar
 
 encoded by ``lbc_perturb.perturb_wrfbdy`` (REAL storage, one-ULP decode gate, BT tendencies recomputed from the
 perturbed endpoints, MU values/tendencies frozen). Records after ``perturb_until`` get zero deviation (bytes kept).
-No forecast qualification is claimed by the encoding itself; the OSSE (proofs/a1_da/ens) measures the effect.
+No forecast qualification is claimed by the encoding itself; the OSSE (proofs/letkf/ens) measures the effect.
 """
 from __future__ import annotations
 

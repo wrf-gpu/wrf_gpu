@@ -1,0 +1,211 @@
+{
+  "time": "2026-10-14T09:41:11.407389+00:00",
+  "reviewed_candidate": "dc5139f7ec7d70479a14d8d4e5e527c82d84ec44",
+  "authority": "evidence-108a200d95 MERGE-WITH-FIXES; standing small documented excess, experimental/D6-pending policy",
+  "critic_verdict_source": "<USER_HOME>/wrf_validation/evidence-108a200d95/VERDICT_REPAIR_dc5139f7e.md",
+  "critic_verdict_tracked": "FG93_VERDICT_REPAIR_dc5139f7e.md",
+  "independent_bound_receipt": "FG93_flg_native_bound.json",
+  "independent_bound_receipt_sha256": "3bfe01dbf2d9ec3f93df7eb9ae9e8a6b66338cf5b43b9c9b267e053be89df2fb",
+  "source_bound": "same matched profile/field native FMA Linf spread + original16ULP+3e-6 allowance",
+  "fixture_sha256": {
+    "s2_flg_column_v1.npz": "1b1500bc438a91b4e8f97ecf73a9abeb299f14710ce5a585b1d4374bd3d9968a",
+    "s2_flg_wrf_fma_v1.npz": "7803935b5cf4da4e5aa34c34e6e7598d5c85915168f59bfc3b4a089edaa0e354",
+    "s2_flg_compiled_regression_v1.npz": "148f2396b5aaaf81f22976c6446a2d47a4a99a83a1e11dd0d243a7509909289c"
+  },
+  "total_strict_outside": 3254,
+  "strict_deviation_bands": 17,
+  "source_bounded_strict_deviation_bands": [
+    5,
+    6,
+    11,
+    12,
+    13,
+    14,
+    18
+  ],
+  "outside_native_envelope_bands": [
+    1,
+    2,
+    3,
+    4,
+    7,
+    9,
+    10,
+    15,
+    16,
+    17
+  ],
+  "total_independent_bound_outside": 285,
+  "independent_bound_pass": false,
+  "max_band_error_Wm2": 0.00139617919921875,
+  "max_source_bound_ratio": 12.855355222406171,
+  "by_band": {
+    "1": {
+      "strict_outside": 1216,
+      "independent_source_bound_outside": 50,
+      "max_abs_Wm2": 0.00028574466705322266,
+      "max_source_bound_ratio": 1.5509478590718089,
+      "spectrum": "SW",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "2": {
+      "strict_outside": 334,
+      "independent_source_bound_outside": 45,
+      "max_abs_Wm2": 1.3018878235016018e-05,
+      "max_source_bound_ratio": 2.2085033292647984,
+      "spectrum": "SW",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "3": {
+      "strict_outside": 179,
+      "independent_source_bound_outside": 7,
+      "max_abs_Wm2": 1.609325408935547e-05,
+      "max_source_bound_ratio": 1.2840484087663737,
+      "spectrum": "SW",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "4": {
+      "strict_outside": 44,
+      "independent_source_bound_outside": 20,
+      "max_abs_Wm2": 1.5556812286376953e-05,
+      "max_source_bound_ratio": 2.95477335597769,
+      "spectrum": "SW",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "5": {
+      "strict_outside": 83,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 8.128583431243896e-06,
+      "max_source_bound_ratio": 0.6411412209363574,
+      "spectrum": "SW",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    },
+    "6": {
+      "strict_outside": 70,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 0.0004958510398864746,
+      "max_source_bound_ratio": 0.849499676595153,
+      "spectrum": "SW",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    },
+    "7": {
+      "strict_outside": 125,
+      "independent_source_bound_outside": 47,
+      "max_abs_Wm2": 6.0558319091796875e-05,
+      "max_source_bound_ratio": 1.9391330310459132,
+      "spectrum": "IR",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "8": {
+      "strict_outside": 0,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 2.86102294921875e-06,
+      "max_source_bound_ratio": 0.35617159546467614,
+      "spectrum": "IR",
+      "disposition": "STRICT_PASS"
+    },
+    "9": {
+      "strict_outside": 108,
+      "independent_source_bound_outside": 46,
+      "max_abs_Wm2": 0.0010671615600585938,
+      "max_source_bound_ratio": 1.7986139736058753,
+      "spectrum": "IR",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "10": {
+      "strict_outside": 104,
+      "independent_source_bound_outside": 5,
+      "max_abs_Wm2": 0.00032138824462890625,
+      "max_source_bound_ratio": 1.4968083249618664,
+      "spectrum": "IR",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "11": {
+      "strict_outside": 138,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 0.000518798828125,
+      "max_source_bound_ratio": 0.9393145346657897,
+      "spectrum": "IR",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    },
+    "12": {
+      "strict_outside": 205,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 0.000347137451171875,
+      "max_source_bound_ratio": 0.9165401371256849,
+      "spectrum": "IR",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    },
+    "13": {
+      "strict_outside": 127,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 0.00069427490234375,
+      "max_source_bound_ratio": 0.9489722401217622,
+      "spectrum": "IR",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    },
+    "14": {
+      "strict_outside": 29,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 8.0108642578125e-05,
+      "max_source_bound_ratio": 0.736821596721873,
+      "spectrum": "IR",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    },
+    "15": {
+      "strict_outside": 102,
+      "independent_source_bound_outside": 21,
+      "max_abs_Wm2": 0.000396728515625,
+      "max_source_bound_ratio": 1.0972034478521144,
+      "spectrum": "IR",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "16": {
+      "strict_outside": 201,
+      "independent_source_bound_outside": 13,
+      "max_abs_Wm2": 0.00139617919921875,
+      "max_source_bound_ratio": 12.855355222406171,
+      "spectrum": "IR",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "17": {
+      "strict_outside": 121,
+      "independent_source_bound_outside": 31,
+      "max_abs_Wm2": 9.5367431640625e-05,
+      "max_source_bound_ratio": 4.192601372479421,
+      "spectrum": "IR",
+      "disposition": "OUTSIDE_NATIVE_ENVELOPE_SMALL_EXPERIMENTAL_DEVIATION_D6_PENDING"
+    },
+    "18": {
+      "strict_outside": 68,
+      "independent_source_bound_outside": 0,
+      "max_abs_Wm2": 8.58306884765625e-05,
+      "max_source_bound_ratio": 0.7191615841653021,
+      "spectrum": "IR",
+      "disposition": "STRICT_DEVIATION_WITHIN_INDEPENDENT_NATIVE_ENVELOPE"
+    }
+  },
+  "physical_field_residuals": {
+    "FLG_LW_TOA_error_Wm2": 0.009613037109375,
+    "FLG_LW_TOA_native_FMA_spread_Wm2": 0.001190185546875,
+    "FLG_max_heating_error_Ks": 4.4481566874310374e-07,
+    "GFDL_SW_flux_error_Wm2": 0.0181,
+    "GFDL_SW_heating_error_Ks": 7.52e-08
+  },
+  "compiled_zero_hard_FAIL_disposition": {
+    "classification": "EXPECTED_MUTATION_KILL, not an unmodified-candidate failure",
+    "mechanism": "critic repair_mutant.py replaces actual infrared_transfer outputs with zeros before test collection",
+    "outcome": "1 hard numerical AssertionError in mandatory regression +1 strict diagnostic XFAIL;0setup errors,.321s",
+    "clean_candidate": "89PASS17XFAIL0FAIL0ERROR,34.926s",
+    "retained_evidence": [
+      "FG93_compiled_zero_mutant.py",
+      "FG93_compiled_zero_mutant.xml",
+      "FG93_compiled_zero_mutant.log",
+      "FG93_clean_candidate_tests.xml"
+    ],
+    "constraints": "keep hard failure on zeroed compiled output; never XFAIL this regression check",
+    "trace_transport": "FG93_TRACE_TRANSPORT.json records source/tracked hashes; copied pytest XML/log remove line-end whitespace only for git diff --check. Original critic artifact hashes remain in FG93_critic_evidence.json."
+  },
+  "qualification_limits": "ten residual bands and physical-field excesses are experimental deviations only; not independently source-bounded, not strict fidelity/D6/GPU passes; JAX regression baseline is not physical truth",
+  "work": "metadata/hash/XML review only; no solver, forecast, compile, numerical-bound recomputation or identity repeat"
+}

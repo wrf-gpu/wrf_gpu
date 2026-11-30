@@ -1,6 +1,0 @@
-{
-  "status": "CANCELLED_BEFORE_RAM_ACQUISITION",
-  "pid": 1936170,
-  "tests_started": 0,
-  "reason": "Only affected operational smoke routes are required; full newlyexpanded option matrix already belongs to t-redsuite"
-}

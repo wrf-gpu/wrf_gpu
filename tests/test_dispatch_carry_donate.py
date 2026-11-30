@@ -86,7 +86,7 @@ shared = om.unalias_donated_carry(build()[0])
 seen = set()
 two = {"a": om.unalias_donated_carry(shared, seen=seen, by_buffer=True),
        "b": om.unalias_donated_carry(shared, seen=seen, by_buffer=True)}
-# review-b: _advance_chunk is the entry every runner shares (single-domain loops at the
+# evidence-7b6f111491: _advance_chunk is the entry every runner shares (single-domain loops at the
 # operational runners, tree fallbacks). Route a REAL donating jit through it.
 def through_entry(tree):
     received = []
@@ -190,7 +190,7 @@ def test_shared_buffers_are_split_where_carries_enter_a_run(on, off):
 
 
 def test_advance_chunk_entry_splits_repeats_for_every_runner(on, off):
-    # review-b: the single-domain/public runners call _advance_chunk directly; a
+    # evidence-7b6f111491: the single-domain/public runners call _advance_chunk directly; a
     # repeated object AND a distinct alias of one buffer must both reach the
     # donating jit with one owner per buffer. OFF passes the carry through untouched.
     for case in ("same_object", "buffer_alias"):

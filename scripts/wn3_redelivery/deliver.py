@@ -4,7 +4,7 @@ Refuses to overwrite; prints a per-case verdict line; never modifies frames (the
 import hashlib, json, shutil, statistics, sys
 from pathlib import Path
 arm, tag = Path(sys.argv[1]), sys.argv[2]
-X = Path("<DATA_ROOT>/alisios/state/manager/cross")
+X = Path("<REVIEW_RECEIPT>")
 ROLE = {"20260227_18z": "binding (clean)", "20260502_18z": "binding (clean)", "20260220_18z": "binding",
         "20260608_18z": "binding", "20260120_18z": "binding", "20260614_18z": "validation only"}
 pin = json.loads((arm.parent / "source_pin.json").read_text())
@@ -31,7 +31,7 @@ for d in sorted(arm.glob("2026*_a1")):
 - Role: {ROLE.get(issue, '?')}. Manifest `{dst.name}` (sha256 {sha[:16]}), R32-01 v2 schema. Your wrapper reads `..._LW9_24h.json` by
   name: point it at this file.
 - Tree: wrf_gpu2 {tag} = {pin['base']} (snapshot {pin['commit'][:12]}, src tree {pin['src_tree'][:12]}), release defaults (no flag file).
-  Full WRF history (release default); writer with WRF globals and populated land/accumulated fields; fid-q2 moist hdiff + fid-cloud
+  Full WRF history (release default); writer with WRF globals and populated land/accumulated fields; evidence-44968f439a moist hdiff + evidence-9d4c342f12
   MYNN cloud fields. Exact env and argv: namelist_diff_ref. topo_shading/slope_rad active on d01-d03 (harness receipt).
 - Inputs: the 7 server files read in place (SHAs in manifest). Frames: 25 per domain, deflated losslessly BEFORE this manifest
   (compress_receipt.jsonl next to wrfout/; manifest SHAs = files on disk).

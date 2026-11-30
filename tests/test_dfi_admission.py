@@ -1,6 +1,6 @@
 """&dfi_control admission (pre-JAX): TDFI (dfi_opt=3) accepted when reproducible, all else refused.
 
-No numerical model execution here (the TDFI driver itself: tests/test_o2_dfi_*.py).
+No numerical model execution here (the TDFI driver itself: tests/test_evidence_b061767413_*.py).
 """
 
 from pathlib import Path
@@ -35,7 +35,7 @@ def test_dfi_disabled_or_absent_passes(config):
     validate_operational_namelist(config)
 
 
-SWISS_TDFI = Path(__file__).parent / "fixtures/o2_dfi_swiss_tdfi.namelist"
+SWISS_TDFI = Path(__file__).parent / "fixtures/evidence_b061767413_swiss_tdfi.namelist"
 
 
 def test_reproducible_tdfi_namelist_is_accepted():

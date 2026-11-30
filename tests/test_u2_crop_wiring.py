@@ -23,7 +23,7 @@ def test_crop_fraction_strict_selection_and_initial_pools():
 
 def test_crop_reaches_actual_noah_driver_and_old_pgs(monkeypatch):
     monkeypatch.setenv('GPUWRF_NOAHMP_NATIVE_REAL','1');monkeypatch.setenv('GPUWRF_NOAHMP_COLUMN_KERNELS','0');jax.clear_caches()
-    path=ROOT/'tests/v025/b_noahmp/test_snow_wrf_order_oracle.py'
+    path=ROOT/'tests/v025/noahmp_kernels/test_snow_wrf_order_oracle.py'
     spec=importlib.util.spec_from_file_location('crop_columns',path);mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
     column=json.loads((path.parent/'fixtures/swiss_snow_wrf_order.json').read_text())['columns'][0].copy();column['vegtyp']=12
     c=mod._build([column])
@@ -32,7 +32,7 @@ def test_crop_reaches_actual_noah_driver_and_old_pgs(monkeypatch):
     from gpuwrf.physics.noahmp.phenology import noahmp_phenology_table
     from gpuwrf.io.noahmp_options import NoahMPOptions
     from gpuwrf.physics.noahmp.noahmp_driver import noah_mp_step
-    fx=json.loads((ROOT/'proofs/u2_land/crop_oracle.json').read_text());case=fx['cases'][2]
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/crop_oracle.json').read_text());case=fx['cases'][2]
     crop=CropParameters(*(jnp.full((1,1),case['parameters'][k],jnp.float32) for k in fx['scalar_keys']),
         *(jnp.asarray(case['parameters'][k],jnp.float32)[:,None,None] for k in fx['array_keys']))
     natural=CarbonParameters(*(jnp.ones((1,1),jnp.float32) for _ in CarbonParameters._fields))

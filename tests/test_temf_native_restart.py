@@ -131,7 +131,7 @@ def test_native_temf_rejects_invalid_carry(temf_case, tmp_path, monkeypatch, ope
     if operation == "save":
         if kind == "missing_marker":
             original = storage._carry_to_payload
-            def malformed(value, **kwargs):  # forwards mynn_config (w44-budget)
+            def malformed(value, **kwargs):  # forwards mynn_config (evidence-7cfdd8498c)
                 payload = original(value, **kwargs)
                 damage(payload, kind)
                 return payload

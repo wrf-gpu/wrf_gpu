@@ -25,7 +25,7 @@
     "rows": [
       {
         "platform": "gpu",
-        "source": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3/source/src/gpuwrf/__init__.py",
+        "source": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3/source/src/gpuwrf/__init__.py",
         "source_fingerprint": "b38cddb8657bb101a7e0e7d104072bfc1e7557e94c15a12dd9fc50cf143ac5f3",
         "target_fingerprint": {
           "jaxlib_version": "0.10.0",
@@ -35,7 +35,7 @@
           "compute_capability": "12.0",
           "cuda_driver": "PJRT C API\ncuda 13000",
           "x64": true,
-          "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/integrate/LW3/autotune --xla_gpu_force_compilation_parallelism=2"
+          "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/LW3/autotune --xla_gpu_force_compilation_parallelism=2"
         },
         "rows": [
           {
@@ -64,7 +64,7 @@
       },
       {
         "platform": "gpu",
-        "source": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint/source/src/gpuwrf/__init__.py",
+        "source": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint/source/src/gpuwrf/__init__.py",
         "source_fingerprint": "b38cddb8657bb101a7e0e7d104072bfc1e7557e94c15a12dd9fc50cf143ac5f3",
         "target_fingerprint": {
           "jaxlib_version": "0.10.0",
@@ -74,7 +74,7 @@
           "compute_capability": "12.0",
           "cuda_driver": "PJRT C API\ncuda 13000",
           "x64": true,
-          "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/integrate/LW3/autotune --xla_gpu_force_compilation_parallelism=2"
+          "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/LW3/autotune --xla_gpu_force_compilation_parallelism=2"
         },
         "rows": [
           {
@@ -104,5 +104,5 @@
     ],
     "scope": "Actual samePROD cachedinput lower+metadata-key only; no domain compile/step; same full preset flags; source only lazypublicexports"
   },
-  "artifact": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint/keys/comparison.json"
+  "artifact": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint/keys/comparison.json"
 }

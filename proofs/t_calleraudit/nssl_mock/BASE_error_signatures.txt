@@ -1,3 +1,0 @@
-      1 E   jax.errors.TracerArrayConversionError: The numpy.ndarray conversion method __array__() was called on traced array with shape float64[1001]
-      6 E       KeyError: 'rainncv'
-      1 E   See https://docs.jax.dev/en/latest/errors.html#jax.errors.TracerArrayConversionError

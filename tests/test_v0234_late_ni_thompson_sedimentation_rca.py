@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/v0234_late_ni_thompson_sedimentation_rca.py"
 PROOF = (
     ROOT
-    / ".agent/sprints/2026-07-21-v0234-gpt-late-ni-rootcause"
+    / 'validation_records/historical/evidence-230140b8156b'
     / "THOMPSON_SEDIMENTATION_ROOT_CAUSE.json"
 )
 

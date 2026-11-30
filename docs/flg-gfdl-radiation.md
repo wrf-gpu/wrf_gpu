@@ -31,7 +31,7 @@ solver. Its executable cache defaults to `$XDG_CACHE_HOME/gpuwrf/gfdl_init`
 (or `~/.cache/gpuwrf/gfdl_init`); `GPUWRF_GFDL_INIT_CACHE` overrides it.
 No host callback or compiler process runs inside a timestep.
 
-The evidence against the original WRF routines is in `proofs/s2_flggfdl/receipts/`:
+The evidence against the original WRF routines is in `proofs/evidence_8aac11ee8f/receipts/`:
 
 - FLG: all 121 g-points and native transfer families, 40 complete original
   columns byte-exact under literal REAL4 evaluation, then 48 complete calls
@@ -84,7 +84,7 @@ repair at the outer boundary `(k=15, y=41, x=8)`, value `−1.159596e−36`; its
 post-RK minimum elsewhere was `−5.998731e−18`. The matched RRTMG control had zero
 guard events. This is treated as rounding noise from the different heating
 path; the same boundary cell also appears with Goddard radiation. No guard or
-tolerance changed. All raw counts are kept in `proofs/s2_flggfdl/receipts/`.
+tolerance changed. All raw counts are kept in `proofs/evidence_8aac11ee8f/receipts/`.
 
 The operational caller consumes the shared WRF radiation views of QC and QI,
 including MYNN SGS condensate at the native thresholds (radiation_driver
@@ -116,4 +116,4 @@ keeps their original assertions and limits, and separately checks that all 18
 bands are finite and unchanged against a fixed CPU regression baseline. That
 baseline is a regression check only, never WRF fidelity or a relaxed tolerance.
 Per-band counts and limits are in the
-[tracked disposition](../proofs/s2_flggfdl/receipts/FG93_flg_compiler_disposition.json).
+[tracked disposition](../proofs/evidence_8aac11ee8f/receipts/FG93_flg_compiler_disposition.json).

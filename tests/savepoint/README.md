@@ -42,7 +42,7 @@ M9 should replace the placeholder bodies with real reference-state tests without
 `test_diagnostic_harness.py` is the canonical entry point for the
 per-operator + per-step diagnostic harness. Source lives at
 `src/gpuwrf/diagnostics/comprehensive_harness.py`; design at
-`.agent/sprints/2026-05-28-diagnostic-harness/design.md`.
+`evidence-79ad476671f7`.
 
 The two M9 PLACEHOLDER tests
 (`test_physics_couplers_PLACEHOLDER.py`,

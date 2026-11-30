@@ -1,6 +1,0 @@
-{
-  "test_definitions": 3,
-  "names_signatures_parametrization_ASTs_exact": true,
-  "body_only_fixture_change": true,
-  "final_module_collected_and_executed_18_per_mode": true
-}

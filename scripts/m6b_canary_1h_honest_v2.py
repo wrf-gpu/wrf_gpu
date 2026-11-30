@@ -412,7 +412,7 @@ def run_acceptance(run_ids: tuple[str, ...], *, hours: float) -> dict[str, Any]:
 
     performance = {
         "status": "INFO",
-        "cpu_reference_source": ".agent/sprints/2026-05-25-m6-perf-design-acceptance/proof_speedup.json",
+        "cpu_reference_source": "evidence-d07c92638d36",
         "cpu_reference_caveat": "28-rank CPU WRF denominator is recovered from Gen2 timestamps; not a clean successful CPU rerun.",
         "cpu_reference_wall_time_s": 687.3140738010406,
         "per_run_full_hour_wall_time_s": {

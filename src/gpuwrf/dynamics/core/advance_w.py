@@ -89,7 +89,7 @@ def _floor_pos(x: jax.Array, eps: float) -> jax.Array:
 W_ALPHA = 0.3   # strength m/s/s
 W_BETA = 1.0    # activation CFL number (w_damp_on for non-IEVA)
 W_CRIT_CFL = 1.0  # Registry.EM_COMMON ``w_crit_cfl`` default (namelist,dynamics)
-# GPUWRF_W_DAMP_STAGE (b-core BD85, default off): WRF ``w_damp`` once per RK stage on the stage ``rw_tend``
+# GPUWRF_W_DAMP_STAGE (dynamics-core BD85, default off): WRF ``w_damp`` once per RK stage on the stage ``rw_tend``
 # (rk_tendency, module_em.F:738) for every acoustic path -- the native fp32 acoustic never applied it.
 W_DAMP_STAGE = os.environ.get("GPUWRF_W_DAMP_STAGE", "0") == "1"
 

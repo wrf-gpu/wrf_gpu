@@ -1,8 +1,0 @@
-{
-  "PASS": true,
-  "scope": "unchanged product AST import-closure calculation, no JAX backend",
-  "new_helper_keyed": true,
-  "central_species_registry_keyed": true,
-  "files": 494,
-  "new_external_assets": false
-}

@@ -32,10 +32,10 @@ GPU_SAVEPOINTS = Path(
 )
 BASE_CACHE = Path("<DATA_ROOT>/wrf_gpu2/v0234_first_interval_momentum_kimi/compare/wrf_global_cache")
 SCRATCH = Path("<DATA_ROOT>/wrf_gpu2/v0234_dycore_suboperator_kimi/raw_spotcheck")
-OUT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-dycore-suboperator-kimi/.agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/band-decomposition.json")
+OUT = Path("evidence-bd83b00a98f1")
 
 import sys
-sys.path.insert(0, "<USER_HOME>/src/wrf_gpu2_wt/v0234-dycore-suboperator-kimi")
+sys.path.insert(0, "evidence-7b6ba7819552")
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 
 SPEC_BDY_WIDTH = 5

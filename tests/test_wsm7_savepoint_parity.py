@@ -194,8 +194,8 @@ def test_wsm7_catalog_classification_implemented():
     )
 
     assert_catalog_consistent()
-    # v0.4.0 (o2-rootbdy): the root qh boundary takes WRF flow_dep_bdy -> IMPLEMENTED again
-    # (v0.3.4 o1-nlbind had demoted it to REFERENCE_ONLY for the missing qh record).
+    # v0.4.0 (evidence-77e41db934): the root qh boundary takes WRF flow_dep_bdy -> IMPLEMENTED again
+    # (v0.3.4 evidence-d69ca80d5b had demoted it to REFERENCE_ONLY for the missing qh record).
     assert classify_scheme("mp_physics", 24).status is SupportStatus.IMPLEMENTED
     assert "qh" in classify_scheme("mp_physics", 24).reason
     # default Thompson unchanged

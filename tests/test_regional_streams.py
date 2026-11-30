@@ -493,7 +493,7 @@ def test_region_and_name_changes_reuse_code_with_same_shapes(tmp_path):
 
 
 def test_original_cpu_wrf_auxhist_values_and_windows(tmp_path):
-    oracle = Path(__file__).resolve().parents[1]/"proofs/u2_streams/oracle"
+    oracle = Path(__file__).resolve().parents[1]/"proofs/evidence_85fe242ed9/oracle"
     manifest = json.loads((oracle/"manifest.json").read_text())
     assert manifest["reference"] == "original CPU-WRF auxhist7"
     with np.load(oracle/"frames.npz") as raw:

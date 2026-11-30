@@ -27,7 +27,7 @@ this reference: KEPS GET_PBLH:822 `ttke`, surface_bl_pra_ri:1068 `radsum`,
 `c_nsquare`'s unwritten top `dtmdz`, and EEPS eeps2d:748 `radsum`.
 Changing initialization materially changes both schemes' output: examples are
 EEPS TKE by 0.10875146 m²/s² and KEPS exchange heat coefficient by 4.586938 m²/s.
-See [sensitivity evidence](../proofs/s2_keps/initialization_sensitivity.json).
+See [sensitivity evidence](../proofs/evidence_831a5270ed/initialization_sensitivity.json).
 Because of these upstream WRF bugs, results depend on how memory is
 initialized; the port does not claim compiler-independent WRF behavior.
 
@@ -53,4 +53,4 @@ from the same captured operands. The port passes the fixed positive-definite (PD
 its local error is 2.20 times WRF's own spread with and without fused
 multiply-add. It does not pass the stricter check against one times that spread;
 this is a documented deviation. The counter and independent operator evidence
-are in [the qualification package](../proofs/s2_keps/README.md).
+are in [the qualification package](../proofs/evidence_831a5270ed/README.md).

@@ -86,7 +86,7 @@ TARGETS: tuple[dict[str, Any], ...] = (
         "wrf_sources": ("phys/module_sf_ruclsm.F",),
         "registry_packages": ("ruclsmscheme",),
         "oracle_kind": "single_column_metrics",
-        # v0.3.4 (lane o1-ruc): faithful port physics.ruclsm vs the v2 per-step oracle
+        # v0.3.4 (lane evidence-bf4f97b13d): faithful port physics.ruclsm vs the v2 per-step oracle
         # (31 regimes x 12 steps incl. snow/frozen soil); scan-wired through the explicit
         # land bundle seam (coupling.ruc_surface_hook), like slab/Pleim-Xiu.
         "oracle_metrics": "proofs/v034/ruclsm_parity_metrics.json",
@@ -242,7 +242,7 @@ def _target_report(target: dict[str, Any]) -> dict[str, Any]:
 
     cli_refused = code in _RELEASE_CARRY_UNRUNNABLE.get(key, {})
     if cli_refused and scan_wired:
-        # v0.3.4 (o1-nlbind): scan-wired, but `gpuwrf run` cannot build the step under
+        # v0.3.4 (evidence-d69ca80d5b): scan-wired, but `gpuwrf run` cannot build the step under
         # the release defaults -> REFERENCE_ONLY with the measured reason.
         expected_status = SupportStatus.REFERENCE_ONLY
         coverage = "scan_wired_cli_refused"

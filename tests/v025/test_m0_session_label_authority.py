@@ -71,7 +71,7 @@ FORBIDDEN_ROOTS = (
     Path("/tmp/wrf_gpu2_gpu.lock.holder"),
     Path("<DATA_ROOT>/wrf_gpu2"),
     Path("<USER_HOME>/src/wrf_gpu2"),
-    Path("<USER_HOME>/src/wrf_gpu2_wt"),
+    Path("<USER_HOME>/src/wrf_checkouts"),
     REPO,
 )
 
@@ -1230,8 +1230,8 @@ def test_no_live_source_or_proof_artifact_was_modified():
     frozen = (
         "src/gpuwrf",
         "proofs/v025/m0/autotune0_three_window",
-        ".agent/decisions",
-        ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_spent.json",
+        'evidence-41b32aa5f456',
+        'evidence-9e7a77859d14',
     )
     dirty = subprocess.run(
         ["git", "-C", str(REPO), "status", "--porcelain", "--", *frozen],

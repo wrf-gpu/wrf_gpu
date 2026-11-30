@@ -3,7 +3,7 @@
 Inputs retain the six real Canary day/night vegetation columns, with prescribed
 rainfall and an initially dry canopy. Reference outputs come from the pristine
 REAL4 Noah-MP objects; see precipitation_savepoints.json provenance. Existing
-integration/energy tolerances are unchanged. New canopy state tolerances are
+evidence-469777410dce tolerances are unchanged. New canopy state tolerances are
 1e-5 absolute + 1e-5 relative; ECAN uses the energy FCEV tolerance divided by
 2.5e6 J/kg. --delete-precip removes the rate producer for a behavioral mutant.
 """

@@ -8,7 +8,7 @@ Per-segment decomposition (all s per forecast hour of segment k, window = [t_sta
   output_compile_s  backend_compile events falling inside output calls [M]
   stepping_s    period - output (stepping, radiation, force, host)   [M by subtraction]
   host_idle_est_s  period - (advance + force + output host time): time outside every instrumented call [I]
-Allocator: every warm arm must attest the product CLI C-auto pool (receipt `allocator.mode == "c_auto"`, w42-harness);
+Allocator: every warm arm must attest the product CLI C-auto pool (receipt `allocator.mode == "c_auto"`, evidence-7dffe4a7a7);
 demand/explicit pools or receipts without the attestation reject the headline unless --allow-demand-alloc (disclosed).
 """
 from __future__ import annotations

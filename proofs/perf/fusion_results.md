@@ -1,6 +1,6 @@
 # Kernel-Fusion / Launch-Tax Reduction Results (Canary d02, RTX 5090)
 
-**Author:** opus frontrunner (`worker/opus/fusion`)
+**Author:** opus frontrunner (`review-ref-50a088272f57`)
 **Date:** 2026-05-30
 **Base commit:** `d9846a3` (manager HEAD, wind fix landed)
 **GPU:** one RTX 5090 (GB202, CC 12.0), **shared** the entire sprint with a concurrent

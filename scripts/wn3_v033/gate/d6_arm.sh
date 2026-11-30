@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Binding D6 72 h (frozen wn3_score via the D6 core slots, verdict file with 'complete') for ONE 0227 arm frame dir (mass-opus 20:50:15Z
+# Binding D6 72 h (frozen wn3_score via the D6 core slots, verdict file with 'complete') for ONE 0227 arm frame dir (evidence-f94e629c68 20:50:15Z
 # causal arm, disclosed item 4: D6 on ON vs OFF). Usage: d6_arm.sh WRFOUT_DIR LABEL [CASE=20260227_18z_a1]  -> V33/gate/arms0227/LABEL/
 set -uo pipefail
-W=${1:?}; LAB=${2:?}; CASE=${3:-20260227_18z_a1}; G=<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate; O=$G/arms0227/$LAB; mkdir -p $O
+W=${1:?}; LAB=${2:?}; CASE=${3:-20260227_18z_a1}; G=<USER_HOME>/wrf_validation/run-evidence/V33/gate; O=$G/arms0227/$LAB; mkdir -p $O
 CPU=<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_$CASE/run/run
 log() { echo "$(date -u +%FT%TZ) $LAB $*" | tee -a $O/d6.log; }
 n=$(ls $W | grep -c '^wrfout_d0'); ls $W/*.tmp >/dev/null 2>&1 && { log "tmp files present in $W - not final"; exit 2; }

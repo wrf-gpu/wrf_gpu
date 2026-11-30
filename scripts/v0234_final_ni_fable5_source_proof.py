@@ -23,7 +23,7 @@ from typing import Any, Mapping
 WRF = Path("<USER_HOME>/src/wrf_pristine/WRF")
 SCHEMA = "gpuwrf.v0234.final-ni-fable5-source-invariant.v1"
 OUT_DIR = Path(__file__).resolve().parents[1] / (
-    ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+    "evidence-fde4583d795e"
 )
 
 CITATIONS = (

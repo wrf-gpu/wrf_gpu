@@ -15,7 +15,7 @@ from scripts import v0234_t2save_ownership_cpu_ab as common
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-actual-opts11-sumflux-complete-cpu-ab-proof.json"
 FAILURE = SPRINT / "nested-actual-opts11-sumflux-complete-cpu-ab-blocker.json"
 REQUIRED_ENV = {**common.REQUIRED_ENV, "JAX_CPU_ENABLE_ASYNC_DISPATCH": "false"}
@@ -82,14 +82,14 @@ def main() -> int:
             selector = runtime._time_averaged_scalar_transport_enabled
             runtime._time_averaged_scalar_transport_enabled = lambda: False
             try:
-                print("ACTUAL_OPTS11_SUMFLUX retained A lower/compile/dispatch", flush=True)
+                print("ACTUAL_OPTS11_SUMFLUX retained A lower/compile and dispatch", flush=True)
                 retained, retained_audit = common._run_arm(
                     runtime, jax, jnp, carry, retained_namelist, clock
                 )
             finally:
                 runtime._time_averaged_scalar_transport_enabled = selector
 
-            print("ACTUAL_OPTS11_SUMFLUX candidate B lower/compile/dispatch", flush=True)
+            print("ACTUAL_OPTS11_SUMFLUX candidate B lower/compile and dispatch", flush=True)
             candidate, candidate_audit = common._run_arm(
                 runtime, jax, jnp, carry, loaded, clock
             )

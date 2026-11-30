@@ -49,7 +49,7 @@ def test_catalog_and_validation_accept_slucm():
     for code in (2, 3):
         support=classify_scheme("sf_urban_physics", code)
         assert support.status is SupportStatus.IMPLEMENTED
-        # BEP/BEM stay CPU-oracle-qualified with the coupled GPU forecast still open; w41-writergaps F3
+        # BEP/BEM stay CPU-oracle-qualified with the coupled GPU forecast still open; evidence-03514a3b0d F3
         # (5fc019d360) reworded code 3 to "coupled-forecast fidelity vs CPU-WRF pending".
         assert "CPU-oracle-qualified" in support.reason
         assert ("qualification pending" in support.reason
@@ -276,7 +276,7 @@ def _adapter_case():
 
 
 def test_adapter_routes_the_urban_blend_like_wrf(monkeypatch):
-    """F1 (rv-urban): noahmp_surface_adapter(urban=...) vs the urban=None call on the same inputs.
+    """F1 (evidence-26c379f33a): noahmp_surface_adapter(urban=...) vs the urban=None call on the same inputs.
 
     Urban cells must equal WRF's noahmp_urban (the oracle-validated hook) applied to the rural Noah-MP /
     sfclay outputs of the reference call: UST reaches MYNN, TSK/QSFC/ALBEDO feed the land carry, CHS (not CHS2)
@@ -344,7 +344,7 @@ def test_adapter_routes_the_urban_blend_like_wrf(monkeypatch):
 
 
 def test_first_level_below_canopy_is_refused_like_wrf_fatal():
-    """F3 (rv-urban): WRF module_sf_urban.F:826 FATAL 'ZDC + Z0C + 2m is larger than the 1st WRF level'."""
+    """F3 (evidence-26c379f33a): WRF module_sf_urban.F:826 FATAL 'ZDC + Z0C + 2m is larger than the 1st WRF level'."""
     table = us.parse_urbparm(SAVE / "URBPARM.TBL.default")
     bundle = hook.UrbanBundle(table=table, isurban=13, natural=14)
     limit = float(table.zdc[1]) + float(table.z0c[1]) + 2.0

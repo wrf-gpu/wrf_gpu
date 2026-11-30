@@ -6,7 +6,7 @@ import numpy as np
 
 def audit_assets():
     root=Path(__file__).resolve().parents[3]
-    points=root/'proofs/s2_sfdda/savepoints'
+    points=root/'proofs/evidence_c1e79d53f8/savepoints'
     manifest=json.loads((points/'MANIFEST.json').read_text())
     assert len(manifest['cases'])==24
     arrays=0

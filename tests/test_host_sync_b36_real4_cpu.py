@@ -1,11 +1,11 @@
-"""B36 REAL4 coupler: the CPU interpret path is exact binary32 (b-diff finding).
+"""B36 REAL4 coupler: the CPU interpret path is exact binary32 (diffusion-kernels finding).
 
 XLA's excess-precision rewrite drops the f64->f32->f64 trip between chained
 emulated ops; ``lax.reduce_precision`` pins each round.  Without it 5,204 of
 24,960 cells differ from NumPy binary32 on this fixture.  The GPU path uses
 explicit PTX ``.rn`` instructions and is gated separately on the GPU.
 
-Caveat (review-ring32): XLA:CPU flushes subnormals (FTZ) and reduce_precision
+Caveat (evidence-afeb1f64d2): XLA:CPU flushes subnormals (FTZ) and reduce_precision
 flushes them too, so CPU 'exact' holds on the normal range only; real PROD d01
 h12 has 100+ subnormal cells per species.  This fixture is all-normal.
 """

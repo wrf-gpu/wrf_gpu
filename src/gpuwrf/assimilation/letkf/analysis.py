@@ -1,4 +1,4 @@
-"""One LETKF analysis step on an ensemble of WRF frames (lane a1-da, DESIGN §6.1 steps 3-8).
+"""One LETKF analysis step on an ensemble of WRF frames (lane letkf, DESIGN §6.1 steps 3-8).
 
 ``frames``: dict wrfout-name -> (N, …) member arrays at the analysis time.
 ``geo``:    dict of 2-D/1-D geometry (XLAT, XLONG, HGT, COSALPHA, SINALPHA, …).

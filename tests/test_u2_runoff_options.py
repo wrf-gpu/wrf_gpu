@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(run,infdv,engine=jnp):
     from gpuwrf.physics.noahmp.runoff_options import RunoffParameters,vic_surface,xaj_surface,dynamic_vic
-    fx=json.loads((ROOT/'proofs/u2_land/runoff_oracle.json').read_text())
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/runoff_oracle.json').read_text())
     cases=[c for c in fx['cases'] if (c['opt_run'],c['opt_infdv'])==(run,infdv)]
     values=engine.asarray([[c[k] for k in ('dt','qinsur')] for c in cases],engine.float32).T
     profiles=tuple(engine.asarray([c[k] for c in cases],engine.float32).T for k in ('smc','sh2o','fcr'))

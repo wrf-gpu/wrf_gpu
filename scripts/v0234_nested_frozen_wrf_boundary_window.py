@@ -41,7 +41,7 @@ CPU_PROOF_SCHEMA = "gpuwrf.v0234.nested-boundary-final-runner-cpu-audit.v1"
 AUDIT_ADMISSION = "READY_FOR_BOUNDARY_FINAL_GPU_REPLAY"
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO_ROOT / ".agent/sprints/2026-07-14-v0234-nested-boundary-final-runner"
+SPRINT_DIR = REPO_ROOT / "evidence-bfb059530e0f"
 RUNNER_SOURCE = Path(__file__).resolve()
 
 BASE_CANDIDATE_COMMIT = "4484be85c5b720dbed8b8a3bb792711255af9c1b"
@@ -58,7 +58,7 @@ SCALAR_CANDIDATE_COMMIT = "aca6b55bdf0c5feac749f5f94358c73fb284507e"
 SCALAR_CANDIDATE_TREE = "b26f0712d308db52d3fd46fddbf8c3926b47802d"
 CANDIDATE_COMMIT = "cb46ef1b3179871382c1277adc09056ade5c5cec"
 CANDIDATE_TREE = "5fc7310f95d71cfe87ac9fc9d64205419a77a843"
-FINAL_NI_DIR = REPO_ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+FINAL_NI_DIR = REPO_ROOT / "evidence-fde4583d795e"
 NESTED_ADV_AMENDMENT = FINAL_NI_DIR / "contract-amendment-05.json"
 NESTED_ADV_AMENDMENT_SHA256 = "4cfbfc886ecfb24afe4bc9faeabe395b1064363c1bd8d8670ce0992deff99e59"
 NESTED_ADV_AMENDMENT_PAYLOAD_SHA256 = "e786f8cb3a92dc169fab128d4953626d14156f4e6163c4fb6de88973db280622"
@@ -182,7 +182,7 @@ RETRY20_CACHE_AUTHORITY_SHA256 = "35b03ad00f6b652c60fbc2c72a9e1228c8823c95f87bb4
 LINEAGE_WORK_DIR = CASE_ROOT / "corrected_ni_rca_max_22c2bd7a"
 LINEAGE_CACHE = LINEAGE_WORK_DIR / "cache/bb2ffe33dbff-8ec38f8e1a90/jit"
 
-LOCK_ROOT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2")
+LOCK_ROOT = Path("evidence-e3ab03d644f7")
 LOCK_COMMIT = "8152309aff1e85e1052d44d549a5a5409e710bdd"
 LOCK_WRAPPER = LOCK_ROOT / "scripts/with_gpu_lock.sh"
 LOCK_VERIFIER = LOCK_ROOT / "scripts/gpu_lock_v2.py"
@@ -204,7 +204,7 @@ OWNER_OVERRIDE_NAMESPACE = "nested_boundary_final_4484be85_full18h_owner_overrid
 FULL_REPLAY_NAMESPACE = "nested_t_source_cb46ef1b_full18h_discriminator1"
 REQUIRE_KNOWN_1500_V10_RECORD = False
 REQUIRE_TOOLING_CRITIC_ACCEPT = False
-TOOLING_CRITIC_SCHEMA = "gpuwrf.v0234.post-fable-fulltree-tooling-critic.v1"
+TOOLING_CRITIC_SCHEMA = "gpuwrf.v0234.fulltree-tooling-review.v1"
 TOOLING_CRITIC_VERDICT = "KIMI_TOOLING_CRITIC_ACCEPT"
 TOOLING_CRITIC_PROFILE_SOURCE: Path | None = None
 TOOLING_CRITIC_REVIEWED_PATHS: tuple[Path, ...] = ()
@@ -997,7 +997,7 @@ def _active_production_gpu_processes() -> list[dict[str, Any]]:
             continue
         if _declares_explicit_cpu_only_no_cuda(argv):
             continue
-        # Manager/agent text can mention gpuwrf while doing no model work.
+        # release operator/agent text can mention gpuwrf while doing no model work.
         executable = Path(argv[0]).name.lower()
         if executable in {"codex", "claude", "rg", "grep", "pgrep"}:
             continue

@@ -1,0 +1,121 @@
+{
+ "_source": "execution block of a real PRESTEP_E41_INPUT.json written by the c1/K1 package chain (evidence-d5b7797249 pkg_a411d10eb6, 28 Nov 2026), verbatim",
+ "execution": {
+  "programs": {
+   "d01": {
+    "cheap_key": "96acddb9f8065e4eb8f2bb020315449d98a24728bdaa0f04642f59e4c1475bc6",
+    "hlo_sha256": "1cd0757c87888bc6db7c17adbd2cc959e2a5db25aed7349530b89d10f6ff5a2d",
+    "paths": [
+     "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/1cd0757c87888bc6db7c17adbd2cc959e2a5db25aed7349530b89d10f6ff5a2d.xlaexec",
+     "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/k_96acddb9f8065e4eb8f2bb020315449d98a24728bdaa0f04642f59e4c1475bc6.xlaexec"
+    ],
+    "runtime_key": "96acddb9f8065e4eb8f2bb020315449d98a24728bdaa0f04642f59e4c1475bc6",
+    "sha256": "804645d4794d1ddef840bd6b6e677e644d764c43cc19c119e2a107861fb2aec7",
+    "source": "captured"
+   },
+   "fused/d02": {
+    "cheap_key": "3892a3a74b7f3d3cdf001d30cba5b5875fb11816db7e7d04581273d1315fd645",
+    "hlo_sha256": "6a64c925ba48575770896124865668550d456eaa808cf5a05fef4e8abfde16ff",
+    "paths": [
+     "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/6a64c925ba48575770896124865668550d456eaa808cf5a05fef4e8abfde16ff.xlaexec",
+     "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/k_3892a3a74b7f3d3cdf001d30cba5b5875fb11816db7e7d04581273d1315fd645.xlaexec"
+    ],
+    "runtime_key": "3892a3a74b7f3d3cdf001d30cba5b5875fb11816db7e7d04581273d1315fd645",
+    "sha256": "1da7468a3cf79a779f38ff7cadb5838331c3b2c2e6424909cd0cb5f034fccb3c",
+    "source": "captured"
+   }
+  },
+  "startup": [
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_5660448cd32c285dbc8fedc3201906a64cb5f46bbc7521c986600379879ebc35.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "c9e3d3a89f3b8bfdf67df2270ed01d8a49103e85662055cfe50eeb11c053f195"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_cd57f316c3c1b0acd7e5e7ad015f8dcdfa97d23f5e8028d6d905b5ab044ebd5f.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "15d049d942c0365651bfd7ae54911110f3e5e01e94b4ffe7bb2af817ed1e9da9"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_6c981962475ef2a2797b09f36d43f1dd25e6e5dd0cd8fcf461a1fa9d1555b59c.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "2fb40f1adaa5e0dae62db53b2b3c9ea507f444accd2e730c3ad88d4cc8239b06"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_052138e14afc29ef54f6bd0c675ad5cc052aef13fcd6150eca9e2242a6f65453.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "b3c09576ec9a4194d69537066c498cd9c664dc07b60e25b40f0aadedcc090ce7"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_d50b5a5fcb611c776e8973e148d725e17e33a930c42ffb60b807609feaaff4a1.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "9381eb07b67ec5ad213fba67f1e4da0acb1b6946be78c3b5c6971dfc064f9606"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_5e113a9d3529e976b840b01828b9fe78cbe3b4dadfe833af62d7a90a4ce9c003.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "19506e7f704cc3725635ec68b75055091183c64f7dc0bca4dd613ec53cfb7bed"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_9e4997080c5187ad4348b3f87906bd6ecdd10de7be3eb7d57b3207c0c227c293.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "aafd1f35c5a84f6275aa93da3ac9fa5a5dee623eaccba243787ba97483105342"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_6666b1d95deb9bd2b5cb04efcf06633361c68c178691c3380bd1e71d7cee9b3c.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "1905d2b52754baed6511e51f59406328c8d969a1baa11e34bf04e8da7671106e"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_eb6fba73c8a77c581cc4366c472523081527398f7910e5e6b3aab4a3ea8b0dec.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "1d99f2bba6047fb8d6292d4cc28d01367ab711f39fc295792ba1d4f5a78d999e"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_5e29048288da200602a7b51032616ce6d66060a6e5c4aacb9f71a5979222412a.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "78e7e7e40c9f6eb018078f651d4c1e2b1cf2dbc48073a2cd3b23a76016cf2a32"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_bed9e7a193935002757e5f3bd0a43a2496e3d555bb4696fd947020cfa884b2ff.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "61bdb6700d70f07c7ece91af8fcb9f18ef1fa261a41d302bdd4fffa237d6bfa6"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_dcb00e3102b32fa1d76d4df4b74e5ecbf3b76d09254c4d6b39efd85ea90933ee.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "d050f3bbb08bf469b62e3c6ca93be3b95c9418a11e1aa940e121808c615ef52b"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_6ae11ccf9634ee9118a7a28395e0a5e577be204a514279b534cd25650086644a.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "209405426e98733feca75b7dd6e562802b8be33312808fc59cf8077fb16c1b54"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_a2d3aef36cb6425710223a04b778c94deba59e2eafe79d20b28adbec88531c95.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "6c0d769dce8d815854fc0925297fe623202db2fa6a5217cdeb1f2b25491f28b5"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_ef73810107f9e012f18b674cd3846681c60d9e3aa1e45327b2bb4c91177f2209.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "ed46d328768f3a9528fb6a5034e0502af92bfbb7a54f521859f95c4b2516f611"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_fe4bfc6376c81a47b3022b4937132a1ae54d345ed7d33c50cc4f6f8d579d68e0.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "5ad649262572f5e96d15311c552c97b585ef7ac41bd902c39db5d1e3e42c60ca"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_sw_column/k_3edee0b856e548adc02190ad267ef3dc27860946a8a8e55d564a0cbc412743e1.xlaexec",
+    "program": "init_solve_rrtmg_sw_column",
+    "sha256": "c02f8930d13beb8833e1f5cb41a4e54a13ba06daae809baaa1b95bc497c0f741"
+   },
+   {
+    "path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-33bf82b581/shadow168/k1_n11_20261127/campaign_r4/K1_N11_6c60f8da_20261127/9N/cache/jax/aot/0.3.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/init_solve_rrtmg_lw_column/k_137693cb178e84ab6394e4b21e55ba909d36f0e64be82f6286ba27ad6e2f2efe.xlaexec",
+    "program": "init_solve_rrtmg_lw_column",
+    "sha256": "4abab8afe03a7ebf55a6f9944295be67ced0b7355e7b2221e407082d2dfc1ec5"
+   }
+  ]
+ }
+}

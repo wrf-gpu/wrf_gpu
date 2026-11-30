@@ -409,7 +409,7 @@ def test_chs2_cqs2_match_pristine_r8_mynn_oracle(tmp_path, monkeypatch):
 
     Independent of the port: byte-identical pristine module_sf_mynn.F built with
     -fdefault-real-8 (proofs/v090/build_oracle.sh DOUBLE=1), fed the production column
-    view of the BP43 PROD carry plus CPU-WRF warm inputs (b-phys mynn_sl_oracle_gate flow).
+    view of the BP43 PROD carry plus CPU-WRF warm inputs (physics-kernels mynn_sl_oracle_gate flow).
     CQS2 must use WRF's flux-loop PSIQ2 = ln((2+z_q)/z_q) - PSIH2 (module_sf_mynn.F:1024),
     not the first-loop ln((2+ZNT)/z_q) form (:976): rel 2e-5 (water) / 3-5 % (land) without it.
     """
@@ -420,7 +420,7 @@ def test_chs2_cqs2_match_pristine_r8_mynn_oracle(tmp_path, monkeypatch):
     from gpuwrf.coupling.noahmp_surface_hook import _build_column_view
     from gpuwrf.physics.surface_layer import surface_layer_with_diagnostics
 
-    inputs = Path("<USER_HOME>/wrf_gpu2_lanes/b-phys/BP43/inputs.pkl")
+    inputs = Path("<USER_HOME>/wrf_validation/physics-kernels/BP43/inputs.pkl")
     wrfout = Path("<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/alisios_operational_d01_121x71_d02_268x118_oldgrid_v1/"
                   "attempt_001/cpu_case/wrfout_d01_2026-07-26_13:00:18")
     if not inputs.exists() or not wrfout.exists():
@@ -431,7 +431,7 @@ def test_chs2_cqs2_match_pristine_r8_mynn_oracle(tmp_path, monkeypatch):
     subprocess.run(["bash", str(root / "proofs/v090/build_oracle.sh")], check=True, capture_output=True, text=True,
                    env=env)
     exe = tmp_path / "mynn_oracle_r8"
-    spec = importlib.util.spec_from_file_location("mynn_gate", root / "tests/v025/b_phys/mynn_sl_oracle_gate.py")
+    spec = importlib.util.spec_from_file_location("mynn_gate", root / "tests/v025/physics_kernels/mynn_sl_oracle_gate.py")
     gate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(gate)
 
@@ -463,7 +463,7 @@ def test_chs2_cqs2_match_pristine_r8_mynn_oracle(tmp_path, monkeypatch):
     leaves = {k: jnp.asarray(cols[k].reshape(shape)) for k in ("mol", "hfx", "qfx", "qsfc", "pblh")}
     wired = state.replace(ustar=jnp.asarray(cols["ust"].reshape(shape)), **leaves)
     # R8 oracle of the f64 entry: pin it under the v0.3 release defaults too (SFCLAY_NATIVE_REAL=1 runs
-    # the WRF-REAL entry, gated separately by tests/v025/b_phys/test_sfclay_native_real.py).
+    # the WRF-REAL entry, gated separately by tests/v025/physics_kernels/test_sfclay_native_real.py).
     import gpuwrf.physics.fp32.surface_layer_real as sfclay_real
     monkeypatch.setattr(sfclay_real, "_NATIVE_REAL", False)
     diag = surface_layer_with_diagnostics(_build_column_view(wired, grid), first_timestep=False)

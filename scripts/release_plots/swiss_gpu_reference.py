@@ -60,7 +60,7 @@ def main():
     parser.add_argument("--timeout-s", type=int, default=1800)
     args = parser.parse_args()
     if os.environ.get("GPUWRF_GPU_LOCK_HELD") != "1":
-        raise RuntimeError("run via scripts/with_gpu_lock.sh --label release-docs")
+        raise RuntimeError("run via scripts/with_gpu_lock.sh --label release-evidence")
     lock_fd = int(os.environ["GPUWRF_GPU_LOCK_FD"])
     os.fstat(lock_fd)
     if not os.path.samefile(f"/proc/self/fd/{lock_fd}", os.environ["GPUWRF_GPU_LOCK_FILE"]):

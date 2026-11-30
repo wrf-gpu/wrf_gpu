@@ -61,7 +61,7 @@ def _sha256(path: Path) -> str:
 
 
 # Compatibility exports; parser bodies moved verbatim to the host-only module.
-from gpuwrf.io.namelist_parser import _namelist_tokens, _parse_scalar, parse_namelist
+from gpuwrf.io.namelist_parser import NamelistInput, _namelist_tokens, _parse_scalar, parse_namelist
 
 
 def _domain_number(domain: str) -> int:
@@ -222,12 +222,13 @@ class LazyNetCDFArray:
 class Gen2Run:
     """Read-only adapter for a Gen2 WRF run directory."""
 
-    def __init__(self, run_dir: str | Path) -> None:
+    def __init__(self, run_dir: str | Path, *, namelist_input: NamelistInput | None = None) -> None:
         self.path = Path(run_dir).expanduser().resolve()
         if not self.path.is_dir():
             raise FileNotFoundError(f"Gen2 run directory not found: {self.path}")
         self.run_id = self.path.name
-        self._namelist: dict[str, dict[str, Any]] | None = None
+        self.namelist_path = namelist_input.path if namelist_input is not None else self.path / "namelist.input"
+        self._namelist = namelist_input.options if namelist_input is not None else None
         self._domains: list[str] | None = None
         self._grid_cache: dict[str, Gen2GridSpec] = {}
         self._variable_cache: dict[str, list[str]] = {}
@@ -264,8 +265,66 @@ class Gen2Run:
     @property
     def namelist(self) -> dict[str, dict[str, Any]]:
         if self._namelist is None:
-            self._namelist = parse_namelist(self.path / "namelist.input")
+            self._namelist = parse_namelist(self.namelist_path)
         return self._namelist
+
+    def require_namelist_compatible(self, domains: tuple[str, ...]) -> None:
+        """Check an explicit native namelist against the real.exe grid and start time."""
+        from gpuwrf.doctor.common import char_times
+
+        options = self.namelist
+        grids = options.get("domains", {})
+        time_control = options.get("time_control", {})
+        if len(domains) > self._nml_list_value(grids, "max_dom", 0, 1):
+            raise ValueError(f"{self.namelist_path}: max_dom does not cover {', '.join(domains)}")
+        root_dt = self._nml_list_value(grids, "time_step", 0, None)
+        if root_dt is None:
+            root_dt = self._nml_list_value(time_control, "time_step", 0, 0)
+        if not np.isfinite(float(root_dt)) or float(root_dt) <= 0:
+            raise ValueError(f"{self.namelist_path}: root time_step must be finite and positive")
+        if self._nml_list_value(grids, "time_step_fract_num", 0, 0):
+            raise ValueError("a fractional root time step is unsupported by the native nested clock")
+        top_pressure = float(self._nml_list_value(grids, "p_top_requested", 0, 5000.0))
+        checks = (
+            ("e_we", "WEST-EAST_GRID_DIMENSION", None),
+            ("e_sn", "SOUTH-NORTH_GRID_DIMENSION", None),
+            ("e_vert", "BOTTOM-TOP_GRID_DIMENSION", None),
+            ("grid_id", "GRID_ID", None),
+            ("parent_id", "PARENT_ID", 1),
+            ("parent_grid_ratio", "PARENT_GRID_RATIO", 1),
+            ("i_parent_start", "I_PARENT_START", 1),
+            ("j_parent_start", "J_PARENT_START", 1),
+        )
+        for domain in domains:
+            index = _domain_number(domain) - 1
+            path = self.wrfinput_file(domain)
+            dx, dy = self._grid_spacing(grids, index)
+            requested_fields = [
+                (key, attribute, self._nml_list_value(grids, key, index, default))
+                for key, attribute, default in checks
+            ]
+            requested_fields.extend((("dx", "DX", dx), ("dy", "DY", dy)))
+            with self._read_dataset(path) as dataset:
+                for key, attribute, requested in requested_fields:
+                    actual = getattr(dataset, attribute, None)
+                    if requested is not None and actual is not None and not np.isclose(
+                        float(requested), float(actual), rtol=1e-7, atol=0,
+                    ):
+                        raise ValueError(f"{path}: {attribute}={actual} conflicts with {key}={requested}")
+                if "P_TOP" in dataset.variables:
+                    actual_top = float(dataset.variables["P_TOP"][0])
+                    if not np.isclose(actual_top, top_pressure, rtol=1e-7, atol=0):
+                        raise ValueError(f"{path}: P_TOP={actual_top:g} conflicts with p_top_requested={top_pressure:g}")
+                start = char_times(dataset)[0]
+            for key in ("year", "month", "day", "hour", "minute", "second"):
+                actual = getattr(start, key)
+                requested = self._nml_list_value(time_control, f"start_{key}", index, actual)
+                if requested != actual:
+                    raise ValueError(f"{path}: Times={start.isoformat()} conflicts with start_{key}={requested}")
+            ratio = self._nml_list_value(grids, "parent_grid_ratio", index, 1)
+            time_ratio = self._nml_list_value(grids, "parent_time_step_ratio", index, ratio)
+            if time_ratio != ratio:
+                raise ValueError(f"{domain}: parent_time_step_ratio={time_ratio} must match parent_grid_ratio={ratio}")
 
     @property
     def domains(self) -> list[str]:
@@ -322,6 +381,7 @@ class Gen2Run:
         index = _domain_number(domain) - 1
         first = self.history_files(domain)[0]
         domains_nml = self.namelist.get("domains", {})
+        dx, dy = self._grid_spacing(domains_nml, index)
         with Dataset(first, "r") as dataset:
             dims = dataset.dimensions
             attrs = _netcdf_attrs(
@@ -336,8 +396,8 @@ class Gen2Run:
             mass_nz = int(len(dims["bottom_top"]))
         grid = Gen2GridSpec(
             id=domain,
-            dx_m=float(self._nml_list_value(domains_nml, "dx", index, attrs.get("DX"))),
-            dy_m=float(self._nml_list_value(domains_nml, "dy", index, attrs.get("DY"))),
+            dx_m=float(attrs.get("DX") if dx is None else dx),
+            dy_m=float(attrs.get("DY") if dy is None else dy),
             e_we=int(self._nml_list_value(domains_nml, "e_we", index, mass_nx + 1)),
             e_sn=int(self._nml_list_value(domains_nml, "e_sn", index, mass_ny + 1)),
             e_vert=int(self._nml_list_value(domains_nml, "e_vert", index, mass_nz + 1)),
@@ -359,7 +419,7 @@ class Gen2Run:
             znw=znw,
             top_pressure_pa=float(self._nml_list_value(domains_nml, "p_top_requested", 0, 5000.0)),
             source_wrfout=str(first),
-            source_namelist=str(self.path / "namelist.input"),
+            source_namelist=str(self.namelist_path),
         )
         self._grid_cache[domain] = grid
         return grid
@@ -397,13 +457,14 @@ class Gen2Run:
         seen: set[Path] = set()
         files = []
         for pattern in file_patterns:
-            for path in sorted(self.path.glob(pattern)):
+            group = [self.namelist_path] if pattern == "namelist.input" else sorted(self.path.glob(pattern))
+            for path in group:
                 if path in seen or not path.is_file():
                     continue
                 seen.add(path)
                 stat = path.stat()
                 entry = {
-                    "path": path.name,
+                    "path": str(path) if path.parent != self.path else path.name,
                     "size_bytes": int(stat.st_size),
                     "mtime": float(stat.st_mtime),
                     "mtime_utc": datetime.fromtimestamp(stat.st_mtime, tz=timezone.utc).isoformat(),
@@ -419,9 +480,9 @@ class Gen2Run:
             "files": files,
             "variable_inventory": {domain: self.variables(domain) for domain in self.domains},
             "source_citations": [
-                ".agent/references/cpu-wrf-baseline.md",
-                str(self.path / "namelist.input"),
-                "/home/user/src/canairy_meteo/Gen2/wrf-gpu.md",
+                'CPU-WRF baseline (historical provenance)',
+                str(self.namelist_path),
+                "Gen2/wrf-gpu.md",
             ],
         }
 
@@ -432,6 +493,25 @@ class Gen2Run:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         return manifest
+
+    def _grid_spacing(self, domains: dict[str, Any], index: int) -> tuple[float | None, float | None]:
+        dx = self._nml_list_value(domains, "dx", 0, None)
+        dy = self._nml_list_value(domains, "dy", 0, None)
+        if dx is None and dy is None:
+            return None, None
+
+        # WRF check_a_mundo divides the root REAL spacing by the accumulated
+        # ratio. Child dx/dy entries are overwritten, even when specified.
+        factor = 1
+        while index > 0:
+            parent = int(self._nml_list_value(domains, "parent_id", index, 1))
+            ratio = int(self._nml_list_value(domains, "parent_grid_ratio", index, 1))
+            if not 1 <= parent <= index or ratio <= 1:
+                raise ValueError(f"d{index + 1:02d}: invalid parent_id={parent} or parent_grid_ratio={ratio}")
+            factor *= ratio
+            index = parent - 1
+        return (None if dx is None else float(np.float32(dx) / np.float32(factor)),
+                None if dy is None else float(np.float32(dy) / np.float32(factor)))
 
     @staticmethod
     def _nml_list_value(group: dict[str, Any], key: str, index: int, default: Any) -> Any:

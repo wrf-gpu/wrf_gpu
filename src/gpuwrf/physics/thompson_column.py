@@ -160,7 +160,7 @@ configure_jax_x64()
 # this explicit cast the whole body would promote to fp64 even with fp32 storage.
 #
 # HISTORICAL RESULT (proofs/thompson_perf, older tree): the blanket fp32 flag
-# gave ~1.0x. Current P0-tree measurements (b-thompson BT03) remove 16x device
+# gave ~1.0x. Current P0-tree measurements (thompson-kernels BT03) remove 16x device
 # ops but gain only 1.31-1.37x in full-call time: rate/layout fusions dominate
 # after column loops are fused. Do not infer time savings from launch counts.
 # On the older fixture the fp32 flag perturbed moist outputs by <= ~1
@@ -1989,7 +1989,7 @@ def _ice_sources(state: ThompsonColumnState, dt: float, tables: ThompsonTableBun
 # explicit upwind CFL outright, and the scheme then AMPLIFIES rather than
 # under-resolves.  v0234 d01 native step 1148 needed nstep=911, was silently
 # clipped to 16, and created 7.93e13x the column ice mass in a single step
-# (.agent/sprints/2026-07-21-v0234-opus-late-ni-fix/).  The root cause there was
+# (evidence-3820e5d5d8c8).  The root cause there was
 # an unphysical 856.96 m/s ice fall speed from an unbalanced ice number, fixed at
 # source in ``_balance_ice_number`` so the speed is never formed -- but the cap
 # itself remains a SILENT corruption path for any future column that exceeds it.
@@ -2856,7 +2856,7 @@ def _maybe_tiled_thompson_full(state: ThompsonColumnState, dt: float, debug: boo
 
 @partial(jax.jit, static_argnames=("dt", "debug", "return_radar_context"))
 def step_thompson_column_with_precip(state: ThompsonColumnState, dt: float, *, debug: bool = False,
-                                    return_radar_context=False):
+                                    return_radar_context=False, table_operands=None):
     """Advances one full Thompson column step; returns ``(State, precip-dict-mm)``.
 
     This is the operational coupling entry: it runs the source/sink processes
@@ -2866,7 +2866,7 @@ def step_thompson_column_with_precip(state: ThompsonColumnState, dt: float, *, d
     value-identical; see :func:`_maybe_tiled_thompson_full`).
     """
 
-    return _maybe_tiled_thompson_full(state, dt, debug, return_radar_context)
+    return _maybe_tiled_thompson_full(state, dt, debug, return_radar_context) if table_operands is None else _scoped_tiled_thompson_full(table_operands, state, dt, debug, return_radar_context)
 
 
 # ---------------------------------------------------------------------------
@@ -3513,3 +3513,10 @@ def _wrf_snow_speed(vts, vts_boost, rs, rr, vtr):
 # native MLIR. Public autoconversion_threshold/rate names map here when ON.
 AU_THR0 = 0.01e-3
 AU_RT = 0.027
+
+
+def _scoped_tiled_thompson_full(table_operands, state, dt, debug, return_radar_context):
+    """GPUWRF_THOMPSON_TABLE_ARGS: the full-column kernel takes this jit's own traced table operands."""
+    from gpuwrf.physics.thompson_table_operands import table_scope  # noqa: PLC0415
+    with table_scope(table_operands):
+        return _maybe_tiled_thompson_full(state, dt, debug, return_radar_context)

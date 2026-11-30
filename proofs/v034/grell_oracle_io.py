@@ -1,4 +1,4 @@
-"""v0.3.4 o1-grell: input generation + I/O for the Grell-family tile oracles.
+"""v0.3.4 evidence-066e507dc1: input generation + I/O for the Grell-family tile oracles.
 
 The oracle executables (``oracle/cumulus_grell/build.sh``) call the UNMODIFIED
 pristine WRF ``G3DRV`` + ``conv_grell_spread3d`` (cu_physics=5) and ``GRELLDRV``

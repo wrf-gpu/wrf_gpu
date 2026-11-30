@@ -1,6 +1,0 @@
-[with_ram_slot] w43-teacher-score got slot 3 (MemoryMax=12G, no swap)
-[wn3_score] d01 compare rc 0: peak RSS 1518 MiB, CPU 197.4 s (sequential domains)
-[wn3_score] d02 compare rc 0: peak RSS 2236 MiB, CPU 561.4 s (sequential domains)
-[wn3_score] d03 compare rc 0: peak RSS 1502 MiB, CPU 210.1 s (sequential domains)
-[wn3_score] peak RSS: scorer 582 MiB, largest domain compare 2236 MiB, bound 2818 MiB (sequential domains)
-{"pass": false, "domains": {"d01": true, "d02": true, "d03": false}, "output_integrity_pass": false, "missing_vs_cpu": {"d01": [], "d02": [], "d03": []}, "degenerate": {"d01": [], "d02": [], "d03": ["QGRAUP"]}, "global_frames_failing": {"d01": [], "d02": [], "d03": []}}

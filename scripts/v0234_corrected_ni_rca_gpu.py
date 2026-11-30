@@ -145,7 +145,7 @@ RETRY20_CACHE_AUTHORITY = RETRY20_ROOT / "retry20-cache-source-authority.json"
 EXPECTED_RETRY20_RUNTIME_SHA = RUNTIME_PARENT_SHA
 EXPECTED_RETRY20_COUNTS = {"d01": 16, "d02": 16, "d03": 47}
 EXPECTED_LAST_D03 = "wrfout_d03_2025-03-01_15:20:00"
-LOCK_ROOT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2")
+LOCK_ROOT = Path("evidence-e3ab03d644f7")
 LOCK_COMMIT = "8152309aff1e85e1052d44d549a5a5409e710bdd"
 LOCK_WRAPPER = LOCK_ROOT / "scripts/with_gpu_lock.sh"
 LOCK_VERIFIER = LOCK_ROOT / "scripts/gpu_lock_v2.py"
@@ -1158,7 +1158,7 @@ def main(argv: list[str] | None = None) -> int:
         "--v10-proof",
         type=Path,
         default=Path(
-            ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/"
+            "evidence-d757b6cdce48"
             "v10-spatial-causal-proof.json"
         ),
     )
@@ -1416,7 +1416,7 @@ def main(argv: list[str] | None = None) -> int:
         "causal_gate": causal_gate,
         "candidate_fix": None,
         "full_18h_run_performed": False,
-        "full_18h_reason": "reserved for manager/critic after a causally authorized candidate",
+        "full_18h_reason": "reserved for release operator/critic after a causally authorized candidate",
     }
     proof["proof_sha256"] = canonical_digest(proof)
     atomic_write_json(proof_output, proof)

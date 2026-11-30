@@ -264,7 +264,7 @@ qualified.
 **Multiphysics members** take rows of this table. Every row is a complete
 `&physics` edit of a composite that passed the frozen D6 manifest against
 original CPU-WRF over 24 h on GPU in the v0.4.0 final validation (Swiss d01,
-3 km, Noah-MP, otherwise the default namelist; v-prep case id given). Rows marked FAIL in the kernel-check column
+3 km, Noah-MP, otherwise the default namelist; evidence-689a1c6733 case id given). Rows marked FAIL in the kernel-check column
 are D6-PASS but carry the disclosed flags of the compiled-kernel resource check. A case with a
 land model other than Noah-MP is accepted and every member is labelled
 `UNQUALIFIED combination` in its manifest.

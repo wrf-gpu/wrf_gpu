@@ -1,4 +1,4 @@
-"""Active missing regimes from rv-s2-mpmisc: pristine REAL operator witnesses.
+"""Active missing regimes from evidence-39307a4a78: pristine REAL operator witnesses.
 
 These isolate original statements with actual production tendency/velocity
 operands; low-vapor cases are constructed, not original full-column forecasts.

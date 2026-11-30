@@ -33,7 +33,7 @@ result; [I] marks an inference.
   WRF joint limiters; the 20-key RC `a406ac7b2` enables that packet and its
   three-domain F1 confirmation passed. The audit counts still describe
   the earlier RC33P kernel; no new per-line census is implied.
-  Evidence: `b-core/v033/B50/B50_THOMPSON_DOUBLE_AUDIT.md` and
+  Evidence: `dynamics-core/v033/B50/B50_THOMPSON_DOUBLE_AUDIT.md` and
   `b50_audit.json`, accepted 02:27Z. These counts describe that audited RC
   kernel, not a fresh census of later mixed-phase candidates.
 - **B62 — FIXED (tooling):** `cf818075c` regenerates the offline Noah
@@ -57,13 +57,13 @@ result; [I] marks an inference.
   the remainder needs an assigned owner. On the 20-key `a406ac7b2` seed,
   rings 1–4 τ1 QVAPOR RMS is still 0.00096 g/kg versus pair 0.00008 g/kg;
   whole-sea lowest-four-level T RMS is 0.00099 K at τ1 and 0.00311 K at τ6.
-  The systematic marine surface/PBL remainder is OPEN under b-phys, alongside
+  The systematic marine surface/PBL remainder is OPEN under physics-kernels, alongside
   the surface-density seam; it is not waived. Evidence: BD92 final seed audit
-  and review-b RB184; manager decisions 02:48–02:49Z and 04:59Z.
+  and evidence-7b6f111491 RB184; manager decisions 02:48–02:49Z and 04:59Z.
 
 ### G4 predictability acceptance — scoped to RC33P 0227
 
-**G4 0227 τ56–72 d03 breaches = EXPLAINED (pair rule, mass-opus
+**G4 0227 τ56–72 d03 breaches = EXPLAINED (pair rule, evidence-f94e629c68
 08:12:03Z; manager accepted 08:12:26Z).** The raw D6 record retains 15
 breach field-frames in U10/V10/RAINNC/W. [M] Original-CPU perturbation-pair
 RMSE / RC RMSE is 0.60–1.01, meeting the pre-registered ≥0.50 rule;
@@ -117,12 +117,12 @@ window and magnitude watches remain unchanged. See the
 domain within ±1 hour, as well as its stated watch.** Outside that window,
 including ±2 hours, or above any watch is FAIL-new-class. Evidence: manager
 05:16/05:18/05:31Z decisions; `wn3/V33/gate/integ_classes.py` and
-`r4_eval.py`; `RC33P/r4_watch.py`; `b-core/v033/SNOM/FINDINGS_0115.md`.
+`r4_eval.py`; `RC33P/r4_watch.py`; `dynamics-core/v033/SNOM/FINDINGS_0115.md`.
 
 ### Source fixes and remaining coupled validation
 
 - **E80 closed:** `b91c618cf` merges the class/receiver-aware cache-key census
-  follow-up. [M] Critic review-writer reproduced all five old-positive
+  follow-up. [M] Critic evidence-9ca8c6ca73 reproduced all five old-positive
   regressions and 44 passing tests; rejected-body false passes were retained
   as controls. This is a tooling gate, not a forecast-performance claim.
 - **Exner and Psig clamp source fixes merged:** `672b14f35` and `751b0f68f`;
@@ -159,7 +159,7 @@ including ±2 hours, or above any watch is FAIL-new-class. Evidence: manager
   pending; RC33P or earlier baselines do not substitute for that tree.
 
 **QNI source FIXED, final confirmation pending:** `89accc276` merges the
-unchanged `36bd38902` packet after review-s2small's verdict; [M] 157 tests pass
+unchanged `36bd38902` packet after evidence-62079cc682's verdict; [M] 157 tests pass
 on main. `MYNN_QNI_MIXING` is the intended 21st default. The running F1′ on
 `136c6e51c` now counts because its model source matches that merge; defaults
 review, F1′/native gates and the full 72 h wave are still pending. `a406ac7b2`
@@ -302,7 +302,7 @@ capabilities. Release-specific current behavior is governed by the reports above
   3-domain/9-domain d03 use cases, expect roughly 1.5x the v0.23.3 wall-clock until this
   closes; there is no configuration flag that avoids the cost while still running d03.
 - **Follow-up:** a dedicated kernel-optimization sprint
-  (`worker/gpt/v0234-fct-limiter-optimization`) tested the known source-level
+  (`review-ref-c42e4081776a`) tested the known source-level
   levers. Three fusion-boundary-control techniques were tried and cleanly falsified (an
   `optimization_barrier` insertion that XLA saw through; a `lax.map`/`scan`
   restructuring with a real numerical divergence, and separately re-adjudicated on CPU
@@ -319,7 +319,7 @@ capabilities. Release-specific current behavior is governed by the reports above
   `RANK6_SIBLING_SCHEDULING_DESIGN.md`, not implemented or validated, no established
   delivery schedule. **The investigation is closed; this regression ships as a known,
   understood limitation, not an open blocker.** Full trail:
-  `.agent/decisions/VERSION-SPRINT-LEDGER.md` (2026-07-22 through 2026-07-24 entries),
+  `evidence-afa262225843` (2026-07-22 through 2026-07-24 entries),
   `RELEASE_NOTES_v0.23.4.md`.
 
 ## Resolved in v0.19.0

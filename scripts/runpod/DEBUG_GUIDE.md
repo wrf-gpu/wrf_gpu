@@ -2,7 +2,7 @@
 
 Code: `src/gpuwrf/parallel/` (`decomposition.py` partition/slicing/exchange plan, `tile_driver.py` runtime +
 transports, `synthetic.py` mirror tiling, `harness.py`), `scripts/parallel_cases.py` (`--gpus` ensemble mode),
-ADR `.agent/decisions/ADR-O2-MULTIGPU-DECOMPOSITION.md`. CPU proofs: `proofs/o2_multigpu/`.
+ADR `evidence-eb2aa2babdf1`. CPU proofs: `proofs/evidence_a480da131e/`.
 
 ## 1. How the decomposition works (read first)
 - Every GPU holds one **tile** = owned columns + a **deep halo** of `H` columns on each internal side, and runs
@@ -55,7 +55,7 @@ ADR `.agent/decisions/ADR-O2-MULTIGPU-DECOMPOSITION.md`. CPU proofs: `proofs/o2_
    the configuration bound. Benchmark `--unsafe-halo-probe --halo 20` is a negative diagnostic, suppresses
    speedup claims, and returns nonzero for ANY byte mismatch/nonfinite value. Do not reinterpret it as a pass.
 6. **NaN** in a tile: run the tile's program alone (TileRuntime.steps[r]) after `jax.config.update("jax_debug_nans", True)`.
-CPU reproduction of anything: `proofs/o2_multigpu/virtual_rank_check.py` (virtual CPU devices, same code path;
+CPU reproduction of anything: `proofs/evidence_a480da131e/virtual_rank_check.py` (virtual CPU devices, same code path;
 `XLA_FLAGS=--xla_force_host_platform_device_count=P JAX_PLATFORMS=cpu`).
 
 Census-enabled decomposition is explicitly refused. Tile-reduced guard counts, first-event indices and

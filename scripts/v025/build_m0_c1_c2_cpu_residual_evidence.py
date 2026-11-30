@@ -498,17 +498,17 @@ def build(
     amendments = {
         "manager_amendment_01": _manager_object(
             MANAGER_AMENDMENT_COMMIT,
-            ".agent/sprints/2026-07-27-v0250-m0-setup/"
+            "evidence-6608f5db6bb4"
             "MANAGER_C1_C2_AMENDMENT_01.md",
         ),
         "amendment_5": _manager_object(
             MANAGER_AMENDMENT_COMMIT,
-            ".agent/sprints/2026-07-27-v0250-m0-setup/"
+            "evidence-6608f5db6bb4"
             "AMENDMENT_5_M0_CORE_EXIT.md",
         ),
         "r8_r9_adjudication": _manager_object(
             MANAGER_STOP_COMMIT,
-            ".agent/decisions/V0250-ROADMAP.md",
+            "evidence-ec7e3664fb43",
         ),
     }
     attempt_provenance = {

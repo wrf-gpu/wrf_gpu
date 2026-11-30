@@ -1,6 +1,0 @@
-{
-  "schema": "v45-rc.rw3-receipts.v1",
-  "run_dir": "<USER_HOME>/wrf_gpu2_lanes/v45-rc/smoke_v6/runs/rw3_20261028T161633Z_3919014",
-  "receipts_dir": "<USER_HOME>/wrf_gpu2_lanes/v45-rc/launch_smoke/receipts/rw3_20261028T161633Z",
-  "manifest": "<USER_HOME>/wrf_gpu2_lanes/v45-rc/smoke_v6/PIN_MANIFEST.json"
-}

@@ -1,9 +1,9 @@
 {
- "schema": "o1-morraero-off-identity-v1",
+ "schema": "evidence-f158674ad0-off-identity-v1",
  "method": "E151: jax.make_jaxpr of runtime.operational_mode._physics_boundary_step (one full step: RK3/acoustic/advection/physics/radiation), source locations + name_and_src_info + addresses stripped, sha256 of text; CPU, fast defaults (release env), x64 on; v013 smoke grid 12x5x5; carry from _initial_carry_for_run (KF configs, rad_rk_tendf=1) or initial_operational_carry",
  "base_commit": "99130f233 (main, v0.3.4 wave start)",
- "candidate": "lane/o1-morraero working tree (kernel 297ceeed9 + mp binding 1e053fea5 + wiring)",
- "tool": "<USER_HOME>/wrf_gpu2_lanes/o1-morraero/tools/step_jaxpr{,2,3}.py",
+ "candidate": "lane/evidence-f158674ad0 working tree (kernel 297ceeed9 + mp binding 1e053fea5 + wiring)",
+ "tool": "<USER_HOME>/wrf_validation/evidence-f158674ad0/tools/step_jaxpr{,2,3}.py",
  "results": {
   "v1:release_mp8": {
    "base": {

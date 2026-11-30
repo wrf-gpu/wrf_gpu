@@ -20,11 +20,11 @@ from typing import Any, Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-13-v0234-nested-frozen-wrf-bundle-v1"
+SPRINT = ROOT / "evidence-5181e093c71c"
 BASE_COMMIT = "dbad590b93f807966583a5ba0332dd3ae9483a89"
 WRF_REPO = Path("<USER_HOME>/src/wrf_pristine/WRF")
 WRF_COMMIT = "f52c197ed39d12e087d02c50f412d90d418f6186"
-FABLE_ROOT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-corrected-ni-fable5")
+FABLE_ROOT = Path("evidence-4aae4e729362")
 
 OWNED_SOURCES = (
     "src/gpuwrf/coupling/boundary_apply.py",
@@ -43,20 +43,20 @@ WRF_SOURCES = {
 }
 
 EVIDENCE = {
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-gain1-ab/gain1-ab-proof.json":
+    "evidence-ebe3cc505e74":
         "cb8643d7e24b139331a3fad780ccb35564809cbfc1ffb44c37fd981372486ebb",
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-phase-tap/identity-redesign-proof.json":
+    "evidence-c25034b79e8e":
         "49a7bbe94b71e4bacdf4904d14c6f47cf9a3120ed5494fcde99d394bdeae32a1",
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/v10-spatial-causal-proof.json":
+    "evidence-6154494005d6":
         "d269513748c85006a7a95b87f778e4c442041c812b2d76dee85ff20309599e68",
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-dry-sequence-audit/offline-dry-sequence-proof.json":
+    "evidence-bd69fe2f7481":
         "5c32d4d372e4184de7b78a498ae65a113159f76a37af073c1598c6855229b0eb",
 }
 
 FABLE_EVIDENCE = {
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-fable5-review/fable-review.md":
+    "evidence-d93e017840c1":
         "8ca702798a6b6c530bf2563ee6d0f6085326425fd4b46ef3127b1def06b333bf",
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-fable5-review/fable-review-findings.json":
+    "evidence-85de8c49ac38":
         "f5fd486282693734e23090a735d29abb3ca09ce474eca95089a9214bda7a9f4a",
 }
 

@@ -30,7 +30,7 @@ import jax  # noqa: E402
 jax.config.update("jax_enable_x64", True)
 
 ROOT = Path(__file__).resolve().parents[1]
-# mutant runs (lane o1-ruc): prove which kernel source is imported (E93/E202)
+# mutant runs (lane evidence-bf4f97b13d): prove which kernel source is imported (E93/E202)
 if os.environ.get("RUC_EXPECT_SRC"):
     import gpuwrf.physics.ruclsm as _imported
 
@@ -42,13 +42,13 @@ _spec.loader.exec_module(rp)
 
 # 1-based oracle regime indices exercising every LSMRUC branch family
 FP64_REGIMES = (1, 6, 7, 9, 10, 11, 12, 13, 14, 16, 17, 21, 22, 23, 24, 25, 28, 32, 33, 34, 35,
-                # 36-51: critic rv-ruc E154 coverage extension (convective/liquid frpcpn split, bottom
+                # 36-51: critic evidence-1426f28047 E154 coverage extension (convective/liquid frpcpn split, bottom
                 # melt, drip into snow, snow fully gone, snow roughness, fresh-snow albedo, runoff, dew)
                 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51)
 # fp32: regime 7 (thin snow) is excluded -- with XLA:CPU FMA contraction a
 # KEEPFR3DFLAG knife-edge (tso>told .and. soilmois>smold decided by 1 ulp) flips at
 # step 9; with --xla_cpu_max_isa=AVX (no FMA, like the gfortran build) every field of
-# regime 7 is within WRF's own REAL noise (lane o1-ruc notes, RUC04).
+# regime 7 is within WRF's own REAL noise (lane evidence-bf4f97b13d notes, RUC04).
 FP32_REGIMES = (1, 6, 10, 11, 12, 24, 25, 26, 28, 32, 35, 37, 41, 43)
 # derived surface fluxes are differences of nearly equal REAL temperatures/humidities:
 # one ulp of TSK moves them by hundreds of their own ulps (regime 11 step 1: TSK -1 ulp
@@ -271,10 +271,10 @@ def test_operational_admission_is_explicit_and_fail_closed():
                 dict(ruc_static=static, ruc_land=land, use_noahmp=True)):
         with pytest.raises(UnsupportedSchemeSelection, match="sf_surface_physics=3"):
             _resolve_operational_suite(_admission_namelist(**bad))
-    # rv-ruc F4: non-Thompson MP has no previous-step precipitation carry -> RUC would see zero rain/snow
+    # evidence-1426f28047 F4: non-Thompson MP has no previous-step precipitation carry -> RUC would see zero rain/snow
     with pytest.raises(UnsupportedSchemeSelection, match="precipitation carry"):
         _resolve_operational_suite(_admission_namelist(ruc_static=static, ruc_land=land, mp_physics=6))
-    # rv-ruc A5: MYJ PBL (LSMRUC myj chs path, not wired) is unreachable: the MYJ pairing rule needs
+    # evidence-1426f28047 A5: MYJ PBL (LSMRUC myj chs path, not wired) is unreachable: the MYJ pairing rule needs
     # sf_sfclay=2, which RUC admission rejects (needs MYNN-SL 5); the explicit MYJ guard is defence in depth
     for myj in (dict(bl_pbl_physics=2), dict(bl_pbl_physics=2, sf_sfclay_physics=2)):
         with pytest.raises(UnsupportedSchemeSelection):

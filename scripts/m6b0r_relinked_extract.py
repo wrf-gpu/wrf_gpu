@@ -20,7 +20,7 @@ from gpuwrf.validation.savepoint_io import read_savepoint
 from m6b0r_wrf_savepoint_extract import emit_tier
 
 
-SPRINT = ROOT / ".agent/sprints/2026-05-24-m6b0r-relink-completion"
+SPRINT = ROOT / "evidence-5fa2768d80a0"
 PATCH_ROOT = ROOT / "external/wrf_savepoint_patch"
 SOURCE_COPY = PATCH_ROOT / "source_copy"
 RELINKED_WRF = SOURCE_COPY / "main/wrf.exe"
@@ -28,7 +28,7 @@ RUN_ROOT = PATCH_ROOT / "run_relinked"
 SAVEPOINT_ROOT = PATCH_ROOT / "savepoints" / "relinked"
 GOLDEN_MANIFEST = (
     ROOT
-    / ".agent/sprints/2026-05-24-m6b0r-real-fortran-emission/savepoints/golden/manifest.json"
+    / "evidence-0fd2a3d29646"
 )
 SOURCE_RUN = Path("<DATA_ROOT>/canairy_meteo/runs/wrf_l3/20260521_18z_l3_24h_20260522T072630Z")
 ENV_SCRIPT = Path("<USER_HOME>/src/canairy_meteo/Gen2/artifacts/wrf_gpu_src/env_wrf_gpu.sh")

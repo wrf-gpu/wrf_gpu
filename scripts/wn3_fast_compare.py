@@ -3,7 +3,7 @@
 History: this wrapper used to hold one read-only handle per wrfout for the whole run (E69: a netCDF-4 open of a
 375-variable WRF history file costs ~30-60 ms of header parsing). Held handles cost ~18 MB native memory per open file
 plus the per-variable chunk cache (0227 d02 24 h, 50 files: 3.2 GB) and OOMed 72 h scores (146 files per domain,
-w41-swddirscreen 2026-10-18). The comparator now opens ONE frame pair at a time and streams the fields through in a
+evidence-48834a22c8 2026-10-18). The comparator now opens ONE frame pair at a time and streams the fields through in a
 few passes (see build_report), so this wrapper adds nothing but the chunk-cache setting. Arguments and outputs are
 the same as calling the comparator directly.
 """

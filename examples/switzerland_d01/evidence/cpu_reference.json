@@ -1,5 +1,5 @@
 {
-  "source_path": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11",
+  "source_path": "<USER_HOME>/wrf_validation/release-evidence/RD11",
   "source_git_head": "b2d0b19d88616f1f6944da2d3a0b4945d9fc7d7c",
   "reference": "original CPU-WRF v4; same install_gen2_dmpar binary as WN3 references",
   "inputs": {
@@ -325,8 +325,8 @@
     ]
   },
   "verification_note": "WRF rc0/SUCCESS,25 exact hourly Times and4 permitted nice19 ranks independently verified. Raw runner complete=false reflects PG-only affinity scan: PRTE ranks have separate PGIDs but share the new session. No model/input/time changes.",
-  "raw_receipt": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/receipt.json",
-  "rank_affinity_audit": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/rank_affinity_audit.json",
+  "raw_receipt": "<USER_HOME>/wrf_validation/release-evidence/RD11/receipt.json",
+  "rank_affinity_audit": "<USER_HOME>/wrf_validation/release-evidence/RD11/rank_affinity_audit.json",
   "power_label": "U",
   "power": "not measured"
 }

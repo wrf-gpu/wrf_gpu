@@ -1,9 +1,0 @@
-{
-  "utc": "2026-10-15T05:56:24.947101+00:00",
-  "snapshot_absent": true,
-  "pytest_absent": true,
-  "reference_export_absent": true,
-  "cache": "OFF",
-  "GPU_jobs": 0,
-  "verdict_SHA256": "9266caa93aecd9b39cabfb70b617092cdb0d979ab192a19b7bd1dcb1d9fdfcaf"
-}

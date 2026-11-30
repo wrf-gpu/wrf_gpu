@@ -9,7 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from proofs.s1_km5 import oracle
+from proofs.evidence_ca239e7e93 import oracle
 from gpuwrf.dynamics import sms3dtke as sms
 
 FIXTURE = ROOT / 'data/fixtures/sms3dtke-coefficients-wrf-v1.npz'

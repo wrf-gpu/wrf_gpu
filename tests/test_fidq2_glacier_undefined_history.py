@@ -1,4 +1,4 @@
-"""fid-q2 W01: Noah-MP glacier-point history = WRF's undefined sentinel, byte-exact vs original CPU-WRF.
+"""evidence-44968f439a W01: Noah-MP glacier-point history = WRF's undefined sentinel, byte-exact vs original CPU-WRF.
 
 module_sf_noahmpdrv.F (V4.7.1) :1065-1128 sets undefined_value (-1.E36) for the vegetation/canopy
 outputs of a land-ice point (IVGTYP == ISICE) after the first solve, resets CANICE/CANLIQ/QTLDRN to 0
@@ -21,8 +21,8 @@ from gpuwrf.runtime.history_accumulators import LAND_FLUX_FIELDS
 
 TABLE = Path("<USER_HOME>/src/wrf_pristine/WRF/run")
 CASE = Path("<DATA_ROOT>/alisios/registry/wrf_cases/payload/swiss_nest/2025-02-18")
-CPU = Path("<USER_HOME>/wrf_gpu2_lanes/release-docs/SWISS_NEST_REF/SN02/2025-02-18_18z/cpu")
-GPU = Path("<USER_HOME>/wrf_gpu2_lanes/integrate/VAL31/cases/swiss_2025-02-18_18z/2025-02-18_18z/wrfout")
+CPU = Path("<USER_HOME>/wrf_validation/release-evidence/SWISS_NEST_REF/SN02/2025-02-18_18z/cpu")
+GPU = Path("<USER_HOME>/wrf_validation/run-evidence/VAL31/cases/swiss_2025-02-18_18z/2025-02-18_18z/wrfout")
 ICE_CELLS = {"d01": 24, "d02": 215}
 HOURS = (0, 1, 2, 12, 24)
 

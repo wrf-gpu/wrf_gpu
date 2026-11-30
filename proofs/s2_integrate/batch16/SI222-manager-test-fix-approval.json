@@ -1,6 +1,0 @@
-{
-  "UTC": "2026-10-15T02:26:09.506375+00:00",
-  "verdict": "OK",
-  "commit": "9c38a184c94f1ea4b1d3d650198a61acb264fb5c",
-  "manager_message": "QNICE2/3 units expectation follows original CPU-WRF metadata, same rule as QNICE/QNRAIN; no assertion relaxed. Finish batch16 READY-FOR-MERGE."
-}

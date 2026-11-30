@@ -1,7 +1,7 @@
 """CAM must honour pristine WRF's non-MYNN icloud_bl=0 in both consumers.
 
 The saturated resolved-cloud expectation is the original cal_cldfra1 branch 2
-already acquired in proofs/t_camuw/cloud_oracle.json. CAM's unchanged spectral
+already acquired in proofs/evidence_c5271c7d31/cloud_oracle.json. CAM's unchanged spectral
 solvers have separate pristine fresh/held LW and SW gates.
 """
 import dataclasses
@@ -44,7 +44,7 @@ def mock_spectral_calls(monkeypatch, seen):
 
 def test_cam_operands_preserve_original_non_mynn_clouds(monkeypatch):
     monkeypatch.setenv("GPUWRF_MYNN_SGS_CLOUD", "1")
-    oracle = json.loads((Path(__file__).resolve().parents[1] / "proofs/t_camuw/cloud_oracle.json").read_text())
+    oracle = json.loads((Path(__file__).resolve().parents[1] / "proofs/evidence_c5271c7d31/cloud_oracle.json").read_text())
     saturated = [c for c in oracle["cases"] if c["input"][0] == 8 and c["branch"] == 2]
     assert saturated and all(c["fraction"] == 1 for c in saturated)
     grid, state = cloudy_state()

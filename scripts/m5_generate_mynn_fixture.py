@@ -51,7 +51,7 @@ def _git_rev() -> str:
     try:
         return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True).strip()
     except (OSError, subprocess.CalledProcessError):
-        return "worker/codex/m5-s2-mynn-pbl-column"
+        return "review-ref-963a08aec32d"
 
 
 def _density(p: np.ndarray, theta: np.ndarray, qv: np.ndarray) -> np.ndarray:

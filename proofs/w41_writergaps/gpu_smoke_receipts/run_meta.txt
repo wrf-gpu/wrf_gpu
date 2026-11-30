@@ -1,5 +1,0 @@
-snapshot=<USER_HOME>/wrf_gpu2_lanes/w41-writergaps/snap_5b157464b9 rev=5b157464b93993e170d72409aff8565840736b80 src_tree=676b7c6c115f72329ddfd1d257bb3461fe609577 dirty=0 script_sha=82644cefcebb32bc
-gpu rc=0
-e41 rc=1
-{"status": "PASS_GPU_SMOKE_ONLY", "files": 10, "nonfinite": 0}
-check rc=0

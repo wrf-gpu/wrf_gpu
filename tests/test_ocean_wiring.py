@@ -195,7 +195,7 @@ def test_hurricane_real_adapter_against_pristine_inputs(monkeypatch,sf,opt):
     import gpuwrf.coupling.noahmp_surface_hook as noah
     from gpuwrf.coupling.hurricane_surface_hook import surface_step
     from test_hurricane_flux import INPUTS,OUTPUTS
-    root=Path(__file__).resolve().parents[1]/'proofs/s2_oml/fixtures'
+    root=Path(__file__).resolve().parents[1]/'proofs/evidence_c771ae7c66/fixtures'
     data=json.loads((root/'flux.json').read_text())
     fma=json.loads((root/'flux_fma.json').read_text())
     key=f'{ {1:"revised",5:"mynn",91:"old"}[sf]}_{opt}'

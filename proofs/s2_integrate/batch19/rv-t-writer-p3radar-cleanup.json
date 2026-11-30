@@ -1,7 +1,0 @@
-{
-  "snapshot_removed": true,
-  "pytest_removed": true,
-  "identity_scratch_removed": true,
-  "cache": "NONE GPUWRF_JAX_CACHE=0",
-  "GPU_jobs": 0
-}

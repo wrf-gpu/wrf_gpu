@@ -27,7 +27,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-pristine-pbl-entry-closure-gpt"
+SPRINT = REPO / "evidence-f0a89f1e9b62"
 CONTRACT = SPRINT / "CONTRACT.md"
 CONTRACT_COMMIT = "5bbfe0416979eb41dd72bf80a8539191740f8eea"
 CONTRACT_SHA256 = "db445ed5ca18250c932651c4bf506799778895baf9390d692f65c9dfa21b6f35"

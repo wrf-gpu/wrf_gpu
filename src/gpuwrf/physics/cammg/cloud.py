@@ -1,4 +1,4 @@
-"""Generated offline from pristine WRF CAM-MG; see proofs/s2_cammg/port.py.
+"""Generated offline from pristine WRF CAM-MG; see proofs/evidence_b13acb22c5/port.py.
 Qualified against original WRF public/staged calls; native GPU qualification pending.
 """
 import jax.numpy as jnp

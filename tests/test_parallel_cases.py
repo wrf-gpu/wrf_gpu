@@ -288,7 +288,7 @@ def test_rolling_compression_is_lossless_and_waits_for_finished_frames(tmp_path)
     np.testing.assert_array_equal(netCDF4.Dataset(todo[0])["T"][:].filled(np.nan), before)
 
 
-# --- review-s2small Item 18 C1: exact allowlist for the case options (the product argparse expands abbreviations) -----
+# --- evidence-62079cc682 Item 18 C1: exact allowlist for the case options (the product argparse expands abbreviations) -----
 
 ABBREVIATION_PROBES = [["--input-d", "x"], ["--input-d=x"], ["--output-d", "x"], ["--output-d=x"],
                        ["--checkpoint-d", "x"], ["--checkpoint-d=x"], ["--resume-check", "x"], ["--resume-check=x"]]
@@ -332,7 +332,7 @@ def test_case_option_parser_accepts_exact_forms_and_refuses_the_rest():
 
 
 def test_runtime_parameters_reach_every_case_argv_unchanged(fake, monkeypatch):
-    """--runtime-parameters (w44-params, manager 2026-10-24 21:19Z): exactly one value, forwarded byte-identical."""
+    """--runtime-parameters (evidence-a442cefdbf, manager 2026-10-24 21:19Z): exactly one value, forwarded byte-identical."""
     tmp, cases, base = fake
     seen = tmp / "argv"
     seen.mkdir()
@@ -375,7 +375,7 @@ def test_per_case_runtime_parameters_reach_each_child(fake, monkeypatch):
         pc.parse([*base, "--case-runtime-parameters", "runtime_parameters.json", *cases,
                   "--", "--runtime-parameters=shared.json"])
 
-# --- review-s2small Item 18 C2: no started case or helper survives a launcher failure ------------------------------
+# --- evidence-62079cc682 Item 18 C2: no started case or helper survives a launcher failure ------------------------------
 
 def _alive(proc) -> bool:
     return proc.poll() is None
@@ -462,7 +462,7 @@ def test_older_product_without_lock_policy_still_requires_the_lock(fake, monkeyp
     assert pc.main([*base, cases[0]], sizer=lambda ds, a, e: [{"need_bytes": GIB}], gpu=lambda: (32 * GIB, 30 * GIB)) == 2
 
 
-# --- review-s2small/review-writer Item 18 C3: helper DESCENDANTS (compressor pool workers, dmon) stop with the launcher -----
+# --- evidence-62079cc682/evidence-9ca8c6ca73 Item 18 C3: helper DESCENDANTS (compressor pool workers, dmon) stop with the launcher -----
 
 HELPER_WITH_WORKER = r'''
 import json, os, subprocess, sys, time, pathlib
@@ -593,7 +593,7 @@ def test_cache_state_requires_every_executable_from_a_persistent_blob(tmp_path):
     assert pc.cache_state(tmp_path / "warm") == {"warm": True, "executables": art, "cold_executables": []}
     _proof(tmp_path / "cold", {"d01": COLD_ROOT, "fused/d02": COLD_FUSED})
     assert pc.cache_state(tmp_path / "cold") == {"warm": False, "executables": {}, "cold_executables": ["d01", "fused/d02"]}
-    # review-writer blocker 3: a compiled root (load_count 0) next to a warm fused program is NOT a warm run.
+    # evidence-9ca8c6ca73 blocker 3: a compiled root (load_count 0) next to a warm fused program is NOT a warm run.
     warm = json.loads((tmp_path / "warm/wrfout/proofs/nested_pipeline_run.json").read_text())["metadata"]
     _proof(tmp_path / "mixed", {"d01": COLD_ROOT, "fused/d02": warm["nested_aot"]["domains"]["fused/d02"]})
     assert pc.cache_state(tmp_path / "mixed") == {"warm": False, "executables": {}, "cold_executables": ["d01"]}
@@ -644,7 +644,7 @@ def test_prefetch_entry_missing_makes_the_root_cold(tmp_path):
 
 @pytest.mark.parametrize("victim", ["fused/d02:blob", "fused/d02:meta", "d01:blob", "d01:meta"])
 def test_deleting_any_required_artifact_disables_warm_admission(tmp_path, victim):
-    # review-writer blockers 1+2: every required executable AND its .meta, incl. the fused d02 blob and the root .meta.
+    # evidence-9ca8c6ca73 blockers 1+2: every required executable AND its .meta, incl. the fused d02 blob and the root .meta.
     art = _artifacts(tmp_path)
     _warm_proof(tmp_path / "case", art)
     sizing = {"plan_path": str(tmp_path / "key.json")}

@@ -1,5 +1,5 @@
 """scripts/wn3_score.py gate: every non-finite value fails, in the reference (CPU-WRF) as well as the candidate (GPU),
-for every compared numeric field, bounded by the frozen D6 manifest or not (E200; cr-w42-scorer GATE4).
+for every compared numeric field, bounded by the frozen D6 manifest or not (E200; evidence-a88a1f812f GATE4).
 
 The comparator scores finite pairs only, so a NaN/±Inf on the reference side used to drop out silently. The real gate
 cases carry none ([M] 0 over 374 fields x all leads, 0227 24 h and 0420 72 h), so the exemption list is empty; an

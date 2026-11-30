@@ -40,7 +40,7 @@ def test_pristine_rates_enter_rk_without_euler_increment(monkeypatch,scheme,pbl,
     monkeypatch.setattr(om,'_microphysics_wrf_order_enabled',lambda:True)
     def surface(s,*a,**kw):return (s,jnp.full_like(s.t_skin,-.1,dtype=jnp.float32)) if kw.get('return_cumulus_inputs') else s
     monkeypatch.setattr(om,'surface_adapter',surface)
-    # sf=2 runs ONE MYJSFC call with held memory (t-cfix-sfc F12): keep that real call and
+    # sf=2 runs ONE MYJSFC call with held memory (evidence-5ce7d7ceeb F12): keep that real call and
     # tag its equivalent-roughness winds so their history retention stays observable.
     from gpuwrf.coupling import myj_surface as myjsfc
     real_myj=myjsfc.myj_surface_step

@@ -6,8 +6,8 @@ routines ``UNIFORM`` / ``LANCZOS`` / ``HAMMING`` / ``BLACKMAN`` / ``KAISER`` (+ 
 arithmetic, operation by operation in Fortran evaluation order.  Scalar transcendentals call the
 C library's single-precision functions (``sinf``/``cosf``/``sqrtf``/``powf``/``log10f``/``expf``)
 exactly as gfortran does for ``REAL`` intrinsics, so the weights are bit-identical to the
-pristine routines compiled like the CPU-WRF reference build (tests/test_o2_dfi_filter.py against
-``proofs/o2_dfi/dfcoef_oracle.json``).
+pristine routines compiled like the CPU-WRF reference build (tests/test_evidence_b061767413_filter.py against
+``proofs/evidence_b061767413/dfcoef_oracle.json``).
 
 Refused filters: ``dfi_nfilter=8`` (``RHOFIL``: indexes ``FILTER(0:100,0:100)`` with rows up to
 ``2*nsteps`` and writes ``FROW`` past its declared size -- out of bounds in WRF itself for any

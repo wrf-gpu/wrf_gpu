@@ -1,7 +1,7 @@
 """Deterministic EEPS/KEPS substrate vs unchanged WRF REAL32 helper oracles.
 
 No whole-PBL claim: the fixture boundary excludes the upstream undefined
-variables reproduced in proofs/s2_keps/source_probe.py. Fixed 16-ulp field-scale
+variables reproduced in proofs/evidence_831a5270ed/source_probe.py. Fixed 16-ulp field-scale
 gate was declared before producing these fixtures. Both arms must be finite.
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from gpuwrf.physics import pbl_eeps as eeps
 from gpuwrf.physics import pbl_keps as keps
 
 
-FIXTURE = Path(__file__).resolve().parents[1]/"proofs/s2_keps/operators_real32.json"
+FIXTURE = Path(__file__).resolve().parents[1]/"proofs/evidence_831a5270ed/operators_real32.json"
 ULPS = 16
 
 

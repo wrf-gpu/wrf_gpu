@@ -3,13 +3,13 @@
 # Args: ROOT arm_dir hours case1 [case2 ...]
 set -uo pipefail
 export ROOT=$1; arm_dir=$2; hours=$3; shift 3
-W=<USER_HOME>/wrf_gpu2_lanes/wn3/W7
+W=<USER_HOME>/wrf_validation/run-evidence/W7
 mkdir -p "$arm_dir"
 nvidia-smi dmon -s pucm -d 1 -o T > "$arm_dir/dmon.log" 2>&1 & dmon=$!
 t0=$(date +%s.%N); echo "{\"start_unix\": $t0, \"cases\": \"$*\", \"hours\": $hours, \"root\": \"$ROOT\", \"mem_fraction\": \"$(cat $ROOT/mem_fraction 2>/dev/null)\", \"cpus\": \"$(taskset -pc $$ | awk -F': ' '{print $2}')\"}" > "$arm_dir/start.json"
 pids=()
 for c in "$@"; do
-  bash $W/arm.sh <USER_HOME>/wrf_gpu2_lanes/wn3/cases/$c "$arm_dir/$c" "$hours" "wn3_${c}_W7_$(basename $arm_dir)" > "$arm_dir/$c.log" 2>&1 &
+  bash $W/arm.sh <USER_HOME>/wrf_validation/run-evidence/cases/$c "$arm_dir/$c" "$hours" "wn3_${c}_W7_$(basename $arm_dir)" > "$arm_dir/$c.log" 2>&1 &
   pids+=($!)
 done
 comp=""

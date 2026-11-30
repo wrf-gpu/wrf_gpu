@@ -1,7 +1,7 @@
 """Tester-added edge cases for the M2 OpenAI Triton bakeoff candidate.
 
 Sprint: 2026-05-19-m2-triton-stencil-column
-Owner: tester/sonnet (Claude Opus 4.7) - cross-AI verification of the
+Owner: evidence-83f6ed2b4f8d (Claude Opus 4.7) - cross-AI verification of the
 gpt-5.5 worker output for ADR-001 input.
 
 These tests consume the worker's already-produced artifacts on disk plus

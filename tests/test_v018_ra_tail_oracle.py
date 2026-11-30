@@ -60,7 +60,7 @@ _REPO_ROOT = Path(__file__).resolve().parents[1]
 _SAVE_DIR = _REPO_ROOT / "proofs" / "v018" / "savepoints" / "ra_tail_wrf"
 _RA_KEYS = ("ra_lw_physics", "ra_sw_physics")
 _ORACLE_CODES = (3, 5, 7, 99)
-# CAM (3) graduated in v0.3.4 (lane o1-camrad): IMPLEMENTED, see test_cam_radiation_is_operational below.
+# CAM (3) graduated in v0.3.4 (lane evidence-8d4abd7d4f): IMPLEMENTED, see test_cam_radiation_is_operational below.
 _EXPERIMENTAL_CPU_CODES = (7, 99)
 _COMPILED_OUT_CODES = (14, 24)
 _CORE_FIELDS = ("RTHRATLW", "RTHRATSW", "GLW", "OLR", "SWDOWN")

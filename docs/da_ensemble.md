@@ -90,7 +90,7 @@ One set of LETKF weights is computed per group (about twice the weight cost of t
 
 ## Evidence
 
-See `proofs/a1_da/ens/ENS_DESIGN.md` for the Lorenz-96 OSSE, the real-model CPU-WRF twin experiment on the
+See `proofs/letkf/ens/ENS_DESIGN.md` for the Lorenz-96 OSSE, the real-model CPU-WRF twin experiment on the
 Swiss example case, the balance experiment and the cost numbers.
 
 In short:

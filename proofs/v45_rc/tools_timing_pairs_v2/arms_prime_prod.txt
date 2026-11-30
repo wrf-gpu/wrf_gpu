@@ -1,2 +1,0 @@
-# Explicit cold setup, manager ruling 2026-10-26T01:19:21Z
-PRIME|A2_prod|PROD|640|1500|2|1|model|--domains-from-namelist --hours 3

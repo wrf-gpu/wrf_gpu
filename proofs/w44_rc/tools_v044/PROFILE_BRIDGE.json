@@ -1,8 +1,0 @@
-{
-  "library": "<DATA_ROOT>/wrf_gpu2/scratch/w44-rc/tools_v044_v5/librc_nvtx.so",
-  "library_sha256": "548ea2b5c4bd674ab8dba0ac2db27f48270038f47c0e57430d30f1684ae4318a",
-  "source_file": "nvtx_marker.cc",
-  "source_sha256": "c72161391f2c39cebbc2fc7f4fbacca74bd7526a4f7c1d3bf2dee72c1a2e9eb1",
-  "origin": "shared explicit NVTX3 host bridge from w44-thparams; own private copy retained for session",
-  "CUDA_driver_or_runtime_linkage": "NONE in bridge source; actual collection still under official GPU lock"
-}

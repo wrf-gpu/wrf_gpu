@@ -1,6 +1,6 @@
 # v0.15 Kernel-Performance Characterization (the "final kernel" evidence pack)
 
-**Author:** opus-v015-kernel-review (2026-06-13). **Branch:** `worker/opus/v015-kernel-review`.
+**Author:** opus-v015-kernel-review (2026-06-13). **Branch:** `review-ref-c11ec9103549`.
 **Purpose:** independent adversarial completeness review of the v0.15 kernel work + the
 publication artifacts (plots/tables) that justify the v0.15 perf headlines for the README.
 Machine-readable: `proofs/perf/v015/kernel_characterization.json`. Plots: `docs/assets/v015/kernel/`.

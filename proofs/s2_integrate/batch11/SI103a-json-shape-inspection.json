@@ -1,5 +1,0 @@
-{
-  "id": "SI103a",
-  "status": "Discarded inspection assumption;no mutation/no test or model measurement",
-  "cause": "SOURCE_MAPS.json is a list; initial read-only inspection called .items() on it. Corrected explicit17-element list inspection; no source/qualification outcome changed."
-}

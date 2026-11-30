@@ -1,9 +1,0 @@
-{
-  "scope": "PREPARED ONLY until MERGE-RC",
-  "existing_files": 181,
-  "proposed_additions": [
-    "tests/test_w44_rc_lsm_refusal.py"
-  ],
-  "proposed_count": 182,
-  "release_defaults_nodes": 37
-}

@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location('tke_stage_oracle', ROOT/'proofs/o2_km2/stage_oracle.py')
+spec = importlib.util.spec_from_file_location('tke_stage_oracle', ROOT/'proofs/evidence_64806df90f/stage_oracle.py')
 stage = importlib.util.module_from_spec(spec)
 import sys
 sys.modules[spec.name] = stage

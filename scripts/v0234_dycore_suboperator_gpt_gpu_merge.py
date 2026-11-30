@@ -22,25 +22,25 @@ sys.path.insert(0, str(REPO))
 from scripts import v0234_dycore_suboperator_gpt_cpu_analysis as cpu  # noqa: E402
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-gpu-arm"
+SPRINT = REPO / "evidence-a1799bc7956f"
 OUTPUT = SPRINT / "gpu-cpu-ladder-analysis.json"
 CPU_PROOF = (
     REPO
-    / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-continuation/proof.json"
+    / "evidence-dec33a3323c7"
 )
 CPU_ANALYSIS = (
     REPO
-    / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-continuation/"
+    / "evidence-5e489adbd80c"
     "cpu-ladder-analysis.json"
 )
 CPU_AUDIT = (
     REPO
-    / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+    / "evidence-66775e425a9b"
     "dycore-suboperator-runner-cpu-proof.json"
 )
 LAUNCHER = (
     REPO
-    / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+    / "evidence-66775e425a9b"
     "dycore-suboperator-ladder-exact-launch-command.sh"
 )
 LINEAGE = Path(

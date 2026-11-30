@@ -7,8 +7,8 @@ wrf_gpu was never run on a B200.
 
 ## Source used (newest paper version with the B200 runs)
 
-- `git show 43379efb5:publication/paper.tex` — 2026-07-09 12:33, branch `worker/gpt/vnext-a1-finite-detector`
-  (identical file on `manager/kimi-k3-policy`, `worker/gpt/standing-gpu-resource-policy`); PDF in the same commit.
+- `git show 43379efb5:publication/paper.tex` — 2026-07-09 12:33, branch `review-ref-5ee617f86081`
+  (identical file on `review-ref-b7f521abde23`, `review-ref-026fcb421f6d`); PDF in the same commit.
   It is the last commit touching any `.tex` in the repos; the B200 ladder is table `tab:perf` (L522–540), same numbers
   as `7261ec46d` (2026-06-23) and `PAPER_DATA_INVENTORY.md` L99–126 in `43379efb5`. `main` only has
   `publication/draft/paper.md` (2026-07-21) without B200 numbers.

@@ -1,6 +1,6 @@
 {
   "proof": "v0.13 RRTMG taumol/optics CONSTRUCTION chunking \u2014 bit-inertness + peak-VRAM",
-  "branch": "worker/opus/v013-optics-taumol-chunk",
+  "branch": "review-ref-b15bd6d05f11",
   "files_changed": [
     "src/gpuwrf/physics/rrtmg_lw.py",
     "src/gpuwrf/physics/rrtmg_sw.py"

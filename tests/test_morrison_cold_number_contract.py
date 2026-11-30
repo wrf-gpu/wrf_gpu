@@ -13,7 +13,7 @@ def test_actual_c08_cold_numbers_match_pristine_morrison(mode):
     import jax
     import jax.numpy as jnp
     from gpuwrf.physics.microphysics_morrison import morrison_run
-    data = json.loads((ROOT/'proofs/t_c02nan/savepoints/morrison_c08_step36.json').read_text())
+    data = json.loads((ROOT/'proofs/evidence_64dbec8c76/savepoints/morrison_c08_step36.json').read_text())
     source = ast.parse((ROOT/'proofs/v060/run_morrison_parity.py').read_text())
     tol = ast.literal_eval(next(n.value for n in source.body
         if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id=='PREDECLARED_TOL' for t in n.targets)))

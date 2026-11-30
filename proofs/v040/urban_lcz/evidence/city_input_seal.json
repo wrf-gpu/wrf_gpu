@@ -1,9 +1,0 @@
-{
-  "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu",
-  "source_wrfinput_sha256": "a5d696550d1dc6713e2e340b8c2fba83811d43f4a94a65ca95266035860e2781",
-  "generator_sha256": "28b21f68ef2b87c87df075c0e9cea3827ddbcfe3b5f499266807d34b6d399783",
-  "scope": "synthetic LCZ patch and morphology on real Swiss meteorology; coupled smoke, not trajectory fidelity",
-  "edited_wrfinput_sha256": "bc5654ed906507e9b24327d244a44dd0e49f001e420bddb8e5048ce0427550c2",
-  "heated_lcz_table_sha256": "bc92f7dd5ef7713a842de6a47d585aa6f9b9c7a5559cce31e4b850c58f82c011",
-  "hourly_ahe_sha256": "f798bba8a4d43e7696660a0f6a6f92c9f39c9b2f9c0918acc411bddea216d805"
-}

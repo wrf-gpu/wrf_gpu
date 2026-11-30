@@ -1,8 +1,8 @@
 {
- "source_path": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/integrity_24h.json",
+ "source_path": "~/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/integrity_24h.json",
  "content": {
   "cpu_dir": "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260220_18z_a1/run/run",
-  "gpu_dir": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/gpu_24h",
+  "gpu_dir": "~/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/gpu_24h",
   "rule": "missing CPU variables + degenerate fields + WRF globals (full CPU header, every paired frame)",
   "domains": {
    "d01": {

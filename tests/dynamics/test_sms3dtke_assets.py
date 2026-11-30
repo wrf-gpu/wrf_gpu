@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def test_sms_full_and_upstream_assets():
     for manifest in ('fixture.yaml','upstream_fixture.yaml','full_fixture.yaml','stage_fixture.yaml'):
-        meta=yaml.safe_load((ROOT/'proofs/s1_km5'/manifest).read_text())
+        meta=yaml.safe_load((ROOT/'proofs/evidence_ca239e7e93'/manifest).read_text())
         for record in meta['files']:
             p=ROOT/record['path']
             assert p.is_file(),p

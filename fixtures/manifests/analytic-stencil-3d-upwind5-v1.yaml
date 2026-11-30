@@ -9,7 +9,7 @@ precision_reference: "fp64"
 generation_command: "python scripts/generate_analytic_fixtures.py --seed 0 --out fixtures/samples/"
 external_uri: null
 sample_slice_path: "fixtures/samples/analytic-stencil-3d-upwind5-v1.npz"
-git_commit: "worker/gpt/m4-dycore-rk3-advection-acoustic"
+git_commit: "review-ref-a270e93999e3"
 license_notes: "Analytic synthetic fixture generated in-repository; no external data license."
 variables:
   -

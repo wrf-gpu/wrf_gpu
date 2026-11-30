@@ -166,7 +166,7 @@ def test_both_pipeline_binding_and_honour(bl,replay):
     assert resolve_physics_suite(bound).pbl.option==bl
     note=_IMPLEMENTED_NOTES[('bl_pbl_physics',bl)]
     assert 'EXPERIMENTAL' in note and 'materially' in note
-    # EEPS is nested-qualified (v0.4.2, proofs/w41_nestqual; tests/v042/test_nestqual_notes.py); KEPS stays pending
+    # EEPS is nested-qualified (v0.4.2, proofs/evidence_b39480b689; tests/v042/test_nestqual_notes.py); KEPS stays pending
     if bl==16:
         assert 'Nested-qualified' in note and 'qualification pending' not in note
     else:

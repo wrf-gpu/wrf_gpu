@@ -1,7 +1,7 @@
 """Fail-closed wrfbdy coverage for native runs (single-domain + nested, incl. --extend-run).
 
 Without the check ``interpolate_boundary_leaf`` clips its time index and a run past the
-last boundary record silently holds the last values (rv-restart A1). CPU, no model work.
+last boundary record silently holds the last values (evidence-3ab397f3d2 A1). CPU, no model work.
 """
 from __future__ import annotations
 

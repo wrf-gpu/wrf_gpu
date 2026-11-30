@@ -25,12 +25,12 @@ from scripts import v0234_t2save_ownership_cpu_ab as common
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-rootcause"
+SPRINT = ROOT / "evidence-e88ef7b8d279"
 OUT = SPRINT / "NOCTURNAL_STEP1_SOUND_COUNT.json"
 BLOCKER = SPRINT / "NOCTURNAL_STEP1_SOUND_COUNT_BLOCKER.json"
 PRIOR = (
     ROOT
-    / ".agent/sprints/2026-07-14-v0234-final-ni-fable5/"
+    / "evidence-7d7d27f705c8"
     "dynamic-sound-step4-complete-cpu-ab-proof.json"
 )
 PRIOR_FILE_SHA256 = (

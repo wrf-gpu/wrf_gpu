@@ -11,7 +11,7 @@ import pytest
 from gpuwrf.diagnostics import thompson_radar as radar
 
 
-FIXTURE = Path(__file__).resolve().parents[1] / "proofs/u2_diag/radar_oracle.npz"
+FIXTURE = Path(__file__).resolve().parents[1] / "proofs/evidence_5bea44a8e2/radar_oracle.npz"
 
 
 @pytest.fixture(scope="module")

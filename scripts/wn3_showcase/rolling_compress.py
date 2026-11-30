@@ -19,7 +19,7 @@ import time
 import numpy as np
 from netCDF4 import Dataset
 
-ROOT_PREFIX = "<USER_HOME>/wrf_gpu2_lanes/wn3/W7/"
+ROOT_PREFIX = "<USER_HOME>/wrf_validation/run-evidence/W7/"
 
 
 def sha256(p: Path) -> str:

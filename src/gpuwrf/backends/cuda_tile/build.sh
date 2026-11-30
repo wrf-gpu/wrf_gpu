@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ -f /home/user/src/canairy_meteo/Gen2/artifacts/wrf_gpu_src/env_wrf_gpu.sh ]]; then
-  # shellcheck disable=SC1091
-  source /home/user/src/canairy_meteo/Gen2/artifacts/wrf_gpu_src/env_wrf_gpu.sh
+if [[ -n ${GPUWRF_CUDA_ENV_FILE:-} ]]; then
+  if [[ ! -f "$GPUWRF_CUDA_ENV_FILE" || ! -r "$GPUWRF_CUDA_ENV_FILE" ]]; then
+    echo "GPUWRF_CUDA_ENV_FILE must name a readable file" >&2
+    exit 2
+  fi
+  # shellcheck disable=SC1090
+  source "$GPUWRF_CUDA_ENV_FILE"
 fi
 
 ROOT=$(git rev-parse --show-toplevel)

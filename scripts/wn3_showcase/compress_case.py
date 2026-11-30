@@ -68,7 +68,7 @@ def main():
     ap.add_argument("case_dir", type=Path)
     ap.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
-    assert str(a.case_dir.resolve()).startswith("<USER_HOME>/wrf_gpu2_lanes/wn3/W6/twins24_p3/"), "twins outputs only"
+    assert str(a.case_dir.resolve()).startswith("<USER_HOME>/wrf_validation/run-evidence/W6/twins24_p3/"), "twins outputs only"
     files = sorted(str(p) for p in (a.case_dir / "wrfout").glob("wrfout_d0*") if not p.name.endswith(".tmp"))
     with ProcessPoolExecutor(a.workers) as ex:
         recs = list(ex.map(one, files))

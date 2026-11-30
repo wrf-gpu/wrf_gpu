@@ -1,8 +1,0 @@
-{
-  "authority": "MAIN MAILBOX manager DECISION 2026-10-26T01:19:21Z",
-  "source_pin": "4b0d75008eee8c09ede3f11ec4ac85f3ef09d60e",
-  "scope": "explicit separate cold-setup entries replace <=5GPUmin mini; same fresh cache; E41 once after primes; warm RW1/2/4 then original CPU-WRF RW3",
-  "science_waived": false,
-  "lock_waived": false,
-  "floor_waived": false
-}

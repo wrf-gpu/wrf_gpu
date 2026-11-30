@@ -7,7 +7,7 @@ The worker's deliverable is:
     :class:`gpuwrf.runtime.operational_mode.OperationalNamelist`,
     default ``False`` so production behaviour is unchanged,
   * four proof JSONs under
-    ``.agent/sprints/2026-05-26-m6-guard-disabled-debug/``:
+    ``evidence-57e78802e63d``:
 
       - ``proof_guard_inventory.json``         (Stage 1)
       - ``proof_guards_off_safe_default.json`` (Stage 2)
@@ -409,7 +409,7 @@ def test_proof_safe_default_excludes_guards_off_evidence():
 
 
 def test_no_binary_artefacts_committed_under_sprint_dir():
-    """Universal rule: no binary fixtures under .agent/.  Only JSON + MD."""
+    """Universal rule: no binary fixtures under evidence-0df4244e3049.  Only JSON + MD."""
     if not SPRINT_DIR.exists():
         pytest.skip("sprint dir not yet created by worker")
     allowed_suffixes = {".json", ".md", ".txt", ".sh"}

@@ -1,4 +1,4 @@
-"""Deletion-sensitive checks for the seven rv-multigpu findings; CPU only."""
+"""Deletion-sensitive checks for the seven evidence-588e62fc8a findings; CPU only."""
 from __future__ import annotations
 
 import importlib.util

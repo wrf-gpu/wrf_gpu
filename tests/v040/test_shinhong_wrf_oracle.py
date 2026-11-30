@@ -1,6 +1,6 @@
 """Shin-Hong (bl_pbl_physics=11) against pristine WRF 4.7.1 module_bl_shinhong.F.
 
-Truth: proofs/t_shinhong (unmodified lane build copy, public call mirroring
+Truth: proofs/evidence_190079aad6 (unmodified lane build copy, public call mirroring
 module_pbl_driver.F:1301-1329, -O0 no-FMA REAL4, init zero == init inf).
 Columns: 4 synthetic regimes + 8 real c07 CPU-WRF columns (stable pblflg=F
 kpbl>1, cloud water/ice, convective entrainment), modes 0 / 1 cold / 1 warm.
@@ -16,8 +16,8 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-FIX = ROOT / 'proofs/t_shinhong/fixtures/shinhong_wrf_oracle.npz'
-META = ROOT / 'proofs/t_shinhong/fixtures/shinhong_wrf_oracle.json'
+FIX = ROOT / 'proofs/evidence_190079aad6/fixtures/shinhong_wrf_oracle.npz'
+META = ROOT / 'proofs/evidence_190079aad6/fixtures/shinhong_wrf_oracle.json'
 FIELDS = (('tke', 0), ('el_pbl', 1), ('exch_h', 2), ('u', 3), ('v', 4), ('theta', 5), ('qv', 6), ('qc', 7), ('qi', 8))
 SURF = ('psfc', 'znt', 'ust', 'hfx', 'qfx', 'wspd', 'br', 'psim', 'psih', 'dt', 'xland', 'u10', 'v10', 'dx', 'dy',
         'corf', 'ctopo')
@@ -133,7 +133,7 @@ def _assert_compiled(d, n, idxs, out):
             assert np.all(np.abs(act[sub].astype(np.float64) - wrf[sub]) <= TINY), f'outside subnormal pair row {i} {name}'
             bad = compare & ((act < lo) | (act > hi))
             for k in np.nonzero(bad)[0]:
-                # Disclosed XLA:CPU excess (proofs/t_shinhong/README.md): one synthetic
+                # Disclosed XLA:CPU excess (proofs/evidence_190079aad6/README.md): one synthetic
                 # cell (cold, warm, and since review its identical-input mode-0 sibling),
                 # bounded by one ULP of the solved wind over 2*dt, the quantum of
                 # WRF's (f-ux)*rdt tendency; op-by-op is BYTE.
@@ -159,7 +159,7 @@ def test_compiled_shinhong_inside_wrf_input_ulp_envelope(compiled):
 
 @pytest.mark.parametrize('case', ['erase_driving', 'zero_reference_normal_candidate', 'nan_candidate'])
 def test_compiled_gate_rejects_sentinels(compiled, case):
-    """Gate sensitivity (review rv-t-shinhong): zeroed compiled driving outputs vs
+    """Gate sensitivity (review evidence-47f3eac8e2): zeroed compiled driving outputs vs
     normal WRF truth, a normal candidate where WRF is exactly zero, and NaN."""
     d, runs = compiled
     edited = [(idxs, n, {k: np.array(v, copy=True) for k, v in out.items()}) for idxs, n, out in runs]

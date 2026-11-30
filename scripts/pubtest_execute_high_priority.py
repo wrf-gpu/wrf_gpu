@@ -639,7 +639,7 @@ def _write_determinism(
 
 
 def _write_savepoint(proof_dir: Path, *, run_deep: bool = False) -> Path:
-    m6b6_path = ROOT / ".agent/sprints/2026-05-25-m6b6-coupled-step-parity/proof_coupled_step_parity.json"
+    m6b6_path = ROOT / "evidence-c11bed98045d"
     summary = summarize_m6b6(m6b6_path)
     deep_output = proof_dir / "savepoint_deep_column100.json"
     deep_command: dict[str, Any] | None = None

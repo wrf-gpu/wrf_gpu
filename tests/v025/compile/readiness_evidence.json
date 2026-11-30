@@ -143,5 +143,5 @@
       }
     }
   ],
-  "artifacts": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_cond"
+  "artifacts": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3_cond"
 }

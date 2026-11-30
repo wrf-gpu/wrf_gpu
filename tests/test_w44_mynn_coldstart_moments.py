@@ -58,7 +58,7 @@ def test_carried_moments_match_original_wrf(tmp_path):
     import sys
     import gpuwrf
     root=Path(__file__).resolve().parents[1]
-    data=root/'tests/data/w44_qsqseed'
+    data=root/'tests/data/evidence_ecb9474921'
     packet=data/'original.npz'
     provenance=json.loads((data/'provenance.json').read_text())
     assert hashlib.sha256(packet.read_bytes()).hexdigest()==provenance['original_sha256']
@@ -69,7 +69,7 @@ def test_carried_moments_match_original_wrf(tmp_path):
     env.update(JAX_PLATFORMS='cpu',GPUWRF_JAX_CACHE='0',GPUWRF_FAST_DEFAULTS='1',
              PYTHONPATH=str(Path(gpuwrf.__file__).resolve().parents[1]),XLA_FLAGS='--xla_cpu_max_isa=AVX')
     report=tmp_path/'original_comparison.json'
-    run=subprocess.run([sys.executable,str(root/'proofs/w44_qsqseed/check_init.py'),str(packet),str(report)],
+    run=subprocess.run([sys.executable,str(root/'proofs/evidence_ecb9474921/check_init.py'),str(packet),str(report)],
                        env=env,capture_output=True,text=True,timeout=180)
     assert run.returncode==0, run.stdout[-4000:]+run.stderr[-2000:]
     result=json.loads(report.read_text())

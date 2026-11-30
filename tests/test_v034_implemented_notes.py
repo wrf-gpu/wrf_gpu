@@ -23,15 +23,15 @@ EXPECTED = {
     ("sf_urban_physics", 3): "BEM",
     ("km_opt", 2): "3-D TKE",
     ("km_opt", 5): "SMS-3DTKE",
-    # km_opt=2/5: refused in v0.3.4 (unqualified, NaN under the release carry; manager on rel034
+    # km_opt=2/5: refused in v0.3.4 (unqualified, NaN under the release carry; manager on evidence-b768c9c41e
     # 18:08Z) -> RECOGNIZED_FAIL_CLOSED with that reason (tests/test_namelist_binding.py).
     ("km_opt", 3): "3-D Smagorinsky",
     ("cu_physics", 5): "Grell-3D",
     ("cu_physics", 93): "Grell-Devenyi",
     ("bl_pbl_physics", 9): "CAM-UW",
-    # mp=40: demoted to REFERENCE_ONLY by o1-nlbind in v0.3.4, IMPLEMENTED again in v0.4.0 (below).
+    # mp=40: demoted to REFERENCE_ONLY by evidence-d69ca80d5b in v0.3.4, IMPLEMENTED again in v0.4.0 (below).
     ("sf_surface_physics", 3): "RUC LSM",
-    # v0.4.0 o2-rootbdy: root extra species take WRF flow_dep_bdy; single domains only.
+    # v0.4.0 evidence-77e41db934: root extra species take WRF flow_dep_bdy; single domains only.
     ("mp_physics", 24): "WSM7",
     ("mp_physics", 28): "QNWFA/QNIFA",
     ("mp_physics", 40): "Morrison-aerosol",

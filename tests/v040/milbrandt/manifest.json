@@ -4,7 +4,7 @@
   "source_sha256": "76d11c00976f3c7dac30ff6ebb3efac1698bf43c13131b3aae43e464f22d23e5",
   "producer_commit": "93e5fe07d",
   "oracle": "unmodified my2_mod from pristine, compiled -O2 -ftree-vectorize -funroll-loops -fcheck=bounds REAL4",
-  "generation": "proofs/s2_milbrandt/oracle/build.sh LANE/build; proofs/s2_milbrandt/oracle/compare.py LANE/build LANE/MY07",
+  "generation": "proofs/evidence_3814186382/oracle/build.sh evidence-94853442e797; proofs/evidence_3814186382/oracle/compare.py evidence-94853442e797 evidence-2b9d71febfa2",
   "work": "12 deliberately adversarial columns x12 levels; dt18 CCN2 allflagsON bottom-to-top WRF caller",
   "units": {
     "t": "K",

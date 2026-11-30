@@ -58,7 +58,7 @@ the clouds themselves still form, rain and move as usual. Comparing a normal run
 
 ## Evidence
 
-* `proofs/w41_icloud/oracle_gate.py`: 640 real columns (Swiss winter stratus/ice/snow and Tenerife
+* `proofs/evidence_941400d07f/oracle_gate.py`: 640 real columns (Swiss winter stratus/ice/snow and Tenerife
   27 February 2026 trade-inversion Sc/Cu, plus 12 labelled adversarial edits) against the verbatim
   WRF 4.7.1 routines. Literal REAL4 port **byte-identical** (cldfra, qc, qi); compiled port
   inside WRF's own FMA-vs-no-FMA spread plus the one-ulp input envelope; every branch of
@@ -73,7 +73,7 @@ the clouds themselves still form, rain and move as usual. Comparing a normal run
   three domains (25 frames, no failures, all fields finite). Worst-hour RMSE on the 1 km domain: T2
   0.09 K, PSFC 2.5 Pa, 10 m wind 0.33 m/s, RAINNC 0.05 mm. `CLDFRA` has no D6 bound; at +24 h the
   cloudy-cell share is 4.04/4.05 % (d01), 3.58/3.60 % (d02), 8.51/8.52 % (d03) CPU/GPU, pattern
-  correlation 0.97-0.99 (`proofs/w41_icloud/cldfra_report.py`). Compiled-kernel resource check PASS (max stack 72 B).
+  correlation 0.97-0.99 (`proofs/evidence_941400d07f/cldfra_report.py`). Compiled-kernel resource check PASS (max stack 72 B).
 * Coupled forecast, `icloud = 2`: the same case and recipe with only `icloud` changed, against an
   original CPU-WRF 4.7.1 `icloud = 2` run: frozen D6 manifest PASS on all three domains (25 frames, no
   failures, all fields finite, all 375 CPU history fields present). Worst-hour RMSE on the 1 km domain:
@@ -81,12 +81,12 @@ the clouds themselves still form, rain and move as usual. Comparing a normal run
   `CLDFRA` is binary in both runs (no value other than 0 or 1 in any frame); at +24 h the cloudy-cell
   share is 0.68/0.67 % (d01), 1.11/1.11 % (d02), 4.10/4.05 % (d03) CPU/GPU, pattern correlation
   0.93-0.95. Compiled-kernel resource check PASS (max stack 32 B). Measured on the v0.4.1 tree including the SWDDIR
-  fix; an earlier run on the tree before that fix also passed. `proofs/w41_icloud2/`.
+  fix; an earlier run on the tree before that fix also passed. `proofs/evidence_517c0b02b1/`.
 * Cost: one `cal_cldfra3` call is 0.8-1.1 ms per domain on the GPU (≤ 114 MB scratch), once per
   radiation call (radt = 30 min → about 6 ms per forecast hour for three domains). `cal_cldfra2` is a
   single threshold: about 0.03 ms per call and domain, no scratch memory. No new state is carried, so
   restart files are unchanged.
-* `icloud = 0`, radiation driver check (`proofs/w42_icloud0/`): the unchanged pristine WRF 4.7.1
+* `icloud = 0`, radiation driver check (`proofs/evidence_96ece36c39/`): the unchanged pristine WRF 4.7.1
   `radiation_driver` with `icloud = 0` and `icloud = 1` on 16 real Tenerife columns of 27 February 2026 (thin/thick/land
   liquid cloud, MYNN-only cloud, clear sky, ice, mixed phase, snow). The port's release radiation
   path with the `icloud = 0` view stays within the frozen RRTMG bounds on every output (worst 0.12 %
@@ -100,12 +100,12 @@ the clouds themselves still form, rain and move as usual. Comparing a normal run
   0.003 mm (9/3 km domains: T2 0.012/0.011 K). `CLDFRA` is 0 in both runs in every forecast frame while cloud
   water is present, and surface shortwave/longwave equal their clear-sky values exactly in both runs. Compiled-kernel
   resource check PASS (max stack 32 B). Measured on a tree with the v0.4.1 SWDDIR fix; the later v0.4.2 merges trace the
-  same `icloud = 0` model program (location-stripped program comparison). `proofs/w42_icloud0/`.
+  same `icloud = 0` model program (location-stripped program comparison). `proofs/evidence_96ece36c39/`.
 * Tests: `tests/v041/test_icloud.py`, `tests/v041/test_icloud0_oracle.py`.
 
 ## Support-matrix row (v0.4.1 draft)
 
 | Option | Status / scope | Receipt |
 | --- | --- | --- |
-| `icloud=0` | Experimental (v0.4.2). Cloud-free RRTMG radiation (`CLDFRA = 0`), physics unchanged; port within the frozen RRTMG bounds of the pristine WRF 4.7.1 radiation driver on 16 real Tenerife columns; Tenerife 3-nest (27 February 2026) 24 h GPU forecast with D6 PASS 3/3 vs an original CPU-WRF `icloud=0` run; compiled-kernel resource check PASS. | [Oracle](../proofs/w42_icloud0/), [doc](radiation-cloud-fraction.md) |
-| `icloud=3`, `icloud=2` | Experimental. CPU-oracle-qualified (literal BYTE vs pristine WRF 4.7.1 on 640 real columns); RRTMG 4/4 only; `icloud=3` and `icloud=2`: each a Tenerife 3-nest (27 February 2026) 24 h GPU forecast with D6 PASS 3/3 vs an original CPU-WRF run of the same namelist; compiled-kernel resource check PASS. | [Oracle gate](../proofs/w41_icloud/), [icloud=2 forecast](../proofs/w41_icloud2/), [doc](radiation-cloud-fraction.md) |
+| `icloud=0` | Experimental (v0.4.2). Cloud-free RRTMG radiation (`CLDFRA = 0`), physics unchanged; port within the frozen RRTMG bounds of the pristine WRF 4.7.1 radiation driver on 16 real Tenerife columns; Tenerife 3-nest (27 February 2026) 24 h GPU forecast with D6 PASS 3/3 vs an original CPU-WRF `icloud=0` run; compiled-kernel resource check PASS. | [Oracle](../proofs/evidence_96ece36c39/), [doc](radiation-cloud-fraction.md) |
+| `icloud=3`, `icloud=2` | Experimental. CPU-oracle-qualified (literal BYTE vs pristine WRF 4.7.1 on 640 real columns); RRTMG 4/4 only; `icloud=3` and `icloud=2`: each a Tenerife 3-nest (27 February 2026) 24 h GPU forecast with D6 PASS 3/3 vs an original CPU-WRF run of the same namelist; compiled-kernel resource check PASS. | [Oracle gate](../proofs/evidence_941400d07f/), [icloud=2 forecast](../proofs/evidence_517c0b02b1/), [doc](radiation-cloud-fraction.md) |

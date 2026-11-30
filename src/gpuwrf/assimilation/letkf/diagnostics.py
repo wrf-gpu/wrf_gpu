@@ -1,7 +1,7 @@
-"""Trade-wind inversion (TWI) and moist-layer diagnostics for soundings and model columns (lane a1-obs).
+"""Trade-wind inversion (TWI) and moist-layer diagnostics for soundings and model columns (lane assimilation-obs).
 
 The rules are EXACTLY those of the shared ALISIOS truth script
-``<DATA_ROOT>/alisios/state/manager/runs/core_interp_research_20260930/shared_truth/radiosonde_60018/code/derive_60018.py``
+``derive_60018.py`` (radiosonde 60018)
 (sha256 1fd7fd21ad20f05b669d6e9056ad29621ab9a88e70070a8c4a8595b8b633d26f):
 
 - parse (lines 22-25): PRESS > 0 else NaN; GPH, TEMP, RH, DPDP, WDIR, WSPD > -8888 else NaN; tenths scaled.
@@ -27,8 +27,7 @@ from __future__ import annotations
 import numpy as np
 
 DERIVE_60018 = {
-    "path": "<DATA_ROOT>/alisios/state/manager/runs/core_interp_research_20260930/shared_truth/radiosonde_60018/"
-            "code/derive_60018.py",
+    "path": "derive_60018.py",
     "sha256": "1fd7fd21ad20f05b669d6e9056ad29621ab9a88e70070a8c4a8595b8b633d26f",
     "lines": {"parse": "22-25", "rh": "30-34", "heights": "38-46", "twi": "49-76"},
 }

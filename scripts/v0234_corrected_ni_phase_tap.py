@@ -90,7 +90,7 @@ CONTINUATION_PARENT_SHA = "5baf399708fa318ca66f0a758302957e87007573"
 NUMERICAL_BASE_SHA = "bb2ffe33dbff5e04246dc6903bf6aa26e5827163"
 RUNTIME_PARENT_SHA = "16774bed70b26d465e3aa87e91060e6a17de7f92"
 ORDINARY_PROOF = Path(
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-ordinary-bisection/"
+    "evidence-0197694e22e2"
     "ordinary-bisection-proof.json"
 )
 ORDINARY_PROOF_SHA256 = "237e6e59e3f080a28434b72e8e149eb85f2d032139c7f8d4524caee04ff5087b"

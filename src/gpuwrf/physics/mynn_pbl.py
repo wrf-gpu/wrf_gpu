@@ -84,7 +84,7 @@ def mynn_constant(name, dtype):
     return _typed_mynn_constant(name, dtype, globals()[name])
 
 
-# WRF REAL fold of (one-c2) in mym_level2 f1/f2 (module_bl_mynnedmf.F90:1555/1557), w44-constfold.
+# WRF REAL fold of (one-c2) in mym_level2 f1/f2 (module_bl_mynnedmf.F90:1555/1557), evidence-59c80ecaa4.
 _ONE_M_C2_REAL = R4(1.0) - R4(C2)
 
 
@@ -538,7 +538,7 @@ def _mym_level2(state: MynnPBLColumnState, *, thlv_override=None):
     ri = -gh_i / jnp.maximum(duz, 1.0e-10)
     a2fac = jnp.where(CKMOD == 1.0, 1.0 / (1.0 + jnp.maximum(ri, 0.0)), 1.0)
     rfc = G1 / (G1 + mynn_constant("G2", state.theta.dtype))
-    # (one-c2) is a REAL PARAMETER fold in WRF (module_bl_mynnedmf.F90:1555/1557), w44-constfold.
+    # (one-c2) is a REAL PARAMETER fold in WRF (module_bl_mynnedmf.F90:1555/1557), evidence-59c80ecaa4.
     one_m_c2 = real_constant(_ONE_M_C2_REAL, 1.0 - C2, state.theta.dtype)
     f1 = B1 * (G1 - mynn_constant("C1", state.theta.dtype)) + 3.0 * mynn_constant("A2", state.theta.dtype) * a2fac * one_m_c2 * (1.0 - C5) + 2.0 * mynn_constant("A1", state.theta.dtype) * (3.0 - 2.0 * C2)
     f2 = B1 * (G1 + mynn_constant("G2", state.theta.dtype)) - 3.0 * mynn_constant("A1", state.theta.dtype) * one_m_c2

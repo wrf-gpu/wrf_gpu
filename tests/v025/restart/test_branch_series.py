@@ -183,7 +183,7 @@ def test_dry_run_writes_nothing(case, capsys):
     assert not (case["tmp"] / "out").exists()
 
 
-# ---- v50-branch FIX1 (critic 2026-11-11) ----------------------------------------------------------------------
+# ---- evidence-e4df6e653f FIX1 (critic 2026-11-11) ----------------------------------------------------------------------
 def _two_variant_cuda(case, monkeypatch, seen):
     import gpuwrf.backends.platform as platform
     import gpuwrf.cli as cli

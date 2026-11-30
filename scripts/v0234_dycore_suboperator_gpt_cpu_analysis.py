@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO))
 
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-continuation"
+SPRINT = REPO / "evidence-21758f05a769"
 RUNS = Path("<DATA_ROOT>/wrf_gpu2/v0234_dycore_suboperator_kimi/runs")
 OUTPUT = SPRINT / "cpu-ladder-analysis.json"
 HGT_SOURCE = RUNS / "control/run/wrfinput_d03"

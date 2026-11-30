@@ -41,7 +41,7 @@ never clips or repairs them. The table-backed
 [override checker](initial_overrides.md#physical-checks-and-explicit-waivers)
 delegates to this predicate.
 
-The [porosity receipt](../proofs/w44_override/SOIL_POROSITY_GATE.json) records
+The [porosity receipt](../proofs/evidence_fef3b57c90/SOIL_POROSITY_GATE.json) records
 177 passing CPU tests, including 43 helper/delegation checks, and genuine
 deletion controls for porosity and liquid bounds. Three staged soil grids with
 an example explicit cap take 0.927 ms total [M], excluding loading; process

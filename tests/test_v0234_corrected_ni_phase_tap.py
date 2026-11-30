@@ -95,7 +95,7 @@ def test_runner_gates_summary_decode_after_complete_carry_identity() -> None:
 
 def test_contract_freezes_a_arm_and_identity_manifest() -> None:
     contract = Path(
-        ".agent/sprints/2026-07-13-v0234-corrected-ni-phase-tap/sprint-contract.md"
+        'validation_records/historical/evidence-cd438d7b9d35/sprint-contract.md'
     ).read_text()
     assert "The retained ordinary step-9314 output is the A arm" in contract
     assert tap.INPUT_FILE_SHA256 in contract

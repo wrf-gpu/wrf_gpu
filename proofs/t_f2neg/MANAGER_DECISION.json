@@ -1,6 +1,0 @@
-{
-  "utc_recorded": "2026-10-14T12:35:40.254651+00:00",
-  "authority": "Direct user task message, explicitly MANAGER DECISION",
-  "verbatim": "MANAGER DECISION: accept narrow known-issue outcome; residual QI/QG/Nr/QS extrema + WDM qs/qg visit-count differences stay OPEN and disclosed in the wording (add the visit-count note). No targeted GPU capture. Finish seal, post READY to s2-integrate (proof-only), then you are done.",
-  "scope": "Proof-only narrow known-issue outcome; no global F2 closure; no product code changes; no targeted GPU capture"
-}

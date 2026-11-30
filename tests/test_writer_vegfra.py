@@ -19,10 +19,10 @@ from gpuwrf.io.wrfout_writer import bind_wrfout_domain_authority
 TABLE = Path('<USER_HOME>/src/wrf_pristine/WRF/run')
 PROD = Path('<DATA_ROOT>/wrf_gpu2/v025/s0_case_20260725')
 D5 = Path('<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/alisios_operational_d01_121x71_d02_268x118_oldgrid_v1/attempt_001/cpu_case')
-WN3 = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/cases/20260227_18z_a1')
+WN3 = Path('<USER_HOME>/wrf_validation/run-evidence/cases/20260227_18z_a1')
 WN3_CPU = Path('<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run')
 SWISS = Path(__file__).resolve().parents[1] / 'examples/switzerland_d01'
-SWISS_CPU = Path('<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu')
+SWISS_CPU = Path('<USER_HOME>/wrf_validation/release-evidence/RD11/cpu')
 CASES = [(PROD, D5, domain) for domain in ('d01', 'd02')]
 CASES += [(WN3, WN3_CPU, domain) for domain in ('d01', 'd02', 'd03')]
 CASES += [(SWISS, SWISS_CPU, 'd01')]

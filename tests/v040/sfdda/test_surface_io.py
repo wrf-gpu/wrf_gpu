@@ -17,7 +17,7 @@ from gpuwrf.assimilation.fdda_grid import initial_fdda_carry
 
 
 def helper():
-    path=Path(__file__).parents[1]/'fdda/test_o2_fdda_namelist_io.py'
+    path=Path(__file__).parents[1]/'fdda/test_evidence_d72b560b65_namelist_io.py'
     spec=importlib.util.spec_from_file_location('surface_grid_helpers',path)
     m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
     return m

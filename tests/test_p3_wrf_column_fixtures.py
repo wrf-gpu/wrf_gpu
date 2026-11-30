@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / "proofs/s2_p3"
+PROOF = ROOT / "proofs/evidence_4081f2790a"
 
 
 @pytest.mark.parametrize("scheme", [50, 51, 52, 53])

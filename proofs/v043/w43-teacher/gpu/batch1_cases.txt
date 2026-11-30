@@ -1,6 +1,0 @@
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/wn3_20260227
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/wn3_20260502
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/wn3_20260614
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/wn3_20260220
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/wn3_20260608
-<DATA_ROOT>/wrf_gpu2/scratch/w43-teacher/cases/wn3_20260120

@@ -1,7 +1,7 @@
 """LETKF state IO: member frames, incremental hydrostatic rebalance, boundary taper, analysis wrfinput.
 
-Lane a1-io (DESIGN §3.1, §6.1 steps 2/6/7, §13). Host NumPy only: no JAX and no
-``gpuwrf.runtime/integration/dynamics/physics/kernels`` import, so the analysis
+Lane assimilation-io (DESIGN §3.1, §6.1 steps 2/6/7, §13). Host NumPy only: no JAX and no
+``gpuwrf.runtime/evidence-bb0526046305`` import, so the analysis
 stays an offline step between forecasts.
 
 Conventions (pristine WRF 4.7.1, checked on the CPU-WRF WN3 0502 files):

@@ -7,7 +7,7 @@ from gpuwrf.io.netcdf_lock import Dataset
 from gpuwrf.io.noahmp_land_init import build_noahmp_land_state
 
 SOURCE = Path(__file__).resolve().parents[1]/'examples/switzerland_d01'
-CPU = Path('<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_00:00:00')
+CPU = Path('<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_00:00:00')
 
 
 def test_real_swiss_glacier_and_porosity_initialization_match_pristine_wrf():

@@ -15,7 +15,7 @@ from scripts import v0234_t2save_ownership_cpu_ab as common
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "stage-omega-transport-source-oracle.json"
 FAILURE = SPRINT / "stage-omega-transport-source-oracle-blocker.json"
 REQUIRED_ENV = {**common.REQUIRED_ENV, "JAX_CPU_ENABLE_ASYNC_DISPATCH": "false"}

@@ -1,7 +1,7 @@
 """Producer outputs and narrowly qualified WRF-inactive history constants.
 
 Class B admission: manager 2026-10-14 19:05Z; all-cell/all-25-frame bit proof:
-proofs/t_writer_fields/INACTIVE_CPU_ALL_FRAMES.json. Constants here are WRF
+proofs/evidence_940c5be611_fields/INACTIVE_CPU_ALL_FRAMES.json. Constants here are WRF
 Registry/reset values in the specified inactive branches, not missing physics.
 """
 from collections.abc import Mapping
@@ -20,7 +20,7 @@ FASDAS_FIELDS = ("HFX_BOTH", "QFX_BOTH")
 # (module_sf_bep_bem.F:1055-1060); EP_PV then adds meso_urb_ac*d_urb*eppv with
 # eppv = enerpv*pv_frac_roof*bl*bw = +-0 (module_sf_bem.F:903), leaving +0. QGR_URB4D is
 # the held QGR_URB3D carry (urban_multilayer_hook.UrbanMultilayerCarry.green_roof).
-# Original CPU proof: c57, every cell of all 25 frames (proofs/t_classd/URBAN_CPU_ALL_FRAMES.json).
+# Original CPU proof: c57, every cell of all 25 frames (proofs/evidence_7a57fa3f6e/URBAN_CPU_ALL_FRAMES.json).
 URBAN_ZERO_FIELDS = ("TGR_URB4D", "DRAINGR_URB3D", "EP_PV_URB3D")
 URBAN_FIELDS = ("QGR_URB4D", *URBAN_ZERO_FIELDS)
 # URBPARM.TBL PV_FRAC_ROOF>0 / GR_FLAG=1 run WRF's PV / green-roof branches: these fields are
@@ -49,7 +49,7 @@ def _urban_active_fields(namelist):
 # module_shallowcu_driver.F:545); CAMMGMP reads it intent(in) (module_mp_cammgmp_driver.F:184).
 # Otherwise WRF keeps the allocation value initial_data_value=0. (inc/allocs_25.F,
 # frame/wrf_num_bytes_between.c). The port refuses shcu_physics!=0 (io/namelist_binding.py).
-# Original CPU proof: c89, every cell of all 25 frames +0 (proofs/t_cammgws/DLF2_CPU_ALL_FRAMES.json).
+# Original CPU proof: c89, every cell of all 25 frames +0 (proofs/evidence_672e0b1147/DLF2_CPU_ALL_FRAMES.json).
 CAMMG_ZERO_FIELDS = ("DLF2",)
 FIELDS = (*CCN_FIELDS, *ICE_TYPES, *STOCH_FIELDS, *PROFILE_FIELDS, "REFD_MAX", *FASDAS_FIELDS, *URBAN_FIELDS,
           *CAMMG_ZERO_FIELDS)
@@ -70,9 +70,9 @@ def inactive_names(namelist, lookup):
         # check_a_mundo: compute_radar_ref=1 allocates radar_refl (refl_10cm,refd_max);
         # only NWP diagnostics (refused with Jensen) update refd_max -> allocator zero.
         names.append("REFD_MAX")
-    # t-classd: WRF-assigned constants of the admitted aerosol/radar branches.
+    # evidence-7a57fa3f6e: WRF-assigned constants of the admitted aerosol/radar branches.
     # Original CPU proof: c19/c65/c20, every cell of all 25 frames
-    # (proofs/t_classd/CONSTANT_CPU_ALL_FRAMES.json).
+    # (proofs/evidence_7a57fa3f6e/CONSTANT_CPU_ALL_FRAMES.json).
     if mp in (28, 38):
         if int(lookup(namelist, "wif_input_opt", 0) or 0) != 2:
             # module_mp_thompson.F:1336-1338 nbca(i,k,j)=0 every call; the
@@ -101,7 +101,7 @@ def inactive_names(namelist, lookup):
     config = lookup(namelist, "stochastic_config")
     # SPP allocates FIELD_CONV/PBL/SF; WRF writes field_conv only in the cumulus driver (:753 zero,
     # GF), field_pbl never, field_sf only in RUC. Original CPU proofs, every cell of all 25 frames:
-    # cu1 v-prep c46 (proofs/t_writer_fields), cu0 w41-stoch st3/st4 (proofs/w41_stoch).
+    # cu1 evidence-689a1c6733 c46 (proofs/evidence_940c5be611_fields), cu0 evidence-5d1c6fbd23 st3/st4 (proofs/evidence_5d1c6fbd23).
     if (config is not None and int(lookup(namelist, "cu_physics", 0)) in (0, 1)
             and int(lookup(namelist, "bl_pbl_physics", 5)) == 5
             and lookup(namelist, "sf_surface_physics") == 4):

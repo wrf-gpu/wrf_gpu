@@ -1,7 +1,7 @@
 """Pre-import bindings for the v0234 dycore-suboperator ladder short GPU arm.
 
-Contract: .agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/CONTRACT.md
-Frozen plan: .agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/discriminator-plan.md
+Contract: evidence-a55c410f9917
+Frozen plan: evidence-38c04590ba19
 
 One canonical lock-v2 production-preemptible diagnostic short arm over d03
 steps 1..9 (one root step) capturing the source-bound suboperator ladder
@@ -171,7 +171,7 @@ def apply_profile(runner: Any) -> None:
             "BASELINE_STATIC_AUDIT", repr(baseline_static_audit),
         )
 
-    sprint = runner.REPO_ROOT / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi"
+    sprint = runner.REPO_ROOT / "evidence-6008695ff781"
     launcher = sprint / "dycore-suboperator-ladder-exact-launch-command.sh"
     autotune_stage = (
         runner.LINEAGE_WORK_DIR
@@ -272,7 +272,7 @@ def apply_profile(runner: Any) -> None:
             MODEL_FILE,
         }
         allowed_prefix = (
-            ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+            "evidence-66775e425a9b"
         )
         unexpected = sorted(
             path for path in delta

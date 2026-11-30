@@ -1,5 +1,7 @@
 """Pure host WRF namelist parser, shared by offline tools and model IO."""
 from __future__ import annotations
+from dataclasses import dataclass
+import hashlib
 from pathlib import Path
 import re
 from typing import Any
@@ -68,7 +70,29 @@ def parse_namelist(path: Path) -> dict[str, dict[str, Any]]:
     Unsupported syntax or malformed values raise instead of becoming strings.
     """
 
-    tokens = _namelist_tokens(path.read_text(encoding="utf-8"))
+    return _parse_namelist_text(path.read_text(encoding="utf-8"), path)
+
+
+@dataclass(frozen=True)
+class NamelistInput:
+    """An explicit selection parsed and fingerprinted from the same read."""
+
+    path: Path
+    sha256: str
+    options: dict[str, dict[str, Any]]
+
+    @classmethod
+    def read(cls, path: Path) -> NamelistInput:
+        path = path.resolve(strict=True)
+        data = path.read_bytes()
+        return cls(path, hashlib.sha256(data).hexdigest(), _parse_namelist_text(data.decode("utf-8"), path))
+
+    def receipt(self) -> dict[str, str]:
+        return {"path": str(self.path), "sha256": self.sha256}
+
+
+def _parse_namelist_text(text: str, path: Path) -> dict[str, dict[str, Any]]:
+    tokens = _namelist_tokens(text)
     groups: dict[str, dict[str, Any]] = {}
     current: dict[str, Any] | None = None
     pos = 0

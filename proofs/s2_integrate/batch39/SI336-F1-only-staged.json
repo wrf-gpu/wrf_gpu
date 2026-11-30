@@ -1,8 +1,0 @@
-{
-  "status": "PASS F1-only scope per latestmanager;ClassD product excluded/batch40pendingcritic",
-  "before": "8d1bf0ac9a2ef1e0cb5a489d025e4d2ca015f7bf",
-  "main": "a0e061fd9d13afbf71b42b3f0b555d1e95b8b615",
-  "source": "40195e3e37c383c173bbb2014589f120ed7ee718",
-  "source_unchanged_from_8d1bf0ac9": true,
-  "UTC": "2026-10-15T18:44:04.382383+00:00"
-}

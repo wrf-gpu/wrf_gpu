@@ -16,8 +16,8 @@ from netCDF4 import Dataset
 
 ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = ROOT / "proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json"
-# Alisios twin thresholds, FROZEN 2026-10-02T16:12Z (read-only; verdict by alisios_mgr with pinned R32-01 code).
-TWIN_THRESHOLDS = Path("<DATA_ROOT>/alisios/state/manager/cross/TO_WRF_GPU2_WN3_TWIN_THRESHOLDS_v1.json")
+# Alisios twin thresholds, FROZEN 2026-10-02T16:12Z (read-only; verdict by release_operator with pinned R32-01 code).
+TWIN_THRESHOLDS = Path("<REVIEW_RECEIPT>")
 
 
 def twin_thresholds_ref():
@@ -40,7 +40,7 @@ OPTIONAL_CPU_VARIABLES: dict[str, str] = {}
 # CPU-WRF global attributes the GPU may omit, each with a documented reason. Empty: the full CPU header is required.
 OPTIONAL_CPU_GLOBALS: dict[str, str] = {}
 # CPU-WRF fields whose REFERENCE values may be non-finite (NaN/±Inf, incl. netCDF fill read as NaN), each with a
-# documented reason; every exempted occurrence is still listed in the summary. Empty: [M] w42-scorer 2026-10-19 counted
+# documented reason; every exempted occurrence is still listed in the summary. Empty: [M] evidence-f3846c2625 2026-10-19 counted
 # 0 non-finite reference values over all 374 numeric fields x all leads x d01-d03 of 0227 24 h and 0420 72 h.
 NONFINITE_REFERENCE_EXEMPT: dict[str, str] = {}
 
@@ -150,7 +150,7 @@ def early_hour_diagnostics(cpu, gpu):
     """G2b max/median absolute differences over actual elapsed hours0–3.
 
     No equivalence verdict here: the frozen Alisios twin thresholds (v1) are applied by the
-    pinned R32-01 compare code; alisios_mgr sets the verdict.
+    pinned R32-01 compare code; release_operator sets the verdict.
     """
     rows = {}
     for cfile, gfile in zip(cpu[:4], gpu[:4], strict=True):
@@ -170,7 +170,7 @@ def early_hour_diagnostics(cpu, gpu):
                     "max_abs": float(diff.max()) if diff.size else None})
     return {"scope": "G2b diagnosis only, tau=model elapsed hours0–3 (WN3f006–f009)",
             "twin_thresholds": twin_thresholds_ref(),
-            "equivalence_verdict": "by alisios_mgr (R32-01 v2 pinned code)", "fields": rows}
+            "equivalence_verdict": "by release_operator (R32-01 v2 pinned code)", "fields": rows}
 
 
 def wait_child(proc, timeout):
@@ -238,7 +238,7 @@ def main():
     result = {"manifest": str(TOLERANCE), "pass_means": "frozen D6 manifest; output_integrity_pass is separate (degenerate fields + WRF globals)", "all_common_variables_scored": True, "all_cpu_variables_required": True, "domains": {}, "pass": True,
         "gate_scope": "D6 full24h release milestone only" if args.hours == 24 else f"{args.hours} h probe, NOT the release gate",
         "twin_thresholds": twin_thresholds_ref(),
-        "training_equivalence": "separate twin gate: frozen thresholds v1 via pinned R32-01 code, verdict by alisios_mgr; "
+        "training_equivalence": "separate twin gate: frozen thresholds v1 via pinned R32-01 code, verdict by release_operator; "
                                 "binding twins 0227/0502 (0614 validation only); 24 h provisional, 72 h decisive"}
     files = {}
     for domain in args.domains:  # every domain's file set is checked before the first compare starts

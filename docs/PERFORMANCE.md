@@ -28,7 +28,7 @@ concurrent blocks, dominant warp-stall reason `short_scoreboard`). This rules
 out a reduced-precision fix and identifies concurrent sibling-domain
 scheduling as the mechanistically-mapped next lever (design-scoped, not
 implemented). The investigation is closed; the regression ships as a known,
-understood limitation. Full trail: `.agent/decisions/VERSION-SPRINT-LEDGER.md`
+understood limitation. Full trail: `evidence-afa262225843`
 (2026-07-22 through 2026-07-24 entries), `RELEASE_NOTES_v0.23.4.md`.
 
 The accepted one-hour all-physics nine-domain

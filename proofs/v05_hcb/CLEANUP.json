@@ -1,6 +1,0 @@
-{
-  "private_native_blobs_caches_scan_staging_pytest_removed": true,
-  "retained": "small source/hash/scan/lookup/test receipts and logs; measured harness and pinned XLA sources",
-  "shared_sources_cases_bundles_tunes": "untouched",
-  "gpu_used": false
-}

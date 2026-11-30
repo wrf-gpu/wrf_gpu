@@ -18,7 +18,7 @@ from gpuwrf.physics.p3.registry import SCHEMES, input_variables
 
 @pytest.mark.parametrize('mp', SCHEMES)
 def test_p3_radiation_flags_and_original_special_optics(mp):
-    root=Path(__file__).resolve().parents[1]/'proofs/s2_p3/fixtures'
+    root=Path(__file__).resolve().parents[1]/'proofs/evidence_4081f2790a/fixtures'
     with np.load(root/'radiation.npz') as f:
         x,expected=f['inputs'],f['sw'][:,:,1]
     qi= jnp.asarray(x[0]+x[1] if mp==52 else x[0])[None,:]

@@ -17,7 +17,7 @@ _spec=importlib.util.spec_from_file_location('nssl22_writer_fixture',Path(__file
 _fixture=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_fixture)
 synthetic_case,writer_authority=_fixture.synthetic_case,_fixture.writer_authority
 
-PROOF=Path(__file__).resolve().parents[2]/'proofs/t_mpout'
+PROOF=Path(__file__).resolve().parents[2]/'proofs/evidence_fbb21e9388'
 NAMES={'QNDROP':'Nc','QNCCN':'Nn','QNSNOW':'Ns','QNGRAUPEL':'Ng','QVGRAUPEL':'qvolg'}
 
 

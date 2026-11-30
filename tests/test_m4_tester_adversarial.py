@@ -326,7 +326,7 @@ def test_required_m4_artifacts_exist():
         "artifacts/m4/hlo_dump/dycore_step_debug_vs_stripped.diff",
         "artifacts/m4/maintainability.md",
         "artifacts/m4/agent_success.json",
-        ".agent/decisions/ADR-003-dycore-precision.md",
+        'tests/fixtures/historical_validation/precision_decision.md',
     ]
     missing = [p for p in artifacts if not Path(p).exists()]
     assert missing == [], f"missing artifacts: {missing}"
@@ -353,7 +353,7 @@ def test_m5_gate_dryrun_records_trip_with_kernel_launches():
 
 
 def test_adr003_has_required_tokens():
-    text = Path(".agent/decisions/ADR-003-dycore-precision.md").read_text()
+    text = Path('tests/fixtures/historical_validation/precision_decision.md').read_text()
     for token in ("Decision:", "Per-field precision:", "Downcast plan:", "Validation evidence:"):
         assert token in text, f"ADR-003 missing required token: {token!r}"
     assert len(text.encode("utf-8")) >= 1500

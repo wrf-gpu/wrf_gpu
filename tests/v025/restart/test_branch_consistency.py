@@ -11,7 +11,7 @@ from gpuwrf.runtime.checkpoint_consistency import checkpoint_validator, STATE_TO
 from gpuwrf.io.netcdf_lock import Dataset
 from gpuwrf.io.wrfinput_consistency import WrfinputConsistencyError
 
-CASE = Path("<DATA_ROOT>/wrf_gpu2/scratch/w43-release/cases/wn3_0227")
+CASE = Path("<DATA_ROOT>/wrf_gpu2/scratch/evidence-6e0e0c30aa/cases/wn3_0227")
 
 
 @pytest.fixture(params=["d01", "d02", "d03"])

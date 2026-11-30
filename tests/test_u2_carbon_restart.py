@@ -70,7 +70,7 @@ def test_dynamic_carbon_reaches_actual_noah_driver(monkeypatch,columns):
     monkeypatch.setenv("GPUWRF_NOAHMP_NATIVE_REAL","1")
     monkeypatch.setenv("GPUWRF_NOAHMP_COLUMN_KERNELS","1" if columns else "0")
     jax.clear_caches()
-    path=ROOT/"tests/v025/b_noahmp/test_snow_wrf_order_oracle.py"
+    path=ROOT/"tests/v025/noahmp_kernels/test_snow_wrf_order_oracle.py"
     spec=importlib.util.spec_from_file_location("carbon_columns",path);module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
     columns=json.loads((path.parent/"fixtures/swiss_snow_wrf_order.json").read_text())["columns"][:1];c=module._build(columns)
     from gpuwrf.physics.noahmp.carbon import CarbonState,CarbonParameters

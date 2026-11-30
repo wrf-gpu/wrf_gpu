@@ -110,7 +110,7 @@
     "jax_import_s": 0.449015759,
     "package_import_s": 3.304795635,
     "imports_wrappers_backend_s": 8.409697024,
-    "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint/default_import/autotune --xla_gpu_force_compilation_parallelism=8",
+    "xla_flags": "--xla_gpu_enable_command_buffer=+CONDITIONAL --xla_enable_command_buffers_during_profiling=true --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint/default_import/autotune --xla_gpu_force_compilation_parallelism=8",
     "command_buffers": {
       "enabled": true,
       "injected_flags": [
@@ -122,11 +122,11 @@
     },
     "autotune": {
       "enabled": true,
-      "dir": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint/default_import/autotune",
+      "dir": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint/default_import/autotune",
       "mode": "update",
       "parallelism": null,
       "injected_flags": [
-        "--xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint/default_import/autotune"
+        "--xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint/default_import/autotune"
       ],
       "source": "env:GPUWRF_XLA_AUTOTUNE_CACHE_DIR",
       "reason": "nvidia-device-node",
@@ -157,8 +157,8 @@
       "rejected_flags": null,
       "error": null
     },
-    "captured_target_path": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint/default_import/captured_rtx_target.textproto",
+    "captured_target_path": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint/default_import/captured_rtx_target.textproto",
     "topology_fingerprint": "11813763243894132637"
   },
-  "artifacts": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/R3_joint"
+  "artifacts": "<USER_HOME>/wrf_validation/run-evidence/phase2/R3_joint"
 }

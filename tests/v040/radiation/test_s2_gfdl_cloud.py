@@ -21,7 +21,7 @@ def data():
 
 
 def literal():
-    spec=importlib.util.spec_from_file_location('gfdl_real4',ROOT/'proofs/s2_flggfdl/literal.py')
+    spec=importlib.util.spec_from_file_location('gfdl_real4',ROOT/'proofs/evidence_8aac11ee8f/literal.py')
     helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
     return helper.load(Path(port.__file__))
 
@@ -43,7 +43,7 @@ def test_fixture_source_provenance(data):
     assert receipt['final_BYTE'] and receipt['columns']==40 and receipt['levels']==44
     assert hashlib.sha256(FIXTURE.read_bytes()).hexdigest()==receipt['fixture_sha256']
     assert np.count_nonzero(data['grid_cloud'])==receipt['cloudy_levels']==125
-    tables=json.loads((ROOT/'proofs/s2_flggfdl/FG24_tables.json').read_text())
+    tables=json.loads((ROOT/'proofs/evidence_8aac11ee8f/FG24_tables.json').read_text())
     asset=Path(port.__file__).with_name('gfdleta_tables_v1.npz')
     assert hashlib.sha256(asset.read_bytes()).hexdigest()==tables['asset_sha256']
     with np.load(asset,allow_pickle=False) as f:

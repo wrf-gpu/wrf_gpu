@@ -480,7 +480,7 @@ def test_metric_rejects_one_nan_before_pandas_skipna():
 
 def test_recorded_original_cpu_wrf_surface_reader(tmp_path):
     from gpuwrf.io.netcdf_lock import Dataset
-    fixture = REPO/"proofs/u2_optim/cpu_wrf_surface.npz"
+    fixture = REPO/"proofs/evidence_619dc80c32/cpu_wrf_surface.npz"
     receipt = json.loads(fixture.with_suffix(".json").read_text())
     assert identity(fixture)["sha256"] == receipt["fixture"]["sha256"]
     with np.load(fixture, allow_pickle=False) as data:
@@ -521,8 +521,8 @@ def released_study(raw, path, **changes):
 def test_release_list_binds_the_final_checkpoint():
     from gpuwrf.optimize import released
     data = released.load()
-    checkpoint = json.loads((REPO/"proofs/r_docs040/RELEASE_CHECKPOINT.json").read_text())
-    assert data["checkpoint"]["sha256"] == identity(REPO/"proofs/r_docs040/RELEASE_CHECKPOINT.json")["sha256"]
+    checkpoint = json.loads((REPO/"proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json").read_text())
+    assert data["checkpoint"]["sha256"] == identity(REPO/"proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json")["sha256"]
     final = {row["case"] for row in checkpoint["rows"]}
     assert len(final) == 66 and final <= set(data["by_run"])  # every FINAL composite qualifies its exact tuple
     assert {f"F20-{r['case']}" for r in checkpoint["default_F20"]["rows"]} <= set(data["by_run"])
@@ -543,11 +543,11 @@ def test_release_list_binds_the_final_checkpoint():
         released.resolve(data, released.lookup(data, "c26")["physics"], 1, e41="PASS")
 
 
-@pytest.mark.skipif(not Path("<DATA_ROOT>/wrf_gpu2/archive/v040/v-prep/F20_20261016").is_dir(), reason="F20 archive absent")
+@pytest.mark.skipif(not Path("<DATA_ROOT>/wrf_gpu2/archive/v040/evidence-689a1c6733/F20_20261016").is_dir(), reason="F20 archive absent")
 def test_release_list_rebuilds_byte_exact(tmp_path):
     private = tmp_path/"private_f20"
     env = {**os.environ, "JAX_PLATFORMS": "cpu", "GPUWRF_JAX_CACHE": "0", "PYTHONPATH": str(REPO/"src")}
-    result = subprocess.run([sys.executable, str(REPO/"proofs/w41_optimize/build_released.py"),
+    result = subprocess.run([sys.executable, str(REPO/"proofs/evidence_8c474d75e0/build_released.py"),
                              "--f20-root", str(private), "--stage-f20", "--check"],
                             cwd=REPO, env=env, capture_output=True, text=True, timeout=300)
     assert result.returncode == 0 and "EXACT" in result.stdout, result.stdout+result.stderr
@@ -591,7 +591,7 @@ def _exercise_release_catalog_metadata_route(module, tmp_path, monkeypatch):
 
 def test_release_catalog_uses_private_metadata_root(tmp_path, monkeypatch):
     import importlib.util
-    path = REPO/"proofs/w41_optimize/build_released.py"
+    path = REPO/"proofs/evidence_8c474d75e0/build_released.py"
     spec = importlib.util.spec_from_file_location("release_catalog_metadata_route", path)
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
     _exercise_release_catalog_metadata_route(module, tmp_path, monkeypatch)

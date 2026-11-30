@@ -11,7 +11,7 @@ from typing import Any, Mapping
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT_DIR = REPO / "evidence-fde4583d795e"
 GPU_ROOT = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z/"

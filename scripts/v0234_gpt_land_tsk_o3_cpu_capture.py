@@ -15,7 +15,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+SPRINT = REPO / "evidence-c2730c848085"
 SCRATCH = Path("/tmp/v0234_land_tsk_scratch")
 NAMESPACE_PARENT = SCRATCH / "qml-rrtmg-o3-fixed-cpu-adapter"
 BASE_PROFILE = REPO / "scripts/v0234_gpt_land_tsk_rrtmg_cpu_capture.py"

@@ -39,14 +39,14 @@ from gpuwrf.runtime.operational_mode import _initial_carry_for_run
 dev = jax.devices()[0]
 put = lambda tree: jax.block_until_ready(jax.device_put(tree, dev))
 cases = []
-with Path("<USER_HOME>/wrf_gpu2_lanes/integrate/diagnose/common_inputs.pkl").open("rb") as fh:
+with Path("<USER_HOME>/wrf_validation/run-evidence/diagnose/common_inputs.pkl").open("rb") as fh:
     h, b, _, _, _, _ = pickle.load(fh)
 edge = DomainTree.from_domains(h, b).edges["d01"][0]
 cases.append(dict(name="PROD-d01-d02",
                   parent=put(_initial_carry_for_run(b["d01"].state, b["d01"].namelist).state),
                   child=put(initialize_child_scalar_boundaries(_initial_carry_for_run(b["d02"].state, b["d02"].namelist).state)),
                   pm=b["d01"].namelist.metrics, cm=b["d02"].namelist.metrics, weights=edge.weights))
-rain = Path("<USER_HOME>/wrf_gpu2_lanes/wn3/W3/ni_probe/rain01")
+rain = Path("<USER_HOME>/wrf_validation/run-evidence/W3/ni_probe/rain01")
 pl = [pickle.load((rain / f"d0{n}_first_exceed.pkl").open("rb")) for n in (2, 3)]
 cases.append(dict(name="WN3-d02-d03",
                   parent=put(_initial_carry_for_run(pl[0]["before"].state, pl[0]["namelist"]).state),

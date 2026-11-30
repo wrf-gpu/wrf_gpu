@@ -1,4 +1,4 @@
-"""vendor_ops: vendor selection and the non-CUDA literal-RN spellings (lane o5-port, CPU only).
+"""vendor_ops: vendor selection and the non-CUDA literal-RN spellings (lane evidence-36c4ea7891, CPU only).
 
 The ROCm checks lower Pallas bodies to Triton IR for platform 'rocm' and compile one
 tiny kernel with stock Triton for gfx942 on the CPU. That is code-generation evidence

@@ -138,10 +138,10 @@ def baked_table_hash(fn, namelist):
             qnse = True
         if int(nl.sf_sfclay_physics) == 2 or int(nl.bl_pbl_physics) == 2:
             # MYJSFC REAL accumulated-ZETA tables/ZTMAX/DZETA built at import (MYJSFCINIT)
-            # and the MYJ/MYJPBL constants (t-cfix-sfc F12).
+            # and the MYJ/MYJPBL constants (evidence-5ce7d7ceeb F12).
             modules.update(("sfclay_janjic", "sf_myj", "myj_constants", "bl_myj"))
         if int(nl.sf_sfclay_physics) == 91:
-            modules.add("sfclay_old_mm5")  # REAL sfclayinit PSIMTB/PSIHTB (t-cfix-sfc F3)
+            modules.add("sfclay_old_mm5")  # REAL sfclayinit PSIMTB/PSIHTB (evidence-5ce7d7ceeb F3)
         if int(nl.sf_sfclay_physics) == 3 or int(nl.bl_pbl_physics) == 3:
             modules.update(("sfclay_gfs", "bl_gfs"))  # SF_GFS/BL_GFS REAL + kind_phys literals (F13)
         if int(nl.sf_sfclay_physics) == 7:
@@ -185,7 +185,7 @@ def baked_table_hash(fn, namelist):
             legacy_dates.append(str(nl.time_utc))
             if nl.gfdl_grid is not None:legacy_grids.append(nl.gfdl_grid)
         if mp in (10, 40) and int(getattr(nl, "do_radar_ref", 0) or 0) == 1:
-            # refl10cm_hm init/radar_init constants bound as host globals (t-classd).
+            # refl10cm_hm init/radar_init constants bound as host globals (evidence-7a57fa3f6e).
             morrison_radar = True
         if mp in (17, 18, 19, 20, 21, 22):
             modules.add("nssl2mom.constants")

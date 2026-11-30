@@ -1,4 +1,4 @@
-"""ALISIOS data rule for the gpuwrf da product tests (same rule as tests/a1_da, wrf_gpu2 manager 2026-10-17 01:25Z).
+"""ALISIOS data rule for the gpuwrf da product tests (same rule as tests/letkf, wrf_gpu2 manager 2026-10-17 01:25Z).
 
 No ALISIOS data may be read outside ``alisios.guard_call`` + read spy. Every test here runs under a refusing spy:
 any open of a path below the ALISIOS data roots (Python ``open`` via audit hook, netCDF via ``netCDF4.Dataset``)

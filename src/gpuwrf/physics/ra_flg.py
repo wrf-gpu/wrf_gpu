@@ -1,7 +1,7 @@
 """WRF Fu-Liou-Gu REAL radiation primitives (not operationally admitted yet).
 
 Pressure is hPa, interface profiles run top to surface; water content is g/m3.
-Tables are unchanged WRF DATA values, emitted by proofs/s2_flggfdl/tables.F90.
+Tables are unchanged WRF DATA values, emitted by proofs/evidence_8aac11ee8f/tables.F90.
 The column solver and operational admission remain separate gates.
 """
 from __future__ import annotations

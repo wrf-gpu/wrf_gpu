@@ -37,7 +37,7 @@ from gpuwrf.physics.nssl2mom.indices import Prec  # noqa: E402
 
 _ADV_CANDIDATES = (
     o.SAVEPOINTS / "nucond_adversarial.npz",
-    Path(os.environ.get("NSSL_O1_NUCOND_ADV", "<USER_HOME>/wrf_gpu2_lanes/o1-nssl/nucond_dev/nucond_adversarial.npz")),
+    Path(os.environ.get("NSSL_O1_NUCOND_ADV", "<USER_HOME>/wrf_validation/evidence-73fc107bfb/nucond_dev/nucond_adversarial.npz")),
 )
 TOL64 = 1e-10
 # fp32: jitted XLA:CPU (FMA contraction, E107) vs gfortran -O2 + glibc; measured 6.7e-5 state / 1.2e-4 ssat

@@ -38,12 +38,12 @@ sys.path.insert(0, str(REPO))
 from scripts import v0234_dycore_suboperator_gpt_cpu_analysis as cpu  # noqa: E402
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-internal-split-kimi"
+SPRINT = REPO / "evidence-07519e3f8349"
 OUTPUT = SPRINT / "internal-split-analysis.json"
 
-GPU_ARM_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-gpu-arm"
-CPU_CONT_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-continuation"
-KIMI_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi"
+GPU_ARM_SPRINT = REPO / "evidence-a1799bc7956f"
+CPU_CONT_SPRINT = REPO / "evidence-21758f05a769"
+KIMI_SPRINT = REPO / "evidence-6008695ff781"
 
 LINEAGE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"

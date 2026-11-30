@@ -13,7 +13,7 @@ where available. Missing reference/impact assessments explicitly say
 FORMAT_ONLY examples are parser fixtures, never scientific truth. Cloud and
 reference scoring obey their own admitted-data contracts.
 
-After reviewing the report, **alisios_mgr or a review model** writes
+After reviewing the report, **the operator or a reviewer** writes
 `run/waves/wave-NNNN.GO.json` with exactly these fields:
 
 ```json
@@ -25,11 +25,11 @@ After reviewing the report, **alisios_mgr or a review model** writes
   "wave": 0,
   "report_sha256": "COPY wave_state.json pending.report_sha256",
   "checkpoint_sha256": "COPY wave_state.json pending.checkpoint_sha256",
-  "approved_by": "alisios_mgr"
+  "approved_by": "review:operator"
 }
 ```
 
-The wave number must be the integer `pending.wave`. `approved_by` also accepts
+The wave number must be the integer `pending.wave`. `approved_by` uses
 `review:<name>` (letters, digits, dots, underscores and hyphens, maximum 64
 characters). A GO is a review assertion, not a cryptographic signature: restrict
 filesystem write permission to the operator/reviewer. The optimizer never writes

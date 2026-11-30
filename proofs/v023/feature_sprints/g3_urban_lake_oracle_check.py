@@ -8,7 +8,7 @@ that every operational path still fail-closes before compute.
 
 No numerical WRF single-column parity claim is made unless a meaningful
 standalone WRF driver exists for the full urban initialization and state ABI.
-Lake graduated separately under proofs/s1_lake.
+Lake graduated separately under proofs/evidence_eaf4fadc34.
 """
 
 from __future__ import annotations
@@ -87,7 +87,7 @@ SCHEMES: dict[str, dict[str, Any]] = {
         "extra_state_members": BEM_EXTRA_REGISTRY_STATE,
         "entrypoint": bep_bem_step,
     },
-    # Lake graduated to proofs/s1_lake; this historical fail-closed inventory
+    # Lake graduated to proofs/evidence_eaf4fadc34; this historical fail-closed inventory
     # now covers only the still-unported BEP/BEM selections.
 }
 
@@ -459,7 +459,7 @@ def build_report() -> dict[str, Any]:
         "pieces": pieces,
         "small_grid_static_plausibility": small_grid,
         "claim_boundary": (
-            "BEP and BEP+BEM are REFERENCE_ONLY; lake graduated to proofs/s1_lake. This proof validates "
+            "BEP and BEP+BEM are REFERENCE_ONLY; lake graduated to proofs/evidence_eaf4fadc34. This proof validates "
             "WRF source/object/Registry presence and fail-closed wiring only; it "
             "does not claim numerical WRF parity or an operational JAX kernel."
         ),

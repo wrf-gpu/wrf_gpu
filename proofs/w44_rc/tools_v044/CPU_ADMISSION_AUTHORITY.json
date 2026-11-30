@@ -1,8 +1,0 @@
-{
-  "authority": "2026-10-26T09:54:33Z manager RULING w44-rc CPU admission (proposal CPU_ADMISSION_EXCEPTION_PROPOSAL.md, 04:36Z): APPROVED as written. Swiss keeps the actual CPU first root; PROD and WN3 CPU model phases = exact CLI --dry-run + alignment + native-first full-shape CompileOnly of all 5 programs, labelled PLAN_ONLY / NOT_APPLICABLE (never PASS); every other phase (argv, env gates, seals, caps, teardown, bundle consumer, E41 scanner on a real AOT cache, checker) runs exactly. The actual full-size GPU cold primes are the mandatory fail-fast first steps of the RW window. No 16G scope, no further full-root CPU retries. Deltas + seals -> cr-w44-launchers; I disclose the exception to ALISIOS in the RW REQ. Continue: item 9 apply as soon as cr-w44-refusal says MERGE-RC, then the full tier-A suite once, then RC-CANDIDATE READY-FOR-CRITIC.",
-  "sha256": "9e6eb5a23a16faae4765fb373238a0e515eb6f0247ab19e5b4435c7ff1d75a2e",
-  "Swiss": "ACTUAL_CPU_FIRST_ROOT",
-  "PROD_WN3": "PLAN_ONLY / NOT_APPLICABLE",
-  "GPU_cold_primes": "MANDATORY full-size fail-fast model smoke",
-  "resource_cap": "12GiB/noSwap"
-}

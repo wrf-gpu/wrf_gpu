@@ -1,8 +1,0 @@
-{
-  "verdict": "KILLED",
-  "genuine_assertions": 1,
-  "setup_errors": 0,
-  "mutation": "replace actual production QNSE load/store with stock Pallas",
-  "assertion": "QNSE production loads lost typed lowering",
-  "traceback": "Traceback (most recent call last):\n  File \"<USER_HOME>/src/wrf_gpu2_wt/t-qnsecompile/proofs/t_qnsecompile/delete_memory.py\", line 29, in main\n    controls.test_actual_qnse_native_uses_typed_memory('sfc', patch)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"<USER_HOME>/wrf_gpu2_lanes/t-qnsecompile/candidate/tests/test_t_qnsecompile.py\", line 71, in test_actual_qnse_native_uses_typed_memory\n    assert 'ld.global.b32' in raw, 'QNSE production loads lost typed lowering'\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: QNSE production loads lost typed lowering\n"
-}

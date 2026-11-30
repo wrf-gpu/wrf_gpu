@@ -2,7 +2,7 @@
   "schema": "gpuqual-grid-gate-v1",
   "config": "mp16",
   "reference": "original CPU-WRF, matched namelist, serial private pristine build",
-  "manifest": "<USER_HOME>/wrf_gpu2_lanes/s1-gpuqual/snapshot/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
+  "manifest": "<USER_HOME>/wrf_validation/evidence-12deadf4aa/snapshot/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
   "manifest_sha256": "9df4fab8514523286f07b127eb8bf57a7545459c4448fef721ac44c0ecc351dc",
   "verdict": "FAIL",
   "coverage_complete": false,
@@ -464,7 +464,7 @@
   "raw_full_receipt": {
     "sha256": "ee42e0af735e164b82cc83208e2ad5264bfad8af4357d416c585e7556504e33f",
     "bytes": 2200274,
-    "path": "<USER_HOME>/wrf_gpu2_lanes/s1-gpuqual/mp16/grid_gate.json"
+    "path": "<USER_HOME>/wrf_validation/evidence-12deadf4aa/mp16/grid_gate.json"
   },
   "receipt_scope": "Reduced full D6 receipt; every field listed, every failing frame retained; raw full per-lead metrics hashed above.",
   "header_audit": {

@@ -14,7 +14,7 @@ from netCDF4 import Dataset
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "upstream-d02-target-no-go-proof.json"
 DATA = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"

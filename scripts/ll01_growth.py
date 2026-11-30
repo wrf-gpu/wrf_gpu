@@ -17,7 +17,7 @@ assert os.environ.get('JAX_PLATFORMS') == 'cpu'
 import numpy as np
 from netCDF4 import Dataset, chartostring
 
-SCORER = Path('<DATA_ROOT>/alisios/state/manager/runs/v32_sprints_20261002/R32-01/scoring_core_R32_01.py')
+SCORER = Path('<DATA_ROOT>/alisios/state/review-ref-37ad6c97c1d1')
 SCORER_SHA = '72d8a76b4f7ddceb9cf49f726db6c4f5a8e04fb8d45f6d36cc1e119df70c72d8'
 NATIVE = ('T', 'QVAPOR', 'U', 'V', 'W', 'QKE', 'TKE_PBL')
 SURFACE = ('PBLH', 'HFX', 'SST', 'TSK', 'T2', 'Q2', 'U10', 'V10', 'PSFC', 'SWNORM', 'SWDNB')
@@ -68,7 +68,7 @@ def main():
     p.add_argument('--native-fields', default=','.join(NATIVE))
     p.add_argument('--surface-fields', default=','.join(SURFACE))
     args = p.parse_args()
-    assert args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_gpu2_lanes/mass-sol'))
+    assert args.out.resolve().is_relative_to(Path('<USER_HOME>/wrf_validation/evidence-7811dd6211'))
     assert hashlib.sha256(SCORER.read_bytes()).hexdigest() == SCORER_SHA
     spec = importlib.util.spec_from_file_location('ll01_frozen_regions', SCORER)
     frozen = importlib.util.module_from_spec(spec)

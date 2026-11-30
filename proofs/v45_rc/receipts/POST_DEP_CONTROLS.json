@@ -1,9 +1,0 @@
-{
-  "PASS": true,
-  "checks": 4,
-  "queued_consumer_refused": true,
-  "review_copy_of_same_producer_classified": true,
-  "other_step_not_whitelisted": true,
-  "dangling_alias_refused": true,
-  "no_delete_or_original_payload_reads": true
-}

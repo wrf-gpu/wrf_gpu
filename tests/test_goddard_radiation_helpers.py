@@ -10,7 +10,7 @@ import pytest
 
 from gpuwrf.physics.ra_goddard_common import opt_cloud, ozone_interp, sounding_interp
 
-PROOFS = Path(__file__).resolve().parents[1]/'proofs/s2_goddardrad/savepoints'
+PROOFS = Path(__file__).resolve().parents[1]/'proofs/evidence_1ad8632eed/savepoints'
 
 
 @pytest.fixture(scope='module')

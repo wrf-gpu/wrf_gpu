@@ -26,7 +26,7 @@ FUNCTIONS={}
 @pytest.mark.parametrize('depth',[0,1,44])
 def test_selected_depth_matches_original_and_keeps_prognostics(mp,depth):
     sp=(o.load_case('fp64',4) if mp==18 else
-        json.loads((ROOT/'proofs/s2_mpmore/nssl22/fixtures/fp64_4.json').read_text()))
+        json.loads((ROOT/'proofs/evidence_96c1ce07ed/nssl22/fixtures/fp64_4.json').read_text()))
     fields={k:jnp.asarray(v,jnp.float64) for k,v in fields_in(sp).items()}
     nz=fields['qv'].shape[-1]
     depth=nz if depth==44 else depth
@@ -71,7 +71,7 @@ def test_adapter_returns_original_radar_and_post_rk_preserves_controls(monkeypat
     sp=o.load_case('fp64',4)
     state=_state(sp).replace(re_cloud=None,re_ice=None,re_snow=None)
     # The fixture column used DN=rho_d*(1+qv); WRF's caller passes the dry 1./(al+alb)
-    # (t-classd, tests/test_t_classd_mp_rho_callers.py). Feed the fixture DN through the seam.
+    # (evidence-7a57fa3f6e, tests/test_evidence_7a57fa3f6e_mp_rho_callers.py). Feed the fixture DN through the seam.
     from gpuwrf.coupling import scan_adapters as sa
     production=sa._wrf_moist_prep_den_delz
     def fixture_density(st,grid,dtype):

@@ -8,7 +8,7 @@ import pytest
 @pytest.mark.parametrize('active,index,expected',[(True,0,1.),(False,1,0.),(True,1,None)])
 def test_scalar_statement_control(tmp_path,active,index,expected):
     root=Path(__file__).resolve().parents[3]
-    spec=importlib.util.spec_from_file_location('literal_control',root/'proofs/s2_flggfdl/literal.py')
+    spec=importlib.util.spec_from_file_location('literal_control',root/'proofs/evidence_8aac11ee8f/literal.py')
     helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
     source=tmp_path/'control_fixture.py'
     source.write_text('''import jax.numpy as jnp

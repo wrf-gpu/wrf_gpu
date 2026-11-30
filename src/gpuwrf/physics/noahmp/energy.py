@@ -67,7 +67,7 @@ from gpuwrf.physics.noahmp.types import (
 GRAV = 9.80616
 SB = 5.67e-08
 VKC = 0.40
-# WRF REAL folds of module_sf_noahmplsm.F constant expressions (w44-constfold): VKC*VKC (:4734/:4735) and the
+# WRF REAL folds of module_sf_noahmplsm.F constant expressions (evidence-59c80ecaa4): VKC*VKC (:4734/:4735) and the
 # RSURF e-1 denominator ( 2.71828 - 1.0 ) (:2185).
 _VKC2_REAL = R4(VKC) * R4(VKC)
 _E_M1_REAL = R4(2.71828) - R4(1.0)
@@ -354,7 +354,7 @@ def sfcdif1(it, sfctmp, rhoair, h, qair, zlvl, zpd, z0m, z0h, ur,
     chfh = tmpch - fh
     cmfm = jnp.where(jnp.abs(cmfm) <= MPE, MPE, cmfm)
     chfh = jnp.where(jnp.abs(chfh) <= MPE, MPE, chfh)
-    vkc2 = real_constant(_VKC2_REAL, VKC * VKC, jnp.result_type(cmfm))  # WRF REAL VKC*VKC fold, :4734 (w44-constfold)
+    vkc2 = real_constant(_VKC2_REAL, VKC * VKC, jnp.result_type(cmfm))  # WRF REAL VKC*VKC fold, :4734 (evidence-59c80ecaa4)
     cm = vkc2 / (cmfm * cmfm)
     ch = vkc2 / (cmfm * chfh)
     fv = ur * jnp.sqrt(cm)
@@ -367,7 +367,7 @@ def sfcdif1(it, sfctmp, rhoair, h, qair, zlvl, zpd, z0m, z0h, ur,
 
 
 def _history_firewall(values):
-    """Fusion firewall for the Noah land-history exports (A22/A23 class, b-diff BD74).
+    """Fusion firewall for the Noah land-history exports (A22/A23 class, diffusion-kernels BD74).
 
     The history values leave the Python-unrolled _vege_flux/stomata iterations for new carry
     accumulators; without a barrier XLA merges their loop-carry layout copies into the Noah

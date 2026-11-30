@@ -1,9 +1,0 @@
-{
-  "methods": 5,
-  "bad_cases_rejected": 152,
-  "passed": true,
-  "elapsed_s": 0.016,
-  "log": "<USER_HOME>/wrf_gpu2_lanes/w44-budget/P27_history_gate_controls.log",
-  "source_commit": "22e266c224",
-  "scope": "healthy original;126 NaN/Inf either-side cases,21 missing,4 invalid floors,1 above bound"
-}

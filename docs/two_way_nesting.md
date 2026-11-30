@@ -71,6 +71,6 @@ inactive restarts remain readable; single-domain feedback selects no active
 child feedback and does not require these groups.
 
 The reproducible oracle builder and coupled-reference tools are in
-`proofs/u2_twoway/`. They preserve original reference inputs and executables.
+`proofs/evidence_311f524fc9/`. They preserve original reference inputs and executables.
 The complete field disposition, measured limits and evidence hashes are in
-`proofs/u2_twoway/QUALIFICATION.json`.
+`proofs/evidence_311f524fc9/QUALIFICATION.json`.

@@ -1,6 +1,0 @@
-{
-  "kill": "numerical AssertionError",
-  "failures": 1,
-  "errors": 0,
-  "mutant": "delete actual pressure-division guard"
-}

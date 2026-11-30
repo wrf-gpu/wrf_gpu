@@ -1,9 +1,0 @@
-{
-  "host_integration_fix": "7134d2090d4aa9659b193643b21265693baf4786",
-  "fixture_integration_fix": "69163b9ca7c3756f4c2300a92e1b29f8e09a99e4",
-  "measured_snapshot": "3330038dc",
-  "source_tree_byte": true,
-  "tests_tree_byte": false,
-  "review": "manager-required quick independent review before fast-forward",
-  "tests_delta": "one online-identity key ssib_active=d01False, plus running notes"
-}

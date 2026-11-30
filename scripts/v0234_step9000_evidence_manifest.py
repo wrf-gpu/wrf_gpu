@@ -20,7 +20,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from scripts import v0234_nested_frozen_wrf_boundary_window as runner  # noqa: E402
 
-SPRINT = REPO_ROOT / ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi"
+SPRINT = REPO_ROOT / "evidence-01ad793d9de3"
 OUT = SPRINT / "authenticated-evidence-manifest.json"
 
 
@@ -48,7 +48,7 @@ def main() -> int:
                  "6b863c8c73656a0342fb2027438628004133bb13", "HEAD"],
             ).returncode == 0,
             "proof_json": {
-                "path": ".agent/sprints/2026-07-17-v0234-post-fable-corner-window/proof.json",
+                "path": "evidence-b8e952677260",
                 "file_sha256": "642d9295f42680125c9c8833fe63272098578e39f8451fbce924cafc8eb4c0f4",
                 "canonical_sha256": "e0e2fe4edf7629a0428bb00bedf790d34a34375f281c1912afa480a5a880bdf2",
                 "canonical_scheme": "sha256(json.dumps(payload without proof_sha256, sort_keys=True, separators=(',',':')))",
@@ -89,16 +89,16 @@ def main() -> int:
         },
         "deliverables": {
             "retained_evidence_manifest": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/retained-evidence-manifest.json",
+                "path": "evidence-6dd03efc851a",
                 "file_sha256": _sha(SPRINT / "retained-evidence-manifest.json"),
             },
             "discriminator_focused_tests_xml": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/discriminator-focused-tests.xml",
+                "path": "evidence-237005211fc0",
                 "file_sha256": _sha(SPRINT / "discriminator-focused-tests.xml"),
                 "tests": "9 passed",
             },
             "autotune_discriminator_proof": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/autotune-discriminator-proof.json",
+                "path": "evidence-f750f1877689",
                 "file_sha256": _sha(SPRINT / "autotune-discriminator-proof.json"),
             },
             "aval_probe_record": {
@@ -111,11 +111,11 @@ def main() -> int:
                 )),
             },
             "worker_report": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/worker-report.md",
+                "path": "evidence-760c47a7a806",
                 "file_sha256": _sha(SPRINT / "worker-report.md"),
             },
             "final_proof": {
-                "path": ".agent/sprints/2026-07-17-v0234-step9000-v-v10-kimi/proof.json",
+                "path": "evidence-379f82ecd8f4",
                 "file_sha256": _sha(SPRINT / "proof.json"),
             },
         },

@@ -1,7 +1,7 @@
 {
   "proof_id": "v090-diffopt1-smagorinsky-parity",
   "generated_utc": "2026-06-04T08:54:55.365916+00:00",
-  "branch": "worker/opus/v090-diffopt1-smagorinsky",
+  "branch": "review-ref-86bc30287d22",
   "objective": "WRF-faithful diff_opt=1 (coordinate-surface horizontal diffusion) + km_opt=4 (2-D Smagorinsky horizontal eddy viscosity Kh from horizontal deformation).",
   "wrf_reference": {
     "smag2d_km": "dyn_em/module_diffusion_em.F:1934-2044",

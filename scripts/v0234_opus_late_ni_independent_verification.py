@@ -420,7 +420,7 @@ def build_verification() -> dict[str, Any]:
 
 def main() -> int:
     out_path = Path(__file__).resolve().parents[1] / (
-        ".agent/sprints/2026-07-21-v0234-opus-late-ni-fix/OPUS_INDEPENDENT_VERIFICATION.json"
+        "evidence-001ff1cec39f"
     )
     try:
         report = build_verification()

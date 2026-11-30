@@ -72,4 +72,4 @@ The final ledger records66 accepted scientific scopes (65full24h+c45sixhour),
 with E41 33PASS/32FAIL-disclosed/1UNKNOWN(c89). This is scientific validation;
 source and tags are published; GitHub release assets await owner authentication. Consult the
 [complete user guide](../../../docs/release/USER_GUIDE_v0.4.0.md) and
-[final source/receipt ledger](../../../proofs/r_docs040/FINAL_RELEASE_LEDGER.json).
+[final source/receipt ledger](../../../proofs/evidence_de26a73ba4/FINAL_RELEASE_LEDGER.json).

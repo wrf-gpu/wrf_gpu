@@ -30,7 +30,7 @@ from gpuwrf.runtime import operational_mode as operational
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = REPO / "evidence-fde4583d795e"
 DEFAULT_OUTPUT = SPRINT / "theta-unlimited-source-proof.json"
 BASE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"

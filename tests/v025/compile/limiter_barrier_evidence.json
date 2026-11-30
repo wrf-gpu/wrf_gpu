@@ -83,7 +83,7 @@
         "finite": true
       },
       "history": "<DATA_ROOT>/wrf_gpu2/v025/m0/cpu_arms/fastbind_r1/wrfout_d01_2026-07-26_01:00:18",
-      "xla_flags": "--xla_gpu_autotune_level=4 --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/compile/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8"
+      "xla_flags": "--xla_gpu_autotune_level=4 --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8"
     },
     "autotune0": {
       "platform": "gpu",
@@ -137,7 +137,7 @@
         "finite": true
       },
       "history": "<DATA_ROOT>/wrf_gpu2/v025/m0/cpu_arms/fastbind_r1/wrfout_d01_2026-07-26_01:00:18",
-      "xla_flags": "--xla_gpu_autotune_level=0 --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_gpu2_lanes/compile/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8"
+      "xla_flags": "--xla_gpu_autotune_level=0 --xla_gpu_per_fusion_autotune_cache_dir=<USER_HOME>/wrf_validation/run-evidence/phase2/autotune_cache --xla_gpu_force_compilation_parallelism=8"
     }
   },
   "cross_knob": {
@@ -191,7 +191,7 @@
     }
   },
   "existing_cpu_tests": "38 passed40.20s: PD moisture,PD monotonic,map factors",
-  "artifacts": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2",
+  "artifacts": "<USER_HOME>/wrf_validation/run-evidence/phase2",
   "cache_dirs": {
     "compile": "phase2/LW1_default/cache",
     "micro": "phase2/micro_cache",

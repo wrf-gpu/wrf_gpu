@@ -3,9 +3,9 @@
   "source_revision": "e4993e9d0",
   "sources": {
     "d01": {
-      "native_path": "<DATA_ROOT>/wrf_gpu2/scratch/mass-sol/X4Cold72/wrfrst_tau48/wrfrst_d01_2026-03-02_00:00:00",
+      "native_path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-7811dd6211/X4Cold72/wrfrst_tau48/wrfrst_d01_2026-03-02_00:00:00",
       "native_sha256": "0b0a10b8621201df617f5184b2c54825b27d7b37c5c11f6e400606845875af37",
-      "cpu_path": "<USER_HOME>/wrf_gpu2_lanes/wn3/V33/p0227/run/wrfrst_d01_2026-03-02_00:00:00",
+      "cpu_path": "<USER_HOME>/wrf_validation/run-evidence/V33/p0227/run/wrfrst_d01_2026-03-02_00:00:00",
       "cpu_sha256": "0cae3698980c5df1337695178f3bd67ce9d0ace9dcbf7bf68d181b42b9de6d06",
       "original_shape": [
         44,
@@ -61,9 +61,9 @@
       "native_shadow_dtype": "int32"
     },
     "d02": {
-      "native_path": "<DATA_ROOT>/wrf_gpu2/scratch/mass-sol/X4Cold72/wrfrst_tau48/wrfrst_d02_2026-03-02_00:00:00",
+      "native_path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-7811dd6211/X4Cold72/wrfrst_tau48/wrfrst_d02_2026-03-02_00:00:00",
       "native_sha256": "d6f87102b3b30f63695d068fc1aa3663a5d46b67c9b039172b9e7d3c0ac74c4b",
-      "cpu_path": "<USER_HOME>/wrf_gpu2_lanes/wn3/V33/p0227/run/wrfrst_d02_2026-03-02_00:00:00",
+      "cpu_path": "<USER_HOME>/wrf_validation/run-evidence/V33/p0227/run/wrfrst_d02_2026-03-02_00:00:00",
       "cpu_sha256": "d4ba0a4f2976490b69d13c7c50c7cb577fedee1a9e7d89e6db4fb9797d1c305c",
       "original_shape": [
         44,
@@ -121,9 +121,9 @@
       "native_shadow_dtype": "int32"
     },
     "d03": {
-      "native_path": "<DATA_ROOT>/wrf_gpu2/scratch/mass-sol/X4Cold72/wrfrst_tau48/wrfrst_d03_2026-03-02_00:00:00",
+      "native_path": "<DATA_ROOT>/wrf_gpu2/scratch/evidence-7811dd6211/X4Cold72/wrfrst_tau48/wrfrst_d03_2026-03-02_00:00:00",
       "native_sha256": "78eb5ea6ea25eef48dcbbf96737b252117b00f9e3d44bdaf0ee4f6a587401711",
-      "cpu_path": "<USER_HOME>/wrf_gpu2_lanes/wn3/V33/p0227/run/wrfrst_d03_2026-03-02_00:00:00",
+      "cpu_path": "<USER_HOME>/wrf_validation/run-evidence/V33/p0227/run/wrfrst_d03_2026-03-02_00:00:00",
       "cpu_sha256": "db792e15d75649909bb85bb653c651db029ede77d10f5ab3ca8c341afe885f44",
       "original_shape": [
         44,

@@ -27,5 +27,5 @@ def test_repo_status_snapshot_is_json() -> None:
 
 
 def test_validate_adr_template() -> None:
-    data = run_script("scripts/validate_adr.py", ".agent/decisions/ADR-0000-template.md")
+    data = run_script("scripts/validate_adr.py", 'tests/fixtures/historical_validation/adr_template.md')
     assert data["ok"] is True

@@ -1,7 +1,0 @@
-{
-  "measured_sha256": "e244d227eb69b2cfb11dd8d9b3f09cce43fc1990915aefe2e679dd994823e111",
-  "measured_copy": "<USER_HOME>/wrf_gpu2_lanes/v05-hcb/deviceless_measured.py",
-  "current_sha256": "42180f3ce1771b12fe5f39b8f5563718401d741d7fd491c490529e71d9e85b09",
-  "AST_excluding_module_docstring_identical": true,
-  "reason": "Correct inherited d01/autotune0 docstring; executable code exact"
-}

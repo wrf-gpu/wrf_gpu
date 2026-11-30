@@ -620,7 +620,7 @@ def _build_real_case(config: DailyPipelineConfig) -> tuple[DailyCase, Path]:
             else int(_domain_namelist_value(replay.run, "dynamics", "km_opt", config.domain, 0))
         ),
     )
-    # v0.3.4 P0 (o1-nlbind): bind every namelist.input scheme selection and the
+    # v0.3.4 P0 (evidence-d69ca80d5b): bind every namelist.input scheme selection and the
     # &dynamics knobs (absent keys keep the values above), plus radt/cudt/top_lid at
     # this driver's own dt; <=v0.3.3 silently ran from_grid's suite, radiation every
     # 180 steps and KF every step.  The replay harness's fixed dt/sound steps/land
@@ -641,6 +641,10 @@ def _build_real_case(config: DailyPipelineConfig) -> tuple[DailyCase, Path]:
         # mp38 DOUBLE Thompson-hail tables as device-resident traced operands (not baked HLO constants).
         from gpuwrf.physics.thompson_hail.tables import bind_thompson_hail_tables
         namelist = bind_thompson_hail_tables(namelist)
+    if int(namelist.mp_physics) == 8:
+        # GPUWRF_THOMPSON_TABLE_ARGS: one shared device copy of the Thompson tables as traced operands (flag off: unchanged).
+        from gpuwrf.physics.thompson_table_operands import bind_thompson_table_operands
+        namelist = bind_thompson_table_operands(namelist)
     if int(namelist.mp_physics) == 11:
         from gpuwrf.physics.cammg.registry import warn_configuration
         warn_configuration(namelist.cu_physics,namelist.shcu_physics)
@@ -671,7 +675,7 @@ def _build_real_case(config: DailyPipelineConfig) -> tuple[DailyCase, Path]:
         namelist = bind_lake_model(namelist,run_dir,config.domain,state=state)
     if int(namelist.sf_urban_physics) in (2,3):
         raise ValueError('CPU-history replay cannot evolve BEP/BEM material/indoor/PBL state; use native/nested pipeline')
-    from gpuwrf.dfi.control import dfi_control_from_namelist  # o2-dfi: TDFI is native-driver only
+    from gpuwrf.dfi.control import dfi_control_from_namelist  # evidence-b061767413: TDFI is native-driver only
 
     if dfi_control_from_namelist(replay.run.namelist).active:
         raise ValueError("&dfi_control dfi_opt!=0: digital filter initialization runs in the native driver only; "
@@ -705,7 +709,7 @@ def _build_real_case(config: DailyPipelineConfig) -> tuple[DailyCase, Path]:
         from gpuwrf.integration.nested_pipeline import _wrf_julian_yearlen
         julian,yearlen = _wrf_julian_yearlen(run_start)
         namelist = replace(namelist,time_utc=run_start,noahmp_julian=julian,noahmp_yearlen=yearlen)
-    # grid_fdda=1 analysis nudging (lane o2-fdda): wrffdda_d0N auxinput10 records + &fdda options.
+    # grid_fdda=1 analysis nudging (lane evidence-d72b560b65): wrffdda_d0N auxinput10 records + &fdda options.
     from gpuwrf.io.wrffdda import load_grid_fdda
     _fdda = load_grid_fdda(
         run_dir, replay.run.namelist, config.domain, run_start=run_start, dt_s=float(namelist.dt_s),
@@ -1548,7 +1552,7 @@ def _run_forecast_sequence(
     tracer_active = getattr(state, "tracers", None) is not None
     ocean_active=bool(getattr(case.namelist,'sf_ocean_physics',0) or getattr(case.namelist,'isftcflx',0))
     from gpuwrf.coupling.cu_forcing import cu_forcing_required
-    # cu 7/10/11 resident cuplus; cu 3/5/6/16/93 held WRF RTHFTEN/RQVFTEN (t-cfix-cu F7/F14).
+    # cu 7/10/11 resident cuplus; cu 3/5/6/16/93 held WRF RTHFTEN/RQVFTEN (evidence-9810c01210 F7/F14).
     cuplus_active = (getattr(case.namelist, "cu_physics", 0) in (7, 10, 11)
                      or cu_forcing_required(getattr(case.namelist, "cu_physics", 0)))
     p3_active = int(getattr(case.namelist, "mp_physics", 8)) in (50,51,52,53)
@@ -2265,7 +2269,7 @@ def execute_daily_pipeline(
 
     # Auto-select the forecast driver by init mode (callers may still override).
     # Standalone native-init uses the long-run-safe segmented entry (no outer
-    # donate, bounded compile/VRAM); replay uses the donate-safe single-scan entry.
+    # donate, bounded compile and VRAM); replay uses the donate-safe single-scan entry.
     init_mode = detect_init_mode(config)
     if forecast_fn is None:
         forecast_fn = (

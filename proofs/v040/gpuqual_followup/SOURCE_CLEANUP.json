@@ -1,9 +1,0 @@
-{
-  "utc": "2026-10-15T00:56:43.552028+00:00",
-  "NSSL_actual_source_snapshot_removed": true,
-  "old8afb_identity_snapshot_removed": true,
-  "NSSL_cache_tmp_absent": true,
-  "identity_cache_tmp_absent": true,
-  "retained": "All original CPU refs/GPU science; newNSSL50frames+4paidnativePINs;writer-onlyMP40new25frames;fullconditionaltracewitnesses.",
-  "MP28_active_pending_snapshot": "195cd4194 retained while approvedqueuedGPUarm+dependentgates pending."
-}

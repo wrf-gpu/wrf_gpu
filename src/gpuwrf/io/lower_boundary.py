@@ -19,6 +19,8 @@ import numpy as np
 from gpuwrf.io.netcdf_lock import Dataset
 from netCDF4 import chartostring
 
+AUX4_FIELDS = ("SST", "SEAICE", "VEGFRA", "ALBBCK")
+
 
 class LowerBoundary(NamedTuple):
     activation_steps: jax.Array  # zero-based step-entry indices
@@ -26,6 +28,27 @@ class LowerBoundary(NamedTuple):
     seaice: jax.Array           # fraction (these operational cases are ice-free)
     vegfra: jax.Array           # percent, not [0,1]
     albbck: jax.Array           # background albedo
+
+
+class LowerBoundaryWithLAI(NamedTuple):
+    """Extra operand only for Noah-MP profiles that use prescribed LAI."""
+
+    activation_steps: jax.Array
+    sst: jax.Array
+    seaice: jax.Array
+    vegfra: jax.Array
+    albbck: jax.Array
+    lai: jax.Array
+
+
+class DelayedLowerBoundary(LowerBoundary):
+    """A stream seeded by wrfinput until the first auxiliary read."""
+
+    __slots__ = ()
+
+
+class DelayedLowerBoundaryWithLAI(LowerBoundaryWithLAI):
+    __slots__ = ()
 
 
 def _domain_value(values, name, index, default=None):
@@ -75,7 +98,7 @@ def load_lower_boundary(run_dir, namelist, domain, *, run_start, dt_s, shape):
         if len(offsets) > 1 and not np.all(offsets == np.arange(len(offsets)) * seconds):
             raise ValueError(f"{path}: record times must match auxinput4 interval {seconds}s")
         fields = []
-        for key in ("SST", "SEAICE", "VEGFRA", "ALBBCK"):
+        for key in AUX4_FIELDS:
             raw = np.ma.asarray(ds[key][:])
             if np.ma.getmaskarray(raw).any():
                 raise ValueError(f"{path}: {key} contains missing data")
@@ -89,12 +112,28 @@ def load_lower_boundary(run_dir, namelist, domain, *, run_start, dt_s, shape):
     return LowerBoundary(jnp.asarray(steps), *fields)
 
 
-def lower_boundary_fields(boundary, entry_step):
+def lower_boundary_fields(boundary, entry_step, *, history=False):
     """Select the last record activated at this zero-based step entry."""
-    index = jnp.sum(jnp.asarray(entry_step, dtype=jnp.int32) >= boundary.activation_steps) - 1
-    # The initial record is active at step 0; no value clamps or repairs.
-    return {key: jax.lax.dynamic_index_in_dim(value, index, keepdims=False)
-            for key, value in zip(("SST", "SEAICE", "VEGFRA", "ALBBCK"), boundary[1:])}
+    entry_step = jnp.asarray(entry_step, dtype=jnp.int32)
+    index = jnp.sum(entry_step >= boundary.activation_steps) - 1
+    # The first row is the step-zero read or the pre-alarm wrfinput seed.
+    keys = (*AUX4_FIELDS, "LAI") if isinstance(boundary, LowerBoundaryWithLAI) else AUX4_FIELDS
+    fields = {key: jax.lax.dynamic_index_in_dim(value, index, keepdims=False)
+              for key, value in zip(keys, boundary[1:], strict=True)}
+    if "LAI" in fields and not history:
+        fields["_LAI_READ"] = entry_step == jax.lax.dynamic_index_in_dim(
+            boundary.activation_steps, index, keepdims=False)
+    return fields
+
+
+def apply_lower_boundary_lai(carry, fields):
+    """Mirror the Registry LAI read into Noah-MP's in/out XLAIXY operand."""
+    if "LAI" in fields and carry.noahmp_land is not None:
+        land = carry.noahmp_land
+        # Between reads keep the LSM's output, including PHENOLOGY's changes.
+        lai = jnp.where(fields["_LAI_READ"], fields["LAI"].astype(land.lai.dtype), land.lai)
+        return carry.replace(noahmp_land=land.replace(lai=lai))
+    return carry
 
 
 def apply_lower_boundary(carry, boundary, step_index):
@@ -107,7 +146,7 @@ def apply_lower_boundary(carry, boundary, step_index):
     if boundary is None:
         return carry, None
     fields = lower_boundary_fields(boundary, step_index - 1)
-    return apply_lower_boundary_fields(carry, fields), fields
+    return apply_lower_boundary_fields(apply_lower_boundary_lai(carry, fields), fields), fields
 
 
 def apply_lower_boundary_fields(carry, fields):
@@ -128,14 +167,20 @@ def apply_lower_boundary_fields(carry, fields):
     return carry.replace(state=state, noahmp_land=land)
 
 
-def lower_boundary_history(boundary, own_step):
+def lower_boundary_history(boundary, own_step, *, before_first_read=None):
     """Held fields used in the last completed step, for history diagnostics."""
     if boundary is None:
         return {}
-    fields = lower_boundary_fields(boundary, max(int(own_step) - 1, 0))
-    if int(own_step) == 0:
-        # WRF writes initial history before the first aux4 read. SST/SEAICE/
-        # VEGFRA record0 are unchanged wrfinput fields; ALBBCK is first replaced
-        # by LANDUSE initialization, so leave the initial writer value intact.
+    own_step = int(own_step)
+    entry_step = max(own_step - 1, 0)
+    if before_first_read is None and isinstance(boundary, (DelayedLowerBoundary, DelayedLowerBoundaryWithLAI)):
+        # The windowed writer gets this from the host owner without a device read.
+        first_steps = np.asarray(boundary.activation_steps)[:2]
+        before_first_read = first_steps[0] < 0 and all(first_steps[1:] > entry_step)
+    fields = lower_boundary_fields(boundary, entry_step, history=True)
+    if own_step == 0 or before_first_read:
+        # Before the first read, keep LANDUSE initialization's background
+        # albedo and the LAI produced by initialization or the land driver.
         fields.pop("ALBBCK")
+        fields.pop("LAI", None)
     return fields

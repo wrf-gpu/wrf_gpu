@@ -1,4 +1,4 @@
-"""Regression tests for the v50-diag critic Delta 1 (CRITIC_VERDICT.md '## Delta 1', findings 2, 3, 5, 7, 8, 9).
+"""Regression tests for the evidence-116e639d25 critic Delta 1 (CRITIC_VERDICT.md '## Delta 1', findings 2, 3, 5, 7, 8, 9).
 
 Each test reproduces the critic's probe and fails on b6e954c90d (FIX1 head). Real inputs: Swiss CPU-WRF d01 frames.
 """

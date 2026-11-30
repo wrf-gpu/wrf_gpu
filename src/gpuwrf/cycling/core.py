@@ -208,7 +208,7 @@ def validate_columns(ds, index, land, *, noahmp):
 
     Pristine noahmplsm.F:826-833,6478-6533 supplies the geometry, inactive
     zeros and bulk sums. Bounds use gamma_n=n*u/(1-n*u) for the original REAL
-    operations, not observed port error; see proofs/u2_cycling/COLUMN_BOUNDS.md.
+    operations, not observed port error; see proofs/evidence_e094073fc5/COLUMN_BOUNDS.md.
     Only comparisons are made. Valid input storage bytes are never changed.
     """
     moisture, _ = _field(ds, "SMOIS", index, land)

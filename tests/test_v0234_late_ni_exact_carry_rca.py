@@ -19,8 +19,7 @@ from scripts.v0234_late_ni_exact_carry_rca import (
 
 RUNNER = Path("scripts/v0234_late_ni_exact_carry_rca.py")
 LAUNCHER = Path(
-    ".agent/sprints/2026-07-21-v0234-gpt-late-ni-rootcause/"
-    "v0234-late-ni-authorized.sh"
+    'validation_records/historical/evidence-230140b8156b/v0234-late-ni-authorized.sh'
 )
 
 

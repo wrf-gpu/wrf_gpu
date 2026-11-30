@@ -1,8 +1,0 @@
-{
-  "sealed_STATUS_sha256": "a6213c98862cd0a27e2499f19c136e4c4a11287bb9f15937f1f9092c7bc05835",
-  "total_unique_passed": 344,
-  "focused_passed": 8,
-  "other_shared_passed": 336,
-  "inherited_failure": 1,
-  "clarification": "The sealed shared_tests count is the combined selected scope and includes the eight focused tests; these are not additive. No 352-test claim is intended. Raw measurements and sealed packet remain unchanged."
-}

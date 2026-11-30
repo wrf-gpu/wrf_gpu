@@ -110,7 +110,7 @@ Tracked fixtures in `tests/fixtures/post/` are **unmodified field crops** from
 a real Swiss CPU-WRF 42×42×44 case (three irregularly spaced times) and
 historical GPU surface history (two times). `manifest.json` records original
 and extracted-file SHA256 values and exact crops. The extractor in
-`proofs/u1_post/generate_fixtures.py` reads references without modifying them.
+`proofs/evidence_fd31ab6e03/generate_fixtures.py` reads references without modifying them.
 Tests use independent equations, published worked cases and upstream MetPy,
 including active clouds/precipitation, rain buckets, rotation/destaggering,
 irregular windows, missing levels, reset refusal and NaN/±Inf in every consumed
@@ -140,7 +140,7 @@ precipitation/snow products took 1.589 s wall / 1.480 s CPU, and thermal/parcel/
 SRH/freezing products took 0.872 s wall / 0.663 s CPU. Peak process RSS was
 481,924 KiB (~471 MiB), dominated by interpreter/library overhead at this tiny
 size; this is not a full-domain memory estimate. JAX's backend remained
-uninitialized. The reproducible driver is `proofs/u1_post/benchmark.py`;
+uninitialized. The reproducible driver is `proofs/evidence_fd31ab6e03/benchmark.py`;
 its `bench.json` output records source identity, array bytes, options and costs.
 
 ## References

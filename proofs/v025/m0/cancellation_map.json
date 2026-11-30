@@ -114,7 +114,7 @@
   "contract_section": "\u00a710 cancellation-sensitivity map",
   "coverage_fraction": 1.0,
   "environment": {
-    "host": "user-battlestation",
+    "host": "user-reference_host",
     "jax_platforms": {
       "device_count": 1,
       "platforms": [

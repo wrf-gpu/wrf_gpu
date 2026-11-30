@@ -10,7 +10,7 @@ wrf.exe processes with their CPU (psr) + run dir (cwd). Attribution:
   package share [I]: package energy x (wrf.exe busy core-time / all busy core-time).
 CPU J per simulated hour = attributed W x (wall s per simulated hour of those runs, from their rsl timing).
 
-  python scripts/release_plots/rapl_probe.py --seconds 900 --out <USER_HOME>/wrf_gpu2_lanes/release-docs/R5/rapl.json
+  python scripts/release_plots/rapl_probe.py --seconds 900 --out <USER_HOME>/wrf_validation/release-evidence/R5/rapl.json
 """
 from __future__ import annotations
 

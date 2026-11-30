@@ -218,9 +218,9 @@ table hashing and output-policy binding add host work once per checkpoint-
 enabled run; no isolated complete-run cost is established.
 
 The original CPU checks, source-identity evidence and open GPU gates are in
-the [BRANCH report](../proofs/w44_branch/BRANCH.md),
-[output-policy delta](../proofs/w44_branch/OUTPUT_POLICY_DELTA.json) and
-[runtime-data contract](../proofs/w44_branch/RUNTIME_DATA_BINDING.md).
+the [BRANCH report](../proofs/evidence_50c2cf5cb4/BRANCH.md),
+[output-policy delta](../proofs/evidence_50c2cf5cb4/OUTPUT_POLICY_DELTA.json) and
+[runtime-data contract](../proofs/evidence_50c2cf5cb4/RUNTIME_DATA_BINDING.md).
 
 ## CPU-WRF comparison outputs
 

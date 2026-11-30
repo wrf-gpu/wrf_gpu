@@ -46,7 +46,7 @@ def test_native_pristine_recorded_draws(dt,stepcu):
 
 
 def test_actual_caller_reads_independent_cpu_exner_and_hydro_pressure(monkeypatch):
-    row=json.loads((ROOT/'tests/v025/b_phys/fixtures/mynn_phy_exner_h1.json').read_text())
+    row=json.loads((ROOT/'tests/v025/physics_kernels/fixtures/mynn_phy_exner_h1.json').read_text())
     raw={k:np.asarray(row[k],np.float32) for k in ('p_dyn','p_hyd','pi_phy','theta','qv','qc','qi')}
     n,k=raw['p_dyn'].shape
     field=lambda a:jnp.asarray(a.T[:,:,None],jnp.float32)

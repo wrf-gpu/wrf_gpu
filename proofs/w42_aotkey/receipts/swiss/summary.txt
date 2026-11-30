@@ -1,8 +1,0 @@
-fixed rc=1
-  after: 15 paths 7835577791610fe4
-  BUNDLE_OK missing=0 changed=0 new=0 aliases=0 moved=False
-  tmp leftovers: 0; refusal: 1
-v041 rc=1
-  after: 56 paths c78de92c69d6273d
-  BUNDLE_BROKEN missing=0 changed=0 new=20 aliases=0 moved=False
-  tmp leftovers: 0; refusal: 1

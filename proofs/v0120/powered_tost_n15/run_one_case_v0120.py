@@ -53,7 +53,7 @@ os.environ.setdefault("JAX_ENABLE_X64", "true")
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 os.environ.setdefault("OMP_NUM_THREADS", "4")
 
-# Root relative to __file__ → .../worktrees/<this worktree>
+# Root relative to __file__ → .../evidence-d79e2c607060 worktree>
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "src"
 for _p in [str(SRC), str(ROOT)]:
@@ -215,7 +215,7 @@ def main(argv=None) -> int:
                              "no forecast. Proves the wrfbdy_d02 error is gone.")
     args = parser.parse_args(argv)
 
-    proof_dir = args.proof_dir or (ROOT / ".agent/sprints/powered_tost_n15_v0120" / args.run_id)
+    proof_dir = args.proof_dir or (ROOT / "evidence-85ff69f4c65c" / args.run_id)
     proof_dir.mkdir(parents=True, exist_ok=True)
 
     # ── CPU setup-only verification (no GPU, no forecast) ──────────────────────

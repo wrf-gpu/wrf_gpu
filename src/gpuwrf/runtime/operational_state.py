@@ -139,7 +139,7 @@ class OperationalCarry:
     # bl_pbl_physics=9 CAM-UW carry (WRF KVM3D/KVH3D/TAURESX2D/TAURESY2D/TKE_PBL, REAL); None for
     # every other PBL, so released configurations keep their carry leaves unchanged.
     camuw_pbl: Any = field(default=None)
-    # --- v0.3.4 RUC LSM (sf_surface_physics=3) coupler (lane o1-ruc) ---------------
+    # --- v0.3.4 RUC LSM (sf_surface_physics=3) coupler (lane evidence-bf4f97b13d) ---------------
     # ``ruc_land`` is the LSMRUC INOUT grid carry (a RucLandState pytree: TSK/SOILT1/
     # TSLB/SMOIS/SH2O/SMFR3D/KEEPFR3DFLAG/SNOW/SNOWH/SNOWC/CANWAT/QVG/QSG/QCG/...);
     # ``ruc_rad`` the held legacy downward radiation. ``None`` unless an explicit
@@ -149,11 +149,11 @@ class OperationalCarry:
     # ra_lw_physics=3 CAM held absorptivities (WRF state abstot_3d/absnxt_3d/emstot_3d, REAL, flat columns, a
     # physics.ra_cam.CamHeld) recomputed only every cam_abs_freq_s; None for every other LW scheme.
     cam_abs: Any = field(default=None)
-    # grid_fdda=1 analysis nudging (lane o2-fdda): the auxinput10 analysis pair + held R*NDGDTEN
+    # grid_fdda=1 analysis nudging (lane evidence-d72b560b65): the auxinput10 analysis pair + held R*NDGDTEN
     # (WRF restart fields fdda3d / RUNDGDTEN..RQVNDGDTEN; assimilation.fdda_grid.GridFddaCarry).
     # None unless the domain selects grid_fdda=1, so every other configuration keeps its carry.
     fdda: Any = field(default=None)
-    # --- v0.4.0 single-layer urban canopy model (sf_urban_physics=1, lane o2-urban) ---
+    # --- v0.4.0 single-layer urban canopy model (sf_urban_physics=1, lane evidence-3166974836) ---
     # ``urban_slucm`` is the coupling.urban_slucm_hook.UrbanCarry (WRF TR/TB/TG/TC/QC/UC/
     # XXX*/TRL/TBL/TGL/DREL*/FLXHUM* urban state + C{M,H}{R,C}_SFCDIF + FRC_URB2D/UTYPE),
     # REAL; ``None`` unless an explicit sf_urban_physics=1 Noah-MP run seeds it. Appended LAST.

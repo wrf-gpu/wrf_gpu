@@ -1,4 +1,4 @@
-"""Observation operators H(x) on WRF history frames for the LETKF probe (lane a1-obs).
+"""Observation operators H(x) on WRF history frames for the LETKF probe (lane assimilation-obs).
 
 ``model_equivalents(obs, frames, geo) -> (N, n_obs)`` for ONE valid time. Host NumPy fp64.
 

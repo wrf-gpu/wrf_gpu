@@ -26,15 +26,15 @@ ROOT=Path(__file__).resolve().parents[1]
 def test_existing_mp52_ze_against_original_wrf_three_steps():
     """Existing P360 compiled policy, retaining the strict 3e-4 dBZ residuals."""
     from gpuwrf.physics.p3.column import step
-    fixture=ROOT/'proofs/s2_p3/fixtures/columns_mp52.npz'
+    fixture=ROOT/'proofs/evidence_4081f2790a/fixtures/columns_mp52.npz'
     manifest=json.loads((fixture.parent.parent/'columns_manifest.json').read_text())
     assert hashlib.sha256(fixture.read_bytes()).hexdigest()==manifest['files'][fixture.name]['sha256']
     with np.load(fixture) as f:data={k:f[k] for k in f.files}
     # Preserve P348/P360's registered original-WRF contraction spread. Never
     # replace the strict residual with a claim of exact numerical agreement.
-    spread_root=ROOT/'proofs/t_writer_p3_radar/P348_reference'
+    spread_root=ROOT/'proofs/evidence_940c5be611_p3_radar/P348_reference'
     reference=json.loads((spread_root/'manifest.json').read_text())
-    accepted=json.loads((ROOT/'proofs/s2_p3/qualification.json').read_text())
+    accepted=json.loads((ROOT/'proofs/evidence_4081f2790a/qualification.json').read_text())
     assert reference['files']['report.json']==accepted['gates']['WRF_contraction_init_control']['sha256']
     for name,sha in reference['files'].items():
         assert hashlib.sha256((spread_root/name).read_bytes()).hexdigest()==sha,name
@@ -93,8 +93,8 @@ def test_actual_adapter_retains_existing_ze_without_conversion(monkeypatch,nativ
 def test_c23_cpu_all_frames_held_publication_byte(tmp_path,series):
     """IO transcription only: actual original CPU outputs as held producer values."""
     from gpuwrf.io.wrfout_writer import prepare_wrfout_payload,write_prepared_wrfout
-    root=Path('<USER_HOME>/wrf_gpu2_lanes/v-prep/c23/cpu' if series=='raw' else
-              '<USER_HOME>/wrf_gpu2_lanes/t-p3fix/TP32/52a')
+    root=Path('<USER_HOME>/wrf_validation/evidence-689a1c6733/c23/cpu' if series=='raw' else
+              '<USER_HOME>/wrf_validation/evidence-78145c3b73/TP32/52a')
     files=sorted(root.glob('wrfout_d01_*'));assert len(files)==25
     state,grid,nl=synthetic_case(nx=42,ny=42,nz=44)
     nl.update(mp_physics=52)

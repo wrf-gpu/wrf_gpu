@@ -1,4 +1,0 @@
-t0502d01: registry verdict FAIL-new-class; NEW items 2
-  d01 QICE    @2026-05-03_07: flagged   93 (iv True) | GPU exact 0 True (ii) | CPU max 1.59e-08 cap 1e-10 (iii False) -> REAL FAIL
-  d01 QNICE   @2026-05-03_07: flagged  101 (iv True) | GPU exact 0 True (ii) | CPU max 1.26e+02 cap 1e+01 (iii False) -> REAL FAIL
-ANNEX FAIL

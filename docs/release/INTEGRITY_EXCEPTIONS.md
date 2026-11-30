@@ -39,7 +39,7 @@ for the degeneracy rule is planned for v0.3.1 and has not been applied to FINAL.
 
 Exact values, coverage, report hashes and the approval are preserved in
 [the evidence receipt](evidence/final_prod_integrity_exception.json). Original
-artifacts: `integrate/FINAL/scoring/final_prod_integrity_allframes.json`,
+artifacts: `evidence-196d9e011760/scoring/final_prod_integrity_allframes.json`,
 the earlier `final_prod_integrity.json`,
 `final_d01_vs_d5_24h.json`, `final_d02_vs_d5_24h.json`, and
-`b-thompson/NF07/canopy_13z{,_cells}.txt` under the lane artifact roots.
+`thompson-kernels/NF07/canopy_13z{,_cells}.txt` under the lane artifact roots.

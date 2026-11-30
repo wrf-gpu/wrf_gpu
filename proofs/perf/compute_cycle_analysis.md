@@ -1,6 +1,6 @@
 # Compute-Cycle Analysis of the GPU WRF Per-Step Forecast (Canary d02, RTX 5090)
 
-**Author:** opus frontrunner (`worker/opus/perf-analysis`)
+**Author:** opus frontrunner (`review-ref-53d5f7ac707a`)
 **Date:** 2026-05-30
 **Base commit:** `0a5b7b6` (manager HEAD)
 **Mode:** warmed per-step profiling of the coupled real-d02 operational forecast; profiler artifacts committed under `proofs/perf/`.
@@ -115,7 +115,7 @@ nsys profiled 36 warmed steps of the coupled real-d02 forecast (47.5 ms/step und
 
 ## 4. WHY fp32 gives ≈0× — the rigorous explanation
 
-This is the key paper result. fp32 was measured to give ~1.00× over fp64 (prior gate, `worker/opus/fp32-impl`). The roofline explains it without hand-waving:
+This is the key paper result. fp32 was measured to give ~1.00× over fp64 (prior gate, `review-ref-79bbeccabad9`). The roofline explains it without hand-waving:
 
 1. **fp32 only accelerates arithmetic-throughput-bound kernels — and this model has none.** The dycore AI is **0.40 FLOP/byte**, which is **146× below the fp32 roofline ridge of 58.5** and below even the fp64 ridge of 0.915. fp64 arithmetic is only **~8 % of fp64 peak** = a small fraction of the step. On GeForce Blackwell fp64 is 1/64 of fp32, so fp64 arithmetic *is* slow per-FLOP — but there are so few FLOPs per byte that the arithmetic is **not on the critical path**; the memory traffic + launch latency are. Speeding up arithmetic that is ~8 % of the cost cannot speed up the step.
 

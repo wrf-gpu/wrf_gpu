@@ -105,7 +105,7 @@ def test_committed_on_requires_device_and_commitment():
 
 def test_changed_dtype_after_cached_signature_still_rejected():
     # Same shape AND same byte size: PJRT's size check cannot catch it, only the
-    # contract can -> the memo key must carry the dtype (review-fastcall M2 mutant).
+    # contract can -> the memo key must carry the dtype (evidence-928aaa8e99 M2 mutant).
     f, carry, ref = _loaded()
     assert _equal(f(carry), ref)
     bad = dict(carry)

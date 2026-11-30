@@ -118,7 +118,7 @@ def test_native_store_binds_selected_program(case,tmp_path):
 
 def test_registry_metadata_matches_independent_inventory():
     from pathlib import Path
-    record=json.loads((Path(H.__file__).parents[3]/'proofs/w44_budget/receipts/P03_inventory.json').read_text())
+    record=json.loads((Path(H.__file__).parents[3]/'proofs/evidence_7cfdd8498c/receipts/P03_inventory.json').read_text())
     assert set(record['fields'])==set(METADATA)
     for name,metadata in METADATA.items():
         expected=record['fields'][name]
@@ -166,7 +166,7 @@ def test_writer_refuses_dropped_nonfinite_or_disabled_budget(case):
 @pytest.mark.parametrize('stream',['full','subset'])
 def test_edmf_off_omits_wrf_package_mynn_dmp_edmf(case,tmp_path,stream):
     # Registry.EM_COMMON:3190 package mynn_dmp_edmf bl_mynn_edmf==1 -> ztop_plume,maxmf,maxwidth:
-    # CPU-WRF history has none of the three on a bl_mynn_edmf=0 domain (critic cr-w44-budget F3).
+    # CPU-WRF history has none of the three on a bl_mynn_edmf=0 domain (critic evidence-d6adfe57ec F3).
     from gpuwrf.io.wrfout_writer import write_wrfout_netcdf
     from gpuwrf.io.mynn_budget_history import DMP_EDMF_HISTORY
     from test_m7_netcdf_writer import writer_authority

@@ -1,6 +1,6 @@
-"""Ensemble spread maintenance after the LETKF transform — OPT-IN (lane w41-da-ens; R3 items 4/5).
+"""Ensemble spread maintenance after the LETKF transform — OPT-IN (lane evidence-665ffe5cd2; R3 items 4/5).
 
-R3 (proofs/a1_da/R3_SPREAD.md) measured three defects: (a) RTPS 0.8 relaxes the posterior toward the RAW prior
+R3 (proofs/letkf/R3_SPREAD.md) measured three defects: (a) RTPS 0.8 relaxes the posterior toward the RAW prior
 spread, so a multiplicative prior inflation ρ applied inside the transform never reaches the written members
 (T2 prior 0.065 K, posterior 0.140 K without RTPS, 0.081 K with RTPS 0.8); (b) the 6-h forecasts lose 40–75 % of
 the T/V spread, so the deficit compounds cycle to cycle (ρ 2.35 → 3.06); (c) N = 10 sampling noise. This module

@@ -20,7 +20,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 HISTORICAL_CRITIC = (
     REPO
-    / ".agent/sprints/2026-07-30-v0250-m0-session-label-gpt-critic"
+    / 'validation_records/historical/evidence-94deee403dca'
     / "historical_evidence/test_m0_session_label_gpt_critic.py"
 )
 _historical = types.ModuleType("_m0_retired_gpt_critic_evidence")

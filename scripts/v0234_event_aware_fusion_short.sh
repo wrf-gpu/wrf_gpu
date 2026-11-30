@@ -16,7 +16,7 @@ short_nonce=${nonce:0:16}
 # the corrected probe with the MANAGER-ACCEPTED bounded terminal gate).
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 wrf_root=<USER_HOME>/src/wrf_pristine/WRF
-sprint_dir=$repo/.agent/sprints/2026-07-20-v0234-opus-b2-discriminator
+sprint_dir=$repo/evidence-d046dc08c414
 probe=$repo/scripts/v0234_event_aware_fusion_probe.py
 run_root=<DATA_ROOT>/wrf_gpu2/v0234_b2_event_aware_short_${short_nonce}
 probe_namespace=$run_root/probe

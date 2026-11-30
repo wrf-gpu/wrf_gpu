@@ -36,10 +36,10 @@ Default `sf_urban_physics=0` and `sf_lake_physics=0` remain implemented and unch
 - `tests/test_namelist_check.py`
 - `tests/test_scheme_catalog_fail_closed.py`
 - `tests/test_v022_g3city_urban_lake.py`
-- `proofs/v023/feature_sprints/G3_GPT_BRIEF.md`
-- `proofs/v023/feature_sprints/G3_DONE`
+- `proofs/v023/feature_evidence-12ea280db3d5`
+- `proofs/v023/feature_evidence-55365bbe6d10`
 - `proofs/v023/feature_sprints/g3_urban_lake_oracle_check.py`
-- `proofs/v023/feature_sprints/g3_urban_lake_fixture_manifest.yaml`
+- `proofs/v023/feature_evidence-be742877904b`
 - `proofs/v023/feature_sprints/g3_urban_lake_oracle_check.json`
 - `proofs/v023/feature_sprints/G3_REPORT.md`
 
@@ -54,8 +54,8 @@ taskset -c 4-31 env JAX_PLATFORMS=cpu JAX_PLATFORM_NAME=cpu CUDA_VISIBLE_DEVICES
   python proofs/v023/feature_sprints/g3_urban_lake_oracle_check.py
 
 taskset -c 4-31 env JAX_PLATFORMS=cpu JAX_PLATFORM_NAME=cpu CUDA_VISIBLE_DEVICES= \
-  python .agent/skills/building-wrf-oracles/scripts/validate_fixture_manifest.py \
-  proofs/v023/feature_sprints/g3_urban_lake_fixture_manifest.yaml
+  python evidence-5bb4f3127892 \
+  proofs/v023/feature_evidence-be742877904b
 
 taskset -c 4-31 env JAX_PLATFORMS=cpu JAX_PLATFORM_NAME=cpu CUDA_VISIBLE_DEVICES= \
   pytest -q tests/test_v022_g3city_urban_lake.py \
@@ -80,7 +80,7 @@ Results:
 ## Proof Objects
 
 - `proofs/v023/feature_sprints/g3_urban_lake_oracle_check.json`
-- `proofs/v023/feature_sprints/g3_urban_lake_fixture_manifest.yaml`
+- `proofs/v023/feature_evidence-be742877904b`
 - `proofs/v023/feature_sprints/G3_REPORT.md`
 
 ## Unresolved Risks

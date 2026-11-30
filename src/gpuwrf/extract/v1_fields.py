@@ -105,7 +105,7 @@ DEFINITIONS = {
     "v10_north": "f4: V10*COSALPHA + U10*SINALPHA",
     "wind_speed": "f4: hypot(u10_east, v10_north)",
     "wind_direction_from_deg": "f4: (degrees(atan2(-u10_east,-v10_north))+360)%360; NaN where wind_speed == 0 (calm)",
-    "ZNT": "carried State.roughness_m of the frame (current ZNT; same source as lane/z0bare --history-znt)",
+    "ZNT": "carried State.roughness_m of the frame (current ZNT; same source as lane/evidence-1b8ccf2ee3 --history-znt)",
     "WSPD10MAX": "WRF WSPD10MAX as written: max 10 m wind speed over the producer's reset window (see sampling; "
                  "AFWA severe also raises it towards the 1 km AGL wind where the step precipitation exceeds "
                  "50 mm/h); NOT_AVAILABLE without a producer; a model wind maximum, not an observed gust",

@@ -1,9 +1,0 @@
-{
-  "status": "KILLED_ASSERTION",
-  "mode": "radii",
-  "failed_test": "test_radiation_ignores_other_scheme_cammg_fields[8]",
-  "failures": 1,
-  "healthy_controls": 1,
-  "setup_errors": 0,
-  "platform": "cpu"
-}

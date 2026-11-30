@@ -3,7 +3,7 @@
 **Status:** UNBLOCKED (CPU setup-verify PASS). The full n=15 GPU campaign is the
 manager's next GPU step (command below).
 
-**Branch:** `worker/opus/v013-tost-wrfbdy` (base = `worker/opus/v0120-integration`
+**Branch:** `review-ref-0e70d8b0866c` (base = `review-ref-d3a82d6e98d9`
 tip `4347698d`).
 
 **Owned files (only these changed):**
@@ -169,7 +169,7 @@ cd <this worktree root>
 - Per-case proofs land in `proofs/v0120/powered_tost_n15/`; the aggregate TOST is
   `powered_tost_result.json` + `cell_level_stats.json`.
 
-**Merge recommendation:** merge `worker/opus/v013-tost-wrfbdy` into the v0.13
+**Merge recommendation:** merge `review-ref-0e70d8b0866c` into the v0.13
 integration branch once the GPU smoke (single case rc=0) confirms the forecast +
 score path; the CPU setup-verify alone unblocks the campaign but does not close
 the equivalence gate.

@@ -1,7 +1,0 @@
-{
-  "mode": "QUEUE_BEHIND_ACTIVE_PREDECESSOR",
-  "active_holder": "holder=t-c02nan pid=691774 since=2026-10-14T23:50:34Z token=gpuwrf-lock-691774-11652-1792021834762829013 cmd=timeout --kill-after=10 900 bash <DATA_ROOT>/wrf_gpu2/scratch/t-c02nan/TCN56_c64/pair_inside.sh",
-  "checked_utc": "2026-10-14T23:58:41.809009+00:00",
-  "P3_DONE_evidence": "MAIN MAILBOX23:39:07",
-  "TCN_status": "Active actual holder, not claimed complete"
-}

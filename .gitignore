@@ -1,7 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
+evidence_1d31a061f1/
 .mypy_cache/
 .ruff_cache/
 .venv/
@@ -70,11 +70,11 @@ data/
 !data/manifests/**
 
 # Dispatch bookkeeping (auto-generated per role per sprint by scripts/dispatch_role.sh)
-.agent/sprints/*/.worker-*
-.agent/sprints/*/.tester-*
-.agent/sprints/*/.reviewer-*
-.agent/sprints/*/.critical-review-*
-.agent/sprints/*/role-prompts/
+evidence-4722182d29bf*/.worker-*
+evidence-4722182d29bf*/.tester-*
+evidence-4722182d29bf*/.reviewer-*
+evidence-4722182d29bf*/.critical-review-*
+evidence-4722182d29bf*/role-prompts/
 
 # Claude Code scheduled-task lock
 .claude/scheduled_tasks.lock
@@ -86,12 +86,12 @@ data/
 # Agent/tooling sandboxes and local caches — NOT part of the release
 # (gitignore does not support trailing inline comments; keep patterns bare)
 # .codex/        Codex/GPT worker git worktrees (multi-GB scratch)
-# .claude/worktrees/  Claude Code agent git worktrees
+# evidence-964d4e9cf614  Claude Code agent git worktrees
 # .agents/       transient agent scratch dir
 # cache/         local tool cache (e.g. projects.json)
 # .gpuwrf-cache*/  any JIT/compile cache variant left in-tree
 .codex/
-.claude/worktrees/
+evidence-964d4e9cf614
 .agents/
 cache/
 .gpuwrf-cache*/

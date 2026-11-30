@@ -1,9 +1,0 @@
-{
-  "checked_utc": "2026-10-15T17:39:19Z",
-  "original_path": "<USER_HOME>/wrf_gpu2_lanes/v-prep/c08/input/namelist.input",
-  "original_sha256": "93238842ee599a49f0ba69168c63e77c33192bd05f765884052449506195a99e",
-  "observed_path": "<USER_HOME>/wrf_gpu2_lanes/v-prep/c08/provenance_incidents/20261015T1730Z_radar_symlink/namelist.input.observed",
-  "observed_sha256": "782aa4c7e14b2c3204e8815a194514b7f1a68015ca4bc148dc8511c38a69ac5a",
-  "stage_still_symlink": true,
-  "critic_wrote_foreign_reference": false
-}

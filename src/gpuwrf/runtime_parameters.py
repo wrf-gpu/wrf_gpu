@@ -205,7 +205,7 @@ def restart_static_namelist(namelist):
     return static_namelist(namelist)
 
 
-# WRF scope of each name (pristine Registry.EM_COMMON / module PARAMETERs; critic FIX-5, w44-docs 2026-10-24):
+# WRF scope of each name (pristine Registry.EM_COMMON / module PARAMETERs; critic FIX-5, evidence-6a2b88c24d 2026-10-24):
 # c_s, diff_6th_factor, dampcoef and zdamp are max_domains rconfig entries (one value per domain). w_crit_cfl is a
 # count-1 rconfig, w_alpha/w_beta are module_model_constants PARAMETERs and the five MYNN coefficients are
 # module_bl_mynnedmf PARAMETERs: one value for every domain. Differing per-domain values of those have no CPU-WRF

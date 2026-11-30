@@ -1,10 +1,10 @@
 # v0.20.0 fp32 INTEGRATION — merge fp32 onto the lowhang branch + harden
 
 Worker: fp32 integration (the v0.20.0 headline milestone). Branch
-`worker/integration/v020-fp32` in worktree `<USER_HOME>/src/wrf_gpu2_wt/v020-fp32-int`.
+`review-ref-1aa95b8f2bd5` in worktree `evidence-fdaaa53f897b`.
 
 Objective: integrate the verified perturbation-authoritative mixed-fp32 mode
-(`worker/codex/v020-s4` @ `f9d3fde7`) onto the low-hanging-fruit speed branch
+(`review-ref-855573a2cd3b` @ `f9d3fde7`) onto the low-hanging-fruit speed branch
 (`c696010d`), ADDITIVELY / opt-in, keeping `fp64_default` BIT-IDENTICAL, plus the
 two S4 path-forward hardening fixes. fp32 ADDITIVE/opt-in; `fp64_default` stays
 the runnable default; `main` untouched.
@@ -15,7 +15,7 @@ the runnable default; `main` untouched.
 
 - Base (HEAD of branch): `c696010d` — FINAL lowhang tip (cuda_async + host-RAM
   guard + async-output levers, COMBINED_DONE, 12h VRAM-flat PASS).
-- Merged: `worker/codex/v020-s4` @ `f9d3fde7` (mode
+- Merged: `review-ref-855573a2cd3b` @ `f9d3fde7` (mode
   `GPUWRF_ACOUSTIC_PRECISION_MODE=mixed_perturb_fp32_v020` + aggressive ADR-007
   fp32-gated matrix; two-model-verified).
 - Merge commit: `0c77c031`. Hardening commit on top: `b836a91b`.
@@ -259,7 +259,7 @@ dtype/HLO audit (§3.4): mixed carries the 4 acoustic perts float32 surviving a 
   / `GPUWRF_FORCE_FP64=0`); `fp64_default` is the byte-identical, default-runnable,
   fast default.
 
-### Branch lineage (commits on `worker/integration/v020-fp32`)
+### Branch lineage (commits on `review-ref-1aa95b8f2bd5`)
 `c696010d` (lowhang tip) → `0c77c031` (merge S4) → `b836a91b` (harden) →
 `2d875b59` (small_step_finish gate) → `ecd98f6d` (proofs) → `d5a929e8`
 (_refresh_grid_p_from_finished + PSFC gate — the PRIMARY bit-identity fix).

@@ -53,7 +53,6 @@ def small_step_finish_wrf(
         prep = prep.replace(**{name: jnp.asarray(getattr(prep, name), jnp.float32)
                               for name in prep.__dataclass_fields__
                               if name not in ("rk_step", "dt_rk", "entry_state")})
-    state = prep.entry_state
     u_work = _work_array(getattr(acoustic_out, "u"))
     v_work = _work_array(getattr(acoustic_out, "v"))
     w_work = _work_array(getattr(acoustic_out, "w"))
@@ -91,7 +90,16 @@ def small_step_finish_wrf(
     ph_perturbation = ph_work + prep.ph_save
     ww = _work_array(getattr(acoustic_out, "ww")) + prep.ww_save
     del ww
+    return _restore_prognostics(prep, u, v, w, theta, ph_perturbation, p_perturbation, mu_perturbation)
 
+
+def restore_finished_state(prep, u, v, w, theta, ph_work, p_perturbation, mu_perturbation):
+    """Assemble the model state from the native decoupled fields and acoustic work."""
+    return _restore_prognostics(prep, u, v, w, theta, ph_work + prep.ph_save, p_perturbation, mu_perturbation)
+
+
+def _restore_prognostics(prep, u, v, w, theta, ph_perturbation, p_perturbation, mu_perturbation):
+    state = prep.entry_state
     # v0.20 fp32 INTEGRATION bit-identity fix: choose the base-field source by
     # storage mode so fp64_default stays BYTE-IDENTICAL to the pre-S4 baseline
     # while the perturbation-authoritative fp32 mode stays cancellation-safe.

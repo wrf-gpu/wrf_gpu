@@ -11,6 +11,7 @@ wrong hunk counts, cross-file pollution) will fail the test.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -22,25 +23,26 @@ ROOT = Path(__file__).resolve().parents[1]
 PATCH_ROOT = ROOT / "external" / "wrf_savepoint_patch"
 SOLVE_EM_PATCH = PATCH_ROOT / "solve_em.F.patch"
 MODULE_SMALL_STEP_PATCH = PATCH_ROOT / "module_small_step_em.F.patch"
-CANONICAL_WRF = Path(
-    "/home/user/src/canairy_meteo/Gen2/artifacts/wrf_gpu_src/WRF"
-)
-SOLVE_EM_SRC = CANONICAL_WRF / "dyn_em" / "solve_em.F"
-MODULE_SMALL_STEP_SRC = CANONICAL_WRF / "dyn_em" / "module_small_step_em.F"
 
 
 def _build_minimal_tree(tmp_path: Path) -> Path:
     """Make a temporary copy of just the two patched WRF files."""
 
-    if not SOLVE_EM_SRC.exists() or not MODULE_SMALL_STEP_SRC.exists():
+    configured = os.environ.get("GPUWRF_CANONICAL_WRF")
+    if not configured:
+        pytest.skip("Set GPUWRF_CANONICAL_WRF to enable the canonical-source patch check")
+    canonical = Path(configured)
+    solve_em = canonical / "dyn_em" / "solve_em.F"
+    module_small_step = canonical / "dyn_em" / "module_small_step_em.F"
+    if not solve_em.is_file() or not module_small_step.is_file():
         pytest.skip(
             "Canonical WRF source not available at expected path "
-            f"{CANONICAL_WRF}; skipping patch-apply regression"
+            f"{canonical}; skipping patch-apply regression"
         )
     target = tmp_path / "wrf_canonical"
     (target / "dyn_em").mkdir(parents=True)
-    shutil.copy(SOLVE_EM_SRC, target / "dyn_em" / "solve_em.F")
-    shutil.copy(MODULE_SMALL_STEP_SRC, target / "dyn_em" / "module_small_step_em.F")
+    shutil.copy(solve_em, target / "dyn_em" / "solve_em.F")
+    shutil.copy(module_small_step, target / "dyn_em" / "module_small_step_em.F")
     return target
 
 

@@ -1,8 +1,0 @@
-CG01 rc 0
-CG02 rc 0
-CG03 rc 0
-CG04 rc 0
-CG05 rc 0
-CG06 rc 0
-CG07 rc 0
-CG08 rc 0

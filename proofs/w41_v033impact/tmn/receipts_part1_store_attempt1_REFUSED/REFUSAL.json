@@ -1,1 +1,0 @@
-{"attempt": 1, "result": "GuardRefused before any open", "non_allow": {"20260322": "DENY", "20260816": "DENY", "20260817": "DENY"}, "action": "replaced 0322->0327, 0816->0805 after drop_deny_days scan; W9N 0429 (DENY) replaced by 0316"}

@@ -13,10 +13,10 @@ from gpuwrf.tracers.pbl import tracer_pbl_tendency
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURE = ROOT / "proofs/u2_tracers/pbl_fixture.json"
+FIXTURE = ROOT / "proofs/evidence_922fe7ab32/pbl_fixture.json"
 MANIFEST = FIXTURE.with_suffix(".manifest.json")
 CASES = json.loads(FIXTURE.read_text())
-FMA_FIXTURE = ROOT / "proofs/u2_tracers/pbl_fma_fixture.json"
+FMA_FIXTURE = ROOT / "proofs/evidence_922fe7ab32/pbl_fma_fixture.json"
 
 
 def inputs(record):

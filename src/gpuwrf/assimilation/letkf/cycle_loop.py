@@ -1,4 +1,4 @@
-"""DA cycle loop: N d01 members per window in ONE process, analysis between windows (lane w41-da-cycle).
+"""DA cycle loop: N d01 members per window in ONE process, analysis between windows (lane evidence-242efd7251).
 
 Layout under ``out`` (every directory is new; nothing is overwritten)::
 
@@ -13,7 +13,7 @@ Layout under ``out`` (every directory is new; nothing is overwritten)::
 Window 0 is shared by every arm (all arms start from the same initial ensemble): it runs once per member,
 checkpointed in the first restart-seam arm's stream when there is one. Arms:
 ``zero_update`` (the control arm: each member restarts from its own background frame through the same
-file seam, i.e. analysis == background) and ``letkf`` (the a1-da/w41-da-core analysis CLI on the member
+file seam, i.e. analysis == background) and ``letkf`` (the letkf/evidence-c4d0ae21de analysis CLI on the member
 frames with the arm's observation/parameter config; it writes the next-window cases itself).
 
 Member forecasts run in this process through :class:`member_driver.MemberDriver` (executables shared
@@ -21,7 +21,7 @@ across members, arms and windows). Analyses and case writing are host-only and r
 process (``JAX_PLATFORMS=cpu``): they never touch the GPU, and the case admission refuses any other
 backend. Every case of the loop is written through ``write_cycle_case`` with the same ``forcing_hours``,
 so every window, arm and seam carries the same wrfbdy record count and shares ONE step program (the record
-count is a program shape until the w41-bdyrec fix).
+count is a program shape until the evidence-9da73978a9 fix).
 
 Seams: ``file`` (default) restarts each member from its analysis wrfinput (the port re-initialises held
 physics, as WRF does from a wrfinput). ``restart`` keeps each member's model state: the analysis increment
@@ -480,7 +480,7 @@ def zero_update(spec_path: Path) -> int:
         fields = {name: frames[name] for name in names}
         manifest = write_member_cycle(paths, fields, spec["t_a"], spec["template_wrfinput"], spec["source_case"],
                                       int(spec["hours"]), spec["out"], member_ids=labels,
-                                      extra_provenance={"arm": "zero_update", "lane": "w41-da-cycle"})
+                                      extra_provenance={"arm": "zero_update", "lane": "evidence-242efd7251"})
     print("manifest", manifest, flush=True)
     return 0
 
@@ -522,7 +522,7 @@ def letkf_step(spec_path: Path) -> int:
 # ----------------------------------------------------------------------------- CLI
 
 def register(subparsers) -> None:
-    """Mount ``cycle`` and ``members`` under the ``gpuwrf da`` parser (w41-da-core owns ``da``)."""
+    """Mount ``cycle`` and ``members`` under the ``gpuwrf da`` parser (evidence-c4d0ae21de owns ``da``)."""
     from .member_driver import add_members_arguments, members_command
 
     cycle = subparsers.add_parser(

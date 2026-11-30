@@ -16,7 +16,7 @@ import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi"
+SPRINT = REPO / 'validation_records/historical/evidence-6008695ff781'
 MODEL_FILE = REPO / "src/gpuwrf/runtime/operational_mode.py"
 
 
@@ -65,7 +65,7 @@ def test_mask_balance_and_orthogonality(audit_mod):
 
 
 def test_mask_sign_hashes_match_frozen_plan(audit_mod):
-    plan = json.loads((REPO / ".agent/sprints/2026-07-18-v0234-conditioning-ensemble-gpt/ensemble-plan.json").read_text())
+    plan = json.loads((REPO / 'validation_records/historical/evidence-51262257cd2a/ensemble-plan.json').read_text())
     shapes = {"U": (44, 93, 112), "V": (44, 94, 111)}
     for mask_id, spec in audit_mod.MASK_SPECS.items():
         for v in ("U", "V"):

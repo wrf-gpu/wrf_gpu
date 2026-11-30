@@ -26,7 +26,7 @@ from scripts import v0234_v10_rootcause_step200 as step200
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-21-v0234-gpt-v10-rootcause"
+SPRINT = ROOT / "evidence-e88ef7b8d279"
 OUT = SPRINT / "COLD_STEP0_ANCHOR_REPAIR.json"
 BLOCKER = SPRINT / "COLD_STEP0_ANCHOR_REPAIR_BLOCKER.json"
 BASE_COMMIT = "1bfee4e94be5c614051563678d62e5293bb5426a"

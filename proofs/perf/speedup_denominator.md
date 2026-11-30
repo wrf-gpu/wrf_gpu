@@ -8,7 +8,7 @@
 > and `docs/PERFORMANCE.md`). This file is retained as a dated historical
 > record — its multipliers are **NOT** current v0.14 claims.
 
-**Author:** opus frontrunner (`worker/opus/speedup-denominator`)
+**Author:** opus frontrunner (`review-ref-2c0c662468e4`)
 **Date:** 2026-05-30
 **Mode:** READ-ONLY analysis of existing WRF timing logs. No new WRF runs, no GPU, no forecast. `taskset -c 0-3`.
 **Purpose:** Replace the hand-waved "~50–85×" v0.1.0 speedup claim with a real, falsifiable number and explicit caveats.

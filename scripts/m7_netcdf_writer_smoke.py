@@ -28,7 +28,7 @@ from gpuwrf.io.wrfout_writer import (
 from gpuwrf.io.gen2_accessor import Gen2GridSpec
 
 
-SPRINT_DIR = ROOT / ".agent/sprints/2026-05-27-m7-netcdf-writer"
+SPRINT_DIR = ROOT / "evidence-4e5350a7eb90"
 DEFAULT_REFERENCE = Path(
     "<DATA_ROOT>/canairy_meteo/runs/wrf_l3/"
     "20260525_18z_l3_24h_20260526T221207Z/"

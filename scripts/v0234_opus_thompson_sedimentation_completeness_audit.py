@@ -149,7 +149,7 @@ def build_audit() -> dict[str, Any]:
 
 def main() -> int:
     out_path = Path(__file__).resolve().parents[1] / (
-        ".agent/sprints/2026-07-21-v0234-opus-late-ni-fix/COMPLETENESS_AUDIT.json"
+        "evidence-3ef7002404fc"
     )
     audit = build_audit()
     audit["canonical_sha256"] = canonical_sha256(audit)

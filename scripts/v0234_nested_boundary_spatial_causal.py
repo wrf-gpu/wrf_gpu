@@ -19,7 +19,7 @@ from netCDF4 import Dataset
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SPRINT_DIR = REPO_ROOT / ".agent/sprints/2026-07-13-v0234-nested-boundary-science-repair"
+SPRINT_DIR = REPO_ROOT / "evidence-75432ae8c9c2"
 DEFAULT_OUTPUT = SPRINT_DIR / "spatial-causal-proof.json"
 
 CASE_ROOT = Path(
@@ -437,7 +437,7 @@ def build_proof() -> dict[str, Any]:
                 "v10_scope": "V10 remains separate from the step-9315 Ni mechanism; this proof links only its 15:00 drift to the broad boundary-driven trajectory change.",
             },
             "generation": {
-                "command": "python scripts/v0234_nested_boundary_spatial_causal.py --output .agent/sprints/2026-07-13-v0234-nested-boundary-science-repair/spatial-causal-proof.json",
+                "command": "python scripts/v0234_nested_boundary_spatial_causal.py --output evidence-cc36c20378ea",
                 "jax_imported": False,
                 "gpu_commands_run": 0,
             },

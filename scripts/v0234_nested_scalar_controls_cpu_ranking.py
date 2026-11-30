@@ -26,7 +26,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-scalar-controls-cpu-ranking-proof.json"
 FAILURE = SPRINT / "nested-scalar-controls-cpu-ranking-blocker.json"
 NAMELIST_CACHE = Path("/tmp/v0234-scalar-controls-d03-namelist-dc3fecdd.pkl")
@@ -345,7 +345,7 @@ def main() -> int:
         audits: dict[str, Any] = {}
         manifests: dict[str, Any] = {}
         for name, namelist in configs.items():
-            print(f"SCALAR_CONTROLS_RANK {name} lower/compile/dispatch", flush=True)
+            print(f"SCALAR_CONTROLS_RANK {name} lower/compile and dispatch", flush=True)
             result, audit = _run_arm(runtime, jax, jnp, carry, namelist, clock)
             arms[name] = result
             audits[name] = audit

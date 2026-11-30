@@ -9,7 +9,7 @@ precision_reference: "fp64"
 generation_command: "python scripts/generate_analytic_fixtures.py --seed 0 --out fixtures/samples/"
 external_uri: null
 sample_slice_path: "fixtures/samples/analytic-column-thermo-v1.npz"
-git_commit: "worker/gpt/m1-analytic-fixtures"
+git_commit: "review-ref-d9ca9525f672"
 license_notes: "Analytic synthetic fixture generated in-repository; no external data license."
 variables:
   -

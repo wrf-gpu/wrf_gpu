@@ -1,7 +1,7 @@
 """History TKE_PBL = each PBL's held shared array (WRF Registry.EM_COMMON:1230, Z, rh).
 
 v0.4.0 composites wrote TKE_PBL = 0 for MYJ/QNSE/BouLac/CAM-UW/GBM while original CPU-WRF
-varies (proofs/w41_shinhongtke/PBL_TKE_HISTORY_PINS.json). Port conventions: MYJ/QNSE hold
+varies (proofs/evidence_59512bc6f1/PBL_TKE_HISTORY_PINS.json). Port conventions: MYJ/QNSE hold
 q2 = 2*TKE in State.qke (WRF TKE_MYJ = 0.5*Q2K), BouLac/GBM/Shin-Hong hold TKE, CAM-UW holds
 its interface TKE (nz+1) in carry.camuw_pbl. The unused Z top keeps the allocation zero.
 """
@@ -84,7 +84,7 @@ def test_producer_tke_reaches_held_qke(bl, monkeypatch):
     assert np.asarray(out.qke, np.float32).tobytes() == expect.tobytes()
 
 
-# Original CPU-WRF lead-0 TKE_PBL bytes (v-prep composites, every mass cell; Z top 0):
+# Original CPU-WRF lead-0 TKE_PBL bytes (evidence-689a1c6733 composites, every mass cell; Z top 0):
 # c03 MYJ / c28,c29,c89 CAM-UW 0x3e4ccccd (.2), c06,c57 BouLac 0x38d1b717 (1e-4).
 WRF_LEAD0 = {2: np.frombuffer(bytes.fromhex('cdcc4c3e'), np.float32)[0],
              8: np.frombuffer(bytes.fromhex('17b7d138'), np.float32)[0],

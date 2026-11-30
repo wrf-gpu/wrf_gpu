@@ -19,7 +19,7 @@ from gpuwrf.extract.request import load_request, require_resume_policy
 
 from . import oracle
 
-SWISS = Path(os.environ.get("V50_SWISS_CASE", "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu"))
+SWISS = Path(os.environ.get("V50_SWISS_CASE", "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu"))
 
 
 def swiss_frames(n=3):

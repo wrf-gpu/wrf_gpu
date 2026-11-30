@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-gpt-gpu-arm"
+SPRINT = REPO / "evidence-a1799bc7956f"
 PROOF = SPRINT / "proof.json"
 CONTRACT = SPRINT / "CONTRACT.md"
 ANALYSIS = SPRINT / "gpu-cpu-ladder-analysis.json"
@@ -19,16 +19,16 @@ MERGER = REPO / "scripts/v0234_dycore_suboperator_gpt_gpu_merge.py"
 MERGER_TEST = REPO / "tests/test_v0234_dycore_suboperator_gpt_gpu_merge.py"
 AUDIT = (
     REPO
-    / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+    / "evidence-66775e425a9b"
     "dycore-suboperator-runner-cpu-proof.json"
 )
 LAUNCHER = (
     REPO
-    / ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+    / "evidence-66775e425a9b"
     "dycore-suboperator-ladder-exact-launch-command.sh"
 )
 LOCK_WRAPPER = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2/scripts/with_gpu_lock.sh"
+    "evidence-1ec4a194eee1"
 )
 LINEAGE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
@@ -136,7 +136,7 @@ def main() -> None:
         "execution": {
             "exact_launcher": tracked_file(LAUNCHER),
             "actual_launcher_entry": (
-                "bash .agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+                "bash evidence-66775e425a9b"
                 "dycore-suboperator-ladder-exact-launch-command.sh"
             ),
             "launcher_exit_code": 0,

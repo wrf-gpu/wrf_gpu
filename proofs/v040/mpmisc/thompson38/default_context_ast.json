@@ -1,8 +1,0 @@
-{
-  "scope": "Default None-context source AST equivalence after static specialization; regression proof only, no fidelity claim",
-  "baseline": "0e864dcb8",
-  "candidate": "ab20bdbf6",
-  "exact": true,
-  "before_sha256": "6dd63da6b96db951ef26e915b7248ce61801ff964b6679a518bac582d4690f0e",
-  "after_sha256": "6dd63da6b96db951ef26e915b7248ce61801ff964b6679a518bac582d4690f0e"
-}

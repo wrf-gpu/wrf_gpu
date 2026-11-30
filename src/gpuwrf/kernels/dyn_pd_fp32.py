@@ -62,7 +62,7 @@ def _upwind(q_im1, q_i, cr):
 
 
 class _Grid:
-    """Gather helpers over whole-array refs (b-core dyn_flux_fp32 style)."""
+    """Gather helpers over whole-array refs (dynamics-core dyn_flux_fp32 style)."""
 
     def __init__(self, r, s, k, y, x, valid, nz, ny, nx):
         self.r, self.s, self.k, self.y, self.x, self.valid = r, s, k, y, x, valid

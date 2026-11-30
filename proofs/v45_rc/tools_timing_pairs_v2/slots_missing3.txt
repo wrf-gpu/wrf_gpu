@@ -1,4 +1,0 @@
-CASE|WN3_0227|--domains-from-namelist --emit-initial-history
-O2|O|24|540|8|0
-N3|N|24|540|8|0
-O3|O|24|540|8|0

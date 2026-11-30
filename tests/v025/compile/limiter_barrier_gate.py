@@ -1,7 +1,7 @@
 """Direct-Python CPU/GPU byte gate for the PD limiter compile barrier.
 
 Run outside pytest's v025 CPU conftest. Requires real-history fixtures built by
-b_core/build_savepoints.py plus the corresponding CPU-WRF history. Regression
+dynamics_core/build_savepoints.py plus the corresponding CPU-WRF history. Regression
 against the unchanged limiter arithmetic; this is not a WRF fidelity oracle.
 """
 import argparse,importlib.util,sys,json,time,statistics,os

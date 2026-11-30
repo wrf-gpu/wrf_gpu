@@ -82,6 +82,7 @@ from gpuwrf.runtime.domain_tree import (
     with_live_child_boundary_config,
 )
 from gpuwrf.io.namelist_binding import bind_namelist_options
+from gpuwrf.io.namelist_parser import NamelistInput
 from gpuwrf.runtime.operational_mode import (
     OperationalNamelist,
     _advance_chunk,
@@ -170,6 +171,8 @@ class NestedPipelineConfig:
     runtime_parameters: Path | None = None
     # Opt-in host-side in-run extract (gpuwrf.extract.request.ExtractRequest); None = OFF.
     extract: Any = None
+    # Host-only snapshot of a separate native nested namelist, common to all batch lanes.
+    namelist_input: NamelistInput | None = None
 
 
 def domain_names_for(max_dom: int) -> tuple[str, ...]:
@@ -887,6 +890,8 @@ def _load_domains(
     *,
     _init_kernel_call=None,
     record_windows: bool = True,
+    aux4_sources=None,
+    skip_init_radiation: bool = False,
 ) -> tuple[
     DomainHierarchy,
     dict[str, DomainBundle],
@@ -910,8 +915,19 @@ def _load_domains(
     promotion inside the run is impossible by construction.
     """
 
-    from gpuwrf.io.cammg_config import validate_input_dir
-    validate_input_dir(config.input_dir)
+    from gpuwrf.io.cammg_config import validate_input_dir, validate_selection
+    from gpuwrf.io.gen2_accessor import Gen2Run
+    selected = getattr(config, "namelist_input", None)
+    run_dir = Path(config.input_dir)
+    if selected is None:
+        validate_input_dir(config.input_dir)
+        admission_run = Gen2Run(run_dir)
+        selection = {}
+    else:
+        validate_selection(selected.options)
+        admission_run = Gen2Run(run_dir, namelist_input=selected)
+        admission_run.require_namelist_compatible(names)
+        selection = {"namelist_input": selected}
     grid_admission = None
     if getattr(config, "surface_controls", None) is not None:
         # Grid-locked control files: refuse a changed grid against THIS case dir before any init (no silent OFF).
@@ -920,11 +936,9 @@ def _load_domains(
     if _init_kernel_call is None:
         from gpuwrf.integration.init_kernels import InitKernelCache
         _init_kernel_call = InitKernelCache()
-    run_dir = Path(config.input_dir)
     if len(names) > 1:
-        from gpuwrf.io.gen2_accessor import Gen2Run
         from gpuwrf.io.namelist_check import refuse_single_domain_mp_nested, refuse_unqualified_nested_options
-        raw_namelist = Gen2Run(run_dir).namelist
+        raw_namelist = admission_run.namelist
         from gpuwrf.io.nesting_options import admit_feedback
         from gpuwrf.io.nesting_options import resolve_nesting_options
         from gpuwrf.io.stochastic_config import stochastic_nesting_refusals
@@ -941,19 +955,26 @@ def _load_domains(
             refuse_unwired_feedback(raw_namelist, names)
         refuse_single_domain_mp_nested(raw_namelist, len(names))
         refuse_unqualified_nested_options(raw_namelist, len(names))
-    from gpuwrf.io.gen2_accessor import Gen2Run
     from gpuwrf.io.qnse_admission import refuse_qnse_sea_ice
-    admission_run = Gen2Run(run_dir)
     for name in names:
         refuse_qnse_sea_ice(admission_run, name, _domain_physics_int(admission_run, "bl_pbl_physics", name, 5))
+    # evidence-433e1dd668 locks (EVIDENCE-433E1DD668-03..08) on every nested/native starter path, not only the CLI (host-only module):
+    # after the older admission refusals, before any case or array is built.
+    from gpuwrf.io.namelist_locks import require_namelist_locks
+    require_namelist_locks(admission_run.namelist, tuple(names), feedback=getattr(config, "feedback", None))
     # Build the root case first so we share its Gen2Run for namelist/grid metadata.
-    root_case = build_replay_case(run_dir, domain=names[0], standalone=True)
+    root_case = build_replay_case(run_dir, domain=names[0], standalone=True, **selection)
     run = root_case.run
     from gpuwrf.io.nesting_options import resolve_nesting_options
     nesting = resolve_nesting_options(run.namelist, feedback=config.feedback)
     dt_by_domain = _dt_by_domain(run, names)
     aux_dt_by_domain = _dt_by_domain(run, names, exact=True)
     aux_run_seconds = Fraction(str(config.hours)) * 3600
+    root_name = names[0]
+    root_step_count = _steps_by_domain(config.hours, dt_by_domain, (root_name,))[root_name]
+    # A fractional CLI duration such as --minutes 1.8 can round just above
+    # the stop time. Aux4 must exclude the alarm on the last output boundary.
+    aux4_run_seconds = root_step_count * aux_dt_by_domain[root_name]
 
     run_start = _coerce_run_start(str(root_case.metadata["run_start_label"]))
     edges: list[DomainNest] = []
@@ -965,9 +986,12 @@ def _load_domains(
 
     bundles: dict[str, DomainBundle] = {}
     initial_carries: dict[str, Any] = {}
+    init_radiation_skip_report: dict[str, str] = {}
     loaded_cases: dict[str, Any] = {names[0]: root_case}
     meta: dict[str, Any] = {"domains": {}, "edges": [edge.__dict__ for edge in edges],
                             "nesting": nesting}
+    if selected is not None:
+        meta["namelist_input"] = selected.receipt()
 
     for name in names:
         if name == names[0]:
@@ -992,6 +1016,7 @@ def _load_domains(
                     edge.child in names and wrf_nest_opens_with_parent_start(run, name, edge.child)
                     for edge in hierarchy.children(name)
                 ),
+                **selection,
             )
             parent_dt = dt_by_domain[parent]
         loaded_cases[name] = case
@@ -1060,7 +1085,7 @@ def _load_domains(
                     if value > 0:
                         raise ValueError(f"full land history requires inactive {option}; got {value}")
             noahmp_land, noahmp_static, noahmp_init_meta = build_noahmp_land_state(
-                run_dir, name
+                run_dir, name, **selection,
             )
             from gpuwrf.io.noahmp_mmf import selected as mmf_selected, load_mmf
             if mmf_selected(run.namelist):
@@ -1125,7 +1150,7 @@ def _load_domains(
             topo_shading=_domain_physics_int(run, "topo_shading", name, 0),
             slope_rad=slope_rad,
         )
-        # v0.3.4 P0 (o1-nlbind): bind every namelist.input scheme selection
+        # v0.3.4 P0 (evidence-d69ca80d5b): bind every namelist.input scheme selection
         # (mp/bl/sfclay/ra_lw/ra_sw/cu/urban/lake) and the &dynamics damping/
         # filter/diffusion knobs; <=v0.3.3 silently ran from_grid's defaults.
         # Absent keys keep the values above (release namelists: same program).
@@ -1150,6 +1175,10 @@ def _load_domains(
             # mp38 DOUBLE Thompson-hail tables as device-resident traced operands (not baked HLO constants).
             from gpuwrf.physics.thompson_hail.tables import bind_thompson_hail_tables
             namelist = bind_thompson_hail_tables(namelist)
+        if int(namelist.mp_physics) == 8:
+            # GPUWRF_THOMPSON_TABLE_ARGS: one shared device copy of the Thompson tables as traced operands (flag off: unchanged).
+            from gpuwrf.physics.thompson_table_operands import bind_thompson_table_operands
+            namelist = bind_thompson_table_operands(namelist)
         if int(namelist.mp_physics) == 11:
             from gpuwrf.physics.cammg.registry import warn_configuration
             warn_configuration(namelist.cu_physics,namelist.shcu_physics)
@@ -1225,15 +1254,21 @@ def _load_domains(
             namelist=dataclass_replace(namelist,noahmp_land=None)
         if name == names[0]:
             namelist = _root_boundary_cadence_override(namelist, case.metadata, run.namelist)
-        from gpuwrf.io.lower_boundary_setup import load_checked_lower_boundary
+        from gpuwrf.io.lower_boundary_setup import load_checked_lower_boundary, lower_boundary_path
+        from gpuwrf.runtime import operational_mode as _aux4_op
+        # rnd 28.11 (option a, condition 3): the aux4-active path runs only where
+        # the root Noah seam is active for this domain; absent predicate = refused.
+        _aux4_seam = getattr(_aux4_op, "_use_root_noah_seam", None)
         lower_boundary = load_checked_lower_boundary(
             run_dir, run.namelist, name,
             run_start=run_start, dt_s=aux_dt_by_domain[name], shape=state.t_skin.shape,
-            run_seconds=aux_run_seconds,
+            run_seconds=aux4_run_seconds,
+            checkpoint_sources=aux4_sources,
+            seam_active=bool(_aux4_seam(namelist)) if _aux4_seam is not None else False,
         )
         if lower_boundary is not None:
             namelist = dataclass_replace(namelist, lower_boundary=lower_boundary)
-        # grid_fdda=1 analysis nudging (lane o2-fdda): wrffdda_d0N auxinput10 records + &fdda options.
+        # grid_fdda=1 analysis nudging (lane evidence-d72b560b65): wrffdda_d0N auxinput10 records + &fdda options.
         from gpuwrf.io.wrffdda import load_grid_fdda
         fdda_inputs = load_grid_fdda(
             run_dir, run.namelist, name, run_start=run_start, dt_s=aux_dt_by_domain[name],
@@ -1281,18 +1316,32 @@ def _load_domains(
                                         noahmp_mmf_opt_inf=mmf_initial.opt_inf)
             carry = carry.replace(noahmp_mmf=mmf_initial)
         if noahmp_land is not None:
-            initial_surface_rad, initial_full_rad = noahmp_initial_rad(
-                carry.state, namelist, land_state=noahmp_land, _with_diagnostics=True,
-                _kernel_call=_init_kernel_call,
-            )
+            init_radiation_seeded = None
+            if skip_init_radiation:  # GPUWRF_SKIP_INIT_RADIATION (integration/init_radiation_skip.py)
+                from gpuwrf.integration.init_radiation_skip import zero_seed
+                try:
+                    init_radiation_seeded = zero_seed(
+                        lambda st, land, nl=namelist: noahmp_initial_rad(st, nl, land_state=land, _with_diagnostics=True),
+                        carry.state, noahmp_land)
+                    init_radiation_skip_report[name] = "skipped"
+                except Exception as exc:  # abstract trace failed: keep the solve
+                    init_radiation_skip_report[name] = f"solve kept: {type(exc).__name__}: {exc}"[:300]
+            if init_radiation_seeded is not None:
+                initial_surface_rad, initial_full_rad = init_radiation_seeded
+            else:
+                initial_surface_rad, initial_full_rad = noahmp_initial_rad(
+                    carry.state, namelist, land_state=noahmp_land, _with_diagnostics=True,
+                    _kernel_call=_init_kernel_call,
+                )
             from gpuwrf.coupling.topographic_shadow import preserve_initial_height
             initial_full_rad = preserve_initial_height(carry.radiation_diagnostics, initial_full_rad)
             carry = carry.replace(
                 noahmp_land=noahmp_land, noahmp_rad=initial_surface_rad,
                 radiation_diagnostics=(initial_full_rad if carry.radiation_diagnostics is not None else None),
             )
-            from gpuwrf.diagnostics.census import count_work
-            carry = carry.replace(census=count_work(carry.census, "radiation_init_calls"))
+            if init_radiation_seeded is None:
+                from gpuwrf.diagnostics.census import count_work
+                carry = carry.replace(census=count_work(carry.census, "radiation_init_calls"))
             from gpuwrf.runtime.operational_state import (  # noqa: PLC0415
                 history_instep_diag_enabled,
                 seed_history_diagnostics,
@@ -1351,6 +1400,8 @@ def _load_domains(
                 else "live parent boundary package (build_child_boundary_package)"
             ),
             "wrfbdy_path": case.metadata.get("boundary", {}).get("wrfbdy_path"),
+            **({"aux4_source": str(lower_boundary_path(run_dir, run.namelist, name))}
+               if lower_boundary is not None else {}),
             "qke_coldstart": case.metadata.get("qke_coldstart", {}),
             "live_nest_base_init": case.metadata.get("live_nest_base_init", {}),
             "grid": case.metadata.get("grid", {}),
@@ -1405,6 +1456,8 @@ def _load_domains(
         from gpuwrf.nesting.initial_feedback import initialize_two_way_domains
         meta["initial_feedback"]=initialize_two_way_domains(
             hierarchy,bundles,initial_carries,run,nesting,kernel_call=_init_kernel_call)
+    if skip_init_radiation:
+        meta["init_radiation_skip"] = init_radiation_skip_report
     return hierarchy, bundles, meta, run_start, dt_by_domain, initial_carries
 
 
@@ -1858,9 +1911,18 @@ def _load_batched_domains(
     dict[str, tuple[tuple[Any, Any, Any] | None, ...]],
 ]:
     input_dirs = _resolve_batch_input_dirs(config, batch_size)
-    from gpuwrf.io.cammg_config import validate_input_dir
-    for input_dir in dict.fromkeys(input_dirs):
-        validate_input_dir(input_dir)
+    from gpuwrf.io.cammg_config import validate_input_dir, validate_selection
+    selected = getattr(config, "namelist_input", None)
+    if selected is None:
+        for input_dir in dict.fromkeys(input_dirs):
+            validate_input_dir(input_dir)
+    else:
+        from gpuwrf.io.gen2_accessor import Gen2Run
+
+        validate_selection(selected.options)
+        # Admit every actual member before initializing the first.
+        for input_dir in dict.fromkeys(input_dirs):
+            Gen2Run(input_dir, namelist_input=selected).require_namelist_compatible(names)
     _admit_batch_control_locks(config, names, input_dirs)
     loaded = []
     loaded_by_path = {}
@@ -3019,7 +3081,7 @@ class _PerDomainWrfoutWriter:
 
     wants_carry = True
     _extract = None  # gpuwrf.extract.collector.ExtractCollector when --extract-spec is set
-    stochastic_phase = None  # _StochasticHistoryPhase when a stochastic carry is nested (v50-stoch FIX5)
+    stochastic_phase = None  # _StochasticHistoryPhase when a stochastic carry is nested (evidence-2270df6687 FIX5)
 
     def history_view(self, name: str, own_step: int, carries: Any, own_steps: Any) -> Any:
         """Carry the writer receives at a history boundary (domain_tree.maybe_output hook)."""
@@ -3039,6 +3101,7 @@ class _PerDomainWrfoutWriter:
         perf_timers: _NestedOutputPerfTimers | None = None,
         output_pipeline: "OutputPipeline | None" = None,
         initial_lands: dict[str, Any] | None = None,
+        namelist_input: NamelistInput | None = None,
     ) -> None:
         self.output_dir = output_dir
         self.input_dir = Path(input_dir)
@@ -3089,7 +3152,7 @@ class _PerDomainWrfoutWriter:
 
         self._surface_diagnostics_for_output = _surface_diagnostics_for_output
         self._merge_output_diagnostics = _merge_output_diagnostics
-        run = Gen2Run(input_dir)
+        run = Gen2Run(input_dir) if namelist_input is None else Gen2Run(input_dir, namelist_input=namelist_input)
         self.writer_diagnostics: dict[str, dict[str, Any]] = {}
         self.writer_static_latlon_metadata: dict[str, Any] = {}
         self.domain_authorities = {}
@@ -3201,7 +3264,7 @@ class _PerDomainWrfoutWriter:
                     fields[field] = np.zeros(shape, dtype=np.float32)
             # WRF history "T" is th_phy_m_t0 (Registry irhd): read from wrfinput and only re-derived
             # from t_2/qv by the first phy_prep, so nest adjust_tempqv never reaches the lead-zero T
-            # (CPU-WRF WN3 nest T == wrfinput T bitwise; THM/QVAPOR carry the adjustment; fid-q2 R01).
+            # (CPU-WRF WN3 nest T == wrfinput T bitwise; THM/QVAPOR carry the adjustment; evidence-44968f439a R01).
             if "T" in initial.variables:
                 value = np.asarray(np.ma.filled(initial.variables["T"][0], np.nan))
                 if value.shape != shape or not np.all(np.isfinite(value)):
@@ -3477,6 +3540,13 @@ class _PerDomainWrfoutWriter:
                 from gpuwrf.coupling.ruc_surface_hook import ruc_history_fields
                 diagnostics = dict(diagnostics or {})
                 diagnostics.update(ruc_history_fields(carry.ruc_land, namelist.ruc_static))
+            lower_history = {}
+            if getattr(namelist, "lower_boundary", None) is not None:
+                from gpuwrf.io.lower_boundary import lower_boundary_history
+                records = getattr(namelist, "record_windows", None)
+                lower_history = (records.lower_boundary_history(own_step) if records is not None and records.aux
+                                 else lower_boundary_history(namelist.lower_boundary, own_step))
+            water_lai = lower_history.pop("LAI", None)
             if noahmp_land is not None and name in getattr(self, "_land_history_inputs", {}):
                 from gpuwrf.io.land_history import land_history_diagnostics
                 initial_land = self._land_history_initial.get(name)
@@ -3489,15 +3559,13 @@ class _PerDomainWrfoutWriter:
                     noahmp_land, initial_land, self._land_history_inputs[name],
                     own_step=int(own_step), history=getattr(carry, "land_history", None),
                     water_sst=(state.t_skin if getattr(namelist, "lower_boundary", None) is not None else None),
+                    water_lai=water_lai,
                 )
                 diagnostics = dict(diagnostics or {})
                 diagnostics.update(land_fields)
                 diagnostics.update(getattr(carry, "energy_accumulators", None) or {})
-            if getattr(namelist, "lower_boundary", None) is not None:
-                from gpuwrf.io.lower_boundary import lower_boundary_history
-                records = getattr(namelist, "record_windows", None)
-                diagnostics.update(records.lower_boundary_history(own_step) if records is not None and records.aux
-                                   else lower_boundary_history(namelist.lower_boundary, own_step))
+            if lower_history:
+                diagnostics.update(lower_history)
             if getattr(carry,'ocean',None) is not None:
                 from gpuwrf.coupling.ocean_surface_hook import history as ocean_history
                 diagnostics=dict(diagnostics or {},**ocean_history(carry.ocean))
@@ -3741,7 +3809,7 @@ def lead_zero_stochastic_carries(names, initial_carries, tree, bundles):
 class _StochasticHistoryPhase:
     """Original-WRF phase of forced child stochastic leaves at every later child history frame.
 
-    Generalizes the lead-zero view (``lead_zero_stochastic_carries``, critic FIX v50-stoch F2) to
+    Generalizes the lead-zero view (``lead_zero_stochastic_carries``, critic FIX evidence-2270df6687 F2) to
     history frames whose valid time is also a parent step start (GPU arm 11.11, G12): original WRF
     writes a child's history inside ``integrate(child)`` AFTER the parent's next solve and the
     parent->child SINT force-down (frame/module_integrate.F:375,393-430), whereas the scheduler emits
@@ -3919,8 +3987,12 @@ def _nested_event_tail_cap_from_env(default: int = 4096) -> int:
 
 
 def _admit_cammg_inputs(config: NestedPipelineConfig) -> None:
-    from gpuwrf.io.cammg_config import target_backend, validate_input_dir
+    from gpuwrf.io.cammg_config import target_backend, validate_input_dir, validate_selection
     if target_backend() == "cpu":
+        return
+    selected = getattr(config, "namelist_input", None)
+    if selected is not None:
+        validate_selection(selected.options)
         return
     for input_dir in dict.fromkeys(_resolve_batch_input_dirs(config, _batch_ensemble_size_from_env())):
         validate_input_dir(input_dir)
@@ -3950,7 +4022,8 @@ def execute_nested_pipeline(config: NestedPipelineConfig) -> dict[str, Any]:
         # Preserve the existing coverage-first refusal for resumed extensions,
         # including when the supplied generation itself does not exist (E142).
         for input_dir in config.batch_input_dirs or (config.input_dir,):
-            require_wrfbdy_coverage(input_dir, config.hours, domain="d01")
+            require_wrfbdy_coverage(input_dir, config.hours, domain="d01",
+                                    namelist_input=getattr(config, "namelist_input", None))
         require_resume_policy(config.resume_checkpoint)
         from gpuwrf.runtime.restart_store import RestartStore, require_resume_history
         require_resume_history(RestartStore(
@@ -3968,7 +4041,7 @@ def execute_nested_pipeline(config: NestedPipelineConfig) -> dict[str, Any]:
                                    _resolve_batch_input_dirs(config, _batch_ensemble_size_from_env()))
     prefetch_handles = []
     try:
-        from gpuwrf.dfi.driver import apply_dfi_prepass  # &dfi_control TDFI (o2-dfi)
+        from gpuwrf.dfi.driver import apply_dfi_prepass  # &dfi_control TDFI (evidence-b061767413)
 
         config, dfi_report = apply_dfi_prepass(config)
         payload = _execute_nested_pipeline(config, _prefetch_handles=prefetch_handles)
@@ -4088,6 +4161,7 @@ def _execute_nested_pipeline(
 
     overall_start = time.perf_counter()
     batch_size = _batch_ensemble_size_from_env()
+    selected = getattr(config, "namelist_input", None)
     restart_enabled = config.checkpoint_dir is not None or config.resume_checkpoint is not None or config.branch_from is not None
     from gpuwrf.timeseries.runtime import require_supported_run
     from gpuwrf.streams.runtime import require_supported_run as require_stream_run
@@ -4102,8 +4176,11 @@ def _execute_nested_pipeline(
         raise ValueError("end-time extension requires a resume checkpoint")
     from gpuwrf.io.wrfbdy_coverage import require_wrfbdy_coverage
 
-    for input_dir in config.batch_input_dirs or (config.input_dir,):
-        require_wrfbdy_coverage(input_dir, config.hours, domain=names[0])
+    coverage_dirs = (config.batch_input_dirs or (config.input_dir,)) if selected is None else (
+        _resolve_batch_input_dirs(config, batch_size)
+    )
+    for input_dir in dict.fromkeys(coverage_dirs):
+        require_wrfbdy_coverage(input_dir, config.hours, domain=names[0], namelist_input=selected)
     prefetch_report = {"enabled": bool(config.aot_prefetch), "domains": {}}
     prefetch_started = None
     if config.aot_prefetch and batch_size == 1:
@@ -4128,6 +4205,7 @@ def _execute_nested_pipeline(
     batch_noahmp_arrays: dict[str, tuple[tuple[Any, Any, Any] | None, ...]] = {}
     batch_input_dirs: tuple[Path, ...] = (Path(config.input_dir),)
     batch_run_starts: tuple[datetime, ...] = ()
+    aux4_sources = {} if restart_enabled else None
     if batch_size > 1:
         (
             hierarchy,
@@ -4142,9 +4220,15 @@ def _execute_nested_pipeline(
             batch_noahmp_arrays,
         ) = _load_batched_domains(config, names, batch_size=batch_size)
     else:
-        hierarchy, bundles, meta, run_start, dt_by_domain, initial_carries = _load_domains(
-            config, names
-        )
+        from gpuwrf.integration.init_radiation_skip import requested as _init_radiation_skip_requested
+        if _init_radiation_skip_requested(config)[0]:  # the other branch calls the load as before
+            hierarchy, bundles, meta, run_start, dt_by_domain, initial_carries = _load_domains(
+                config, names, aux4_sources=aux4_sources, skip_init_radiation=True
+            )
+        else:
+            hierarchy, bundles, meta, run_start, dt_by_domain, initial_carries = _load_domains(
+                config, names, aux4_sources=aux4_sources
+            )
         batch_run_starts = (run_start,)
 
     # Preserve initialized water-tile values before restart replaces the carries.
@@ -4167,7 +4251,8 @@ def _execute_nested_pipeline(
             config.checkpoint_max_bytes, config.checkpoint_max_generations,
             config.checkpoint_reserve_bytes,
         )
-        restart_identity = nested_identity(config, bundles, run_start)
+        restart_identity = nested_identity(config, bundles, run_start,
+                                           **({"aux4_sources": aux4_sources} if aux4_sources else {}))
         if len(names)>1 and meta.get('nesting',{}).get('feedback'):
             from gpuwrf.io.feedback_restart import configuration as feedback_configuration
             restart_identity['feedback_schema']={name:feedback_configuration(
@@ -4214,7 +4299,8 @@ def _execute_nested_pipeline(
     root_steps = total_steps_by_domain[root]
     from gpuwrf.io.gen2_accessor import Gen2Run
 
-    cadence_run = Gen2Run(Path(config.input_dir))
+    cadence_run = (Gen2Run(config.input_dir) if selected is None else
+                   Gen2Run(config.input_dir, namelist_input=selected))
     timeseries = None
     if (Path(config.input_dir) / "tslist").is_file():
         from gpuwrf.timeseries.runtime import prepare_time_series
@@ -4339,6 +4425,7 @@ def _execute_nested_pipeline(
                     async_writer=async_writer,
                     perf_timers=perf_timers,
                     output_pipeline=output_pipeline,
+                    namelist_input=selected,
                     initial_lands={name: jax.tree.map(lambda x: x[lane], land)
                                    for name, land in writer_initial_lands.items()},
                 )
@@ -4355,6 +4442,7 @@ def _execute_nested_pipeline(
             async_writer=async_writer,
             perf_timers=perf_timers,
             output_pipeline=output_pipeline,
+            namelist_input=selected,
             initial_lands=writer_initial_lands,
         )
     for domain, latlon_meta in writer.writer_static_latlon_metadata.items():
@@ -4377,6 +4465,7 @@ def _execute_nested_pipeline(
         writer._extract = ExtractCollector(
             config.extract, run_start=run_start, input_dir=Path(config.input_dir),
             resumed=restart_snapshot is not None,
+            namelist_input=selected,
             plans={name: plan_for(name, bundles[name].namelist, dt_by_domain[name],
                                   history_interval_minutes[name], output_alarm_schedule[name],
                                   bool(config.emit_initial_history),

@@ -57,8 +57,8 @@ re-lowers the fused nest.
 *[Gate driver: `scripts/gate_n114_n122.py`; CPU treedef tests:
 `tests/test_operational_namelist_cache_key.py` (9/9). The cold/warm cache_delta
 verdict is recorded in the v0.20.1 release-prep acceptance matrix (release-prep
-tree). Code: branch `worker/opus/v0201-nest-prep`, merged into
-`worker/integration/v0201`.]*
+tree). Code: branch `review-ref-dfe3a45a418e`, merged into
+`review-ref-ce1f3ee7dfd6`.]*
 
 ### #122 — opt-in compact training-ready nest output
 
@@ -80,7 +80,7 @@ disk cost:
   and sample-buildable. CPU coverage: **10/10 green**
   (`tests/test_v0201_training_output_subset.py`).
 
-*[Code: branch `worker/opus/v0201-nest-prep`. CPU coverage:
+*[Code: branch `review-ref-dfe3a45a418e`. CPU coverage:
 `tests/test_v0201_training_output_subset.py` (10/10). Default-path byte-identity +
 the real-nest subset validation are recorded in the v0.20.1 release-prep acceptance
 matrix.]*

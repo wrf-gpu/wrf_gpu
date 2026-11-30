@@ -5,7 +5,7 @@ which remains pending manager scheduling. No host callback runs inside a column.
 On CUDA the column is compiled by STOCK Triton 3.6 and launched by jaxlib
 triton_kernel_call (KernelCallCompilerParams, kernels/_triton_kernel_call.py):
 XLA's bundled Triton (in-graph and PJRT-plugin compiler) miscompiles this kernel
-on sm_120 to zero precipitation (t-rainnc/t-cammgws).
+on sm_120 to zero precipitation (evidence-8aed7e08f2/evidence-672e0b1147).
 """
 import math
 import numpy as np

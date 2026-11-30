@@ -1,9 +1,0 @@
-{
-  "source": "fb748a456",
-  "changed_during_bootstrap": [
-    ".agent/kernel/lanes/t-qhmass.notes.md"
-  ],
-  "model_src_data_runner_unchanged": true,
-  "scope": "bookkeeping-only notes corrected; no numerical code/input mutation; reuse under exact-source rule",
-  "snapshot_clean_before_first_completed_step": true
-}

@@ -1,8 +1,0 @@
-{
-  "scope": "Independent rescore of producer port_jit2.npy, not fresh model execution",
-  "port_sha256": "d30e24b8780d43b013d13a2e8fbe15806e1493c54b78c4fdd6886fda4053699f",
-  "exact_two_spacing_excess": 0,
-  "envelope_only_excess": 243,
-  "consumed_nonfinite": 0,
-  "cases": 218
-}

@@ -1,14 +1,14 @@
-"""Frozen ORIGINAL-WRF witnesses for the cycling initialization (w44-warmstart F3a, E39/E202).
+"""Frozen ORIGINAL-WRF witnesses for the cycling initialization (evidence-296ac056bd F3a, E39/E202).
 
 Reference values come only from compiled, unedited WRF Fortran (never from JAX):
-- rebalance_cycl (dyn_em/start_em.F:2259-2544) via proofs/w44_warmstart/rebalance_oracle.py
+- rebalance_cycl (dyn_em/start_em.F:2259-2544) via proofs/evidence_296ac056bd/rebalance_oracle.py
   on real cloudy columns (cycled May d01 input; Swiss CPU-WRF 12Z with QC/QR/QI/QS/QG),
   use_theta_m = 0 and 1. Comparison = that oracle's frozen rule + the measured BYTE identity.
 - MYNN cycling init (module_bl_mynnedmf.F driver :618-747 + mym_initialize) via
-  proofs/w44_warmstart/mynn_init_oracle.py: the WS11 40-case witness plus 24 real Swiss
+  proofs/evidence_296ac056bd/mynn_init_oracle.py: the WS11 40-case witness plus 24 real Swiss
   ice+snow cases (qi>0 and qs>0 in every column). Comparison = the frozen WS11 gate LIMITS
-  of proofs/w44_warmstart/compare_mynn_init.py under its AVX/no-FMA XLA:CPU condition.
-Provenance: tests/data/w44_warmstart/f3a_wrf_witnesses.json (generator alongside).
+  of proofs/evidence_296ac056bd/compare_mynn_init.py under its AVX/no-FMA XLA:CPU condition.
+Provenance: tests/data/evidence_296ac056bd/f3a_wrf_witnesses.json (generator alongside).
 """
 from __future__ import annotations
 
@@ -22,13 +22,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-DATA = Path(__file__).resolve().parent / "data" / "w44_warmstart"
+DATA = Path(__file__).resolve().parent / "data" / "evidence_296ac056bd"
 NPZ = DATA / "f3a_wrf_witnesses.npz"
 META = json.loads((DATA / "f3a_wrf_witnesses.json").read_text())
 MOIST = tuple(META["rebalance"]["moist"])
 REBAL_CASES = tuple(META["rebalance"]["cases"])
 MYNN_SETS = tuple(META["mynn_init"]["sets"])
-# proofs/w44_warmstart/compare_mynn_init.py LIMITS (frozen WS11 gate; not a new tolerance).
+# proofs/evidence_296ac056bd/compare_mynn_init.py LIMITS (frozen WS11 gate; not a new tolerance).
 LIMITS = {"QKE_relative_median": 1e-4, "EL_atol": 1e-3, "EL_rtol": 2e-3, "QSQ_atol": 2e-12, "QSQ_rtol": 2e-3}
 # The lane gate condition: XLA:CPU without FMA (gfortran build has no FMA contraction).
 XLA_CPU_CONDITION = "--xla_cpu_max_isa=AVX"
@@ -86,7 +86,7 @@ def mynn_candidates(witness, tmp_path_factory):
 
     source = Path(gpuwrf.__file__).resolve().parents[1]
     env = {k: v for k, v in os.environ.items() if not k.startswith("GPUWRF_") and k != "XLA_FLAGS"}
-    # Release-default resolution (FAST_DEFAULTS unset) like the lane/critic gate runs;
+    # Release-default resolution (FAST_DEFAULTS unset) like the evidence-20a4d0c371ff gate runs;
     # flags must precede the JAX import, hence a separate process (E152: explicit source).
     env.update(JAX_PLATFORMS="cpu", GPUWRF_JAX_CACHE="0", XLA_FLAGS=XLA_CPU_CONDITION, PYTHONPATH=str(source),
                PYTHONDONTWRITEBYTECODE="1")

@@ -3,7 +3,7 @@
   "reviewed_candidate": "1a9da66b2",
   "fixed_product_commit": "147031eef",
   "main_base": "3675eddf8",
-  "critic_verdict": "<USER_HOME>/wrf_gpu2_lanes/rv-s2-sas/VERDICT.md",
+  "critic_verdict": "<USER_HOME>/wrf_validation/evidence-229761df3f/VERDICT.md",
   "critic_verdict_sha256": "0b97939b1426ea2d5d629e220b4505838fea2a979f43dff8498065556ae9e2de",
   "boundary_fix": {
     "scope": [
@@ -300,9 +300,9 @@
     }
   },
   "default_identity": {
-    "src": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/snapshot",
-    "om": "<USER_HOME>/wrf_gpu2_lanes/s2-sas/snapshot/src/gpuwrf/runtime/operational_mode.py",
-    "case": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu",
+    "src": "<USER_HOME>/wrf_validation/evidence-dd0d906484/snapshot",
+    "om": "<USER_HOME>/wrf_validation/evidence-dd0d906484/snapshot/src/gpuwrf/runtime/operational_mode.py",
+    "case": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu",
     "exec_steps": 0,
     "interpret_exec": false,
     "fast_defaults": "<unset=1>",

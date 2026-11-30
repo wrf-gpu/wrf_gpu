@@ -1,4 +1,0 @@
-Oct 14 22:40:13 user-battlestation systemd[5765]: Started run-p230001-i303146.scope - [systemd-run] /usr/bin/taskset -c 12,13,28,29 nice -n 19 timeout 900 python -m pytest -q -p proofs.t_u10erestart.pytest_memory tests/test_v013_operational_smoke.py tests/test_v060_physics_dispatch.py --basetemp <USER_HOME>/wrf_gpu2_lanes/t-u10erestart/pytest --junitxml=<USER_HOME>/wrf_gpu2_lanes/t-u10erestart/UR11_physics_shared.xml.
-Oct 14 22:42:55 user-battlestation systemd[5765]: run-p230001-i303146.scope: The kernel OOM killer killed some processes in this unit.
-Oct 14 22:42:55 user-battlestation systemd[5765]: run-p230001-i303146.scope: Failed with result 'oom-kill'.
-Oct 14 22:42:55 user-battlestation systemd[5765]: run-p230001-i303146.scope: Consumed 4min 3.358s CPU time over 2min 41.567s wall clock time, 6G memory peak.

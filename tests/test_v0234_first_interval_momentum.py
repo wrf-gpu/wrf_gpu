@@ -22,7 +22,7 @@ from scripts import v0234_first_interval_momentum_runner_profile as profile
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi"
+SPRINT = REPO / 'validation_records/historical/evidence-0f53b9b1b120'
 BUNDLE_SHA = "470e6111d516479bed4bc0c3b2be1007bb082afd"
 
 

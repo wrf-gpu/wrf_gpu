@@ -36,13 +36,13 @@ CACHE_INVENTORY = Path(__file__).resolve().parent / 'W1C_CACHE_INVENTORY.json'
 CACHE_INVENTORY_SHA = '45e11e3c2091c65769f254a127e918e5a3be6f3c7a03e60831d092ccbf734d7d'
 CACHE_ADDED_AFTER_PRIME = 10
 C_PARAMS_SHA = '5ab3f61665204e7350d291848e9abc9a8335544f4d0717e0b36b0884997664d6'
-LANE = Path('<USER_HOME>/wrf_gpu2_lanes/v46-icvariant')
-DATA = Path('<DATA_ROOT>/wrf_gpu2/scratch/v46-icvariant')
+LANE = Path('<USER_HOME>/wrf_validation/evidence-be18207bc4')
+DATA = Path('<DATA_ROOT>/wrf_gpu2/scratch/evidence-be18207bc4')
 OUTPUT_ROOT = DATA / 'W1C_1L_20261031'      # pinned layout (LAYOUT.json); raw = <OUTPUT_ROOT>/<our_id>/wrfout
 PHASES = ['preflight', 'member1', 'member2', 'member3', 'member4', 'halt']
 TAG = 'W1C_1L_V1'
-SCREEN4_C_RECEIPTS = {'20260219_18z': '<DATA_ROOT>/wrf_gpu2/scratch/v45-waveops/W1A_SCREEN4_20261030/MEMBER_1_DONE.json',
-                      '20260530_18z': '<DATA_ROOT>/wrf_gpu2/scratch/v45-waveops/W1A_SCREEN4_20261030/MEMBER_2_DONE.json'}
+SCREEN4_C_RECEIPTS = {'20260219_18z': '<DATA_ROOT>/wrf_gpu2/scratch/evidence-fd8a73b828/W1A_SCREEN4_20261030/MEMBER_1_DONE.json',
+                      '20260530_18z': '<DATA_ROOT>/wrf_gpu2/scratch/evidence-fd8a73b828/W1A_SCREEN4_20261030/MEMBER_2_DONE.json'}
 from w1c_disk import GPU_SECONDS_TOTAL_CAP, SIC_PAIR_CAP, MEMBER_CAP
 from w1c_disk import (MEMBER_RAW_GIB, MARGIN_GIB, MEMBER_FLOOR_GIB, PRIVATE_PEAK_GIB, MEMBER_SETUP_S, WAIT_POLL_S,
                       RAW_JOURNAL, DiskFloorTimeout, wait_for_floor, run_rows)
@@ -266,7 +266,7 @@ def main():
             return 0.0
         waited = wait_for_floor(lambda: shutil.disk_usage('<DATA_ROOT>').free / q.GIB, MEMBER_FLOOR_GIB,
                                 lambda: min(deadline - time.monotonic(), end - 300 - time.time()))
-        # window re-check after any wait (v46-seqharden lesson): the clock moved, the member must still fit
+        # window re-check after any wait (evidence-2f6fe475f9 lesson): the clock moved, the member must still fit
         q.require(time.time() + MEMBER_CAP + MEMBER_SETUP_S <= end - 300 and
                   time.monotonic() + MEMBER_CAP + MEMBER_SETUP_S <= deadline, 'W1c window/deadline exhausted after disk wait')
         expiry = re.findall(r'^expires-utc:\s*(.+)$', Path(f"/tmp/wrf_gpu2_run_approvals/{a['gpu_label']}.lease").read_text(), re.M)

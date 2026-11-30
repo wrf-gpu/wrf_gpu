@@ -21,7 +21,7 @@ from gpuwrf.validation.tier2 import make_ideal_grid
 from test_v0110_wrfrst_netcdf import _state
 from test_m7_netcdf_writer import writer_authority
 
-FIXTURE = Path(__file__).resolve().parents[1] / "proofs/u2_diag/precipitation_oracle.json"
+FIXTURE = Path(__file__).resolve().parents[1] / "proofs/evidence_5bea44a8e2/precipitation_oracle.json"
 
 
 @pytest.mark.parametrize("compiled", [False, True])
@@ -213,7 +213,7 @@ def test_actual_nested_history_callback_transcribes_buckets(tmp_path,own_step):
 @pytest.mark.parametrize("subset",[None,("PREC_ACC_C","PREC_ACC_NC","SNOW_ACC_NC")])
 def test_written_history_fields(case,tmp_path,full,subset):
     from gpuwrf.io.wrfout_writer import write_wrfout_netcdf
-    metadata=json.loads((Path(__file__).resolve().parents[1]/"proofs/u2_diag/history_metadata.json").read_text())["fields"]
+    metadata=json.loads((Path(__file__).resolve().parents[1]/"proofs/evidence_5bea44a8e2/history_metadata.json").read_text())["fields"]
     grid,nl,carry=case
     path=tmp_path/"wrfout"
     write_wrfout_netcdf(carry.state,grid,nl,path,domain="d02",domain_authority=writer_authority(grid),lead_hours=.5,

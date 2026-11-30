@@ -13,7 +13,7 @@ from gpuwrf.backends import pallas as pl
 
 TX = 4
 # Band-sum kernel: 8 columns x 16 g lanes = 128 elements = one per thread at the default 4 warps
-# (TX = 4 leaves half the threads replicated); bitwise == TX 4 on GPU (lever-phys LP02, d01/d02 day/night).
+# (TX = 4 leaves half the threads replicated); bitwise == TX 4 on GPU (evidence-0bebef9e34 LP02, d01/d02 day/night).
 TX_SUMS = 8
 
 

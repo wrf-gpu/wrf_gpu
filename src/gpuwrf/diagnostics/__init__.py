@@ -1,6 +1,6 @@
 """Comprehensive diagnostic harness for the operational forecast loop.
 
-See ``.agent/sprints/2026-05-28-diagnostic-harness/design.md`` for the
+See ``evidence-79ad476671f7`` for the
 schema, operator list, invariant list, and overhead budget.
 
 The harness is **opt-in** via a static-argname ``diagnostic_on: bool`` flag so

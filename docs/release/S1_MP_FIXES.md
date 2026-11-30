@@ -23,7 +23,7 @@ previous-microphysics values, converts to microns, applies WRF's land/ocean
 and ice fallbacks, and retains the existing snow optics cutoff. Restart stores
 all three active fields and refuses an incomplete active radius carry.
 
-Evidence lives in proofs/s1_mpfix: the small tracked fixtures, source hashes,
+Evidence lives in proofs/evidence_f28020e796: the small tracked fixtures, source hashes,
 caller forwarding seals, generation scripts, and tolerance manifest. NSSL
 and WSM7 retain their existing pristine column oracle gates. The new Thompson
 fixture includes both calc_effectRad and the final mp_gt_driver clamps.
@@ -58,13 +58,13 @@ therefore remains refused. No tolerance or mask was changed to admit it.
 
 All four remain refused for nesting, with measured reasons in the admission
 error and catalog. Evidence and original-reference hashes are bound in
-proofs/s1_mpfix/NESTED_ADMISSION.json. Small negative amplitudes alone do not
+proofs/evidence_f28020e796/NESTED_ADMISSION.json. Small negative amplitudes alone do not
 establish the upstream mechanism or satisfy F2.
 
 The pre-existing WSM7 density/thickness caller audit also remains open:
 its adapter passes a dry-density EOS result as DEN, whereas WRF's microphysics
 caller passes the dry moist_physics_prep_em 1./(al+alb) (not phy_prep's (1+qv)/ALT;
-correction t-classd 2026-10-15), and its dz uses g=9.80665 instead of WRF physics g=9.81.
+correction evidence-7a57fa3f6e 2026-10-15), and its dz uses g=9.80665 instead of WRF physics g=9.81.
 These inputs were not changed here; the column/radius qualification does
 not establish complete literal caller parity.
 
@@ -82,7 +82,7 @@ stays 24,992 bytes, compile changes 7.747 to 8.357 s and warm median 0.458 to
 branches and shared CPU work prevent attributing these differences to speed
 improvement; these measurements only bound the changed CPU artifacts.
 
-Independent s1-gpuqual receipts use the exact physics candidate 3e70f3b4b,
+Independent evidence-12deadf4aa receipts use the exact physics candidate 3e70f3b4b,
 the official GPU lock, and active radius mediation for mp=24/28. Each Swiss
 42x42 case completed 24 h. The subsequent matched original CPU-WRF scores
 fail mp=24/40 and leave mp=28 incomplete, as detailed below. Cold walls include concurrent CPU/IO work and
@@ -96,8 +96,8 @@ are not an S1 warm benchmark or a comparison against pre-fix performance.
 
 The transpose instruction bound is 500. These flags are disclosed under
 wave S1's experimental-scheme policy; release defaults retain the hard E41
-gate. Original receipts: s1-gpuqual/mp{24,28,40}/gpu_run.json and
-e41/wave_gate.json under <USER_HOME>/wrf_gpu2_lanes/.
+gate. Original receipts: evidence-12deadf4aa/mp{24,28,40}/gpu_run.json and
+e41/wave_gate.json under <USER_HOME>/wrf_validation/.
 
 The matched 25-frame original-WRF science gate first fails RAINNC for mp=24
 at hour 12 (RMSE 1.3609 mm, bound 1 mm), and for mp=40 at hour 13
@@ -108,4 +108,4 @@ Mp=28 has no scored numerical failure, but seven missing original fields
 INCOMPLETE. These independent results do not establish the cause of the
 rainfall errors and do not qualify any of these schemes for release.
 Hashes and exact first failures from their grid_gate.json receipts are
-preserved in proofs/s1_mpfix/EXTERNAL_GPU_RECEIPTS.json.
+preserved in proofs/evidence_f28020e796/EXTERNAL_GPU_RECEIPTS.json.

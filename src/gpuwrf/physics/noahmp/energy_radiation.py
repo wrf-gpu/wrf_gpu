@@ -139,7 +139,7 @@ def snow_age(dt, tg, sneqvo, sneqv, tauss, p: "TwoStreamParams"):
 
 
 def _class_alb_arg(dt):
-    """WRF REAL EXP argument -0.01*DT/3600.0 (module_sf_noahmplsm.F:3261), per operation in REAL (w44-constfold).
+    """WRF REAL EXP argument -0.01*DT/3600.0 (module_sf_noahmplsm.F:3261), per operation in REAL (evidence-59c80ecaa4).
 
     Only a host-scalar DT is refolded (the CPU/XLA path); a traced DT (the GPU Noah-MP radiation kernel) already
     evaluates it in REAL and is returned unchanged. Called inside the EXP so (ALBOLD-0.55) is traced first, as before.

@@ -1,6 +1,6 @@
 # wrf_gpu
 
-[![Version](https://img.shields.io/badge/version-v0.5.2-2ea44f)](release_notes/RELEASE_NOTES_v0.5.2.md)
+[![Version](https://img.shields.io/badge/version-v0.6.0-2ea44f)](release_notes/RELEASE_NOTES_v0.6.0.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-user%20guide-informational)](https://wrf-gpu.github.io/wrf_gpu/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
@@ -9,47 +9,39 @@
 
 `wrf_gpu` rewrites WRF v4 ARW dynamics and physics in JAX, XLA and Pallas.
 It reads WPS/`real.exe` inputs and `namelist.input`, and writes WRF NetCDF
-history for your existing tools. The goal is faster regional forecasting
-with less energy per forecast hour.
+history for your existing tools. It aims to use less time and energy per forecast hour.
 
-v0.5.2 checks scheduled input against WRF's clock and adds opt-in
-nudging and MYNN restart controls.
 
 [First forecast](#your-first-forecast-in-three-steps) ·
 [User guide](https://wrf-gpu.github.io/wrf_gpu/) ·
 [Published support matrix (v0.4.4)](docs/release/SUPPORT_MATRIX_v0.4.4.md) ·
 [Validation](docs/release/VALIDATION_v0.4.0.md) ·
-[Release notes](release_notes/RELEASE_NOTES_v0.5.2.md)
+[Release notes](release_notes/RELEASE_NOTES_v0.6.0.md)
 
 `wrf_gpu` is an independent project, not WRF itself, and is not affiliated
 with or endorsed by UCAR/NCAR.
 
-## What's new in v0.5.2
+## What's new in v0.6.0
 
-- **Catch mis-timed input early.** Missing scheduled SST or nudging
-  timestamps are reported at setup.
-- **Keep or reset turbulence.** MYNN restart experiments can preserve
-  or neutralize selected subgrid fields.
-- **Target nudging.** An opt-in mask can limit nudging to the north and
-  east inflow region above a MYNN boundary-layer buffer.
-- **Reuse warm caches across dates.** The release checks include a
-  48-hour input case.
+- **Pressure and clouds follow WRF more closely.** The acoustic solver
+  honors the namelist's hypsometric option. Supported RRTMG starts use
+  WRF's first-call cloud fraction when the input contains hydrometeors.
+- **Nested runs honor your chosen namelist.** A file passed with
+  `--namelist` now sets the nested model's configuration.
+- **Less work per forecast.** Boundary tiles, scalar updates, Thompson
+  microphysics and the RRTMG cloud mask use revised kernels. Eligible
+  starts can skip the initial radiation call when no lead-zero frame is
+  requested.
 
-[Release notes and measurement scope](release_notes/RELEASE_NOTES_v0.5.2.md) · [Known issues](KNOWN_ISSUES.md)
+[Release notes](release_notes/RELEASE_NOTES_v0.6.0.md) · [Known issues](KNOWN_ISSUES.md)
 
-## Tune WRF for your region: inverse modelling
+## Tune WRF for your region
 
-The RE-Toolkit tests whether local surface or physics settings move simulated
-wind and temperature toward your observations. Ensemble Kalman inversion
-updates land-class surface multipliers within your bounds; changing these
-values reuses the compiled programs.
-
-Surface controls have Swiss GPU/CPU-WRF response checks; the inverse estimator
-has **synthetic-twin tests only**. Real-station calibration and forecast
-improvement are unproven. Hold out dates and stations: forcing or sampling
-errors can mimic parameter errors.
-[Workflow and limits](docs/regional_optimization.md#continuous-parameters-experimental) ·
-[Surface-control evidence](docs/surface_params.md#ensemble-kalman-inversion-scaffold-synthetic-tests-only-in-v041)
+Compare forecasts with stations and test [surface parameters](docs/surface_params.md)
+on held-out dates. The bundled physics list applies to v0.4.x.
+Physics selection and continuous ensemble Kalman inversion require a
+list qualified for the installed version and are unavailable in v0.6.0.
+[Regional tuning guide](docs/regional_optimization.md#availability-in-v060)
 
 ## Your first forecast in three steps
 
@@ -76,24 +68,22 @@ have not been compared with CPU-WRF.
 
 ## Why wrf_gpu
 
-- **Fast.** Regional benchmarks and matched version timings are shown below.
-- **Faithful to WRF.** Every release is compared field by field with the
-  original Fortran WRF run from the same inputs, against limits fixed in
-  advance.
-- **Fits your WRF workflow.** Same inputs, same namelist, same output format.
-  Fixed nests, checkpoint and restart are supported.
-- **Broad physics.** More than 80 WRF physics options run on the GPU,
-  including the common operational suites.
-- **Many forecasts per card.** A memory-aware launcher runs ensembles and
-  independent cases side by side on one GPU.
-- **Tune your region.** Compare with stations, try surface parameters and
-  physics choices, and check the result on held-out dates.
+- **Checked against WRF.** Each release compares hourly fields with original
+  Fortran WRF on the same inputs, against preset limits.
+- **Fits existing WRF workflows.** Use the same inputs, namelist and outputs.
+  Fixed nests and checkpoint restart are supported.
+- **Broad physics.** More than 80 WRF options run on the GPU.
+- **Many forecasts per card.** Run independent cases and ensembles side by side.
 
 ## Speed and energy
 
 Measured on an **RTX 5090** with a **Ryzen 9 9950X** host. A fair version
 comparison uses the same case, session and timing window. Stepping excludes
 startup; time to the last output includes it.
+
+**v0.6.0 vs v0.5.2** on matched runs. Warm wall time ‹speed %›,
+device memory ‹VRAM %›, host RSS ‹RSS %› and cold compile ‹compile %›.
+[Cases and timing windows](release_notes/RELEASE_NOTES_v0.6.0.md#speed-memory-and-compile-time).
 
 **v0.4.6:** stepping N/O 1.0020, S=0.0416, upper bound 1.0436<1.10: no
 resolved speed change. VRAM 0.9959×; RSS 1.0003×. Cold-minus-warm compile
@@ -254,9 +244,9 @@ gpuwrf run --input-dir /path/to/case --output-dir runs/my_case \
   --domains-from-namelist --hours 24
 ```
 
-**Nested runs.** Put settings in `<input-dir>/namelist.input`. Separate
-`--namelist` files are ignored for case settings, confirmed in v0.5.0 through
-v0.5.2 (earlier releases not yet checked). Fix planned.
+**Nested runs.** Keep settings in `<input-dir>/namelist.input` or pass
+another file with `--namelist`. If you used a separate file with an older
+version, rerun with v0.6.0 to apply that file to the nested model.
 
 Independent cases can share the card. The launcher checks GPU and host memory
 and queues the rest:
@@ -295,8 +285,8 @@ shows the largest parts of a time step.
   forecast length.
 - The first run of a new grid or physics selection compiles for several
   minutes and needs more host memory.
-- Older NVIDIA and AMD GPUs are compile-checked only, not validated
-  ([details](release_notes/RELEASE_NOTES_v0.5.0.md#portability-compile-checked-not-validated)).
+- Portability checks depend on the GPU generation.
+  [Supported test setups](release_notes/RELEASE_NOTES_v0.6.0.md#portability).
 - Heavy rain can differ from CPU-WRF in long forecasts: one 72-hour case has
   about 12–15 % fewer heavy-rain cells on days 2 and 3
   ([under investigation](KNOWN_ISSUES.md#v042-heavy-rain-cells-on-the-1-km-tenerife-domain)).
@@ -307,6 +297,8 @@ shows the largest parts of a time step.
 
 | Version | Highlights |
 |---|---|
+| v0.6.0 | WRF pressure and cloud-fraction fixes, quicker kernel paths and nested namelist binding |
+| v0.5.2 | WRF-clock SST and nudging input, plus opt-in MYNN restart controls |
 | v0.5.1 | Experimental bare-ground roughness control with grid-locked files |
 | v0.5.0 | Experiment toolkit: branch series, stochastic physics in nests, patches, in-run evaluation output, AFWA wind maximum |
 | v0.4.6 | WRF emissivity initialization and graupel entry mass; disclosed trace |
@@ -328,7 +320,7 @@ If you use `wrf_gpu` in your work, please cite the software and WRF itself:
   title   = {wrf_gpu: a GPU rewrite of the WRF ARW model in JAX},
   author  = {{wrf_gpu contributors}},
   year    = {2026},
-  version = {0.5.1},
+  version = {0.6.0},
   url     = {https://github.com/wrf-gpu/wrf_gpu}
 }
 ```

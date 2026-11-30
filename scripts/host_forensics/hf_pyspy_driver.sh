@@ -3,7 +3,7 @@
 set -uo pipefail
 PY=<USER_HOME>/miniconda3/bin/python3
 HERE="$(cd "$(dirname "$0")" && pwd)"
-OUT=<USER_HOME>/src/wrf_gpu2/.agent/sprints/2026-09-18-v0250-host-forensics/artifacts
+OUT=evidence-2639522ee9c1
 mkdir -p "$OUT"
 export GPUWRF_WRF_ROOT=<DATA_ROOT>/canairy_meteo/artifacts/wrf_src/WRF
 

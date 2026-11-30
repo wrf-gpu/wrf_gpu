@@ -1240,7 +1240,7 @@ def _column(T0, QV0, P0, DZQ, RHOE, W0A, U0, V0, dt, dx, KX, the0_ref, ttab_ref,
     return kf_eta_para(T0, QV0, P0, DZQ, RHOE, W0A, U0, V0, dt, dx, KX, warm_rain, f_qi, f_qs)
 
 # Source expressions whose right-hand side contains other constants.
-# module_cu_kfeta.F:1743 RHH=1.-0.2/1000.*(Z0(KSTART)-Z0(ND)): 0.2/1000. is a REAL fold in WRF (w44-constfold).
+# module_cu_kfeta.F:1743 RHH=1.-0.2/1000.*(Z0(KSTART)-Z0(ND)): 0.2/1000. is a REAL fold in WRF (evidence-59c80ecaa4).
 _RHH_SLOPE_REAL = R4(0.2) / R4(1000.0)
 ALIQ = SVP1 * 1000.0
 BLIQ = SVP2

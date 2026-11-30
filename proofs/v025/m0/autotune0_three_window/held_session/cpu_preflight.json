@@ -102,7 +102,7 @@
         "offenders": {},
         "pass": true
       },
-      "host": "user-battlestation",
+      "host": "user-reference_host",
       "hours": 1,
       "label": "pair_cpu_m0-core-prelock-fresh-cpu",
       "launcher_wallclock_seconds": 17.68123231298523,
@@ -261,7 +261,7 @@
   "ranks": 12,
   "schema": "wrf_gpu2.v025.m0.cpu_preflight.v1",
   "session_identity_content_sha256": "973e19cffc4ea16cc600d9b8e38d912686f0968422e09fa48c91bcec39939cdc",
-  "session_identity_path": "<USER_HOME>/src/wrf_gpu2_wt/v0250-m0-review10-device-session/proofs/v025/m0/autotune0_three_window/held_session/session_preflight_identity.json",
+  "session_identity_path": "evidence-ce19a3ff3d7e",
   "session_identity_sha256": "12727462d36abf18c8d556bbc003dac3f01561674dae18fc98948f6c376ea33c",
   "started_monotonic_ns": 282402014964205,
   "status": "PASS",

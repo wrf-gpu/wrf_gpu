@@ -23,13 +23,13 @@ parser.add_argument('--source', type=Path, required=True)
 parser.add_argument('--case', type=Path, required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--mode', choices=('on', 'off', 'rawoff'), required=True)
-parser.add_argument('--support', type=Path, default=None, help='dir with cpu_safe.py (default <source>/proofs/o1_nlbind)')
+parser.add_argument('--support', type=Path, default=None, help='dir with cpu_safe.py (default <source>/proofs/evidence_d69ca80d5b)')
 parser.add_argument('--points', type=Path, nargs='*', default=())
 args = parser.parse_args()
 tree = args.source; out = args.output; out.mkdir(exist_ok=False)
 assert os.environ['JAX_PLATFORMS'] == 'cpu'
 assert not Path('/tmp/wrf_gpu2_quiet').exists()
-sys.path[:0] = [str(tree / 'src'), str(args.support or tree / 'proofs/o1_nlbind')]
+sys.path[:0] = [str(tree / 'src'), str(args.support or tree / 'proofs/evidence_d69ca80d5b')]
 started = time.monotonic()
 rec = {'scope': __doc__, 'mode': args.mode, 'phase': 'imports', 'frames': [], 'source': str(tree), 'GPU': False}
 rc = 1

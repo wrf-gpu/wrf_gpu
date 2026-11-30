@@ -5,6 +5,6 @@
   "raw_full_array_finite": true,
   "rendered": false,
   "source": "2ead6af93",
-  "metrics": "<USER_HOME>/wrf_gpu2_lanes/release-docs/V033_plots/rc33g_b1/20260408_18z_a1/metrics.json",
+  "metrics": "<USER_HOME>/wrf_validation/release-evidence/V033_plots/rc33g_b1/20260408_18z_a1/metrics.json",
   "scorer_parity": "to be checked when all3 frozenD6 reports complete"
 }

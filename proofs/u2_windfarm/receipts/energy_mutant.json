@@ -1,8 +1,0 @@
-{
-  "mutation": "omit WRF power1/power2 energy normalization",
-  "source_sha256": "d890589619775b37e0bdd172bd848a9bf8554de9f4560e493e7b0392ace8684b",
-  "mutant_sha256": "0f04de77d0b201351aaa29f38b1720ee77e0b4f4712371759f7e1ce141dd4468",
-  "product_files_changed": false,
-  "killed": true,
-  "failure": "\nNot equal to tolerance rtol=3e-06, atol=2e-07\n\nMismatched elements: 24 / 10368 (0.231%)\nFirst 5 mismatches are at indices:\n [6, 8, 1, 2]: 0.0005970759084448218 (ACTUAL), 0.0005972934886813164 (DESIRED)\n [8, 8, 1, 2]: 0.0003169190604239702 (ACTUAL), 0.0003171894932165742 (DESIRED)\n [10, 8, 1, 2]: -0.0014197531854733825 (ACTUAL), -0.0014192935777828097 (DESIRED)\n [12, 8, 1, 2]: -0.002576763741672039 (ACTUAL), -0.002576224971562624 (DESIRED)\n [14, 8, 1, 2]: -0.0038536684587597847 (ACTUAL), -0.00385306216776371 (DESIRED)\nMax absolute difference among violations: 6.06291e-07\nMax relative difference among violations: 0.00085259\n ACTUAL: array([[[[ 1.000000e-03,  1.000000e-03,  1.000000e-03,  1.000000e-03],\n         [ 1.000000e-03,  1.000000e-03,  1.000000e-03,  1.000000e-03],\n         [ 1.000000e-03,  1.000000e-03,  1.000000e-03,  1.000000e-03]],...\n DESIRED: array([[[[ 1.000000e-03,  1.000000e-03,  1.000000e-03,  1.000000e-03],\n         [ 1.000000e-03,  1.000000e-03,  1.000000e-03,  1.000000e-03],\n         [ 1.000000e-03,  1.000000e-03,  1.000000e-03,  1.000000e-03]],..."
-}

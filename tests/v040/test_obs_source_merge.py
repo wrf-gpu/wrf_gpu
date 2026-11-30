@@ -12,7 +12,7 @@ import jax.numpy as jnp
 import numpy as np
 from gpuwrf.runtime import operational_mode as om
 
-ROOT=Path(__file__).resolve().parents[2]/'proofs/s1_obsnudge/full/savepoints'
+ROOT=Path(__file__).resolve().parents[2]/'proofs/evidence_a12d17c831/full/savepoints'
 
 
 def test_production_merge_uses_original_obs_sources_before_moist_conversion():

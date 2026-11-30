@@ -343,7 +343,7 @@ def transfer_gate(mem_rows: list[dict[str, Any]] | None,
     if not integration_scope or integration_scope.get("status") != "OK":
         return _missing(
             "no mechanically verified production integration scope is available",
-            "a production-derived integration/timestep boundary; stub-only timestep markers "
+            "a production-derived evidence-8c6891ea41cd boundary; stub-only timestep markers "
             "and whole-process ranges are ineligible",
         )
     if integration_scope.get("dry_run_stub") is True:

@@ -9,8 +9,8 @@ JAX.  Profile arrays are bottom-up mass-level columns.  The batched
 Validation status: the forecast-driving path (U/V/theta/qv tendencies, EXCH_H,
 PBLH/KPBL/WSTAR/DELTA) retains its v090 host-reference gate. The adapter binds
 Registry default shinhong_tke_diag=0 (held TKE, cold REAL4 EPSQ2L/2=.005) and
-the nondefault diagnostic mode 1. Lane t-shinhong status: see
-proofs/t_shinhong/README.md (pristine-WRF REAL4 oracle of the public call).
+the nondefault diagnostic mode 1. Lane evidence-190079aad6 status: see
+proofs/evidence_190079aad6/README.md (pristine-WRF REAL4 oracle of the public call).
 """
 
 from __future__ import annotations
@@ -217,7 +217,7 @@ def _interp_pblh(kpbl, brdn, brup, brcr, za, zq):
 def _real4_mixlen_params():
     """REAL PARAMETERs of ``mixlen`` (module_bl_shinhong.F:1786-1817) as gfortran
     folds them: single precision, left to right. Bit-exact to the pristine build
-    (proofs/t_shinhong/README.md); a Python-double evaluation is 1 ULP off in 7."""
+    (proofs/evidence_190079aad6/README.md); a Python-double evaluation is 1 ULP off in 7."""
     F = np.float32
     g = F(9.81)
     btg = F(1.0) / F(273.0) * g

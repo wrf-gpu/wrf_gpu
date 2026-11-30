@@ -1,7 +1,0 @@
-{
-  "source_commit": "0ec922bc8496ac333f8f56bef6d8d0dabede5fe2",
-  "fixture_present_in_clean_git_archive": true,
-  "sha256": "098606bac1c7b3d0afd5dd09bc44e5d7c490754e28266549883aa97fe9899fc0",
-  "expected_sha256": "098606bac1c7b3d0afd5dd09bc44e5d7c490754e28266549883aa97fe9899fc0",
-  "bytes": 8110
-}

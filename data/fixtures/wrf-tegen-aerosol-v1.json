@@ -34,13 +34,13 @@
         ]
       }
     },
-    "path": "<USER_HOME>/src/wrf_gpu2_wt/w41-aerosol/data/fixtures/wrf-tegen-aerosol-v1.npz",
+    "path": "evidence-3a9aa2e0a610",
     "sha256": "47cf804c1f4d5b6273d1897221b5a40a67637f055fd38a5f78d5be471cdf6df1"
   },
   "description": "WRF v4.7.1 run/aerosol*.formatted (aer_opt=1 Tegen/ECMWF 6-type AOD per Pa, 12 months x 12 pressure levels x 46 lat x 72 lon); float32 values = gfortran list-directed REAL reads",
   "gfortran_read_check": {
     "bitwise": true,
-    "path": "<USER_HOME>/wrf_gpu2_lanes/w41-aerosol/asset/tegen_gfortran.bin",
+    "path": "<USER_HOME>/wrf_validation/evidence-b19f705e0d/asset/tegen_gfortran.bin",
     "sha256": "590594b57b2e292ddd665a3cf6ba034960d7d3ab9c00baf0f147eaebb90406c0"
   },
   "schema": "wrf-tegen-aerosol-v1",

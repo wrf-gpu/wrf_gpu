@@ -1,7 +1,0 @@
-{
-  "immutable_commit": "4cf8a1020c",
-  "previous_immutable": "c0f5cec759",
-  "test_only_delta": "tests/w45_cloudknobs/test_cloud_controls.py",
-  "sha256": "783c9e2a60be4024d3362b33a8f61d5aad82315518f6c2eb5a433899082d46ec",
-  "product_src_tree_exact": true
-}

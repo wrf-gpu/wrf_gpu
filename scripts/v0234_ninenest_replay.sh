@@ -22,8 +22,8 @@ if [[ -n $replay_input_stage ]]; then
   [[ -n $seed_manifest ]] || { echo "sealed input stage requires an AOT seed manifest" >&2; exit 64; }
 fi
 prefix=${nonce:0:16}
-repo=<USER_HOME>/src/wrf_gpu2_wt/v0234-gpt-ninenest-replay
-sprint=${repo}/.agent/sprints/2026-07-22-v0234-gpt-ninenest-replay
+repo=evidence-d1295462e47b
+sprint=${repo}/evidence-89e757c7864f
 source_input=<DATA_ROOT>/alisios/registry/wrf_cases/payload/canary_all7/run
 truth=<DATA_ROOT>/alisios/registry/wrf_cases/payload/canary_all7/run_cadvariant
 wrf_root=<USER_HOME>/src/wrf_pristine/WRF

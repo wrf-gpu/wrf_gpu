@@ -1,4 +1,4 @@
-"""History accumulators ride the hot carry as ONE leaf per family (dispatch, b-diff BD73 host gap).
+"""History accumulators ride the hot carry as ONE leaf per family (dispatch, diffusion-kernels BD73 host gap).
 
 The 54 land-history fields and 20 energy sums were 74 carry leaves per domain;
 every executable parameter costs host work per execute. ``PackedFields`` keeps

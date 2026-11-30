@@ -1,8 +1,0 @@
-{
-  "platform": "cpu",
-  "compile_s": 53.50609510601498,
-  "argument_bytes": 500,
-  "output_bytes": 1212,
-  "temporary_bytes": 55352,
-  "scope": "CPU scalar complete API, no GPU claim"
-}

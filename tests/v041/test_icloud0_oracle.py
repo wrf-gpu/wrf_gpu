@@ -1,10 +1,10 @@
-"""w42-icloud0 (ALISIOS F7): icloud=0 against the actual pristine WRF V4.7.1 radiation_driver.
+"""evidence-96ece36c39 (ALISIOS F7): icloud=0 against the actual pristine WRF V4.7.1 radiation_driver.
 
-Z01 (proofs/w42_icloud0/driver_oracle.py, receipt fixtures/z01_radiation_driver_icloud.json): the unchanged pristine
+Z01 (proofs/evidence_96ece36c39/driver_oracle.py, receipt fixtures/z01_radiation_driver_icloud.json): the unchanged pristine
 radiation_driver + RRTMG on 16 real WN3 0227 RE01 columns (liquid thin/thick/land, MYNN-SGS-only, clear, ice, mixed,
 snow), icloud = 0 and the icloud = 1 control.  Z02 (port_vs_driver.py): the release RRTMG path (GPUWRF_FAST_DEFAULTS=1,
 REAL entry + band kernels in CPU interpret) fed the port's icloud views, at the frozen RE01 tier-1 bounds (flux
-1 W/m2 + 5 %, heating 1e-4 K/s + 5 %), plus the w41-swddir mutant (SWDDIR fix reverted) for the SWDDIR interplay.
+1 W/m2 + 5 %, heating 1e-4 K/s + 5 %), plus the evidence-2647adb112 mutant (SWDDIR fix reverted) for the SWDDIR interplay.
 """
 from __future__ import annotations
 
@@ -19,9 +19,9 @@ import numpy as np
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-PROOFS = ROOT / "proofs/w42_icloud0"
+PROOFS = ROOT / "proofs/evidence_96ece36c39"
 Z01 = PROOFS / "fixtures/z01_radiation_driver_icloud.json"
-RE01 = ROOT / "tests/v025/fid_q2/fixtures/rrtmg_mp_re_0227_v1.npz"
+RE01 = ROOT / "tests/v025/evidence_44968f439a/fixtures/rrtmg_mp_re_0227_v1.npz"
 
 
 @pytest.fixture(scope="module")

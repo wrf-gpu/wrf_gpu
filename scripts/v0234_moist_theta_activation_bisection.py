@@ -23,7 +23,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-17-v0234-moist-theta-activation-bisection"
+SPRINT = ROOT / "evidence-899e5829cd49"
 HISTORY_PATH = SPRINT / "activation-history.json"
 AB_PROOF_PATH = SPRINT / "activation-ab-proof.json"
 BLOCKER_PATH = SPRINT / "activation-bisection-blocker.json"

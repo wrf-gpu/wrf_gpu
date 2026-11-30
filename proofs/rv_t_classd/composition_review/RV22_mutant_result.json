@@ -1,9 +1,0 @@
-{
-  "genuine_assertion_failures": 1,
-  "setup_errors": 0,
-  "assertion": "positive total precipitation after valid-schema zeroing",
-  "message": "assert (np.False_)\n +  where np.False_ = <function all at 0x72109446d270>(array([[0., 0., 0., 0., 0., 0.],\\n       [0., 0., 0., 0., 0., 0.],\\n       [0., 0., 0., 0., 0., 0.],\\n       [0., 0., 0., 0., 0., 0.],\\n       [0., 0., 0., 0., 0., 0.]]) > 0)\n +    where <function all at 0x72109446d270> = np.all",
-  "test": "test_one_morrison_call_feeds_land_precipitation_and_radar[10]",
-  "queue_spanned_hibernation": true,
-  "timing_not_performance_evidence": true
-}

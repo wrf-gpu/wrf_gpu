@@ -10,7 +10,7 @@ import pytest
 from gpuwrf.optimize import cloud_controls as cc, continuous
 
 ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location("cloud_study_fixtures", ROOT/"tests/w41_optcont/test_continuous.py")
+spec = importlib.util.spec_from_file_location("cloud_study_fixtures", ROOT/"tests/evidence_484e43aa11/test_continuous.py")
 fixtures = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fixtures)
 study_files = fixtures.study_files

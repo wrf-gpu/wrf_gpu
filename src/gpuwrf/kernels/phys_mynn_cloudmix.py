@@ -8,6 +8,7 @@ import jax
 from jax import lax
 import jax.numpy as jnp
 from gpuwrf.backends import pallas as pl
+from gpuwrf.kernels import gemini_cleanups as _gemini
 
 
 def cloudmix_enabled():
@@ -38,6 +39,23 @@ def _repair(qv, qc, qi, thl, dp, exner, vo, co, io, to, *, nz):
         to[lane,k]=thl[col,k]+lv/exner[col,k]*dc+ls/exner[col,k]*di
         return deficit*dp[col,k]
     missing=lax.fori_loop(0,nz,step,jnp.zeros((128,),qv.dtype))
+    if _gemini.on("mcheck"):
+        # WRF runs the two conservation sweeps only ``if (dqv2 > 1.e-20)`` (module_bl_mynnedmf.F90:5126): the same
+        # expressions as below, with every load and the store masked to the columns that have a surface deficit.
+        from jax.experimental.pallas import triton as pt
+        need=missing/dp[col,0]>minimum
+        def total(k,value):
+            v=pt.load(vo.at[lane,k],mask=need,other=zero)
+            return value+jnp.where(v>c(2)*minimum,v*pt.load(dp.at[col,k],mask=need,other=zero),zero)
+        mass=lax.fori_loop(0,nz,total,jnp.zeros((128,),qv.dtype))
+        aa=missing/jnp.maximum(minimum,mass)
+        use=need&(aa<c(.5))
+        def repay(k,unused):
+            v=pt.load(vo.at[lane,k],mask=use,other=zero)
+            pt.store(vo.at[lane,k],v-jnp.where(use & (v>c(2)*minimum),aa*v,zero),mask=use)
+            return unused
+        lax.fori_loop(0,nz,repay,jnp.int32(0))
+        return
     def total(k,value):
         v=vo[lane,k]
         return value+jnp.where(v>c(2)*minimum,v*dp[col,k],zero)

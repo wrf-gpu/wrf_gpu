@@ -1,8 +1,27 @@
 """CPU E41 gate: JAX entries AND every cached domain/fused stepping AOT blob.
 
 Usage: wave_cubin_gate.py CACHE OUT [JIT_GLOB] [--run-proof nested_pipeline_run.json]
+                          [--strict-transpose --strict-loaded NAME=BLOB_SHA256 ...]
 The optional run proof also rejects an entirely absent domain-program directory.
 Default discovery always includes AOT stepping blobs; JIT_GLOB filters only JIT.
+
+--strict-transpose is the live rule for small-grid surface layouts (v0.5.3 B1a). The same
+oversized surface body is a kInput fusion in one compile and a kLoop fusion in another, and a
+producer-chain classifier can miss it, so the strict rule does not classify: no fusion body that
+contains a transpose may exceed 500 optimized-HLO instructions, whatever its kind.
+Strict mode scans every JAX-cache executable (helpers too) and every AOT blob (init programs
+too). Every kernel executable must be measured on its own rich optimized HLO. A compact AOT blob
+is a failure: equal CUDA ELF images in a rich executable of the same cache do not bind that
+executable's HLO to the blob the model loads, so they are reported and never accepted. The arm
+therefore exports rich blobs (GPUWRF_AOT_KEEP_TRACE_METADATA=1; the loader then refuses compact
+ones), and the gate reads the exact bytes the model loads.
+--strict-loaded NAME=SHA256 names a serialized executable the model process loaded;
+--strict-inventory FILE is the chain's prestep request (PRESTEP_E41_INPUT.json: execution.programs
+and execution.startup) and needs --run-proof. The pins must be complete: every named blob is
+scanned, every AOT blob of the cache is named, every stepping program of the run proof is pinned, and
+the request's init pins equal the run proof's init roster (metadata.init_kernels, the product's
+InitKernelCache.events rows). A sidecar without its blob, and a program directory without a blob
+under any AOT tag, is a refusal for every program class.
 """
 from __future__ import annotations
 
@@ -38,7 +57,7 @@ class Executable:
     aliases: tuple[str, ...] = ()
 
 
-def discover(cache: Path, pattern: str = DEFAULT_JIT_GLOB) -> list[Executable]:
+def discover(cache: Path, pattern: str = DEFAULT_JIT_GLOB, *, aux_aot: bool = False) -> list[Executable]:
     if not cache.is_dir():
         raise ValueError(f"cache directory does not exist: {cache}")
     found = [Executable(p, "jax_cache") for p in sorted({p for part in pattern.split(",") for p in cache.glob(part + "-cache")})]
@@ -47,8 +66,8 @@ def discover(cache: Path, pattern: str = DEFAULT_JIT_GLOB) -> list[Executable]:
     grouped = {}
     for path in sorted((cache / "aot").glob("*/*.xlaexec")) + sorted((cache / "aot").glob("*/*/*.xlaexec")):
         program = path.stem if path.parent.parent.name == "aot" else path.parent.name
-        if not STEP_PROGRAM.fullmatch(program):
-            continue  # init_radiation/other auxiliary AOT programs are not steps.
+        if not STEP_PROGRAM.fullmatch(program) and not aux_aot:
+            continue  # init_radiation/other auxiliary AOT programs are not steps (strict mode scans them too).
         if not path.is_file() or path.stat().st_size == 0:
             raise ValueError(f"missing/empty AOT stepping blob: {path}")
         stat = path.stat()
@@ -63,12 +82,16 @@ def discover(cache: Path, pattern: str = DEFAULT_JIT_GLOB) -> list[Executable]:
         if not tag.is_dir():
             continue
         for path in tag.iterdir():
+            # Strict mode judges each (tag, program) directory by its own path: a blob of the same
+            # program under another tag does not cover a directory that holds none.
+            if aux_aot and path.is_dir() and not any(blob.is_file() and blob.stat().st_size for blob in path.glob("*.xlaexec")):
+                raise ValueError(f"AOT program directory without a blob: {path}")
             name = path.name if path.is_dir() else path.stem
-            if STEP_PROGRAM.fullmatch(name) and (path.is_dir() or path.suffix == ".meta"):
+            if (aux_aot or STEP_PROGRAM.fullmatch(name)) and (path.is_dir() or path.suffix == ".meta"):
                 declared.add(name)
     for meta in list((cache / "aot").glob("*/*.meta")) + list((cache / "aot").glob("*/*/*.meta")):
         program = meta.stem if meta.parent.parent.name == "aot" else meta.parent.name
-        if STEP_PROGRAM.fullmatch(program) and not meta.with_suffix(".xlaexec").is_file():
+        if (aux_aot or STEP_PROGRAM.fullmatch(program)) and not meta.with_suffix(".xlaexec").is_file():
             raise ValueError(f"missing AOT stepping blob declared by metadata: {meta}")
     present = {entry.program for entry in found if entry.kind == "aot"}
     if missing := declared - present:
@@ -76,6 +99,26 @@ def discover(cache: Path, pattern: str = DEFAULT_JIT_GLOB) -> list[Executable]:
     if not found:
         raise ValueError("no stepping executable entries; cannot pass gate")
     return found
+
+
+def proof_init_kernels(path: Path) -> set[tuple[str, str]]:
+    """Init executables the model process compiled or loaded, from the run proof (strict request mode).
+
+    ``metadata.init_kernels`` holds the product's ``InitKernelCache.events`` rows; a cold run records
+    ``kernel`` and ``status.blob_sha256`` for each. The roster comes from the model process, not from
+    what is left in the cache, so a blob that is missing together with its sidecar is still expected.
+    """
+    rows = json.loads(path.read_text()).get("metadata", {}).get("init_kernels")
+    if not isinstance(rows, list):
+        raise ValueError(f"run proof has no init-kernel roster (metadata.init_kernels): {path}")
+    roster = set()
+    for row in rows:
+        status = row.get("status") if isinstance(row, dict) else None
+        kernel, sha = (row.get("kernel"), status.get("blob_sha256")) if isinstance(status, dict) else (None, None)
+        if not isinstance(kernel, str) or STEP_PROGRAM.fullmatch(kernel) or not re.fullmatch(r"[0-9a-f]{64}", str(sha)):
+            raise ValueError(f"run proof has an init-kernel row without kernel name and blob sha256: {path}")
+        roster.add((kernel, sha))
+    return roster
 
 
 def proof_programs(path: Path) -> set[str]:
@@ -280,13 +323,99 @@ def _scanner(name):
     return module
 
 
+def _label(path) -> str:
+    return hashlib.sha256(str(path).encode()).hexdigest()[:12]
+
+
+def load_inventory(path: Path) -> tuple[list[tuple[str, str]], dict]:
+    """Prestep request of the package chain (PRESTEP_E41_INPUT.json), written by the model process at the
+    dispatch point: execution.programs = stepping blobs it captured or loaded, execution.startup = init blobs."""
+    raw = path.read_bytes()
+    execution = json.loads(raw).get("execution")
+    programs = execution.get("programs") if isinstance(execution, dict) else None
+    startup = execution.get("startup") if isinstance(execution, dict) else None
+    if not isinstance(programs, dict) or not programs or not isinstance(startup, list):
+        raise ValueError("strict inventory needs execution.programs and execution.startup")
+    sha = re.compile(r"[0-9a-f]{64}")
+    pins = []
+    for name, row in sorted(programs.items()):
+        if not isinstance(row, dict) or not STEP_PROGRAM.fullmatch(str(name).replace("/", "_")) \
+                or row.get("source") not in ("captured", "loaded") or not sha.fullmatch(str(row.get("sha256"))):
+            raise ValueError(f"strict inventory has a malformed stepping program: {name}")
+        pins.append((str(name).replace("/", "_"), row["sha256"]))
+    for row in startup:
+        program = row.get("program") if isinstance(row, dict) else None
+        if not isinstance(program, str) or STEP_PROGRAM.fullmatch(program) or not sha.fullmatch(str(row.get("sha256"))):
+            raise ValueError("strict inventory has a malformed startup row")
+        pins.append((program, row["sha256"]))
+    return pins, {"file": str(path), "sha256": hashlib.sha256(raw).hexdigest(),
+                  "steps": [name for name, _ in pins[:len(programs)]], "startup": len(startup),
+                  "startup_pins": sorted(pins[len(programs):])}
+
+
+def strict_transpose(records: list[dict], out: Path, loaded, required_steps=frozenset(), init_roster=None) -> dict:
+    """Any-kind transposing-fusion rule over every scanned executable, bound to the loaded blobs."""
+    pins = sorted(loaded.items()) if isinstance(loaded, dict) else list(loaded)
+    title = lambda rec: rec.get("entry") or Path(rec["path"]).name
+    over, unresolved, rich, equal_native = {}, [], {}, {}
+    for rec in records:
+        if not rec.get("elfs"):
+            continue  # NO_KERNEL entries hold no fusion (classified on their whole HLO)
+        scan_file = out / f"hlo_scan_{_label(rec['path'])}.json"
+        if rec.get("kinput_transpose_status", "").startswith("MEASURED_RICH") and scan_file.is_file():
+            rich.setdefault(tuple(elf["sha256"] for elf in rec["elfs"]), []).append(title(rec))
+            rows = [[row["fusion"], row["kind"], row["n_instr"]]
+                    for row in json.loads(scan_file.read_text())["transpose_hero_fusions"] if row["n_instr"] > 500]
+            if rows:
+                over[title(rec)] = rows
+        else:
+            unresolved.append([title(rec), rec.get("kinput_transpose_status", "NO_HLO_SCAN")])
+        if any(elf.get("callgraph_unknown") for elf in rec["elfs"]):
+            unresolved.append([title(rec), "CALLGRAPH_UNKNOWN"])
+    for rec in records:  # information only: a rich executable with the same native code is no proof for this blob's HLO
+        if rec.get("elfs") and [title(rec), rec.get("kinput_transpose_status")] in unresolved:
+            same = rich.get(tuple(elf["sha256"] for elf in rec["elfs"]))
+            if same:
+                equal_native[title(rec)] = same
+    by_sha = {}
+    for rec in records:
+        if rec.get("elfs") or is_no_kernel(rec):
+            by_sha.setdefault(rec.get("blob_sha256"), []).append(rec)
+    missing, bound, named = [], {}, set()
+    for name, sha in pins:
+        hits = [rec for rec in by_sha.get(sha, []) if rec.get("program") in (None, name)]
+        if not hits:
+            missing.append([name, sha])
+            continue
+        named.update(rec["path"] for rec in hits)
+        if STEP_PROGRAM.fullmatch(name):
+            bound[name] = {"blob_sha256": sha, "entries": [title(rec) for rec in hits],
+                           "kernels": sum(elf.get("kernels", 0) for elf in hits[0]["elfs"]),
+                           "max_stack_B": max(elf["max_stack_B"] for elf in hits[0]["elfs"])}
+    # Completeness of the pins: no AOT blob of this cache may be unnamed, no stepping program unpinned.
+    unnamed = sorted(title(rec) for rec in records if rec.get("source_kind") == "aot" and rec["path"] not in named)
+    unpinned = sorted(set(required_steps) - set(bound) - {name for name, _ in missing})
+    # Init programs: the run proof's roster and the request's startup pins are two records of the same
+    # model process and must name the same executables, whatever the cache still holds.
+    init_pins = {(name, sha) for name, sha in pins if not STEP_PROGRAM.fullmatch(name)}
+    init_gap = [] if init_roster is None else sorted(map(list, set(init_roster) - init_pins))
+    init_extra = [] if init_roster is None else sorted(map(list, init_pins - set(init_roster)))
+    failed = bool(over or unresolved or missing or unnamed or unpinned or init_gap or init_extra or not pins)
+    return {"status": "FAIL" if failed else "PASS", "limit_hlo_instructions": 500, "kinds": "any",
+            "transpose_fusion_over500": over, "unresolved": unresolved, "equal_native_code_not_accepted": equal_native,
+            "loaded": bound, "loaded_pins": len(pins), "loaded_not_scanned": missing, "no_loaded_binding": not pins,
+            "aot_not_loaded": unnamed, "steps_not_pinned": unpinned,
+            "init_not_pinned": init_gap, "init_pinned_not_in_proof": init_extra,
+            "init_roster": None if init_roster is None else len(init_roster)}
+
+
 def scan_executable(entry: Executable, out: Path, db: Path) -> dict:
     import zstandard
     from gpuwrf.runtime import aot_executable as ax, aot_slim_module as asm
     blob = entry.path.read_bytes()
     if entry.kind == "jax_cache":
         blob = zstandard.ZstdDecompressor().decompress(blob, max_output_size=1 << 33)[4:]
-    label = hashlib.sha256(str(entry.path).encode()).hexdigest()[:12]
+    label = _label(entry.path)
     rec = {"entry": entry.path.name, "path": str(entry.path), "source_kind": entry.kind,
            "program": entry.program, "aliases": list(entry.aliases),
            "format": ax._gpu_blob_format(blob), "blob_sha256": hashlib.sha256(blob).hexdigest(), "elfs": []}
@@ -336,10 +465,13 @@ def scan_executable(entry: Executable, out: Path, db: Path) -> dict:
     return rec
 
 
-def run_gate(cache: Path, out: Path, pattern=DEFAULT_JIT_GLOB, run_proof=None, scanner=scan_executable):
+def run_gate(cache: Path, out: Path, pattern=DEFAULT_JIT_GLOB, run_proof=None, scanner=scan_executable,
+             *, strict_loaded=None):
     # A refusal must not leave a previous passing verdict at the requested path.
     (out / "wave_gate.json").unlink(missing_ok=True)
-    entries = discover(cache, pattern)
+    if strict_loaded is not None and pattern not in (DEFAULT_JIT_GLOB, "*"):
+        raise ValueError("strict mode scans every JAX-cache executable: no JIT glob")
+    entries = discover(cache, pattern) if strict_loaded is None else discover(cache, "*", aux_aot=True)
     required = {entry.program for entry in entries if entry.kind == "aot"}
     # Standard wave layout: WAVE/cache/jax and WAVE/runs/CASE/wrfout/proofs.
     # Use producer inventories by default when present, so deleting an entire
@@ -347,6 +479,11 @@ def run_gate(cache: Path, out: Path, pattern=DEFAULT_JIT_GLOB, run_proof=None, s
     proofs = [Path(run_proof)] if run_proof else sorted((cache.parent.parent / "runs").glob("*/wrfout/proofs/nested_pipeline_run.json"))
     for proof in proofs:
         required |= proof_programs(proof)
+    init_roster = None
+    if strict_loaded is not None and proofs:
+        # With a run proof the init pins are checked against the model process's own roster; every
+        # proof must carry one, so a caller cannot get a verdict that skips the init programs.
+        init_roster = set().union(*(proof_init_kernels(proof) for proof in proofs))
     out.mkdir(parents=True, exist_ok=True)
     db = out / "empty_timing.sqlite"
     with sqlite3.connect(db) as connection:
@@ -367,6 +504,13 @@ def run_gate(cache: Path, out: Path, pattern=DEFAULT_JIT_GLOB, run_proof=None, s
     unknown_native = any(elf.get("callgraph_unknown") for rec in records for elf in rec["elfs"])
     unknown_hlo = any(rec.get("kinput_transpose_status", "").startswith("UNKNOWN") for rec in records)
     verdict = "FAIL" if hard or conservative or no_measured_kernels else ("INCOMPLETE" if unknown_native or unknown_hlo else "PASS")
+    strict = None if strict_loaded is None else strict_transpose(
+        records, out, strict_loaded, {name for name in required if STEP_PROGRAM.fullmatch(name)}, init_roster)
+    if strict is not None:
+        if strict["status"] == "FAIL":
+            verdict = "FAIL"
+        # Every unknown is a strict failure, so a strict pass leaves nothing INCOMPLETE.
+        strict["e41_strict_gate"] = "PASS" if verdict == "PASS" else "FAIL"
     gate = {"cache": str(cache), "entries": records, "n_entries": len(records), "e41_gate": verdict,
             "n_no_kernel": len(no_kernel), "no_kernel_hlo_ops": dict(sorted(no_kernel_ops.items())),
             "no_kernel_entries": [rec["entry"] if "entry" in rec else rec["path"] for rec in no_kernel],
@@ -375,6 +519,8 @@ def run_gate(cache: Path, out: Path, pattern=DEFAULT_JIT_GLOB, run_proof=None, s
             "coverage": {"status": "PASS", "aot_programs": sorted({entry.program for entry in entries if entry.kind == "aot"}),
                          "required_run_programs": sorted(required), "run_proofs": [str(p) for p in proofs],
                          "n_discovered": len(entries), "n_scanned": len(records)}}
+    if strict is not None:
+        gate["strict_transpose"] = strict
     (out / "wave_gate.json").write_text(json.dumps(gate, indent=1, allow_nan=False))
     return gate
 
@@ -385,14 +531,47 @@ def main(argv=None):
     parser.add_argument("out", type=Path)
     parser.add_argument("module_glob", nargs="?", default=DEFAULT_JIT_GLOB)
     parser.add_argument("--run-proof", type=Path)
+    parser.add_argument("--strict-transpose", action="store_true",
+                        help="fail on any transposing fusion body above 500 HLO instructions of any kind, and on anything unmeasured")
+    parser.add_argument("--strict-loaded", action="append", default=[], metavar="NAME=BLOB_SHA256",
+                        help="serialized executable the model process loaded before its first forecast step (repeatable)")
+    parser.add_argument("--strict-inventory", type=Path,
+                        help="PRESTEP_E41_INPUT.json of the model process: execution.programs and execution.startup")
     args = parser.parse_args(argv)
+    loaded, inventory = [], None
+    for item in args.strict_loaded:
+        name, _, sha = item.partition("=")
+        if not name or not re.fullmatch(r"[0-9a-f]{64}", sha) or (name, sha) in loaded:
+            parser.error(f"invalid --strict-loaded: {item}")
+        loaded.append((name, sha))
+    if args.strict_inventory:
+        try:
+            pins, inventory = load_inventory(args.strict_inventory)
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        loaded += pins
+    if bool(loaded) != args.strict_transpose:
+        parser.error("--strict-transpose needs --strict-loaded or --strict-inventory, and the reverse")
+    if args.strict_inventory and not args.run_proof:
+        parser.error("--strict-inventory needs --run-proof: the request's stepping programs are checked against it")
     if Path("/tmp/wrf_gpu2_quiet").exists():
         raise SystemExit("QUIET")
     if os.environ.get("JAX_PLATFORMS") != "cpu":
         raise SystemExit("wave_cubin_gate is CPU-only: set JAX_PLATFORMS=cpu")
-    gate = run_gate(args.cache, args.out, args.module_glob, args.run_proof)
+    if args.strict_transpose:
+        gate = run_gate(args.cache, args.out, args.module_glob, args.run_proof, strict_loaded=loaded)
+        if inventory is not None:
+            gate["strict_transpose"]["inventory"] = inventory
+            (args.out / "wave_gate.json").write_text(json.dumps(gate, indent=1, allow_nan=False))
+        print("STRICT", gate["strict_transpose"]["e41_strict_gate"], "| transposing fusions >500 (any kind)",
+              gate["strict_transpose"]["transpose_fusion_over500"], "| unresolved", gate["strict_transpose"]["unresolved"],
+              "| loaded not scanned", gate["strict_transpose"]["loaded_not_scanned"], flush=True)
+    else:
+        gate = run_gate(args.cache, args.out, args.module_glob, args.run_proof)
     print("E41", gate.get("e41_gate", gate["hard_stack_gate"]), "| STACK>256", gate["hard_stack_gate"], "| callee/HLO flags", gate["conservative_flags"],
           "| entries", gate["n_entries"], "| NO_KERNEL", gate.get("n_no_kernel", 0), "| AOT programs", gate["coverage"]["aot_programs"], flush=True)
+    if args.strict_transpose:
+        return 0 if gate["strict_transpose"]["e41_strict_gate"] == "PASS" else 2
     return 0 if gate.get("e41_gate", gate["hard_stack_gate"]) == "PASS" else 2
 
 

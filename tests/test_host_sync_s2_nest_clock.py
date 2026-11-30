@@ -2,7 +2,7 @@
 
 Counts f64 compute equations in the lowered value/rate helper: the REAL*8 rdt
 island (one multiply plus its broadcast reciprocal) is the only allowed f64
-arithmetic.  Reverting the clock to f64 raises the count (review-hsclk).
+arithmetic.  Reverting the clock to f64 raises the count (evidence-6687e7aa4e).
 """
 
 from __future__ import annotations

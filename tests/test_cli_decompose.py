@@ -1,4 +1,4 @@
-"""``gpuwrf run --decompose`` admission (pre-JAX; lane o2-multigpu): opt-in only, native single d01 only."""
+"""``gpuwrf run --decompose`` admission (pre-JAX; lane evidence-a480da131e): opt-in only, native single d01 only."""
 from __future__ import annotations
 
 import json

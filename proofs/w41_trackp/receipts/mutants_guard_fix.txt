@@ -1,5 +1,0 @@
-M10_protected_ignores_symlinks failed=3 errors=0 infra_errors=0 genuine_lines=2 KILLED
-M11_session_covers_observations_only failed=5 errors=0 infra_errors=0 genuine_lines=7 KILLED
-M12_basis_open_backstop_removed failed=1 errors=0 infra_errors=0 genuine_lines=1 KILLED
-M9_basis_preflight_noop failed=4 errors=0 infra_errors=0 genuine_lines=2 KILLED
-# 2026-10-17 ~18:05Z, NATIVE_REAL, tests/w41_trackp -k 'not twin'. Critic files cr-w41-trackp/test_guard_edges.py + test_delta_derived.py unmodified: 6/6 PASS; lane 49/49 legacy + 49/49 REAL; cli 21/21; real local Swiss basis passes the runtime-root preflight, byte-identical basis 15/15.

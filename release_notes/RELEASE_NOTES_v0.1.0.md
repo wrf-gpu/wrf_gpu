@@ -4,7 +4,7 @@
 - **Release commit:** the commit this annotated tag points at — resolve with `git rev-parse v0.1.0^{commit}`.
 - **Tag date:** 2026-06-01 (annotated tag on branch `release/v0.1.0`; promoted to `main` by the principal — Option B).
 - **Source HEAD basis:** HFX/surface-layer fix `d1c373b`; proofs executed on branch
-  `worker/opus/final-verdict` (RTX 5090).
+  `review-ref-6843786e555a` (RTX 5090).
 - **Binding proof contract:** [`publish/VERIFICATION.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.1.0/publish/VERIFICATION.md) (11 rows).
 - **Authoritative outcome record:** [`proofs/PROOF_TABLE.md`](../proofs/PROOF_TABLE.md).
 - **Tally:** **9 PASS / 1 FAIL (comparator-harness gap, not a production defect) / 1 INCONCLUSIVE.**
@@ -23,7 +23,7 @@ from existing CPU-WRF / Gen2 corpus artifacts. It is **not yet** a self-containe
 live-nesting WRF, and it does **not** yet do native WPS/real.exe initialization. That is the honest
 scope, and the gap chain to a full standalone WRF replacement is inventoried in
 [`publish/GPU_PORT_GAPS_TODO.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.1.0/publish/GPU_PORT_GAPS_TODO.md) and sequenced in
-[`.agent/decisions/V0.2.0-PLAN.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.1.0/.agent/decisions/V0.2.0-PLAN.md).
+`evidence-3609d370d59e`.
 
 ## Validated capabilities (the PASS rows)
 
@@ -100,7 +100,7 @@ Each row also has a standalone `scripts/verify/<row>.sh` that re-runs that singl
 ## v0.2.0 roadmap
 
 The next release line closes the gap chain in
-[`.agent/decisions/V0.2.0-PLAN.md`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.1.0/.agent/decisions/V0.2.0-PLAN.md) — all gap items **except**
+`evidence-3609d370d59e` — all gap items **except**
 native WPS/real.exe initialization (deliberately last). The 0.1.x cadence starts with **0.1.1 =
 faithful MYNN/HFX parity + moisture/PBL no-regression + fp64-mode declaration**, then Thompson
 precip/water + conservation budgets, real-terrain/map-factor/boundary dynamics closure, output

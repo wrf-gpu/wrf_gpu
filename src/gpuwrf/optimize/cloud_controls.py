@@ -119,7 +119,7 @@ def cloud_arm(raw, config, max_dom):
     allowed = {"icloud": (0, 1, 2, 3), "icloud_bl": (0, 1), "bl_mynn_cloudpdf": (2,), "bl_mynn_edmf": (0, 1)}
     for key, value in raw.items():
         if isinstance(value, bool) or not isinstance(value, int) or value not in allowed[key]:
-            raise ValueError(f"{key}={value!r} unavailable in cloud studies; admitted {allowed[key]}; v45-mynnopts owns missing branches")
+            raise ValueError(f"{key}={value!r} unavailable in cloud studies; admitted {allowed[key]}; evidence-671ddf4f0a owns missing branches")
     cfg = copy.deepcopy(config)
     # Main now binds cloudpdf explicitly; an admitted CASE(2) arm overrides a
     # case's inherited selection rather than merely recording metadata.

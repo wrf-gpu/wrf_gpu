@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 jax.config.update('jax_enable_x64',True)
-DATA=Path(__file__).resolve().parents[2]/'proofs/s2_mpmore/jensen55/math_fixtures'
+DATA=Path(__file__).resolve().parents[2]/'proofs/evidence_96c1ce07ed/jensen55/math_fixtures'
 _spec=importlib.util.spec_from_file_location('jensen_compiler_libm',DATA.parent/'libm_numpy.py')
 _libm=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_libm)
 

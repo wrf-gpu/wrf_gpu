@@ -1,4 +1,4 @@
-"""Regression tests for the v50-diag critic FIX round 1 (CRITIC_VERDICT.md findings 1-9).
+"""Regression tests for the evidence-116e639d25 critic FIX round 1 (CRITIC_VERDICT.md findings 1-9).
 
 Each test reproduces the critic's fault probe and fails on the reviewed head 1336a239 (run there by
 HANDOFF_FIX1's pre-fix check). Real inputs: Swiss CPU-WRF d01 frames (read-only), mutated in memory.

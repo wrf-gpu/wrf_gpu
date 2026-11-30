@@ -1,0 +1,102 @@
+{
+  "reference": "Original CPU-WRF complete CAM-ZM CONVR observed ql8 -> REAL ICWMRDP3D; driver:722",
+  "source_receipt": "<USER_HOME>/wrf_validation/evidence-e755d10633/ZM08-core-original.json",
+  "source_receipt_sha256": "3b2a46aaa40c054ff99d02a0c6883f17b6f0f3618c5b8484a897025c783f9822",
+  "source_sha256": {
+    "phys/module_cam_constituents.F": "b474633636c6c85b057436c3cf4f67a218ef1bb3424827ca530b55c7b12aca80",
+    "phys/module_cam_support.F": "7b01df6c29a2d2a001cc9a7d955d49d537d45e8489d64da1753aa8b465bf2e64",
+    "phys/module_cam_wv_saturation.F": "edb4a6bc27666918f9a3272c0fced4003e794a8ae22f755e2f640d875ade37c3",
+    "phys/module_cam_physconst.F": "20d244afe2978ec8233bdb3ad47fbd156dbabf4ba50583208c2471a9a9a3c3ea",
+    "phys/module_cam_shr_const_mod.F": "abe18d9dc7a44d0b6f53e1fb2770e796a6b52343eb5ea485baa69abffdbcf8f4",
+    "phys/module_cam_shr_kind_mod.F": "369bad7e4b528953dc4047ad38bf0b0d88120190f75541667be635c55edf1783",
+    "phys/module_cam_esinti.F": "7f70e0dd9e384e9e1c03c08a4b6f968311e0e2ca8df8e4eaa1205ffc81b03c46",
+    "phys/module_cam_gffgch.F": "8df8ef34644e32e864dcb3e77ced680d790b41467ab7f3988919133b91982128",
+    "phys/module_cam_upper_bc.F": "e9e380665a5dd78aa2332ce25943d777e983290a28379ce31fe936a5fb073868",
+    "phys/module_cu_camzm.F": "baab07991da90677e3dff4abb1c66022048b9caefab0d3f6f74b320db7cdda7b",
+    "phys/module_cu_camzm_driver.F": "a77aa3716ad10a8ef0264d58f220c5df92c093c9d12618dd4d052273b756eb3e",
+    "share/module_model_constants.F": "5b80377fecdc18a5f0ad38d3b6c15cfc86ad5d76701adbbbb08a08698d0f7062"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "case": 1,
+      "pbl": 9,
+      "surface": 1,
+      "nz": 40,
+      "active": 20,
+      "stdout_sha256": "57dfcd87e5ab30a44c8b0a3795d939633c7d516dd852ca6d496c03b3a94b181b",
+      "stderr_sha256": "82807645efc26d10d748ebc02dd7fd69d0ceca7b36413f7d451cd93dfbe961f9"
+    },
+    {
+      "index": 1,
+      "case": 1,
+      "pbl": 2,
+      "surface": 2,
+      "nz": 40,
+      "active": 24,
+      "stdout_sha256": "155202625384891b1c791d0762be4423479325fdd7e25bb7656f382ee9964006",
+      "stderr_sha256": "5e0b33b4601e6e93a8cf628f29641929dbcd84de9ce4c8b0ef421b783cd9bf86"
+    },
+    {
+      "index": 2,
+      "case": 2,
+      "pbl": 9,
+      "surface": 1,
+      "nz": 40,
+      "active": 0,
+      "stdout_sha256": "0aee5aa4d610ec9331487e1cd348c27dd785641061219a58d7fbeb2eb6a49f92",
+      "stderr_sha256": "8471df60913f5cd2445cef81680ae02e814b35da854d19db2aa0dd7f9a1c7258"
+    },
+    {
+      "index": 3,
+      "case": 2,
+      "pbl": 2,
+      "surface": 2,
+      "nz": 40,
+      "active": 11,
+      "stdout_sha256": "e78af444e5b9afd0445b2139978c254b619a162ebcdbcc725e393e27c3e1671b",
+      "stderr_sha256": "52249b5b0913276decf50a8b6171346507bebe9fde29b96b8b88a489795a6787"
+    },
+    {
+      "index": 4,
+      "case": 3,
+      "pbl": 9,
+      "surface": 1,
+      "nz": 40,
+      "active": 20,
+      "stdout_sha256": "814779d255d9b66d1ca96ca7dbe02d3b5981ff36c8b56ec9e94c1da41b89d880",
+      "stderr_sha256": "242cbc92f3e20eab32d0cc3b2bc28b5ce4f2fc288f81424ae7b77257cdfc1bca"
+    },
+    {
+      "index": 5,
+      "case": 3,
+      "pbl": 2,
+      "surface": 2,
+      "nz": 40,
+      "active": 23,
+      "stdout_sha256": "efce7ea13cf841798d774a2c99187a30b34ac7f4c4a5ad4975c0a4a5838e0b83",
+      "stderr_sha256": "6b9312ab77800773a618d2808cd7ca67f9af157da7ec01582ffb8c24403d33b7"
+    },
+    {
+      "index": 6,
+      "case": 4,
+      "pbl": 9,
+      "surface": 1,
+      "nz": 40,
+      "active": 0,
+      "stdout_sha256": "0378275e880fe1c7de7b06ff2f303e805624f4dc9e71314677413bafe9def1c7",
+      "stderr_sha256": "25b6512b9c4f7a3790c8395099c75e38a9459bf027593fd469bded3bdb92c3e7"
+    },
+    {
+      "index": 7,
+      "case": 4,
+      "pbl": 2,
+      "surface": 2,
+      "nz": 40,
+      "active": 11,
+      "stdout_sha256": "6efff39c58f78a0f8b2dace396b78ab72e46091b5688f54145176d9de816f347",
+      "stderr_sha256": "5b35628bf1f0c08398f66a54effd18ee5b45868ea30a2078010ca37911a4386f"
+    }
+  ],
+  "asset_sha256": "57b31691c85e46a05b18790aaa9d3e1d14cc24276756094ea6e89140d724e08b"
+}

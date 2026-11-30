@@ -4,7 +4,7 @@
 Mirrors check_m1_done.py's contract: prints a JSON record with `ok` (bool)
 and `errors` (list of strings). Exit 0 if `ok`, 1 otherwise.
 
-Assertions documented in .agent/goals/M2-DONE.md.
+Assertions documented in evidence-a3352c1546c9.
 """
 
 from __future__ import annotations
@@ -121,7 +121,7 @@ def check_bakeoff_coverage(errors: list[str]) -> int:
 def check_adr_001(errors: list[str]) -> None:
     adr = ROOT / ".agent" / "decisions" / "ADR-001-backend-selection.md"
     if not adr.exists():
-        errors.append("missing .agent/decisions/ADR-001-backend-selection.md")
+        errors.append("missing evidence-55e376c8a02b")
         return
     text = adr.read_text(errors="replace")
     if len(text) < 2000:
@@ -131,13 +131,13 @@ def check_adr_001(errors: list[str]) -> None:
             errors.append(f"ADR-001 missing required token: {token!r}")
     crit = ROOT / ".agent" / "decisions" / "REVIEW-codex-ADR-001.md"
     if not crit.exists():
-        errors.append("missing .agent/decisions/REVIEW-codex-ADR-001.md (Codex critical review of ADR-001)")
+        errors.append("missing evidence-5ee2c8866004 (Codex critical review of ADR-001)")
 
 
 def check_milestone_closeout(errors: list[str]) -> None:
     closeout = ROOT / ".agent" / "decisions" / "MILESTONE-M2-CLOSEOUT.md"
     if not closeout.exists():
-        errors.append("missing .agent/decisions/MILESTONE-M2-CLOSEOUT.md")
+        errors.append("missing evidence-9044966d6d06")
     plan = ROOT / ".agent" / "milestones" / "M2-backend-bakeoff.md"
     if plan.exists():
         text = plan.read_text()

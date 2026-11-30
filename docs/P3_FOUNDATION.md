@@ -37,11 +37,11 @@ third-moment cases. The literal no-FMA execution of the port matches every
 saved field bit for bit for all four variants and three calls. The compiled path passes the independently measured
 original-WRF FMA spread and a source-derived cloud-radius discontinuity bound;
 original strict tolerance scores remain in the evidence. See
-[compiled bound](../proofs/s2_p3/COMPILED_BOUND.md) and
-[compiler initialization audit](../proofs/s2_p3/UPSTREAM_WRF_BUGS.md).
+[compiled bound](../proofs/evidence_4081f2790a/COMPILED_BOUND.md) and
+[compiler initialization audit](../proofs/evidence_4081f2790a/UPSTREAM_WRF_BUGS.md).
 Lookup/property fixtures and original wrapper manifests bind pristine source,
 Registry, compiler flags, table hashes, units and active-regime census under
-`proofs/s2_p3/`. Radiative caller tests use unchanged pristine LW/SW blocks.
+`proofs/evidence_4081f2790a/`. Radiative caller tests use unchanged pristine LW/SW blocks.
 
 The native entry puts one complete column, including its adaptive loops,
 inside one Pallas program. Tables are host-cached immutable NumPy arrays and
@@ -54,7 +54,7 @@ default forecast program is unchanged. GPU launch count, peak GPU memory and
 speed have not been measured.
 
 ```sh
-JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 python proofs/s2_p3/literal_cpu.py --out literal.json
-JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 python proofs/s2_p3/run_column_gate.py \
+JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 python proofs/evidence_4081f2790a/literal_cpu.py --out literal.json
+JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 python proofs/evidence_4081f2790a/run_column_gate.py \
   --wrf-spread /path/to/independent/P348_WRF_contract --out compiled.json
 ```

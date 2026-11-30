@@ -41,8 +41,8 @@ CAPTURE_MANIFEST = (
     / "capture/authentic-ac6712170cbe5084/manifest.json"
 )
 PRIOR_REFERENCE = Path(
-    "<USER_HOME>/src/wrf_gpu2_wt/v0234-mynn-sp2-input-provenance/"
-    ".agent/sprints/2026-07-19-v0234-offline-comparator-preparation-gpt/"
+    "evidence-181f1e395112"
+    "evidence-b9a077dbee56"
     "retained-carry-reference-bundle.json"
 )
 WRF_SOURCE = Path(

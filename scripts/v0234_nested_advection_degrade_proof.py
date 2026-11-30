@@ -18,7 +18,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 PRISTINE = Path("<USER_HOME>/src/wrf_pristine/WRF/dyn_em/module_advect_em.F")
 BASE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"

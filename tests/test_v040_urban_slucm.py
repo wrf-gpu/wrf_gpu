@@ -3,10 +3,10 @@
 Oracle: proofs/v040/urban_slucm (unmodified module_sf_urban.F driven by a verbatim
 extract of module_sf_noahmpdrv.F:noahmp_urban; 3 URBPARM tables, fp64 + fp32 builds):
 * base set: 25 regimes = 18 real WN3 0227 d03 urban columns + 7 stress regimes, 30 steps;
-* branch set (rv-urban F2): 12 regimes, 60 steps, executing the admitted branches the base set
+* branch set (evidence-26c379f33a F2): 12 regimes, 60 steps, executing the admitted branches the base set
   missed (IMP_SCHEME=2 roof/road saturation, canopy-wind ZR+2 >= ZA else-branch).
 
-Gates (pre-registered with the lane, o2-urban notes):
+Gates (pre-registered with the lane, evidence-3166974836 notes):
 * fp64: per field over every regime/step, max |JAX - WRF| <= 1e-10 * max|WRF|.
 * fp32: per field, max |JAX32 - WRF32| <= 3 * max |WRF32 - WRF64| + 4 ulp(max|WRF|)
   (the oracle's own REAL rounding spread).
@@ -72,9 +72,9 @@ def test_oracle_regimes_cover_admitted_branches():
     """E154 census of the regimes, checked on the oracle OUTPUTS (not only the inputs).
 
     Base set: day/night, rain > 1 mm/h, calm (UA<1), CHS/CQS2 below the 0.01 limit, the wrfinput
-    FRC_URB2D path and (alt1) the IMP_SCHEME=2 reservoirs.  Branch set (rv-urban F2): the canopy-wind
+    FRC_URB2D path and (alt1) the IMP_SCHEME=2 reservoirs.  Branch set (evidence-26c379f33a F2): the canopy-wind
     else-branch (ZR+2 >= ZA -> UC = UA/2) with dz8w1 = 19.1 m on the other side, and IMP_SCHEME=2 roof,
-    wall and road storage at saturation (DREL = DENGIMP).  Per rv-urban gcov, the remaining unexecuted
+    wall and road storage at saturation (DREL = DENGIMP).  Per evidence-26c379f33a gcov, the remaining unexecuted
     lines of urban() belong only to refused features (NUDAPT, slucm_distributed_drag, GROPTION=1,
     CH_SCHEME=1, IRI_SCHEME=1, the SHADOW block).
     """
@@ -180,7 +180,7 @@ def _kernel_mutant(old, new):
 
 
 BRANCH_MUTANTS = {
-    # rv-urban RVUR06: three mutants inside branches only the branch set executes, one control.
+    # evidence-26c379f33a RVUR06: three mutants inside branches only the branch set executes, one control.
     "MA_else_canopy_wind": ("uc = jnp.where(tall, uc_t, ua / c(2.0))", "uc = jnp.where(tall, uc_t, ua / c(3.0))",
                             "default"),
     "MB_roof_saturation_clip": (
@@ -197,7 +197,7 @@ BRANCH_MUTANTS = {
 
 @pytest.mark.parametrize("name", sorted(BRANCH_MUTANTS))
 def test_branch_mutants_are_caught(name):
-    """rv-urban F2: each branch mutant fails the fp64 gate on the tracked branch set (E39/E202)."""
+    """evidence-26c379f33a F2: each branch mutant fails the fp64 gate on the tracked branch set (E39/E202)."""
     old, new, tbl = BRANCH_MUTANTS[name]
     mod = _kernel_mutant(old, new)
     assert not _check_fp64(sp.run("fp64", tbl, regimes="_branch"))     # unmutated gate is clean

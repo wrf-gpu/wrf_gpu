@@ -17,8 +17,8 @@ import pytest
 from gpuwrf.io.producer_history import inactive_names
 
 ROOT = Path(__file__).resolve().parents[2]
-PROOF = json.loads((ROOT / 'proofs/t_cammgws/DLF2_CPU_ALL_FRAMES.json').read_text())
-AUDIT = json.loads((ROOT / 'proofs/t_cammgws/DLF2_SOURCE_AUDIT.json').read_text())
+PROOF = json.loads((ROOT / 'proofs/evidence_672e0b1147/DLF2_CPU_ALL_FRAMES.json').read_text())
+AUDIT = json.loads((ROOT / 'proofs/evidence_672e0b1147/DLF2_SOURCE_AUDIT.json').read_text())
 
 
 def _lookup(obj, key, default=None):

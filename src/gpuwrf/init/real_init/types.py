@@ -3,7 +3,7 @@
 This module is the interface contract the four parallel lanes (S1/S2/S3) and the
 manager driver (S5) are all built against. It is FROZEN at the v0.4.0 S0 gate:
 do NOT change a field, name, dtype, shape convention, or unit after the freeze
-without a manager sign-off recorded in ``.agent/decisions/V0.4.0-S0-PLAN.md``.
+without a manager sign-off recorded in ``evidence-a10d238d1d35``.
 
 Design notes
 ------------
@@ -43,7 +43,7 @@ REAL_INIT_TYPES_VERSION = "0.4.0-S5-carrybatch-2026-06-02"
 # the manager-approved carry-batch on 2026-06-02 (C1F/C1H tol recalibration to the
 # fp32 noise floor, drop unused ALT key, add W + hydrometeor WRFBDY_TOLS, add the
 # frozen use_theta_m switch, add the additive optional SurfaceInit.tmn_soil_endpoint
-# field). See .agent/decisions/V0.4.0-S0-PLAN.md "manager-approved 2026-06-02" note.
+# field). See evidence-a10d238d1d35 "manager-approved 2026-06-02" note.
 
 # WRF physical constants real.exe uses (module_model_constants), pinned here so
 # every lane uses the identical values (a 0.01% constant drift poisons hour-0).

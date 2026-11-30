@@ -1,7 +1,7 @@
 {
   "cpu": [
     {
-      "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_06:00:00",
+      "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_06:00:00",
       "source_sha256": "5788fcfa0f75714dc09b98adf5c32c4ed2dbb1f64575f59140618ee260f43898",
       "fixture": "tests/fixtures/post/cpu_0.nc",
       "fixture_sha256": "5137c08607b826132a3836811fd35d057a99d827cd9cbc3622dcb9123d446d32",
@@ -34,7 +34,7 @@
       }
     },
     {
-      "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_07:00:00",
+      "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_07:00:00",
       "source_sha256": "603ab5a4d53f586489acb186ab1389d7bc16c960af3a58455f7b803ff7936679",
       "fixture": "tests/fixtures/post/cpu_1.nc",
       "fixture_sha256": "013815e6f807707de42a10d5255be1607cbe4dfa1dbea9fb194dd6f6be0d6890",
@@ -67,7 +67,7 @@
       }
     },
     {
-      "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_09:00:00",
+      "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_09:00:00",
       "source_sha256": "9e8a52f53be77d20d96754caba32605d659bf733f2278266c68529a18e731248",
       "fixture": "tests/fixtures/post/cpu_2.nc",
       "fixture_sha256": "25930288de31cae30932fea3280763fe346a7a15fcc514badde92dbf3b441d27",
@@ -102,7 +102,7 @@
   ],
   "gpu_surface": [
     {
-      "source": "<USER_HOME>/src/wrf_gpu2_wt/u1-post/proofs/m20/tost_run/gpu_wrfout/case1_L2/wrfout_d02_2026-05-29_19:00:00",
+      "source": "evidence-e195f20fd9ba:00:00",
       "source_sha256": "408574ed2ddea710d0dfa62a48bcddfe0d81e182c6c943a3fc46185499bfdbe9",
       "fixture": "tests/fixtures/post/gpu_surface_0.nc",
       "fixture_sha256": "aac34ad69bdd5917a8bc87c75df509745a1d8c4f10e099244ad0c3945c1e207c",
@@ -123,7 +123,7 @@
       }
     },
     {
-      "source": "<USER_HOME>/src/wrf_gpu2_wt/u1-post/proofs/m20/tost_run/gpu_wrfout/case1_L2/wrfout_d02_2026-05-29_20:00:00",
+      "source": "evidence-b569600b7051:00:00",
       "source_sha256": "daa9e9b8de52faa18fc5265bdc96862d3c13aba3f59b65e8173d25d6573b0c93",
       "fixture": "tests/fixtures/post/gpu_surface_1.nc",
       "fixture_sha256": "9a940a3e31d6a8bc37d89a5457744d3981773bde52577e557016a07f4851fe40",
@@ -146,7 +146,7 @@
   ],
   "supersaturated_surface": [
     {
-      "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_06:00:00",
+      "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_06:00:00",
       "source_sha256": "5788fcfa0f75714dc09b98adf5c32c4ed2dbb1f64575f59140618ee260f43898",
       "fixture": "tests/fixtures/post/supersaturated_surface_0.nc",
       "fixture_sha256": "def4ed8ca5ac6b7525feafe79f289c5be69ea51a41c9bd8f786cf289c1048b68",
@@ -167,7 +167,7 @@
       }
     },
     {
-      "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_07:00:00",
+      "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_07:00:00",
       "source_sha256": "603ab5a4d53f586489acb186ab1389d7bc16c960af3a58455f7b803ff7936679",
       "fixture": "tests/fixtures/post/supersaturated_surface_1.nc",
       "fixture_sha256": "6a6b1701ee54bc01050383eeeda578fd761671b731ab1161a4b3d8636e9be8c1",
@@ -188,7 +188,7 @@
       }
     },
     {
-      "source": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD11/cpu/wrfout_d01_2023-01-15_09:00:00",
+      "source": "<USER_HOME>/wrf_validation/release-evidence/RD11/cpu/wrfout_d01_2023-01-15_09:00:00",
       "source_sha256": "9e8a52f53be77d20d96754caba32605d659bf733f2278266c68529a18e731248",
       "fixture": "tests/fixtures/post/supersaturated_surface_2.nc",
       "fixture_sha256": "97f0336daa7803545eec0d38fa0473754a8a1fbb8c95c5c65f155ceb335857cb",

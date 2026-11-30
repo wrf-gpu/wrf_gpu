@@ -20,7 +20,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-mf-seam-closure"
+SPRINT = REPO / "evidence-98dacceeeb18"
 PROFILE = REPO / "scripts/v0234_gpt_land_tsk_o3_cpu_capture.py"
 NAMESPACE_PARENT = Path("/tmp/v0234_gpt_mf_seam_capture")
 COMBINED_PROOF = SPRINT / "combined-radiation-tsk-proof.json"

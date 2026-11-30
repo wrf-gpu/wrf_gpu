@@ -29,7 +29,7 @@ STALE_PLAN_SHA256 = frozenset(
     }
 )
 SUPERSEDED_BY = (
-    ".agent/patches/2026-07-28-v025-m0-autotune0-candidate-amendment.md"
+    "evidence-51619c95e804"
 )
 
 

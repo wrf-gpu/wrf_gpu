@@ -70,8 +70,8 @@ Pressures in the file are Pa, temperatures K, heights m, winds m/s and RH percen
 The decoder refuses NaN/Inf and malformed rows; WRF numeric missing/QC sentinels
 remain meaningful. The original QC, humidity/pressure conversion, wind rotation,
 platform and duplicate-report rules run before ingestion. See the tracked
-[Swiss OBS_DOMAIN example](../proofs/s1_obsnudge/full/savepoints/OBS_DOMAIN101)
-and [proof packet](../proofs/s1_obsnudge/README.md).
+[Swiss OBS_DOMAIN example](../proofs/evidence_a12d17c831/full/savepoints/OBS_DOMAIN101)
+and [proof packet](../proofs/evidence_a12d17c831/README.md).
 
 Child-domain observation nudging, latitude/longitude maps, other PBL/SFCLAY
 combinations, RUC surface-ratio capture and per-step print diagnostics are refused.

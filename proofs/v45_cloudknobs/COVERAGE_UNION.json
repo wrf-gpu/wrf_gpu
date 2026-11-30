@@ -1,9 +1,0 @@
-{
-  "consumer_requested_unique": 271,
-  "consumer_covered_unique": 271,
-  "consumer_missing": [],
-  "owned_requested_unique": 63,
-  "owned_covered_unique": 63,
-  "owned_missing": [],
-  "method": "union of successful exact-node XML records; recheck failed/missing-resource nodes only; final product source and math-equivalence proofs bound in SOURCE_*.json"
-}

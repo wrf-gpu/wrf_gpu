@@ -17,7 +17,7 @@ from gpuwrf.io.wrfout_writer import prepare_wrfout_payload, WRFOUT_VARIABLE_SPEC
 from gpuwrf.runtime.history_accumulators import RADIATION_SOURCES, SURFACE_SOURCES, SNOW_ACCUMULATORS, accumulate_energy, seed_history
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 
-CASE = Path("<USER_HOME>/wrf_gpu2_lanes/wn3/cases/20260227_18z_a1")
+CASE = Path("<USER_HOME>/wrf_validation/run-evidence/cases/20260227_18z_a1")
 CPU = Path("<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run")
 TABLE = Path("<USER_HOME>/src/wrf_pristine/WRF/run")
 

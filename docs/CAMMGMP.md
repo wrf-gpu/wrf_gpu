@@ -7,8 +7,8 @@ CUDA device; the compiler and device checks stop with a clear error otherwise.
 An earlier GPU version failed the precipitation (RAINNC) comparison and did not
 write the `DLF2` history field; both are fixed in the release. See the
 [support matrix](release/SUPPORT_MATRIX_v0.4.0.md),
-[route, artifact and CPU proofs](../proofs/t_cammgws/README.md) and the
-[integration evidence](../proofs/s2_integrate/batch45/QUALIFICATION.json).
+[route, artifact and CPU proofs](../proofs/evidence_672e0b1147/README.md) and the
+[integration evidence](../proofs/evidence_374c5585c6/batch45/QUALIFICATION.json).
 
 The non-chemistry port includes the original WRF CAMMGMP driver,
 macrophysics, prescribed modal aerosol activation and the complete MG core.
@@ -39,7 +39,7 @@ aerosols and convection/zeroing regimes. All 27 modified native outputs are
 inside an independent spread from 116,256 original WRF calls. The reference
 plan was fixed before the port was evaluated; it changes individual REAL4
 inputs by one rounding unit and measures the original spread with fused
-multiply-add off and on, with identical initialized namespaces. See `proofs/s2_cammg/CONTROL_PLAN.json` and fixtures.
+multiply-add off and on, with identical initialized namespaces. See `proofs/evidence_b13acb22c5/CONTROL_PLAN.json` and fixtures.
 
 The GPU path uses one Pallas program per column, including vertical and
 adaptive loops. CPU interpretation measured 241,600 temporary bytes for a
@@ -52,7 +52,7 @@ registers and 4 leaf callees; the scan of the surrounding compiled program does
 not cover this kernel. The first launch in each new process assembles the GPU
 code (about 26 s per shape, measured); the CPU timings above do not describe
 whole-forecast GPU speed. The 24-hour comparison with the original CPU WRF
-passed. [Current source and records](../proofs/r_docs040/RELEASE_CHECKPOINT.json). [Exact artifact and reload scope](../proofs/t_cammgws/README.md).
+passed. [Current source and records](../proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json). [Exact artifact and reload scope](../proofs/evidence_672e0b1147/README.md).
 
 A CPU continuation on a real Swiss case (42×42×44, dt 18 s, BL5/RRTMG4/Noah-MP4)
 completed two steps with zero nonfinite values, WRF fatal events or guard
@@ -60,13 +60,13 @@ events, and a byte-identical full restart. Both PBL-to-microphysics handoffs
 were byte-identical. Peak CPU memory was 4.39 GiB; a CPU-only RRTMG tile size of
 128 and clearing caches between phases kept memory bounded. The default
 forecast program is unchanged.
-The evidence packet is `proofs/s2_cammg/QUALIFICATION.json`.
+The evidence packet is `proofs/evidence_b13acb22c5/QUALIFICATION.json`.
 
 The PBL handoff uses WRF's shared `EXCH_H` directly as `KVH3D`. The current
 PBL call runs at physics entry; its coefficients and shared `TKE_PBL` survive
 RK unchanged and reach microphysics on that same own-step. No coefficient is
 recomputed from the transported state. The pristine call audit is recorded in
-`proofs/s2_cammg/PBL_CALLER_AUDIT.json` for every admitted PBL. In particular,
+`proofs/evidence_b13acb22c5/PBL_CALLER_AUDIT.json` for every admitted PBL. In particular,
 MYNN writes `EXCH_H` but is not passed shared `TKE_PBL`; YSU also leaves that
 TKE field held. A blanket conversion from `QKE` is incorrect. Unwritten top
 memory and fields without a producer retain their input/restart values.
@@ -78,7 +78,7 @@ Mode 1 forwards the diagnosed TKE. The Shin-Hong TKE diagnostic (interface
 indices, TTEND Exner factor, mixlen cloud water, CORF) and its caller
 (QC3D/QI3D/RQCBLTEN/RQIBLTEN, pblflg-gated scale factors) were corrected; the
 op-by-op REAL4 kernel is byte-identical to the original WRF code on 108
-column-mode cases (`proofs/t_shinhong/README.md`). CAM-MG
+column-mode cases (`proofs/evidence_190079aad6/README.md`). CAM-MG
 receives the held/diagnosed shared profile across RK, with no QKE substitution
 or adapter input floor. Caller modes, cold initialization, binding and restart
 retention are tested; the tests reject the old mode-0 caller.

@@ -38,7 +38,7 @@ The full d01/d02 and ordinary/radiation split, each exclusive ambiguity bucket, 
 
 ## Why the three designs do not qualify
 
-**Advection:** d02 costs 2.782678 ms with a +0.954284 ms model residual. The known u/v momentum fusion is already bitwise, but BD80-L1p measured ordinary device 30.74 → 30.90 ms: −1.20 ms advection was consumed by +0.34 ms native u/v work, +0.99 ms layout movement and +0.17 ms boundary work. d02 transposes changed 248 → 331. Repeating that consumer fusion is not a distinct design; a stable layout boundary is b-core’s assigned P2 prerequisite. The residual alone does not identify removable bytes.
+**Advection:** d02 costs 2.782678 ms with a +0.954284 ms model residual. The known u/v momentum fusion is already bitwise, but BD80-L1p measured ordinary device 30.74 → 30.90 ms: −1.20 ms advection was consumed by +0.34 ms native u/v work, +0.99 ms layout movement and +0.17 ms boundary work. d02 transposes changed 248 → 331. Repeating that consumer fusion is not a distinct design; a stable layout boundary is dynamics-core’s assigned P2 prerequisite. The residual alone does not identify removable bytes.
 
 **Carry glue:** d02 costs 2.223472 ms with a +0.864110 ms model residual. Its largest node, loop_add_multiply_fusion_2, already performs the moisture/boundary/stage assembly in **one launch per ownstep** (1.255171 ms across three launches/root). Its static operand/output charges are 203,553,324 + 71,474,832 bytes/launch, including 13 mass-grid outputs. Moving the same pointwise expressions into a separate kernel removes zero intermediate launches inside this fusion and retains the necessary state reads/writes; no ≥0.5 ms saving follows. G2’s qv layout anchor was tried on this carry state: the former hero transpose was already absent, and the anchor added 73 transposes / 265 MB per ownstep.
 
@@ -66,8 +66,8 @@ These are PROD iteration-case costs, not a WN3 release-benchmark or fidelity cla
 
 ## Provenance
 
-- BP83: artifact:b-phys/BP83/ROOFLINE_RC3.md and ROOFLINE_RC3.json.
-- BP82 trace: artifact:b-phys/BP82/profile_final/raw/profile.sqlite; W1_MATCHED_ROBUST.json.
+- BP83: artifact:physics-kernels/BP83/ROOFLINE_RC3.md and ROOFLINE_RC3.json.
+- BP82 trace: artifact:physics-kernels/BP82/profile_final/raw/profile.sqlite; W1_MATCHED_ROBUST.json.
 - CP147: artifact:compile/v032/whole_run_anatomy.json and its hashed VAL31b extra24h receipt.
 - Prior measured decisions: main EXPERIMENTS rows BD80-L1p-momuvn-GPU, G2-moist-anchor, BD80-L2-pd-fused; BP77/E157 and LP07/E174.
 - Reproduce this reduction on CPU with endpoint.py; no GPU arm, source edit, snapshot or cache copy.

@@ -1,5 +1,13 @@
 # Release notes
 
+- [v0.6.0 — acoustic pressure, first-call clouds and faster kernel paths](RELEASE_NOTES_v0.6.0.md)
+- [v0.5.2 — WRF-clock inputs and restart controls](RELEASE_NOTES_v0.5.2.md)
+- [v0.5.1 — experimental bare-ground roughness](RELEASE_NOTES_v0.5.1.md)
+- [v0.5.0 — experiment toolkit](RELEASE_NOTES_v0.5.0.md)
+- [v0.4.6 — emissivity initialization and graupel entry mass](RELEASE_NOTES_v0.4.6.md)
+- [v0.4.5 — release notes](RELEASE_NOTES_v0.4.5.md)
+- [v0.4.4 — release notes](RELEASE_NOTES_v0.4.4.md)
+
 **v0.4.3 — 21 October 2026** keeps the v0.4.2 forecast model (compiled programs checked against
 v0.4.2), adds a three-nest 72-hour qualification table against CPU-WRF, a status for every item
 an operational user reported, and a host-suspend record in the run receipt.

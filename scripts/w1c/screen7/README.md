@@ -1,7 +1,7 @@
 # SCREEN7 launcher (0530 × {C_new, alp1_low, alp1_high}, FULL selection, cold, no resume)
 
-Authoritative sealed copy: `<USER_HOME>/wrf_gpu2_lanes/v46-icvariant/S7_SEALED_01` (this directory mirrors its new files).
-ALISIOS decision `cross/TO_WRF_GPU2_FROM_ALISIOS_MGR_SCREEN7_DECISION_20261031T0658Z.md`; IDs confirmed
+Authoritative sealed copy: `<USER_HOME>/wrf_validation/evidence-be18207bc4/S7_SEALED_01` (this directory mirrors its new files).
+ALISIOS decision `cross/TO_WRF_GPU2_FROM_release_operator_SCREEN7_DECISION_20261031T0658Z.md`; IDs confirmed
 `..._SCREEN7_0530_IDS_CONFIRMED_20261031T0031Z.md` (bindings `SCREEN7_0530_MEMBER_BINDINGS_PROPOSED_FULL_20261031.json` da1f13b8).
 
 ## What is reused unchanged (byte-identical, checked by make_seal.py)

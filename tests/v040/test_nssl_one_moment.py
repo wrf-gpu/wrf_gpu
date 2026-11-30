@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 jax.config.update('jax_enable_x64', True)
-DATA = Path(__file__).resolve().parents[2] / 'proofs/s2_mpmore/nssl1mom/fixtures'
+DATA = Path(__file__).resolve().parents[2] / 'proofs/evidence_96c1ce07ed/nssl1mom/fixtures'
 
 
 def load(variant, mode, case):

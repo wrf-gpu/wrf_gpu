@@ -1,5 +1,5 @@
 {
-  "branch": "worker/gpt/v0110-val-d031km",
+  "branch": "review-ref-c640282bfc8e",
   "commands": [
     "PYTHONPATH=src taskset -c 0-27 python -m py_compile scripts/d03_replay.py",
     "PYTHONPATH=src taskset -c 0-27 /tmp/wrf_gpu_run_lowprio.sh python scripts/d03_replay.py --run-id 20260521_18z_l3_24h_20260522T133443Z --hours 24 --output-root /tmp/v0110_d031km_runs --proof-dir proofs/v0110 --tag d031km_gated_fp32 --gated-fp32 2>&1 | tee proofs/v0110/d031km_gated_fp32.log",
@@ -66,7 +66,7 @@
     ],
     "terrain": "Tenerife 1 km steep terrain"
   },
-  "head": "3d5c6ae (HEAD -> worker/gpt/v0110-val-d031km, worker/opus/v0110-integration) v0.12.0 plan FINAL: Scope A locked (common+fail-closed) + GPT-review gaps folded + difficulty-rated sprint table",
+  "head": "3d5c6ae (HEAD -> review-ref-c640282bfc8e, review-ref-fec96063da5b) v0.12.0 plan FINAL: Scope A locked (common+fail-closed) + GPT-review gaps folded + difficulty-rated sprint table",
   "initial_attempt": {
     "fix": "scripts/d03_replay.py now clones State leaves before the donated JIT forecast call to avoid aliased buffer donation.",
     "reason": "JaxRuntimeError: INVALID_ARGUMENT: Attempt to donate the same buffer twice in Execute() (flattened argument 8, replica 0, partition 0, first use: 5). Toy example for this bug: `f(donate(a), donate(a))`.",

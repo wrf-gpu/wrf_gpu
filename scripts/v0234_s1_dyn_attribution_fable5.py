@@ -1,7 +1,7 @@
 """S1 dynamics-residual attribution (Fable 5, CPU-only, offline).
 
 Tests the preregistered H1 of
-`.agent/sprints/2026-07-18-v0234-s1-dyn-attribution-fable5/CONTRACT.md`:
+`evidence-c7628e9f4bf5`:
 the GPU momentum sixth-order-diffusion lane (periodic roll, no ownership
 rings, point mass, no msf) inside the S1 rk_tendency bundle explains the
 frozen 8105x S1 residual.  Pure NumPy fp64; imports neither JAX nor gpuwrf;
@@ -30,9 +30,9 @@ from scripts import v0234_dycore_internal_split_kimi as split  # noqa: E402
 from scripts import v0234_dycore_suboperator_gpt_cpu_analysis as cpu  # noqa: E402
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-dyn-attribution-fable5"
+SPRINT = REPO / "evidence-cf755dc19802"
 OUTPUT = SPRINT / "s1-attribution-analysis.json"
-FROZEN_SPLIT = REPO / ".agent/sprints/2026-07-18-v0234-dycore-internal-split-kimi/internal-split-analysis.json"
+FROZEN_SPLIT = REPO / "evidence-5b5a32055229"
 FROZEN_SPLIT_SELF = "65421e6c7ef823c821e43e3d28a460df56656e4b30e8d638dd1ec88895788996"
 
 DT = split.DT_D03

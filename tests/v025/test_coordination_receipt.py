@@ -22,7 +22,7 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-SPRINT = REPO / ".agent/sprints/2026-07-27-v0250-m0-setup"
+SPRINT = REPO / 'validation_records/historical/evidence-24a6d07db384'
 RECEIPT = SPRINT / "gpu_coordination_receipt.json"
 LOG = SPRINT / "GPU_COORDINATION_LOG.md"
 

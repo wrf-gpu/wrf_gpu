@@ -65,7 +65,7 @@ before the same clean-up WRF applies. These events are counted and reported, not
 contains no NaN or infinite values.</li>
 <li>The original WRF MYNN scheme reads one variable before setting it on a cold start (an upstream WRF
 bug). Where it matters, the comparisons use a WRF build in which this variable starts at zero; see the
-<a href="../proofs/t_p3fix/UPSTREAM_WRF_BUGS.md">upstream WRF note</a>.</li>
+<a href="../proofs/evidence_78145c3b73/UPSTREAM_WRF_BUGS.md">upstream WRF note</a>.</li>
 <li>P3, Jensen-ISHMAEL, WDM5 and NTU microphysics show small known differences from WRF's own arithmetic
 (rounding, diagnostics, small undershoots); their forecasts still pass the limits. The known issues
 describe each one.</li>

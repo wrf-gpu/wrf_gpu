@@ -1,9 +1,0 @@
-{
-  "scope": "actual CPU JAX monitoring integration, no physics/GPU speed or fidelity claim",
-  "platform": "cpu",
-  "events": 69,
-  "source_covered": 60,
-  "signature_covered": 55,
-  "gpu_executed": false,
-  "errors": []
-}

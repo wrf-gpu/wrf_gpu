@@ -186,7 +186,7 @@ def test_urban_bep_bem_and_lake_are_implemented() -> None:
 
     validate_namelist({"physics": {"sf_urban_physics": [2, 3], "sf_lake_physics": [1]}})
 
-    # v0.4.0 (o2-urban): the single-layer UCM is implemented (with Noah-MP), no longer refused.
+    # v0.4.0 (evidence-3166974836): the single-layer UCM is implemented (with Noah-MP), no longer refused.
     validate_namelist({"physics": {"sf_urban_physics": 1}})
     assert classify_scheme("sf_urban_physics", 1).status is SupportStatus.IMPLEMENTED
 
@@ -216,7 +216,7 @@ def test_reference_only_scheme_passes_namelist_layer() -> None:
     # ntiedtke_adapter scan wiring); v0.3.4: cu=4 scale-aware SAS too (bitwise vs the
     # pristine WRF REAL build); SAS95/96 remain reference-only; SAS94 graduated in v0.4.0.
     assert classify_scheme("cu_physics", 16).status is SupportStatus.IMPLEMENTED
-    # v0.3.4 o1-grell: Grell-3D (5) and Grell-Devenyi (93) graduated. cu=4 stays
+    # v0.3.4 evidence-066e507dc1: Grell-3D (5) and Grell-Devenyi (93) graduated. cu=4 stays
     # reference-only (Python API): WRF ARW refuses it (check_a_mundo.F:671).
     assert classify_scheme("cu_physics", 5).status is SupportStatus.IMPLEMENTED
     assert classify_scheme("cu_physics", 93).status is SupportStatus.IMPLEMENTED
@@ -260,7 +260,7 @@ def test_reference_only_scheme_passes_namelist_layer() -> None:
             assert support.status is SupportStatus.IMPLEMENTED
             assert "EXPERIMENTAL CPU-ONLY" in support.reason
             assert "native GPU column kernel pending" in support.reason
-    # v0.3.4 (lane o1-camrad): CAM (3) LW+SW graduated to IMPLEMENTED (CPU-oracle-qualified).
+    # v0.3.4 (lane evidence-8d4abd7d4f): CAM (3) LW+SW graduated to IMPLEMENTED (CPU-oracle-qualified).
     assert classify_scheme("ra_sw_physics", 3).status is SupportStatus.IMPLEMENTED
     assert classify_scheme("ra_lw_physics", 3).status is SupportStatus.IMPLEMENTED
     validate_namelist({"physics": {"cu_physics": [16, 4, 93, 94, 95, 96, 99]}})
@@ -309,7 +309,7 @@ def test_gecros_refusal_names_upstream_defects(raw) -> None:
     assert not entry.status.passes_namelist_check
     assert "EMERG" in entry.reason and "CFO/YGO" in entry.reason
     assert "8/8" in entry.reason and "NaN/Inf" in entry.reason
-    assert "proofs/s2_gecros/UPSTREAM_WRF_BUGS.md" in entry.reason
+    assert "proofs/evidence_63efe969b8/UPSTREAM_WRF_BUGS.md" in entry.reason
     assert "opt_crop=0" in entry.alternative
     with pytest.raises(UnsupportedSchemeError) as excinfo:
         validate_namelist({"noah_mp": {"opt_crop": raw}})

@@ -16,7 +16,7 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-20-v0234-gpt-land-tsk-provenance"
+SPRINT = REPO / "evidence-c2730c848085"
 SCRATCH = Path("/tmp/v0234_land_tsk_scratch")
 STAGED = Path("/tmp/v0234_gpt_sp2_residual_evidence")
 RAW_LW_PROOF = SPRINT / "rrtmg-composed-lw-replay-proof.json"

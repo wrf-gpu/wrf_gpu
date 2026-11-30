@@ -34,7 +34,7 @@ from scripts import v0234_dycore_suboperator_gpt_cpu_analysis as cpu  # noqa: E4
 from scripts import v0234_first_interval_momentum_wrf_reassemble as reassemble  # noqa: E402
 from scripts import v0234_s1_dyn_attribution_fable5 as s1  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-residual-closure-gpt"
+SPRINT = REPO / "evidence-ca887a03a6a4"
 OUTPUT = SPRINT / "residual-field-analysis.json"
 RUN = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
@@ -46,7 +46,7 @@ TERMINAL = RUN / "s1-diff6-validation-terminal-proof.json"
 WRFINPUT = split.CONTROL_WRFINPUT
 CONTROL_DUMPS = split.RUNS / "control/momsp_dumps"
 FROZEN_CLOSEOUT = (
-    REPO / ".agent/sprints/2026-07-18-v0234-s1-diff6-gpt-gpu-arm/proof.json"
+    REPO / "evidence-a8355ad95ee1"
 )
 
 EXPECTED_CLOSEOUT = "bd27f51711427e35fb966ac20a8ad18dd9a1ff840cd95aabeecf563d1f443d33"

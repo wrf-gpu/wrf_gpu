@@ -88,7 +88,7 @@ def test_savepoints_are_sha_pinned_and_cover_the_regimes():
 
 
 def test_savepoints_present_and_tracked_for_clean_checkouts():
-    """R1 (rv-sas2): *.npz is gitignored repo-wide -- every MANIFEST savepoint must exist AND be
+    """R1 (evidence-d0e8bc2805): *.npz is gitignored repo-wide -- every MANIFEST savepoint must exist AND be
     tracked, else a clean checkout cannot run the parity gate."""
 
     import subprocess

@@ -66,7 +66,7 @@ WINDOWS = registry.WINDOW_LABELS
 REQUIRED_MANAGERS = ("0:2", "0:3")
 
 DEFAULT_RECEIPT = (
-    REPO / ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_receipt.json"
+    REPO / "evidence-6e21e14c5a88"
 )
 
 # A receipt older than this is stale: coordination is for a named window now, not
@@ -86,7 +86,7 @@ RECEIPT_MAX_AGE = timedelta(hours=6)
 # JSON -- or copying the file elsewhere -- does not un-spend it. Only genuinely
 # new coordination produces a new fingerprint.
 SPEND_LEDGER = (
-    REPO / ".agent/sprints/2026-07-27-v0250-m0-setup/gpu_coordination_spent.json"
+    REPO / "evidence-9e7a77859d14"
 )
 
 

@@ -1434,21 +1434,21 @@ def test_normalized_commands_are_identical_across_worktrees_and_python_paths():
         "/tmp/worktree-a/scripts/v025/m0_three_window_executor.py",
         "--manager-core-session-owner",
         "--receipt",
-        "/tmp/worktree-a/.agent/sprints/receipt.json",
+        '/tmp/worktree-a/proofs/normalization_fixture/receipt.json',
     ]
     second = [
         "/another/venv/bin/python3.12",
         "/srv/worktree-b/scripts/v025/m0_three_window_executor.py",
         "--manager-core-session-owner",
         "--receipt",
-        "/srv/worktree-b/.agent/sprints/receipt.json",
+        '/srv/worktree-b/proofs/normalization_fixture/receipt.json',
     ]
     expected = [
         "<PYTHON>",
         "<REPO>/scripts/v025/m0_three_window_executor.py",
         "--manager-core-session-owner",
         "--receipt",
-        "<REPO>/.agent/sprints/receipt.json",
+        '<REPO>/proofs/normalization_fixture/receipt.json',
     ]
     assert executor._normalize_command(first) == expected
     assert executor._normalize_command(second) == expected

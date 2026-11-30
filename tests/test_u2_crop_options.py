@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def matrix(engine=jnp):
     from gpuwrf.physics.noahmp.crop import CropCarbonState,CropParameters,crop_flux
-    fx=json.loads((ROOT/'proofs/u2_land/crop_oracle.json').read_text());cases=fx['cases']
+    fx=json.loads((ROOT/'proofs/evidence_31f125b700/crop_oracle.json').read_text());cases=fx['cases']
     values=engine.asarray([[c[k] for k in ('dt','tv','t2m','julian','psn','btran','foln','lai','sai')] for c in cases],engine.float32)
     state_values=engine.asarray([c['state'] for c in cases],engine.float32)
     params=engine.asarray([[c['parameters'][k] for k in fx['scalar_keys']] for c in cases],engine.float32).T

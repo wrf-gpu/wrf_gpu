@@ -1,5 +1,5 @@
 """ALISIOS follow-up (manager 01:06Z): UST/U10/V10 every frame, WSPD10MAX when produced (nwp_diagnostics or AFWA
-severe, lane v50-gust: 'max since last output'), never a fallback; per-nest output cadence in the manifest."""
+severe, lane evidence-7b146c20c6: 'max since last output'), never a fallback; per-nest output cadence in the manifest."""
 from __future__ import annotations
 
 import json

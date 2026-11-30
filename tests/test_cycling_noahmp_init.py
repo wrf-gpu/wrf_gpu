@@ -88,7 +88,7 @@ def test_cycling_true_does_not_restore_marked_land_cycle(tmp_path):
     """A GPUWRF_LAND_CYCLE marker (always written by native cycling) must not
     trigger the restart-branch analogue when WRF runs with cycling=.true."""
     from gpuwrf.cycling.core import cycle
-    reference = Path("<USER_HOME>/wrf_gpu2_lanes/u2-diag/cpu_reference_3h/wrfout_d01_2023-01-15_01:00:00")
+    reference = Path("<USER_HOME>/wrf_validation/evidence-5bea44a8e2/cpu_reference_3h/wrfout_d01_2023-01-15_01:00:00")
     if not reference.exists():
         pytest.skip("original CPU-WRF Swiss savepoint not mounted; self-contained cycling test above stays mandatory")
     stamp = "2023-01-15_01:00:00"

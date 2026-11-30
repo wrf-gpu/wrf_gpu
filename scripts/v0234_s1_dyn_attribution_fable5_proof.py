@@ -17,7 +17,7 @@ sys.path.insert(0, str(REPO))
 
 from scripts import v0234_dycore_internal_split_kimi as split  # noqa: E402
 
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-s1-dyn-attribution-fable5"
+SPRINT = REPO / "evidence-cf755dc19802"
 ANALYSIS = SPRINT / "s1-attribution-analysis.json"
 
 
@@ -25,7 +25,7 @@ def main() -> None:
     analysis, analysis_row = split.read_self_hashed(ANALYSIS)
     frozen_split, frozen_row = split.read_self_hashed(
         REPO
-        / ".agent/sprints/2026-07-18-v0234-dycore-internal-split-kimi/internal-split-analysis.json"
+        / "evidence-5b5a32055229"
     )
     head = subprocess.check_output(
         ("git", "-C", str(REPO), "rev-parse", "HEAD"), text=True
@@ -112,7 +112,7 @@ def main() -> None:
         "gpu_validation_need_frozen": {
             "arm": "9-step d03 ladder rerun on the fixed tree",
             "launcher_lineage": (
-                ".agent/sprints/2026-07-18-v0234-dycore-suboperator-kimi/"
+                "evidence-66775e425a9b"
                 "dycore-suboperator-ladder-exact-launch-command.sh (new arm "
                 "contract required; profile re-pinned to the fixed tree; "
                 "lowered-HLO reference MUST be re-dumped - live nested-child "

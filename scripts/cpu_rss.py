@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cpu_rss.py — CPU-WRF PROD peak RSS for the R1 denominator (lane bench).
+"""cpu_rss.py — CPU-WRF PROD peak RSS for the R1 denominator (lane release operator).
 
 Stages D5's pristine CPU case (inputs + the exact dmpar wrf.exe D5 ran) in a writable dir, runs
 `mpirun -np N ./wrf.exe` pinned + nic'd, samples the sum of VmRSS (and PSS) of every wrf rank every 2 s,
@@ -15,7 +15,7 @@ D5 = Path("<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/"
 WRF_EXE = Path("<DATA_ROOT>/canairy_meteo/artifacts/wrf_src/WRF/install_gen2_dmpar/bin/wrf")
 MPI_DIR = Path("<DATA_ROOT>/canairy_meteo/artifacts/envs/wrf-build/bin")
 LIB_DIR = Path("<DATA_ROOT>/canairy_meteo/artifacts/envs/wrf-build/lib")
-ROOT = Path("<USER_HOME>/wrf_gpu2_lanes/bench/cpu_rss")
+ROOT = Path("<USER_HOME>/wrf_validation/run-evidence/cpu_rss")
 CPUS = "12,13,28,29"
 QUIET = Path("/tmp/wrf_gpu2_quiet")
 INPUTS = ("wrfinput_d01", "wrfinput_d02", "wrfbdy_d01")

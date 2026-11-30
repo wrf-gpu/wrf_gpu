@@ -601,7 +601,8 @@ def check_cuda_architecture(
         gpu = str(name).strip() or "the selected NVIDIA GPU"
         print(f"gpuwrf: WARNING: UNSUPPORTED, SLOW: {gpu} (compute capability {capability[0]}.{capability[1]} "
               f"< {minimum[0]}.{minimum[1]}) admitted only because {UNSUPPORTED_GPU_ENV}=1; no support, "
-              "performance or fidelity claim, and the default Pallas/Triton kernels will still fail.", file=err)
+              "performance or fidelity claim. On this GPU the Pallas/Triton kernels need "
+              "GPUWRF_PRE_AMPERE_KERNEL_CALL=1.", file=err)
         return payload
     payload["status"] = "unsupported"
     raise UnsupportedGpuError(unsupported_gpu_message(str(name), capability), payload)

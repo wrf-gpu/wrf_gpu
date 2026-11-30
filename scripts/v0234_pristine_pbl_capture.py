@@ -32,11 +32,11 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parent.parent
-SPRINT = REPO / ".agent/sprints/2026-07-19-v0234-pristine-pbl-entry-closure-gpt"
+SPRINT = REPO / "evidence-f0a89f1e9b62"
 CONTRACT = SPRINT / "CONTRACT.md"
 CONTRACT_SHA256 = "db445ed5ca18250c932651c4bf506799778895baf9390d692f65c9dfa21b6f35"
 CONTRACT_COMMIT = "5bbfe0416979eb41dd72bf80a8539191740f8eea"
-CONTRACT_PATCH = REPO / ".agent/patches/2026-07-19-v0234-corrected-g3-fresh-arm.md"
+CONTRACT_PATCH = REPO / "evidence-63bc7a6abcfa"
 CONTRACT_PATCH_SHA256 = "979ccda45f85aca4315fd06647b5f9e50edef4b9070b593a20c767ab4a560dbb"
 CONTRACT_PATCH_COMMIT = "aa16ef9024ad3fcbfc1d37c65e09d3540ffa390b"
 COORDINATION_COMMIT = "8231225573683dc56828caba2be3326508bdfd73"
@@ -86,7 +86,7 @@ NUMPY_INIT = Path("<USER_HOME>/.local/lib/python3.13/site-packages/numpy/__init_
 NUMPY_INIT_SHA256 = "2e8da3e4385e79c4885b3f7324a8b957e6f01732b239e99e266a12c62a008b8d"
 NUMPY_VERSION = "2.4.4"
 
-LOCK_ROOT = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-gpu-lock-v2")
+LOCK_ROOT = Path("evidence-e3ab03d644f7")
 LOCK_COMMIT = "8152309aff1e85e1052d44d549a5a5409e710bdd"
 LOCK_TREE = "309e65f998de7c9d65daf8c106be40a7415d0b8a"
 LOCK_WRAPPER = LOCK_ROOT / "scripts/with_gpu_lock.sh"

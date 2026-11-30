@@ -1,4 +1,4 @@
-"""Record windows (w41-bdyrec): step programs independent of the input record counts.
+"""Record windows (evidence-9da73978a9): step programs independent of the input record counts.
 
 Windowed consumers must read exactly the records a full stack reads (bitwise,
 same jit pipeline), poison a bracket outside the window instead of reading

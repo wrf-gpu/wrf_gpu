@@ -11,7 +11,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SPRINT = ROOT / ".agent/sprints/2026-07-14-v0234-final-ni-fable5"
+SPRINT = ROOT / "evidence-fde4583d795e"
 OUT = SPRINT / "nested-theta-sixth-order-candidate-proof.json"
 CANDIDATE = "044783549697caf8c80d094f2b3e73f5ef340537"
 CANDIDATE_TREE = "87b0242e0e7af3b0c6cdcf49bd25c18fe7c42f2a"

@@ -34,9 +34,9 @@ import numpy as np
 
 
 REPO = Path(__file__).resolve().parents[1]
-SPRINT = REPO / ".agent/sprints/2026-07-21-v0234-gpt-s2-boundary"
+SPRINT = REPO / "evidence-7f46886e1429"
 HISTORICAL_SPRINT = (
-    REPO / ".agent/sprints/2026-07-18-v0234-dycore-internal-split-kimi"
+    REPO / "evidence-07519e3f8349"
 )
 HISTORICAL_ANALYSIS = HISTORICAL_SPRINT / "internal-split-analysis.json"
 BASELINE_COMMIT = "5193db05cd67cfc79292b0206ca43b1d3c68b2e8"
@@ -47,7 +47,7 @@ HISTORICAL_CANONICAL_SHA256 = (
 )
 DEFAULT_CONFIRM = (
     REPO
-    / ".agent/sprints/2026-07-20-v0234-gpt-drift-perf-bisect"
+    / "evidence-feba105129ed"
     / "BOUNDARY_DEFAULT_CONFIRM.json"
 )
 DEFAULT_CONFIRM_EXPECTED_SHA256 = (
@@ -1172,7 +1172,7 @@ def main() -> None:
         "baseline_s2_commit": BASELINE_COMMIT,
         "ledger_authority": {
             "commit": LEDGER_COMMIT,
-            "path": ".agent/decisions/V0234-LIVE-CORRECTNESS-LEDGER-2026-07-19.md",
+            "path": "evidence-f2ed7569802a",
             "note": "ledger is absent from assigned base; read immutably from this commit",
         },
         "contract": file_row(SPRINT / "CONTRACT.md"),

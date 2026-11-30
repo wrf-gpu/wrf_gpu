@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# swiss_gpu.sh <tag> [hours]  — gpuwrf CLI on the bundled Swiss d01 case (run inside wz1080_run.sh --gpu, tree = cwd).
+# swiss_gpu.sh <tag> [hours]  — gpuwrf CLI on the bundled Swiss d01 case (run inside remote_worker_run.sh --gpu, tree = cwd).
 # Path selection via env from the caller: release defaults (none) | WZ_PALLAS_PORTABLE=1 | GPUWRF_FAST_DEFAULTS=0.
 set -uo pipefail
 tag="$1"; hours="${2:-3}"

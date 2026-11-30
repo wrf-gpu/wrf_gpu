@@ -1,8 +1,0 @@
-{
-  "id": "HT05",
-  "source": "3dfd2fcea",
-  "hypothesis": "One-leaf cascade can preserve full fusion assertions under6G",
-  "result": "RESOURCE OOM, rc143; authoritative scope oom-kill,6Gpeak,114.599s, noXML/no numerical verdict",
-  "cache": "NONE GPUWRF_JAX_CACHE0",
-  "work": "CPU2,3 NI19 JAXcpu FAST0 x64; official6GSwap0 timeout600"
-}

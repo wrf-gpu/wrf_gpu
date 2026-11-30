@@ -1,7 +1,7 @@
 """Noah-MP snow water / compaction (Sprint S3).
 
 Faithful JAX port of the pristine-WRF Noah-MP snow column
-(``/home/user/src/wrf_pristine/WRF/phys/module_sf_noahmplsm.F``):
+(``WRF/phys/module_sf_noahmplsm.F``):
 
   SNOWWATER  (:6398-6535)  driver: SNOWFALL -> COMPACT -> COMBINE -> DIVIDE ->
                            SNOWH2O, then empty-layer zeroing + ZSNSO/DZSNSO rebuild
@@ -82,7 +82,7 @@ DZ_SPLIT2 = 0.20             # DIVIDE: target second-layer thickness [m]
 
 # --- SNOWH2O (module_sf_noahmplsm.F:7135) ------------------------------------
 MAX_LIQ_MASS_FRACTION = 0.4
-# WRF REAL fold of max_liq_mass_fraction/(1.0 - max_liq_mass_fraction), module_sf_noahmplsm.F:7216/:7217 (w44-constfold).
+# WRF REAL fold of max_liq_mass_fraction/(1.0 - max_liq_mass_fraction), module_sf_noahmplsm.F:7216/:7217 (evidence-59c80ecaa4).
 _LIQ_RATIO_REAL = R4(MAX_LIQ_MASS_FRACTION) / (R4(1.0) - R4(MAX_LIQ_MASS_FRACTION))
 
 

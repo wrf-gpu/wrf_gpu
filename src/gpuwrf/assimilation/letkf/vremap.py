@@ -1,4 +1,4 @@
-"""Vertical remap of a d01 WRF case (wrfinput_d01 + wrfbdy_d01) to a refined eta set (lane a1-io, task VR).
+"""Vertical remap of a d01 WRF case (wrfinput_d01 + wrfbdy_d01) to a refined eta set (lane assimilation-io, task VR).
 
 Roadblock R1 test: does more vertical resolution in the trade-wind inversion layer (≈ 0.4–2.5 km) let WRF keep the
 inversion? The refined set keeps EVERY original full eta level, the top (η = 0) and p_top, and only inserts levels.

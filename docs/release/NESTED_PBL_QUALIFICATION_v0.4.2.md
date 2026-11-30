@@ -48,7 +48,7 @@ largest is 0.165 m/s for EEPS V10 on the 1 km domain, against a limit of 1.5 m/s
 
 ## Receipts
 
-- Summary of all four schemes: [`proofs/w41_nestqual/NESTQUAL_SUMMARY.json`](../../proofs/w41_nestqual/NESTQUAL_SUMMARY.json)
+- Summary of all four schemes: [`proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json`](../../proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json)
 - Per scheme (`C2`, `C3`, `C4`, `C7`): `NEST_GATE.json` (verdict and numbers), `GPU_STAGE.json`
   (GPU files, SHA checks, engine), `PREPARE.json` (namelist and inputs), `cpu_run.json` (CPU-WRF
-  run) and the scorer reports `wn3_d0N.md` in [`proofs/w41_nestqual/`](../../proofs/w41_nestqual/)
+  run) and the scorer reports `wn3_d0N.md` in [`proofs/evidence_b39480b689/`](../../proofs/evidence_b39480b689/)

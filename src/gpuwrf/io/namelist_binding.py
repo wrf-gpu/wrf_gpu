@@ -1,6 +1,6 @@
 """Bind ``namelist.input`` physics/dynamics options into the operational namelist.
 
-v0.3.4 P0 fix (lane o1-nlbind).  Up to v0.3.3 both CLI pipelines (the native
+v0.3.4 P0 fix (lane evidence-d69ca80d5b).  Up to v0.3.3 both CLI pipelines (the native
 single-root/live-nested ``nested_pipeline._load_domains`` and the CPU-history
 replay ``daily_pipeline._build_real_case``) built the run's
 :class:`OperationalNamelist` from ``from_grid`` defaults and never read
@@ -67,7 +67,7 @@ DYNAMICS_KEYS: dict[str, type] = {
     "mix_isotropic": int,
     "mix_upper_bound": float,
     "tke_upper_bound": float,
-    # o2-moistadv: <= v0.3.4 both pipelines bound an OMITTED moist/scalar_adv_opt
+    # evidence-1bcf1d7e28: <= v0.3.4 both pipelines bound an OMITTED moist/scalar_adv_opt
     # as 0 (and 0 then skipped moisture transport); the Registry default is 1.
     "moist_adv_opt": int,
     "scalar_adv_opt": int,
@@ -79,7 +79,7 @@ DYNAMICS_KEYS: dict[str, type] = {
 
 #: &physics knobs bound like the &dynamics ones (omitted -> WRF Registry default):
 #: cam_abs_freq_s = CAM LW absorptivity/emissivity refresh interval (ra_lw_physics=3,
-#: module_radiation_driver.F; o1-camrad OperationalNamelist.cam_abs_freq_s).
+#: module_radiation_driver.F; evidence-8d4abd7d4f OperationalNamelist.cam_abs_freq_s).
 PHYSICS_KNOBS: dict[str, type] = {
     "tke_budget": int,
     "bl_mynn_output": int,
@@ -171,7 +171,7 @@ _INPUT_ONLY_KEYS: frozenset[str] = frozenset({
     "noahmp_output",
 })
 
-#: &dynamics keys of the digital filter initialization (gpuwrf.dfi, lane o2-dfi):
+#: &dynamics keys of the digital filter initialization (gpuwrf.dfi, lane evidence-b061767413):
 #: ``moist_adv_dfi_opt`` is bound by the DDFI/TDFI backward stage (values the port does not
 #: reproduce are refused by gpuwrf.dfi.control.dfi_refusals); ``diff_opt_dfi``/``km_opt_dfi``
 #: are overwritten by WRF's DDFI/TDFI backward init. DFL skips that init and consumes them
@@ -233,7 +233,7 @@ CU4_ARW_REFUSAL = (
 #: diff_opt=2/km_opt=1/khdif=100 traced the diff_opt=0 program).
 DIFFUSION_PAIRS: frozenset[tuple[int, int]] = frozenset({(1, 4), (2, 2), (2, 3), (2, 5)})
 
-#: km_opt codes refused for v0.3.4 (manager decision on rel034 18:08Z): unqualified
+#: km_opt codes refused for v0.3.4 (manager decision on evidence-b768c9c41e 18:08Z): unqualified
 #: v022 scaffolds that produce NaN under the release REAL carry.
 KM_OPT_REFUSED: dict[int, str] = {}
 
@@ -244,7 +244,7 @@ KM2_UNWIRED_MP = frozenset({9, 10, 14, 16, 17, 18, 19, 22, 24, 26, 28, 40})
 #: Port spellings of WRF Registry keys.  WRF's namelist name is ``rk_ord``
 #: (Registry.EM_COMMON: ``rconfig integer rk_ord ... "rk_order"`` -- the quoted
 #: word is the description); the port's catalog/docs historically say ``rk_order``.
-#: Both are accepted with identical semantics (rv-nlbind F1).
+#: Both are accepted with identical semantics (evidence-ed8835c126 F1).
 KEY_ALIASES: dict[str, str] = {"rk_order": "rk_ord"}
 
 #: Registry keys the operational step fixes to one value (explicit other values refused).
@@ -700,7 +700,7 @@ def namelist_honour_report(
                        for k in ("ra_lw_physics", "ra_sw_physics") for d in domains)
     no_radt = [d for d in domains if namelist_value(wrf_namelist, "radt", d) is None]
     if radiation_on and no_radt:
-        # o2-moistadv omitted-key audit: <= v0.3.4 an omitted radt silently ran a 30 min cadence;
+        # evidence-1bcf1d7e28 omitted-key audit: <= v0.3.4 an omitted radt silently ran a 30 min cadence;
         # WRF's Registry default radt=0 means STEPRA = max(nint(0),1) = radiation EVERY step
         # (phys/module_physics_init.F:2150), which the port does not run (explicit radt=0 is refused)
         # -> loud warning, like omitted scheme keys (refusing would reject minimal namelists).
@@ -899,7 +899,7 @@ def namelist_honour_report(
         values = raw if isinstance(raw, (list, tuple)) else ([] if raw is None else [raw])
         if any(not _same(v, fixed) for v in values[:1]):
             errors.append(f"&domains {key}={values[0]!r}: the GPU port runs {key}={fixed} only")
-    # grid_fdda=1 (lane o2-fdda): WRF-fatal / unported &fdda selections, bound in both pipelines.
+    # grid_fdda=1 (lane evidence-d72b560b65): WRF-fatal / unported &fdda selections, bound in both pipelines.
     from gpuwrf.io.fdda_namelist import fdda_namelist_errors, fdda_namelist_warnings
     errors.extend(fdda_namelist_errors(wrf_namelist, domains))
     warnings.extend(fdda_namelist_warnings(wrf_namelist, domains))

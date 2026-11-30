@@ -598,7 +598,7 @@ def test_gpu_arm_cpu_pinning_does_not_fragment_cheap_key():
         ("GPUWRF_BENCH_FLAGS_ENV", ("scripts/bench/flags_lw9.env", "/abs/flags_lw10b.env", "")),
         ("GPUWRF_MIN_FREE_VRAM_GIB", ("24", "8")),
         ("GPUWRF_MIN_FREE_VRAM_FRACTION", ("0.5", "0.1")),
-        ("GPUWRF_LANE", ("wz", "o5-port", "")),
+        ("GPUWRF_LANE", ("wz", "evidence-36c4ea7891", "")),
     ],
 )
 def test_bench_and_preflight_infra_env_does_not_fragment_cheap_key(monkeypatch, name, values):

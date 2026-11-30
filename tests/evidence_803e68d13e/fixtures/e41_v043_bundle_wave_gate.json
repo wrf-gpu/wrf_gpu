@@ -1,0 +1,1067 @@
+{
+ "cache": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax",
+ "entries": [
+  {
+   "entry": "jit__advance_chunk_fori-13c9f753247c668e28e5960c42eb34fc817f44c88bf9cd10f6373b0386490f8c-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit__advance_chunk_fori-13c9f753247c668e28e5960c42eb34fc817f44c88bf9cd10f6373b0386490f8c-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "e818915545a8278197318348c5665de146f6580726329e7c3de85c9efa93cc9f",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "b93bb8873562487d2aa6678953f1e786d58d098ccd92ebc4b62a6de7b5a8ef01",
+     "kernels": 1107,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "gwdo_column_fp32",
+       1568,
+       1
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_35",
+       1472,
+       4
+      ],
+      [
+       "input_multiply_power_select_subtract_transpose_fusion",
+       3688,
+       6
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_22",
+       2568,
+       12
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "jit__advance_chunk_fori-8d7b967daa72504ff8f434737818cc42d06f652e8db06673c108336cda258cd3-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit__advance_chunk_fori-8d7b967daa72504ff8f434737818cc42d06f652e8db06673c108336cda258cd3-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "a3fcea043ade0df150178464d5de28b2bbf3eb673fa55f2696ebc91e72bb23e8",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "afe252af80e5ea3cda23eef06b353b438394e7d85c372b542f5c9b043e15615f",
+     "kernels": 1120,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "gwdo_column_fp32",
+       1568,
+       1
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_35",
+       1472,
+       4
+      ],
+      [
+       "input_multiply_power_select_subtract_transpose_fusion",
+       3688,
+       6
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_22",
+       2568,
+       12
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "jit__advance_chunk_fori-b986b63f3c47e21d9b7b33535a98c0cf1e12e184a687978397278ce94d2daf27-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit__advance_chunk_fori-b986b63f3c47e21d9b7b33535a98c0cf1e12e184a687978397278ce94d2daf27-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "f4cf9b09fc64d79ee6abaa1d9cea7865c559f8ba07a6d5dbddad740c04094c89",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "72467cbb697c7f508a839f58b9f715aeb13d749769f85273634f2f5b8141c69d",
+     "kernels": 1083,
+     "max_stack_B": 16,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "input_add_reduce_select_fusion",
+       1352,
+       4
+      ],
+      [
+       "loop_select_fusion_34",
+       3832,
+       10
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "jit__advance_chunk_fori-e3bbc3ec7def961a146b2683d8316b8a2964c715ccee231a76c2fd1184a69003-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit__advance_chunk_fori-e3bbc3ec7def961a146b2683d8316b8a2964c715ccee231a76c2fd1184a69003-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "6706e55cd040b0d2f5ca86ecdbf64c4e9a9754ea2ca5237c88e67ceb28eac0e1",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "4ac86066eb486ffe157c39a16b0460fb08826f23b065f397b6819fa66cb15f2e",
+     "kernels": 757,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_34",
+       4104,
+       10
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_15",
+       7064,
+       36
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "jit__advance_chunk_fori-eb185ebe44b81dd3e321cb902a77dcb485157ae9db7960200e7e8a452747e59a-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit__advance_chunk_fori-eb185ebe44b81dd3e321cb902a77dcb485157ae9db7960200e7e8a452747e59a-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "531135a3d821ec978037d4a58ddf8f3fc0debe9b6dfb6edc9b1a5a88f31d5a42",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "928e74f4d1273681bcc0bbba5916b24a70097a6e266676963dfd3ef00b66f7a0",
+     "kernels": 1100,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "gwdo_column_fp32",
+       1568,
+       1
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_34",
+       1472,
+       4
+      ],
+      [
+       "input_multiply_power_select_subtract_transpose_fusion",
+       3688,
+       6
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_21",
+       2568,
+       12
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "jit_fused_jit-14d79aee8adda5cc7de6643e3a7616fe338339040e0d3ed14d5269d13bc09c66-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit_fused_jit-14d79aee8adda5cc7de6643e3a7616fe338339040e0d3ed14d5269d13bc09c66-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "5eb25ed649b8610d3f65d42a3fdb65f555ce4655746350f9d51c56c31c18ed0c",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "dc8b00d155b0736db4c6a440f4044eb2c8cc4b341cbbc11f7494e181f32e3e73",
+     "kernels": 1231,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column__1",
+       19280,
+       67
+      ],
+      [
+       "mynn_tridiag2_real__1",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion",
+       1064,
+       2
+      ],
+      [
+       "loop_select_fusion_57",
+       4056,
+       10
+      ],
+      [
+       "loop_or_select_fusion_1",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_40",
+       6592,
+       31
+      ],
+      [
+       "loop_or_fusion",
+       7168,
+       34
+      ],
+      [
+       "loop_convert_or_fusion",
+       7656,
+       39
+      ],
+      [
+       "nest_sint_sides__4",
+       1976,
+       24
+      ],
+      [
+       "nest_sint_sides__3",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__2",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__1",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides",
+       2000,
+       24
+      ],
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion_1",
+       1064,
+       2
+      ],
+      [
+       "loop_maximum_select_fusion",
+       4112,
+       10
+      ],
+      [
+       "loop_select_fusion_30",
+       7064,
+       36
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "jit_fused_jit-6086949bdfdc817b569684dc35240901cdcc8c0f644b9fe0077a0311c2126546-cache",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/jit_fused_jit-6086949bdfdc817b569684dc35240901cdcc8c0f644b9fe0077a0311c2126546-cache",
+   "source_kind": "jax_cache",
+   "program": null,
+   "aliases": [],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "9a85da257f0dfca918e36d49d7689b8056e5a30f1c7bd08db01739bf7540e6af",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "ed140c26511804feb7a17c05ade9fa62fdf06da2ff1553bb71b52cb87d54dc98",
+     "kernels": 1200,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column__1",
+       19280,
+       67
+      ],
+      [
+       "mynn_tridiag2_real__1",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion",
+       1064,
+       2
+      ],
+      [
+       "loop_select_fusion_55",
+       4056,
+       10
+      ],
+      [
+       "loop_or_select_fusion_1",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_38",
+       6592,
+       31
+      ],
+      [
+       "loop_or_fusion",
+       7168,
+       34
+      ],
+      [
+       "loop_convert_or_fusion",
+       7656,
+       39
+      ],
+      [
+       "nest_sint_sides__4",
+       1976,
+       24
+      ],
+      [
+       "nest_sint_sides__3",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__2",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__1",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides",
+       2000,
+       24
+      ],
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion_1",
+       1064,
+       2
+      ],
+      [
+       "loop_maximum_select_fusion",
+       4112,
+       10
+      ],
+      [
+       "loop_select_fusion_28",
+       7064,
+       36
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_over500": [],
+   "kinput_transpose_status": "MEASURED_RICH_JIT_HLO"
+  },
+  {
+   "entry": "51b58b7d191d731ac0ac0768e616c85160023839e95cb2cb2867b76ac86c39c6.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/51b58b7d191d731ac0ac0768e616c85160023839e95cb2cb2867b76ac86c39c6.xlaexec",
+   "source_kind": "aot",
+   "program": "d01",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/k_12d02ffc773c57eac18efb2fa0f29af00c375ccaca6bf81999c6d5a51f5e3c8e.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "ed5e1030e879b1e47f6b5ed224540dbefa480ed113367377e697329cea61dd3b",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "72467cbb697c7f508a839f58b9f715aeb13d749769f85273634f2f5b8141c69d",
+     "kernels": 1083,
+     "max_stack_B": 16,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "input_add_reduce_select_fusion",
+       1352,
+       4
+      ],
+      [
+       "loop_select_fusion_34",
+       3832,
+       10
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  },
+  {
+   "entry": "65430340b6e82aefc91e000f375a8d97b23704624b6e89ce21132bebf846a81b.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/65430340b6e82aefc91e000f375a8d97b23704624b6e89ce21132bebf846a81b.xlaexec",
+   "source_kind": "aot",
+   "program": "d01",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/k_747eb79be8814b24b3b758d4fd820999e4ba6afd794954e4412235de0d200427.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "c92bd9279fb054d8cee0ddcfe49829137f540181e81c6156102c9bf9a8cb818f",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "afe252af80e5ea3cda23eef06b353b438394e7d85c372b542f5c9b043e15615f",
+     "kernels": 1120,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "gwdo_column_fp32",
+       1568,
+       1
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_35",
+       1472,
+       4
+      ],
+      [
+       "input_multiply_power_select_subtract_transpose_fusion",
+       3688,
+       6
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_22",
+       2568,
+       12
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  },
+  {
+   "entry": "6cc0486b3dea3f4ad5694939851bcbbdc21fd057068185e936be6bb1cdf44d8d.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/6cc0486b3dea3f4ad5694939851bcbbdc21fd057068185e936be6bb1cdf44d8d.xlaexec",
+   "source_kind": "aot",
+   "program": "d01",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/k_dca1274a452949f34482e35790da275ca5a79ba3174502b4473a40a3e6283ac0.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "2b490cbe36dbd766e9c444a8486c08efccd74e49bb9e4373485f22756339e27b",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "b93bb8873562487d2aa6678953f1e786d58d098ccd92ebc4b62a6de7b5a8ef01",
+     "kernels": 1107,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "gwdo_column_fp32",
+       1568,
+       1
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_35",
+       1472,
+       4
+      ],
+      [
+       "input_multiply_power_select_subtract_transpose_fusion",
+       3688,
+       6
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_22",
+       2568,
+       12
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  },
+  {
+   "entry": "a694c153fc9dde49d24a8484ae476994e690621a28edb856e20c66d09aefc0ad.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/a694c153fc9dde49d24a8484ae476994e690621a28edb856e20c66d09aefc0ad.xlaexec",
+   "source_kind": "aot",
+   "program": "d01",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d01/k_c099780507ccde94e2df294c9d75ac24b19c80d5c8df52830c976756d880691b.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "3eca2a59fecd7ee539ae44c434fc8da9896098b180347c9ec58c26c166574b9d",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "928e74f4d1273681bcc0bbba5916b24a70097a6e266676963dfd3ef00b66f7a0",
+     "kernels": 1100,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "gwdo_column_fp32",
+       1568,
+       1
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_34",
+       1472,
+       4
+      ],
+      [
+       "input_multiply_power_select_subtract_transpose_fusion",
+       3688,
+       6
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_21",
+       2568,
+       12
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  },
+  {
+   "entry": "4e8d00fa090ded2ca40ebc7c785a5ddd264b1c96917a7ef656867960d221d554.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d02/4e8d00fa090ded2ca40ebc7c785a5ddd264b1c96917a7ef656867960d221d554.xlaexec",
+   "source_kind": "aot",
+   "program": "d02",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/d02/k_1a08312164095b94e18551bff32139e83ef6a92c09a89068d2fd98d85a0c8f08.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "bdc4ba3971dabbf8e9b47bb638797159a54055e5a32cc6099336135750f70ea0",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "4ac86066eb486ffe157c39a16b0460fb08826f23b065f397b6819fa66cb15f2e",
+     "kernels": 757,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "loop_select_fusion_34",
+       4104,
+       10
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_15",
+       7064,
+       36
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  },
+  {
+   "entry": "615b46583c77d72e554c3990fb6198b7f6a6e28ba1ec42eaeab208d36499c0e3.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/615b46583c77d72e554c3990fb6198b7f6a6e28ba1ec42eaeab208d36499c0e3.xlaexec",
+   "source_kind": "aot",
+   "program": "fused_d02",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/k_4a8548d2219ca3d415f940871dc0ae8c5d5f90d71296797239a16b204120dae7.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "d014678f596638ad00ccb7fc31a003008091aec0ea1bee72f39ca90b4640249f",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "dc8b00d155b0736db4c6a440f4044eb2c8cc4b341cbbc11f7494e181f32e3e73",
+     "kernels": 1231,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column__1",
+       19280,
+       67
+      ],
+      [
+       "mynn_tridiag2_real__1",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion",
+       1064,
+       2
+      ],
+      [
+       "loop_select_fusion_57",
+       4056,
+       10
+      ],
+      [
+       "loop_or_select_fusion_1",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_40",
+       6592,
+       31
+      ],
+      [
+       "loop_or_fusion",
+       7168,
+       34
+      ],
+      [
+       "loop_convert_or_fusion",
+       7656,
+       39
+      ],
+      [
+       "nest_sint_sides__4",
+       1976,
+       24
+      ],
+      [
+       "nest_sint_sides__3",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__2",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__1",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides",
+       2000,
+       24
+      ],
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion_1",
+       1064,
+       2
+      ],
+      [
+       "loop_maximum_select_fusion",
+       4112,
+       10
+      ],
+      [
+       "loop_select_fusion_30",
+       7064,
+       36
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  },
+  {
+   "entry": "e8fa206891907545127876addccb9ad9d92b195b200d6dee50faf4cb44c87b89.xlaexec",
+   "path": "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/e8fa206891907545127876addccb9ad9d92b195b200d6dee50faf4cb44c87b89.xlaexec",
+   "source_kind": "aot",
+   "program": "fused_d02",
+   "aliases": [
+    "<DATA_ROOT>/wrf_gpu2/release_bundles/v0.4.3/jax/aot/0.4.3-jax0.10.0-jaxlib0.10.0-cuda_sm120/fused_d02/k_93a8c6001a30d603c5c669e912e9421f6db0361f15503dfbe824b9ace4e28944.xlaexec"
+   ],
+   "format": "xla-gpu-thunks-riegeli-v1",
+   "blob_sha256": "2a5c48aa641220e9a7deb90c50d8159c3d78686c700caa55f56e20f8549f55be",
+   "elfs": [
+    {
+     "elf": 0,
+     "sha256": "ed140c26511804feb7a17c05ade9fa62fdf06da2ff1553bb71b52cb87d54dc98",
+     "kernels": 1200,
+     "max_stack_B": 32,
+     "stack_over256": [],
+     "root_callers_over1k": [
+      [
+       "thompson_full_column__1",
+       19280,
+       67
+      ],
+      [
+       "mynn_tridiag2_real__1",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion",
+       1064,
+       2
+      ],
+      [
+       "loop_select_fusion_55",
+       4056,
+       10
+      ],
+      [
+       "loop_or_select_fusion_1",
+       2224,
+       6
+      ],
+      [
+       "loop_select_fusion_38",
+       6592,
+       31
+      ],
+      [
+       "loop_or_fusion",
+       7168,
+       34
+      ],
+      [
+       "loop_convert_or_fusion",
+       7656,
+       39
+      ],
+      [
+       "nest_sint_sides__4",
+       1976,
+       24
+      ],
+      [
+       "nest_sint_sides__3",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__2",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides__1",
+       2000,
+       24
+      ],
+      [
+       "nest_sint_sides",
+       2000,
+       24
+      ],
+      [
+       "thompson_full_column",
+       19304,
+       67
+      ],
+      [
+       "mynn_tridiag2_real",
+       2224,
+       87
+      ],
+      [
+       "input_add_multiply_transpose_fusion_1",
+       1064,
+       2
+      ],
+      [
+       "loop_maximum_select_fusion",
+       4112,
+       10
+      ],
+      [
+       "loop_select_fusion_28",
+       7064,
+       36
+      ],
+      [
+       "loop_or_select_fusion",
+       2224,
+       6
+      ]
+     ],
+     "nonleaf_over1k": [],
+     "callgraph_unknown": []
+    }
+   ],
+   "kinput_transpose_status": "UNKNOWN_AOT_METADATA",
+   "kinput_transpose_over500": null
+  }
+ ],
+ "n_entries": 14,
+ "e41_gate": "INCOMPLETE",
+ "hard_stack_gate": "PASS",
+ "conservative_flags": false,
+ "coverage": {
+  "status": "PASS",
+  "aot_programs": [
+   "d01",
+   "d02",
+   "fused_d02"
+  ],
+  "required_run_programs": [
+   "d01",
+   "d02",
+   "fused_d02"
+  ],
+  "run_proofs": [
+   "<DATA_ROOT>/wrf_gpu2/scratch/evidence-6e0e0c30aa/gpu/runs/A3_wn3_0227_72h/proof/nested_pipeline_run.json"
+  ],
+  "n_discovered": 14,
+  "n_scanned": 14
+ }
+}

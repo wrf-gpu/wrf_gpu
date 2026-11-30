@@ -6,8 +6,8 @@
 
 ## Run
 
-- branch: `worker/gpt/v0110-val-d031km`
-- head: `3d5c6ae (HEAD -> worker/gpt/v0110-val-d031km, worker/opus/v0110-integration) v0.12.0 plan FINAL: Scope A locked (common+fail-closed) + GPT-review gaps folded + difficulty-rated sprint table`
+- branch: `review-ref-c640282bfc8e`
+- head: `3d5c6ae (HEAD -> review-ref-c640282bfc8e, review-ref-fec96063da5b) v0.12.0 plan FINAL: Scope A locked (common+fail-closed) + GPT-review gaps folded + difficulty-rated sprint table`
 - run_id: `20260521_18z_l3_24h_20260522T133443Z`
 - domain/grid: d03 Tenerife 1 km, mass grid 75x93, 44 vertical levels
 - command wrapper: `/tmp/wrf_gpu_run_lowprio.sh`

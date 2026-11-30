@@ -15,7 +15,7 @@ from gpuwrf.timeseries.locations import latlon_to_ij, locate_stations
 from gpuwrf.timeseries.runtime import require_supported_run, prepare_time_series, TimeSeriesRuntime
 from gpuwrf.timeseries.sampling import sample_fields, seed_buffer, record_step
 
-ORACLE = Path(__file__).resolve().parents[1] / 'proofs/u2_tslist/oracle'
+ORACLE = Path(__file__).resolve().parents[1] / 'proofs/evidence_a4cd3cdbda/oracle'
 
 
 def surface_records(prefix):

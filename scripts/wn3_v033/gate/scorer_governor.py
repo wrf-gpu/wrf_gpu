@@ -5,7 +5,7 @@ from pathlib import Path
 import signal
 import time
 
-G = Path('<USER_HOME>/wrf_gpu2_lanes/wn3/V33/gate')
+G = Path('<USER_HOME>/wrf_validation/run-evidence/V33/gate')
 paused = {}  # PID -> starttime; never resume another actor's STOP or a reused PID
 launches = {}  # validated owned launch: PID -> (starttime, exact executable/script argv)
 end = datetime.datetime(2026, 10, 8, tzinfo=datetime.timezone.utc).timestamp()

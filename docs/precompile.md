@@ -107,8 +107,8 @@ preparation for the two-nest Canary Islands and three-nest Tenerife cases took
 peak process RSS, with zero backend initialization attempts and no executable
 cache created [M]. The queue tool and its existing callers passed 41 CPU checks;
 additional exact-source and cache-integrity evidence is in the
-[PRECOMPILE report](../proofs/w44_precompile/PRECOMPILE.md) and
-[CPU packet](../proofs/w44_precompile/receipts/W5_CPU_PACKET.json).
+[PRECOMPILE report](../proofs/evidence_3ca101d2aa/PRECOMPILE.md) and
+[CPU packet](../proofs/evidence_3ca101d2aa/receipts/W5_CPU_PACKET.json).
 
 Execution incurs ordinary forecast initialization, compilation, stepping,
 radiation and output work; a short priming run may not exercise every future

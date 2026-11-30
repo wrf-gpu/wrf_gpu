@@ -29,7 +29,7 @@ from gpuwrf.validation.savepoint_schema import Savepoint, SavepointMetadata, Var
 # Backwards-compat alias for any local reference to the historical helper.
 _threshold = field_tolerance
 
-SPRINT = ROOT / ".agent/sprints/2026-05-25-m6b1-advance-mu-t-parity"
+SPRINT = ROOT / "evidence-d8ed6fae6fbb"
 # Default source path (overridable via --gen2-runs-dir / --source-wrfout). Was
 # hardcoded pre-hygiene; left as default to preserve M6B1 reproducibility.
 SOURCE_RUN = DEFAULT_GEN2_WRFOUT.parent

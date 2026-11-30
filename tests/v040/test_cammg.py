@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'proofs/s2_cammg'))
+sys.path.insert(0,str(ROOT/'proofs/evidence_b13acb22c5'))
 from compiler_math import compiler_math
 from gpuwrf.physics.cammg import column,tables
 from gpuwrf.physics.cammg.registry import STATE_FIELDS,INTERFACE_FIELDS,SURFACE_FIELDS,HISTORY_NAMES
@@ -27,7 +27,7 @@ def test_fresh_state_import_does_not_load_physics_kernels():
 
 def original_call(case=2,step=1):
     prefix=f'c{case:02d}_s{step}'
-    with np.load(ROOT/'proofs/s2_cammg/fixtures/convection.npz') as z:
+    with np.load(ROOT/'proofs/evidence_b13acb22c5/fixtures/convection.npz') as z:
         inputs={k.split('_input_',1)[1]:z[k] for k in z.files if k.startswith(prefix+'_input_')}
         expected={k.split('_output_',1)[1]:z[k] for k in z.files if k.startswith(prefix+'_output_')}
     return inputs,expected
@@ -178,7 +178,7 @@ def test_caller_operand_inventory_and_precipitation(cpu_pallas_interpret,monkeyp
     assert called[0][0]==7
     np.testing.assert_array_equal(result.rain_acc-state.rain_acc,2)
     np.testing.assert_array_equal(result.snow_acc-state.snow_acc,1)
-    # + the scheme's own SR (CAMMGMPSCHEME SR=SR, microphysics_driver.F:3004) for Noah-classic FFROZP (t-calleraudit F24)
+    # + the scheme's own SR (CAMMGMPSCHEME SR=SR, microphysics_driver.F:3004) for Noah-classic FFROZP (evidence-530847055e F24)
     assert set(precip)=={'rain','snow','graupel','ice','sr'}
 
 
@@ -253,10 +253,10 @@ def test_camzm_original_icwmrdp_handoff():
     from literal_camzm import executor
     from gpuwrf.physics.bl_camuw import ESTBL
     literal=executor(ROOT)
-    manifest=json.loads((ROOT/'proofs/s2_cammg/fixtures/camzm_handoff.json').read_text())
+    manifest=json.loads((ROOT/'proofs/evidence_b13acb22c5/fixtures/camzm_handoff.json').read_text())
     assert sum(row['active'] for row in manifest['rows'])>0
     names=('T_PHY','QV','P','P8W','PI_PHY','U_PHY','V_PHY','Z','Z_AT_W','TKE_PBL','TH','QC','QI','CLDFRA','DZ8W')
-    with np.load(ROOT/'proofs/s2_cammg/fixtures/camzm_handoff.npz') as z:
+    with np.load(ROOT/'proofs/evidence_b13acb22c5/fixtures/camzm_handoff.npz') as z:
         for row in manifest['rows']:
             prefix=f"row{row['index']}";n=row['nz'];width=1<<(n+2).bit_length()
             fields=tuple(np.pad(z[prefix+'_'+name],(1,width-len(z[prefix+'_'+name])-1)) for name in names)

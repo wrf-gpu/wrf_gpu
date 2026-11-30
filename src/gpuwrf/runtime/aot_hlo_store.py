@@ -7,8 +7,7 @@ emitter choices, FINDINGS E99/E282), so two builds whose source fingerprint
 differs but whose program is identical run different executables and their
 outputs differ by compile noise. The per-cache AOT store already has an
 exact-HLO address, but it lives inside one cache root, its digest keeps Pallas
-source lines, and its target guard compares the raw ``XLA_FLAGS`` string, which
-carries a bundle-specific autotune path. This module adds a store that several
+source lines. Its target guard binds autotune decisions at export. This module adds a store that several
 builds can share:
 
     cheap key hit (unchanged, no lowering)
@@ -94,6 +93,8 @@ import time
 from pathlib import Path
 from typing import Any
 
+from gpuwrf.runtime.aot_autotune import DECISION_FILE as _AUTOTUNE_FILE, file_sha256 as _file_sha256
+
 __all__ = [
     "KEY_SCHEMA",
     "STORE_ENV",
@@ -135,7 +136,6 @@ STORE_ENV = "GPUWRF_AOT_HLO_STORE"
 SEEDS_ENV = "GPUWRF_AOT_HLO_SEEDS"
 AUTOTUNE_ENV = "GPUWRF_AOT_HLO_AUTOTUNE_SEED"
 _AUTOTUNE_DIR = "xla_gpu_per_fusion_autotune_cache_dir"  # JAX places it below its cache dir (E35)
-_AUTOTUNE_FILE = re.compile(r"[A-Za-z0-9_-]{43}\.textproto")
 _AUTOTUNE_MAX_BYTES = 64 * 1024
 _LAYOUT = "v2"
 _OFF_VALUES = {"", "0", "false", "off", "no"}
@@ -404,14 +404,6 @@ def effective_compile_options(lowered: Any, compile_options: dict[str, Any] | No
     return options, devices[0]
 
 
-def _file_sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with open(path, "rb") as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def _explicit_autotune(options: Any) -> dict[str, Any]:
     """Autotune inputs whose CONTENT selects code: bound by digest or refused."""
     from jax._src.lib import xla_client as xc
@@ -547,7 +539,7 @@ def _environment(options: Any, device: Any) -> dict[str, Any]:
     from gpuwrf.backends.platform import device_backend
     from gpuwrf.runtime import aot_executable as aotx
 
-    target = dict(aotx.target_fingerprint(device))
+    target = dict(aotx.target_fingerprint(device, snapshot_autotune=False))
     target.pop("xla_flags", None)  # bound through the parsed debug options instead
     target["device_id"] = int(getattr(device, "id", 0))
     platform = str(target.get("platform"))
@@ -627,6 +619,7 @@ def _attestation(record: dict[str, Any]) -> str:
         "executable_format": record.get("executable_format"),
         "trace_metadata": record.get("trace_metadata"),
         "retained_module": record.get("retained_module"),
+        **({"compile_fingerprint": record["compile_fingerprint"]} if "compile_fingerprint" in record else {}),
     })
 
 
@@ -1032,6 +1025,8 @@ def _publish_scan(key: ContentKey, blob: bytes, meta: Any, name: str, own_sha: s
                 "pid": os.getpid(),
             },
         }
+        if "autotune_provenance" in meta.fingerprint:
+            record["compile_fingerprint"] = meta.fingerprint
         record["attestation"] = _attestation(record)
         blob_path = _blob_path(rw, key.key, own_sha)
         if not blob_path.is_file():
@@ -1049,6 +1044,18 @@ def _publish_scan(key: ContentKey, blob: bytes, meta: Any, name: str, own_sha: s
         # A record appeared although the scan saw none or set one aside: scan once more.
     out.update(state="refused:publication-race", notes=notes)
     return out
+
+
+def _producer_fingerprint(record, live):
+    # This store rebuilds metadata on the consumer. Do not accidentally give
+    # the winner a fresh attestation for a different local decision pool.
+    from gpuwrf.runtime.aot_executable import fingerprint_matches
+    saved = record.get("compile_fingerprint")
+    if saved is None and "autotune_provenance" not in live:
+        return live
+    if not saved or not fingerprint_matches(saved, live):
+        raise Refused("missing or incompatible compile provenance")
+    return saved
 
 
 def meta_from_lowered(
@@ -1072,13 +1079,14 @@ def meta_from_lowered(
         raise Refused("input-avals-unavailable")
     if dev is None:
         dev = lowering._device_list[0]
+    fingerprint = _producer_fingerprint(record, aotx.target_fingerprint(dev))
     return aotx.AotMeta(
         in_tree=in_tree,
         out_tree=lowered.out_tree,
         kept_var_idx=kept,
         in_avals=in_avals,
         hlo_sha256=hlo_sha256,
-        fingerprint=aotx.target_fingerprint(dev),
+        fingerprint=fingerprint,
         blob_sha256=blob_sha256,
         trace_metadata=record.get("trace_metadata"),
         executable_format=record.get("executable_format"),
@@ -1216,10 +1224,11 @@ def adopt_winner(key: ContentKey, pub: dict[str, Any], meta: Any, *, name: str =
         from gpuwrf.runtime import aot_executable as aotx
 
         record, data = winner["record"], winner["data"]
+        fingerprint = _producer_fingerprint(record, meta.fingerprint)
         if _kept_avals(meta) != record.get("kept_in_avals"):
             raise _Invalid("call-contract")
         winner_meta = dataclasses.replace(
-            meta, blob_sha256=record["blob_sha256"],
+            meta, blob_sha256=record["blob_sha256"], fingerprint=fingerprint,
             executable_format=record.get("executable_format"),
             trace_metadata=record.get("trace_metadata"),
             retained_module=record.get("retained_module"),

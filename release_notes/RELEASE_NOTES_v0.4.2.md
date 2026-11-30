@@ -188,7 +188,7 @@ The README charts are still the v0.3.2 measurements.
   on the tested Swiss case WRF needs at most 6. Removing the cap is planned for a later release.
 - **Two CPU tests fail, as on v0.4.1:** a catalogue-text check of the BEP/BEM urban notes
   (`tests/test_v040_urban_slucm_wiring.py`) and a test of the data-assimilation member
-  driver that inspects an internal function (`tests/a1_da/test_member_driver.py`). Both fail
+  driver that inspects an internal function (`tests/letkf/test_member_driver.py`). Both fail
   identically on the v0.4.1 release; the model code they cover is unchanged.
 - **End of the 72-hour release check:** on the 1 km Tenerife domain v0.4.2 has no trace graupel at hour 72, where CPU-WRF keeps 3 cells with at most 6.6e-12 kg/kg; a second CPU-WRF run trips the same file check, so it is recorded as an exception (appendix).
 - **Compiled bundles:** settings that are not in a compiled bundle (for example `GPUWRF_SWDDIR_V040_SPLIT=1`, other physics or other domains) compile once on first use. The code-quality scan of the bundle programs is incomplete, as in v0.4.1: the compact bundle programs carry no fusion sizes; the per-thread stack and coverage checks pass.
@@ -207,14 +207,14 @@ The README charts are still the v0.3.2 measurements.
 
 | Item | Evidence |
 | --- | --- |
-| `SWDDIR` audit, repeat run, test rule | [regime-gate spec and repeat-run verdict](../proofs/w42_swdfid/), [opt-out tests](../tests/v025/w42_swdfid/test_swddir_v040_optout.py) |
-| `COSZEN` | [tests](../tests/v025/w42_swdfid/test_history_coszen_held.py), [CPU-WRF fixture receipt](../proofs/w42_swdfid/coszen_fixture_receipt.json) |
-| `icloud=0` | [oracle and forecast](../proofs/w42_icloud0/), [tests](../tests/v041/test_icloud0_oracle.py) |
-| Boundary layers in nests | [summary](../proofs/w41_nestqual/NESTQUAL_SUMMARY.json), [page](../docs/release/NESTED_PBL_QUALIFICATION_v0.4.2.md) |
+| `SWDDIR` audit, repeat run, test rule | [regime-gate spec and repeat-run verdict](../proofs/evidence_a4aa9b9488/), [opt-out tests](../tests/v025/evidence_a4aa9b9488/test_swddir_v040_optout.py) |
+| `COSZEN` | [tests](../tests/v025/evidence_a4aa9b9488/test_history_coszen_held.py), [CPU-WRF fixture receipt](../proofs/evidence_a4aa9b9488/coszen_fixture_receipt.json) |
+| `icloud=0` | [oracle and forecast](../proofs/evidence_96ece36c39/), [tests](../tests/v041/test_icloud0_oracle.py) |
+| Boundary layers in nests | [summary](../proofs/evidence_b39480b689/NESTQUAL_SUMMARY.json), [page](../docs/release/NESTED_PBL_QUALIFICATION_v0.4.2.md) |
 | WDM6 speed-up | [byte-identity and loop tests](../tests/test_w42_wdm6_fallout_loops.py) |
-| `gpuwrf aot-key` | [receipts](../proofs/w42_aotkey/), [tests](../tests/test_aot_key_cli.py) |
-| Scorer | [summary](../proofs/w42_scorer/SUMMARY.md), [finite-value tests](../tests/test_wn3_score_finite_gate.py) |
-| Benchmark harness | [session table](../proofs/w42_harness/receipts/S1H_TABLE.md), [verdict](../proofs/w42_harness/receipts/S1H_VERDICT.json) |
+| `gpuwrf aot-key` | [receipts](../proofs/evidence_431e3aacb7/), [tests](../tests/test_aot_key_cli.py) |
+| Scorer | [summary](../proofs/evidence_f3846c2625/SUMMARY.md), [finite-value tests](../tests/test_wn3_score_finite_gate.py) |
+| Benchmark harness | [session table](../proofs/evidence_7dffe4a7a7/receipts/S1H_TABLE.md), [verdict](../proofs/evidence_7dffe4a7a7/receipts/S1H_VERDICT.json) |
 
 ## Appendix: real-world release checks
 

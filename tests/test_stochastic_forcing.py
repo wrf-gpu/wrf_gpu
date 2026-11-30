@@ -50,7 +50,7 @@ end subroutine
 
 
 def test_native_rk_skebs_sppt_original_wrf(original_rhs):
-    path=Path(__file__).parent/"fixtures/u2_stoch_real4.npz"
+    path=Path(__file__).parent/"fixtures/evidence_63791d3e12_real4.npz"
     with np.load(path) as f:
         a={k:np.asarray(f[k]) for k in f.files}
     nz,ny,nx=a["u"].shape

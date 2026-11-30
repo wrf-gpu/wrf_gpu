@@ -395,7 +395,7 @@ def test_microphysics_operational_runs_and_mutates(mp: int) -> None:
             # opt0 avoids the measured opt3 LLVM timeout; no NumPy arithmetic.
             import importlib.util
             from pathlib import Path
-            path=Path(__file__).resolve().parents[1]/'proofs/s2_ntu/cpu_executor.py'
+            path=Path(__file__).resolve().parents[1]/'proofs/evidence_d4647f4d81/cpu_executor.py'
             spec=importlib.util.spec_from_file_location('ntu_cpu_executor',path)
             helper=importlib.util.module_from_spec(spec);spec.loader.exec_module(helper)
             with helper.CompiledCPUExecutor():
@@ -603,7 +603,7 @@ def test_cumulus_operational_triggers_and_rains(cu: int) -> None:
     from gpuwrf.runtime.operational_mode import _initial_carry_for_run
     carry = _initial_carry_for_run(state, nml) if cu in (14,94,95,96,99) else initial_operational_carry(state)
     from gpuwrf.coupling.cu_forcing import cu_forcing_required, initial_cu_forcing
-    if cu_forcing_required(cu):  # t-cfix-cu: WRF's held RTHFTEN/RQVFTEN (zero at itimestep 1)
+    if cu_forcing_required(cu):  # evidence-9810c01210: WRF's held RTHFTEN/RQVFTEN (zero at itimestep 1)
         carry = carry.replace(cu_forcing=initial_cu_forcing(state.theta))
     forcing = _physics_step_forcing(carry, nml, 0.0, run_radiation=False)
     after = forcing.state
@@ -630,7 +630,7 @@ def test_cumulus_tiedtke_operational_triggers_with_real_qvften() -> None:
         moist_adv_opt=2,
     )
     _resolve_operational_suite(nml)
-    # WRF hands the scheme the PREVIOUS step's held RQVFTEN (t-cfix-cu F14): seed it from the
+    # WRF hands the scheme the PREVIOUS step's held RQVFTEN (evidence-9810c01210 F14): seed it from the
     # flux-form qv-advection diagnostic and run itimestep 2 (WRF zeroes the forcing at step 1).
     from gpuwrf.runtime.operational_mode import _tiedtke_qvften_from_flux_advection
     qvften = _tiedtke_qvften_from_flux_advection(state, nml).astype(state.theta.dtype)
@@ -660,7 +660,7 @@ def test_cumulus_ntiedtke_operational_triggers_with_real_forcing() -> None:
         moist_adv_opt=2,
     )
     _resolve_operational_suite(nml)
-    # WRF hands the scheme the PREVIOUS step's held RQVFTEN (t-cfix-cu F14): seed it from the
+    # WRF hands the scheme the PREVIOUS step's held RQVFTEN (evidence-9810c01210 F14): seed it from the
     # flux-form qv-advection diagnostic and run itimestep 2 (WRF zeroes the forcing at step 1).
     from gpuwrf.runtime.operational_mode import _tiedtke_qvften_from_flux_advection
     qvften = _tiedtke_qvften_from_flux_advection(state, nml).astype(state.theta.dtype)

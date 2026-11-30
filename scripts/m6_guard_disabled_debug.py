@@ -565,8 +565,8 @@ def _instrument_first_step(
 
 
 def _proof_safe_default() -> dict[str, Any]:
-    b6_source = ROOT / ".agent/sprints/2026-05-25-m6b6-coupled-step-parity/proof_coupled_step_parity.json"
-    v3_source = ROOT / ".agent/sprints/2026-05-26-m6b-operational-theta-fix/v3_521/proof_step46_violation.json"
+    b6_source = ROOT / "evidence-c11bed98045d"
+    v3_source = ROOT / "evidence-e80ecd361f60"
     v_max = 11.480101585388184
     if v3_source.exists():
         try:

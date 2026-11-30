@@ -5,7 +5,7 @@ do_radar_ref); mp_jensen_ishmael stores max(dbz1d,-35) on every call
 (module_mp_jensen_ishmael.F:411, dbz1d from :2094/:2636-2649 before sedimentation). The
 jensen_ishmael Registry package allocates refl_10cm ('hdu', not restart); REFD_MAX exists only
 under compute_radar_ref (do_radar_ref=1, check_a_mundo:3495). Oracle: the unchanged module on
-128 real c87 CPU-history columns (proofs/t_classd/jensen_refl_oracle).
+128 real c87 CPU-history columns (proofs/evidence_7a57fa3f6e/jensen_refl_oracle).
 """
 import dataclasses
 from datetime import datetime, timezone
@@ -21,10 +21,10 @@ import pytest
 
 jax.config.update("jax_enable_x64", True)
 ROOT = Path(__file__).resolve().parents[2]
-ORACLE = ROOT / "proofs/t_classd/jensen_refl_oracle/fixtures"
-JENSEN = ROOT / "proofs/s2_mpmore/jensen55"
+ORACLE = ROOT / "proofs/evidence_7a57fa3f6e/jensen_refl_oracle/fixtures"
+JENSEN = ROOT / "proofs/evidence_96c1ce07ed/jensen55"
 START = datetime(2023, 1, 15, tzinfo=timezone.utc)
-# CPU-WRF c87 REFL_10CM attributes (v-prep/c87/cpu, every frame).
+# CPU-WRF c87 REFL_10CM attributes (evidence-689a1c6733/c87/cpu, every frame).
 REFL_ATTRS = dict(FieldType=104, MemoryOrder="XYZ", description="Radar reflectivity (lamda = 10 cm)",
                   units="dBZ", stagger="", coordinates="XLONG XLAT XTIME")
 

@@ -17,7 +17,7 @@ ROOT=Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize("opt_irrm", [0,1,2,3])
 @pytest.mark.parametrize("compiled", [False,True])
 def test_pristine_wrf_irrigation_all_regimes(opt_irr,opt_irrm,compiled):
-    fx=json.loads((ROOT/"proofs/u2_land/irrigation_oracle.json").read_text())
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/irrigation_oracle.json").read_text())
     cases=[c for c in fx["cases"] if c["opt_irr"]==opt_irr and c["opt_irrm"]==opt_irrm]
     r=lambda key:jnp.asarray([c[key] for c in cases],jnp.float32).reshape(1,-1)
     p=IrrigationParameters(**{**{key:jnp.asarray(value,jnp.float32).reshape((4,1,1)) if isinstance(value,list)
@@ -114,7 +114,7 @@ def test_real_column_reaches_soil_irrigation_through_full_noah_driver(monkeypatc
     monkeypatch.setenv('GPUWRF_NOAHMP_LAYER_SELECT','1' if native_columns else '0')
     monkeypatch.setenv('GPUWRF_NOAHMP_LAYER_LISTS','1' if native_columns else '0')
     jax.clear_caches()
-    path=ROOT/"tests/v025/b_noahmp/test_snow_wrf_order_oracle.py"
+    path=ROOT/"tests/v025/noahmp_kernels/test_snow_wrf_order_oracle.py"
     spec=importlib.util.spec_from_file_location("u2_snow_columns",path)
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -122,7 +122,7 @@ def test_real_column_reaches_soil_irrigation_through_full_noah_driver(monkeypatc
     c=module._build(columns)
     land=c["land"].replace(sh2o=jnp.full((4,1,1),.12,jnp.float32),smois=jnp.full((4,1,1),.12,jnp.float32))
     forcing=c["forcing"]._replace(prcpconv=jnp.zeros((1,1)),prcpnonc=jnp.zeros((1,1)))
-    fx=json.loads((ROOT/"proofs/u2_land/irrigation_oracle.json").read_text())
+    fx=json.loads((ROOT/"proofs/evidence_31f125b700/irrigation_oracle.json").read_text())
     params={key:jnp.asarray(value,jnp.float32).reshape(4,1,1) if isinstance(value,list) else jnp.float32(value)
             for key,value in fx["parameters"].items()}
     p=IrrigationParameters(**params,pltday=jnp.zeros((1,1)),hsday=jnp.full((1,1),365.),nroot=jnp.full((1,1),3,jnp.int32))

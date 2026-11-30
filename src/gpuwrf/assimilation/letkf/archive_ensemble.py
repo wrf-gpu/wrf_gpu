@@ -1,4 +1,4 @@
-"""Causal same-phase archive ensemble (lead a1-da; DESIGN_v2 §6 alternative after the V3 smoke).
+"""Causal same-phase archive ensemble (lead letkf; DESIGN_v2 §6 alternative after the V3 smoke).
 
 Members are deviations of archived CPU-WRF states valid at the SAME UTC hour as the analysis (no diurnal-phase
 contamination, unlike time-expanded sampling), from runs issued BEFORE the analysis time and valid no later than

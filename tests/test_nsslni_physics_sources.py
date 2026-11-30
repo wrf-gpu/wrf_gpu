@@ -85,7 +85,7 @@ def test_real_pbl_dispatch_respects_registry_qni(mp,bl,monkeypatch):
 def test_two_real_swiss_post_rk_calls_preserve_pristine_inactive_ni(variant,monkeypatch):
     import jax
     from gpuwrf.contracts import state as sc
-    proof=ROOT/'proofs/t_nsslni'
+    proof=ROOT/'proofs/evidence_1e1bf98829'
     manifest=json.loads((proof/'manifest.json').read_text())
     assert hashlib.sha256((proof/'swiss.npz').read_bytes()).hexdigest()==manifest['fixture_sha256']
     assert manifest['nonzero_cci']>0

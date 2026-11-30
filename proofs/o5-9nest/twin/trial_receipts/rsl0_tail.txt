@@ -1,5 +1,0 @@
-Timing for main: time 2026-10-18_18:17:54 on domain   5:    1.79395 elapsed seconds
-Timing for main: time 2026-10-18_18:18:00 on domain   5:    1.75597 elapsed seconds
-Timing for main: time 2026-10-18_18:18:00 on domain   2:   22.41209 elapsed seconds
-Timing for main: time 2026-10-18_18:18:00 on domain   1:   85.65698 elapsed seconds
-d01 2026-10-18_18:18:00 wrf: SUCCESS COMPLETE WRF

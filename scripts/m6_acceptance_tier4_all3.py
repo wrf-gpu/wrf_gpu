@@ -60,10 +60,10 @@ LEAD_HOURS = 1.0
 STEPS_1H = int(round(LEAD_HOURS * 3600.0 / DT_S))
 
 FIX_REPORTS = (
-    ".agent/sprints/2026-05-26-m6b-dycore-rk-acoustic-fix/worker-report.md",
-    ".agent/sprints/2026-05-26-m6b-coftz-theta-fix/worker-report.md",
-    ".agent/sprints/2026-05-26-m6b-operational-theta-fix/worker-report.md",
-    ".agent/sprints/2026-05-26-m6b-20260509-microphysics-feedback/worker-report.md",
+    "evidence-2a613e684bea",
+    "evidence-4d80845ceaf8",
+    "evidence-25c2f59a598f",
+    "evidence-f8b8f75cd1c6",
 )
 
 

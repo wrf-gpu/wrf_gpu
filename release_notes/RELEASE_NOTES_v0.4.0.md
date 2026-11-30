@@ -41,27 +41,27 @@ microphysics, cumulus, boundary layer, radiation and land/surface schemes. It
 does **not** support every WRF option or every combination. The
 [per-option support matrix](../docs/release/SUPPORT_MATRIX_v0.4.0.md) distinguishes
 default configurations, source-specific GPU validation, experimental paths and
-refusals; the [scope inventory](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json)
+refusals; the [scope inventory](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json)
 also records API-only, CPU-only and deferred options.
 
 - **Microphysics:** NSSL variants, Milbrandt–Yau, Ferrier/Ferrier–Aligo,
   Goddard four-ice, Thompson hail, CAM-MG, P3 variants, Jensen–ISHMAEL and NTU.
   Species transport, root boundaries, history and restart support depend on
   the selected scheme. Extra-species nesting and some diagnostic producers
-  remain restricted. Evidence: [integration packet](../proofs/s2_integrate/batch15/QUALIFICATION.json),
-  [current selector inventory](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  remain restricted. Evidence: [integration packet](../proofs/evidence_374c5585c6/batch15/QUALIFICATION.json),
+  [current selector inventory](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 - **PBL/surface and cumulus:** QNSE and TEMF pairs, EEPS/KEPS,
   SAS-family options, old Kain–Fritsch, CAM-ZM, KF-CuP and MSKF. WRF pairing
   restrictions still apply; SAS code 4 remains refused by the ARW CLI.
-  Evidence: [selector and qualification rows](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  Evidence: [selector and qualification rows](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 - **Radiation and land:** CAM resource repairs, Goddard radiation,
   CPU-only FLG/GFDL, RUC CLI inputs, SSiB, lake and ocean mixed-layer paths;
   expanded Noah-MP options, glacier physics, irrigation, crop and
   groundwater paths within their prepared-input limits. `sf_surface_mosaic=1` is refused. Evidence:
-  [land qualification](../proofs/u2_land/QUALIFICATION.json),
-  [SSiB scope](../proofs/s2_ssib/README.md),
-  [radiation scope](../proofs/s2_flggfdl/README.md),
-  [surface/ocean qualification](../proofs/s2_oml/QUALIFICATION.json).
+  [land qualification](../proofs/evidence_31f125b700/QUALIFICATION.json),
+  [SSiB scope](../proofs/evidence_3dbe242892/README.md),
+  [radiation scope](../proofs/evidence_8aac11ee8f/README.md),
+  [surface/ocean qualification](../proofs/evidence_c771ae7c66/QUALIFICATION.json).
 - **Optional model features:** DFI modes, analysis/observation/spectral/surface
   nudging, online weather diagnostics, station time series, regional streams,
   stochastic forcing, Fitch turbines, passive tracers, urban LCZ and two-way
@@ -73,13 +73,13 @@ also records API-only, CPU-only and deferred options.
 
 | Workflow | Delivered scope and evidence | Limit |
 | --- | --- | --- |
-| Forecast products | `gpuwrf post`: cloud, precipitation, wind/height, thermal, instability, helicity and freezing products; [definitions](../docs/post.md), CPU fixture/source receipts in the [snapshot](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json) | Product assumptions and supported precipitation schemes apply; this is post-processing qualification. |
-| Application products | Wind/PV power, radiation decomposition, icing, fire-weather, frost and fog/visibility products; [definitions](../docs/post_apps.md), `apps` receipt in the [snapshot](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json) | Diagnostic risk/power estimates; no new operational forecast-skill claim. |
-| Station verification | Observation ingestion, matched forecast/observation scores and reports; [guide](../docs/station_verification.md), `stations` receipt in the [snapshot](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json) | A verification engine is not evidence that the newly added schemes improve station skill. |
-| Ensembles | Probabilities, quantiles, spread/skill, CRPS/reliability and physics/lagged/multi-date preparation; [guide](../docs/ensemble.md), `ensemble` source/CPU receipts in the [snapshot](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json) | Final workflow GPU qualification: **TBD-VALIDATION**. Multi-GPU scaling remains unmeasured. |
-| Case preparation | Case doctor, reproducibility manifests, open-data onboarding and custom terrain/land-use checks; [doctor](../docs/doctor.md), [onboarding receipt](../proofs/u1_onboard/receipt.json), `doctor` receipt in the [snapshot](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json) | Capacity advice is an estimate; container/region GPU end-to-end coverage: **TBD-VALIDATION**. |
-| Export and radar | CF-NetCDF/Zarr/GRIB2 subsets and cropping; `formats` CPU qualification in the [snapshot](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json). Synthetic radar products: [qualification](../proofs/u2_radar/QUALIFICATION.json) | Optional dependencies and documented scattering assumptions apply; no new radar-data assimilation. |
-| Regional optimisation and cycling | Regional physics-selection/bias-correction framework and soil/snow cycling; [optimisation qualification](../proofs/u2_optim/QUALIFICATION.md), [cycling evidence](../proofs/u2_cycling/README.md) | Held-out forecast-skill campaigns and a GPU optimisation demonstration: **TBD-VALIDATION**. |
+| Forecast products | `gpuwrf post`: cloud, precipitation, wind/height, thermal, instability, helicity and freezing products; [definitions](../docs/post.md), CPU fixture/source receipts in the [snapshot](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json) | Product assumptions and supported precipitation schemes apply; this is post-processing qualification. |
+| Application products | Wind/PV power, radiation decomposition, icing, fire-weather, frost and fog/visibility products; [definitions](../docs/post_apps.md), `apps` receipt in the [snapshot](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json) | Diagnostic risk/power estimates; no new operational forecast-skill claim. |
+| Station verification | Observation ingestion, matched forecast/observation scores and reports; [guide](../docs/station_verification.md), `stations` receipt in the [snapshot](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json) | A verification engine is not evidence that the newly added schemes improve station skill. |
+| Ensembles | Probabilities, quantiles, spread/skill, CRPS/reliability and physics/lagged/multi-date preparation; [guide](../docs/ensemble.md), `ensemble` source/CPU receipts in the [snapshot](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json) | Final workflow GPU qualification: **TBD-VALIDATION**. Multi-GPU scaling remains unmeasured. |
+| Case preparation | Case doctor, reproducibility manifests, open-data onboarding and custom terrain/land-use checks; [doctor](../docs/doctor.md), [onboarding receipt](../proofs/evidence_45d3a71bfa/receipt.json), `doctor` receipt in the [snapshot](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json) | Capacity advice is an estimate; container/region GPU end-to-end coverage: **TBD-VALIDATION**. |
+| Export and radar | CF-NetCDF/Zarr/GRIB2 subsets and cropping; `formats` CPU qualification in the [snapshot](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json). Synthetic radar products: [qualification](../proofs/evidence_cf49b1f85b/QUALIFICATION.json) | Optional dependencies and documented scattering assumptions apply; no new radar-data assimilation. |
+| Regional optimisation and cycling | Regional physics-selection/bias-correction framework and soil/snow cycling; [optimisation qualification](../proofs/evidence_619dc80c32/QUALIFICATION.md), [cycling evidence](../proofs/evidence_e094073fc5/README.md) | Held-out forecast-skill campaigns and a GPU optimisation demonstration: **TBD-VALIDATION**. |
 
 ## Frozen defaults and results so far
 
@@ -99,8 +99,8 @@ C5′ host-transfer counts/bytes, synchronization and callbacks equal F20.
 The accepted matched nsys PROD root interval is58.05 versus58.89ms (−1.4% [M]).
 The discarded ABAB recipe has zero valid samples; this is not warm ABAB,
 whole-run S1, energy, or an inferred peak-memory improvement.
-[Default closure and identity proof](../proofs/s2_integrate/batch62/gate_WN3_closed/GATE_CLOSURE.json),
-[sealed F20/C5′ receipts](../proofs/r_docs040/RELEASE_CHECKPOINT.json).
+[Default closure and identity proof](../proofs/evidence_374c5585c6/batch62/gate_WN3_closed/GATE_CLOSURE.json),
+[sealed F20/C5′ receipts](../proofs/evidence_de26a73ba4/RELEASE_CHECKPOINT.json).
 
 At the00:26Z final checkpoint, **66/66 registered FINAL composites pass their accepted
 scientific scope [M]**. The raw aggregate is33 PASS,32 FAIL
@@ -125,8 +125,8 @@ separate; unbounded fields are REPORT_ONLY.
   where WRF expects them and restore moist theta afterward; correct WDM water
   masks and overlapping frozen-precipitation accounting. Existing incorrect
   accumulated totals cannot be repaired by resuming an old checkpoint.
-  [Caller evidence](../proofs/t_thetafix/README.md),
-  [precipitation composition](../proofs/t_mprain/COMPOSITION.json).
+  [Caller evidence](../proofs/evidence_4eb1506c8c/README.md),
+  [precipitation composition](../proofs/evidence_c2e6c4cbbf/COMPOSITION.json).
 - **Hail mass coupling:** the corrected source `627a03328` was rerun for NSSL,
   NSSL+Grell, WSM7 and WDM7. Each has full hourly 24-hour bounded D6 and complete
   CPU history inventory, but each failed E41 at that precursor source and retained open F2 events. Later
@@ -142,7 +142,7 @@ separate; unbounded fields are REPORT_ONLY.
   [QNSE successor evidence](../docs/release/E41_OPT_IN_v0.4.md#c26-qnse-actual-native-resources).
 - **History and restart:** retain additional actual scheme diagnostics,
   strengthen active-state schema checks and repair host writer routing.
-  [Writer/P3 retention](../proofs/t_writer_p3_radar/QUALIFICATION.json),
+  [Writer/P3 retention](../proofs/evidence_940c5be611_p3_radar/QUALIFICATION.json),
   [ice diagnostic definitions](../docs/physics/ice_diagnostics.md),
   [restart upgrade guidance](../docs/release/UPGRADE_v0.4.0.md).
 
@@ -156,8 +156,8 @@ failure and later DLF2-only incomplete inventory remain preserved. The DLF2
 writer now retains WRF's initialized +0 in the admitted shallow-off branch.
 Smagorinsky (`km_opt=3`) is GPU-refused by the integrated guard after a
 nonfinite Swiss GPU run and failed original-CPU references.
-[CAM-MG evidence](../proofs/t_cammgws/README.md),
-[GPU admission integration](../proofs/s2_integrate/batch45/QUALIFICATION.json).
+[CAM-MG evidence](../proofs/evidence_672e0b1147/README.md),
+[GPU admission integration](../proofs/evidence_374c5585c6/batch45/QUALIFICATION.json).
 
 The earlier WSM5/ACM2/Grell c05 RAINNC failure remains failed. Final-composition
 source04cb09f816 passes strict24h D6/full inventory/NF0 with E41 FAIL.
@@ -190,7 +190,7 @@ are separate checks. All numbers below are measured [M] from the cited receipts.
   24-hour original-CPU-WRF D6/coverage and E41 PASS (c00). WN3 has a source-specific
   full 24-hour comparison over 75 frames across three domains and E41 PASS.
   The historical GPU byte-regression comparison failed separately and is not
-  rewritten as a pass. [Source-bound original-CPU receipts](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  rewritten as a pass. [Source-bound original-CPU receipts](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 - The historical source627 hail quartet has 25 frames per configuration, 62 bounded fields,
   complete inventories and zero raw nonfinite output values. E41 is FAIL on those exact executables; later source-specific scans
   can differ. No global F2 clearance follows. [Quartet summary](../proofs/v040/gpuqual_qhmass/summary.md).
@@ -198,14 +198,14 @@ are separate checks. All numbers below are measured [M] from the cited receipts.
   seven frames, 346 inventoried fields, no bounded misses or raw nonfinite
   values, and E41 PASS. Its 24-hour attempt has 24 of 25 frames (h0–23);
   h24 was cut by the run cap. The tile-2048 repair supersedes the earlier
-  slowdown report. [Accepted six-hour receipt and source binding](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+  slowdown report. [Accepted six-hour receipt and source binding](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 
 Registered scientific validation is complete:66 accepted scopes,67 domain
 inventories and1656 paired frames. Station campaigns and unrun optional
 workflow regimes remain unqualified; GitHub release-object creation and asset
 upload await owner authentication.
 This release makes no v0.4 speedup, warm S1, roofline or energy claim. Shared cold
-qualification walls are not S1 benchmarks. [Qualification scope](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+qualification walls are not S1 benchmarks. [Qualification scope](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 
 ## Limits and upgrade
 
@@ -221,7 +221,7 @@ The frozen replacements are Swiss3356e249 / PROD196aed9f (full hashes above).
 These identify source programs; the published source commits and tag objects
 are recorded above.
 The prior Swiss2bf12cb8 is historical.
-[Identity/source binding](../proofs/r_docs040/EVIDENCE_SNAPSHOT.json).
+[Identity/source binding](../proofs/evidence_de26a73ba4/EVIDENCE_SNAPSHOT.json).
 
 **Frozen program identities: Swiss3356e249 / PROD196aed9f.** Documentation
 follow-ups use plain fast-forward commits; the published v0.4.0 tag targets

@@ -23,7 +23,7 @@ Driver stages (all `an` values density-scaled: indices 9..18 in #/m3 or m3/m3):
 | S5 | `smallvalues` | |
 | S6 | `radardd02` | dbz2d |
 
-gs-internal (DEV only, lane dir `<USER_HOME>/wrf_gpu2_lanes/o1-nssl/oracle_v2/build_<mode>_instr/case_<c>.txt`,
+gs-internal (generated diagnostic output, `${ORACLE_WORK}/oracle_v2/build_<mode>_instr/case_<c>.txt`,
 loader `tests/v034/nssl2mom/oracle_io.py::load_gs_dump`): `G1` = every gs local after the
 collection-efficiency loop (Fortran line 16326), `G2` = after the qlimit/deposition block
 (line 19695). gs part A = lines 13715–16326 (S2 → G1), part B = 16327–19695 (G1 → G2),
@@ -64,5 +64,5 @@ start (itimestep=2, CN = activated CCN) dt 18/54; 13–14 hail-seeded warm start
   every species/level, `|port-ref| <= 1e-10*|ref| + atol` (atol tiny, per-variable floor documented);
   fp32 port vs fp32 oracle reported as a band. Tests must be deletion-sensitive (E39): include
   one mutant check (perturb one rate/coefficient → test fails).
-* Run on core 25 only: `JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 taskset -c 25 nice -n 19 python -m pytest
-  --basetemp <USER_HOME>/wrf_gpu2_lanes/o1-nssl/pytest_<you> -q tests/v034/nssl2mom/test_<stage>.py`.
+* Set `ORACLE_WORK` to a writable workspace, then run `JAX_PLATFORMS=cpu GPUWRF_JAX_CACHE=0 python -m pytest
+  --basetemp "$ORACLE_WORK/pytest" -q tests/v034/nssl2mom/test_<stage>.py`.

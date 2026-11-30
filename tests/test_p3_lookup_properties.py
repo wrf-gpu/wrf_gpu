@@ -18,7 +18,7 @@ from gpuwrf.physics.p3.tables import load_tables
 from gpuwrf.physics.p3.qzi import decode, encode
 
 ROOT = Path(__file__).resolve().parents[1]
-FIXTURES = ROOT / "proofs/s2_p3/fixtures"
+FIXTURES = ROOT / "proofs/evidence_4081f2790a/fixtures"
 
 
 def fixture(kind="2mom"):
@@ -213,7 +213,7 @@ def test_no_double_compute():
 
 
 def test_provenance_census_and_inventory():
-    manifest = json.loads((ROOT / "proofs/s2_p3/manifest.json").read_text())
+    manifest = json.loads((ROOT / "proofs/evidence_4081f2790a/manifest.json").read_text())
     assert manifest["modifications"].startswith("private visibility only")
     assert manifest["census"]["positive_qi"] == 128
     assert manifest["census"]["positive_qi2"] == 128
@@ -221,7 +221,7 @@ def test_provenance_census_and_inventory():
     assert manifest["census"]["positive_qir2"] > 90
     assert manifest["census"]["collector_collectee_threshold_gap"] > 0
     for filename, item in manifest["files"].items():
-        path = ROOT / "src/gpuwrf/physics/p3/data" / Path(filename).name if filename.startswith("assets/") else ROOT / "proofs/s2_p3" / filename
+        path = ROOT / "src/gpuwrf/physics/p3/data" / Path(filename).name if filename.startswith("assets/") else ROOT / "proofs/evidence_4081f2790a" / filename
         assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
     pristine = ROOT / "data/wrf_pristine/WRF/phys/module_mp_p3.F"
     if pristine.is_file():
@@ -231,7 +231,7 @@ def test_provenance_census_and_inventory():
 def test_tables_in_clean_archive(tmp_path):
     archive = tmp_path / "p3.tar"
     subprocess.run(["git", "archive", "--format=tar", "--output", str(archive), "HEAD",
-                    "src/gpuwrf/physics/p3", "proofs/s2_p3"], cwd=ROOT, check=True)
+                    "src/gpuwrf/physics/p3", "proofs/evidence_4081f2790a"], cwd=ROOT, check=True)
     with tarfile.open(archive) as tar:
         tar.extractall(tmp_path / "clean", filter="data")
     module_file = tmp_path / "clean/src/gpuwrf/physics/p3/tables.py"
@@ -240,7 +240,7 @@ def test_tables_in_clean_archive(tmp_path):
     spec.loader.exec_module(module)
     for kind in ("2mom", "3mom", "ice_ice", "warm"):
         assert all(np.isfinite(a).all() for a in module.load_tables(kind).values())
-    archived = tmp_path / "clean/proofs/s2_p3"
+    archived = tmp_path / "clean/proofs/evidence_4081f2790a"
     for name in json.loads((archived / "manifest.json").read_text())["files"]:
         if name.startswith("fixtures/"):
             assert (archived / name).is_file(), name

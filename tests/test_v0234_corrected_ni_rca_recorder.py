@@ -153,8 +153,7 @@ def test_decoder_accepts_bounded_event_local_window() -> None:
 
 def test_gpu_attempt_proof_fails_closed_without_promoting_debug_event() -> None:
     proof_path = Path(
-        ".agent/sprints/2026-07-13-v0234-corrected-ni-rca-max/"
-        "recorder-proof.json"
+        'validation_records/historical/evidence-b019dcf22514/recorder-proof.json'
     )
     proof = json.loads(proof_path.read_text())
     gate = proof["causal_gate"]

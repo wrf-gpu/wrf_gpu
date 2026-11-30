@@ -20,7 +20,7 @@ import numpy as np
 from netCDF4 import Dataset
 
 CASES = Path("<DATA_ROOT>/server/work/src/alisios/wrf_gen")
-CUBIN_SCAN = "<USER_HOME>/wrf_gpu2_lanes/opus-a19/tools/cubin_scan.py"
+CUBIN_SCAN = "<USER_HOME>/wrf_validation/evidence-e2e3529050/tools/cubin_scan.py"
 
 
 def stats(a):

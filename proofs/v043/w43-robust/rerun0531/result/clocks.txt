@@ -1,1 +1,0 @@
-real_t0=1792569607 system_t0=1792569607 chrony=System time : 0.001030495 seconds slow of NTP time

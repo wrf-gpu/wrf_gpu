@@ -1,7 +1,0 @@
-{
-  "UTC": "2026-10-15T13:26:25.054109+00:00",
-  "snapshot": "<DATA_ROOT>/wrf_gpu2/scratch/s2-integrate/batch34-snapshot",
-  "source": "b5f9d737c21fec5c4ae97d877693a19ea77972cf",
-  "status": "REMOVED after all4CPU arms/0source changes",
-  "cache_tmp_pytest_absent": true
-}

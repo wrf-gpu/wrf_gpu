@@ -1,7 +1,0 @@
-{
-  "BYTE": true,
-  "field_frames": 84,
-  "values": 26472,
-  "source": "0bb2ad921",
-  "scope": "independent final-source CPU interpret vs retained pre-fix baseline, regression only"
-}

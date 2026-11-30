@@ -22,7 +22,7 @@ from gpuwrf.io.wrfout_writer import prepare_wrfout_payload, write_prepared_wrfou
 from test_m7_netcdf_writer import synthetic_case, writer_authority
 from test_goddard_operational import case
 
-ROOT = Path(__file__).resolve().parents[1] / 'proofs/t_writer_fields'
+ROOT = Path(__file__).resolve().parents[1] / 'proofs/evidence_940c5be611_fields'
 CONSTANTS = json.loads((ROOT / 'INACTIVE_CPU_ALL_FRAMES.json').read_text())
 SAMPLES = np.load(ROOT / 'producer_samples.npz')
 
@@ -58,7 +58,7 @@ def test_authorized_constants_are_original_cpu_bits_and_schema(tmp_path, case_id
 
 def test_active_branches_never_receive_inactive_constants():
     # aercu_opt>0 activates the CCN/EF*/WACT producers; MSKF_REFL_10CM stays WRF's
-    # untouched +0 unless do_radar_ref=1 (t-classd, morr_two_moment_aero.F:1183-1203).
+    # untouched +0 unless do_radar_ref=1 (evidence-7a57fa3f6e, morr_two_moment_aero.F:1183-1203).
     assert inactive_names({'mp_physics': 40, 'aercu_opt': 1}, _lookup) == ('MSKF_REFL_10CM',)
     assert inactive_names({'mp_physics': 40, 'aercu_opt': 1, 'do_radar_ref': 1}, _lookup) == ()
     for mp in (17,18,19,21,22):

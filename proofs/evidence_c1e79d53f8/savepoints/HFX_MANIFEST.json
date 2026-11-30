@@ -1,0 +1,126 @@
+{
+  "pristine": "1d8aaf15a102ffe30ef25c96663c237cdfc16905b9c002064e9b8b387bc10648  <USER_HOME>/wrf_validation/evidence-c1e79d53f8/SF27-build/module_fdda_psufddagd.F\n5b80377fecdc18a5f0ad38d3b6c15cfc86ad5d76701adbbbb08a08698d0f7062  <USER_HOME>/src/wrf_pristine/WRF/share/module_model_constants.F\n",
+  "cases": {
+    "swiss_sfc1_plain_r4.npz": {
+      "original_fixture_sha256": "13104730a1b7a172410122ee7b3f245195372340ac8bef032069cacc4f45975a",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 8460
+    },
+    "swiss_sfc1_plain_r8.npz": {
+      "original_fixture_sha256": "140bcff33078b786bce1e6f258bbd96ebde7dcdbb688e83b31179667e17892c5",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 8460
+    },
+    "swiss_sfc1_ramp_pos_r4.npz": {
+      "original_fixture_sha256": "c0d2d7a6f486499a22bfa77771b89d058b37e7b877f6b0c3900ca91da8630e3d",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 8160
+    },
+    "swiss_sfc1_ramp_pos_r8.npz": {
+      "original_fixture_sha256": "761b6a32f65437e2f2ad51d927ee2dae528d09c441a0cf29d1ba3c6cfaea5ee4",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 8160
+    },
+    "swiss_sfc1_ramp_neg_r4.npz": {
+      "original_fixture_sha256": "cbdc4402278d5650fc582b9d3a989f157cd50620a35ac2d1b9139dab5d7b2fb4",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7830
+    },
+    "swiss_sfc1_ramp_neg_r8.npz": {
+      "original_fixture_sha256": "7f6a309f17321f208cfa242ae201eec43ebadecac27cd89c9635db1e5ddba2aa",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7830
+    },
+    "swiss_sfc1_hold_zero_r4.npz": {
+      "original_fixture_sha256": "fbd3bf9ae592758a3657fbb7649b4f499b8795c811d5a3e8fe2f64a88a912507",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 5040
+    },
+    "swiss_sfc1_hold_zero_r8.npz": {
+      "original_fixture_sha256": "196bc8b6c3b050b3addcb2c062e563d5a6d53d39e6cefc1fc7edf088d59a4edc",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 5040
+    },
+    "swiss_sfc1_zfac_r4.npz": {
+      "original_fixture_sha256": "d444257b86c2b8773c52c43d295cf0ead2a3419a2c2d09c7feef621ecbec2eef",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7920
+    },
+    "swiss_sfc1_zfac_r8.npz": {
+      "original_fixture_sha256": "c25696996092b1de7cbb6d47da6605d0c406d434b47eb70d923e233446a0d826",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7920
+    },
+    "swiss_sfc2_plain_r4.npz": {
+      "original_fixture_sha256": "4b343e12cb1ac01b10e17698d689ff03f020697372ec9d64a6c2c72f524ab584",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7290
+    },
+    "swiss_sfc2_plain_r8.npz": {
+      "original_fixture_sha256": "4432d5196f735b9880aba177404367f4c72e900bc035b3bf4dc758a2c4e7e7c6",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7290
+    },
+    "swiss_sfc2_ramp_pos_r4.npz": {
+      "original_fixture_sha256": "6ae9522873589d7e4d8653f913807246c91dc156ab992f2e66e818cf31c17cd7",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7230
+    },
+    "swiss_sfc2_ramp_pos_r8.npz": {
+      "original_fixture_sha256": "41f63bb781117e2da88dad02b42858d7061755cb4d90d4140905f2b574e2b5e3",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7230
+    },
+    "swiss_sfc2_ramp_neg_r4.npz": {
+      "original_fixture_sha256": "c30e3a7ef7e23eba1107c324f2b189a8653e1a7544196df1effd8e4fe00d8748",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7170
+    },
+    "swiss_sfc2_ramp_neg_r8.npz": {
+      "original_fixture_sha256": "d4192132b7821ae6ce09e7d6f8ac09ffb7cb1946097311d890382d7379bd8c44",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7170
+    },
+    "swiss_sfc2_hold_zero_r4.npz": {
+      "original_fixture_sha256": "372616b77dd8ba573fa470d2fd8a2f08fc83e8ee785f1ae6f443d752dc13e936",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 3780
+    },
+    "swiss_sfc2_hold_zero_r8.npz": {
+      "original_fixture_sha256": "037486967909d145b18d2efaf94be6274930ca4298f4614b237957806753d3a1",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 3780
+    },
+    "swiss_sfc2_zfac_r4.npz": {
+      "original_fixture_sha256": "f8bab6167575d72d762082da382426ac8fd02e9e930ade5398b7085fe0d9abd2",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7020
+    },
+    "swiss_sfc2_zfac_r8.npz": {
+      "original_fixture_sha256": "eab3f70cf47284ff7e9bba283fa575c4736c30cd8e4310e2cbe33b1b41c88076",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7020
+    },
+    "swiss_sfc1_wind_census_r4.npz": {
+      "original_fixture_sha256": "c70925d38b7649d09f8f29c656c0bcd9d904a53f9140da821ed58acb45fe9423",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 8460
+    },
+    "swiss_sfc1_wind_census_r8.npz": {
+      "original_fixture_sha256": "0255ac362adeb58a3956046f24c67a4bc9d15491e244afe50fb17b62fe3856f0",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 8460
+    },
+    "swiss_sfc2_wind_census_r4.npz": {
+      "original_fixture_sha256": "b30586e33c1ce4feeb9974c42dc7adb2f47c258b80dc02a42431b7ad83ca5a67",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7290
+    },
+    "swiss_sfc2_wind_census_r8.npz": {
+      "original_fixture_sha256": "683eb885585a29b43e672518ff6520239c751cc1cb0a8904ff9c56c5f818f1c6",
+      "all_prior_outputs_byte_identical": true,
+      "active_hfx": 7290
+    }
+  },
+  "sha256": "760f0ebd98a95db9749583feb034658d0e0cd4e69d7c1bb8d32e50430d87b86d"
+}

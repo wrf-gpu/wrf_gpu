@@ -1,4 +1,4 @@
-"""GPUWRF_STEP_CMDBUF: XLA command-buffer options for the stepping programs only (o5-perf H-CB).
+"""GPUWRF_STEP_CMDBUF: XLA command-buffer options for the stepping programs only (evidence-1b32218bca H-CB).
 
 The switch is resolved at import, so every case runs in a fresh CPU subprocess. The options are applied ONLY at
 the AOT compile sites of the stepping programs (``operational_mode.step_compile_options``); every jit object

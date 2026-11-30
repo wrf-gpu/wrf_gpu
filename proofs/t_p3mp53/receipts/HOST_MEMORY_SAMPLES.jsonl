@@ -1,1 +1,0 @@
-{"utc": "2026-10-15T09:41:44.562417+00:00", "pid": 2758619, "source": "/proc/status", "scope": "host HWM observed during paid compile; not final peak", "fields": {"VmHWM": "4350848 kB", "VmRSS": "4326036 kB", "Threads": "33", "Cpus_allowed_list": "10-11,26-27"}}

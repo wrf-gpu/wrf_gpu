@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[2]
-DATA=ROOT/'proofs/s2_mpmore/jensen55/stages'
+DATA=ROOT/'proofs/evidence_96c1ce07ed/jensen55/stages'
 _spec=importlib.util.spec_from_file_location('jensen_shape_libm',DATA.parent/'libm_numpy.py')
 _libm=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_libm)
 jax.config.update('jax_enable_x64',True)

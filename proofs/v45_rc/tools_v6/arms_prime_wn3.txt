@@ -1,2 +1,0 @@
-# Resume after ROOT guard: A1/A2/A3 paid and checked; only unstarted A4 remains. Manager2026-10-29T00:23:47Z
-PRIME|A4_wn3_0227_icloud0_3h|WN3_0227_ICLOUD0|950|1800|3|1|model|--domains-from-namelist --emit-initial-history --hours 3

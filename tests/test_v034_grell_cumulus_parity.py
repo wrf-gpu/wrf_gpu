@@ -1,4 +1,4 @@
-"""v0.3.4 o1-grell: Grell-3D (cu=5) / Grell-Devenyi (cu=93) vs pristine WRF.
+"""v0.3.4 evidence-066e507dc1: Grell-3D (cu=5) / Grell-Devenyi (cu=93) vs pristine WRF.
 
 Gate: the JAX ports in ``gpuwrf.physics._grell_cup_jax`` reproduce the
 UNMODIFIED pristine-WRF ``G3DRV`` + ``conv_grell_spread3d`` / ``GRELLDRV``

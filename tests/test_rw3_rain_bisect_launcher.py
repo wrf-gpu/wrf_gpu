@@ -32,8 +32,8 @@ def test_no_booking_cannot_launch_gpu(monkeypatch):
     monkeypatch.setattr(launch, "verify_sources", lambda arm: None)
     monkeypatch.setattr(launch, "window", lambda cap: None)
     monkeypatch.delenv("WRF_GPU2_SEQ_SMOKE", raising=False)
-    monkeypatch.delenv("V45_RAINFLOOR_BOOKING", raising=False)
-    with pytest.raises(KeyError, match="V45_RAINFLOOR_BOOKING"):
+    monkeypatch.delenv("EVIDENCE_D17E3BD79A_BOOKING", raising=False)
+    with pytest.raises(KeyError, match="EVIDENCE_D17E3BD79A_BOOKING"):
         launch.main()
 
 

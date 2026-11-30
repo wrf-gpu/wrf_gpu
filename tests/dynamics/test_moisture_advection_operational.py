@@ -11,7 +11,7 @@ config_flags%moist_adv_opt)``), decoupled by ``mu`` AFTER the acoustic loop.
 This suite proves the OPERATIONAL WIRING in ``runtime.operational_mode``:
 
   * ``moist_adv_opt=0`` explicit == the namelist default (bit-identical step).  Since
-    o2-moistadv option 0 is WRF ORIGINAL plain transport, not a passthrough.
+    evidence-1bcf1d7e28 option 0 is WRF ORIGINAL plain transport, not a passthrough.
   * the wired large-step update reproduces the WRF formula
     ``q_new=(mut_old*q_old + dt_rk*adv_tend)/mut_new`` exactly (algebraic ref).
   * the coupled per-species tendency conserves coupled moisture mass (periodic
@@ -110,9 +110,9 @@ def test_default_moist_adv_opt0_byte_identical():
             err_msg=f"moist_adv_opt=0 must be byte-identical to the default for {name}",
         )
 
-    # o2-moistadv: moist_adv_opt=0 is WRF ORIGINAL (plain transport), NOT "no
+    # evidence-1bcf1d7e28: moist_adv_opt=0 is WRF ORIGINAL (plain transport), NOT "no
     # moisture transport"; the <= v0.3.4 passthrough assertion that stood here
-    # pinned that bug.  tests/test_o2_moistadv_original.py proves the transport
+    # pinned that bug.  tests/test_evidence_1bcf1d7e28_original.py proves the transport
     # (pristine advect_scalar oracle + operational dispatch).
 
 

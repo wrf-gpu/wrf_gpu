@@ -14,7 +14,7 @@ from gpuwrf.runtime import operational_mode as om
 from test_v022_camuw_pbl import _grid, _namelist, _state
 
 
-ORACLE = Path(__file__).resolve().parents[1] / "proofs/t_camuw/cloud_oracle.json"
+ORACLE = Path(__file__).resolve().parents[1] / "proofs/evidence_c5271c7d31/cloud_oracle.json"
 
 
 def test_cloud_oracle_is_packaged_with_independent_active_regimes():

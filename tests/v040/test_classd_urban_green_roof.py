@@ -1,7 +1,7 @@
 """BEP+BEM (sf_urban_physics=3) green-roof/PV history: QGR_URB4D, TGR_URB4D, DRAINGR_URB3D, EP_PV_URB3D.
 
 Reference: original CPU-WRF composite c57 (Madrid BEP+BEM, Noah-MP), every cell of all 25 frames
-(proofs/t_classd/URBAN_CPU_ALL_FRAMES.json) and its 42x42 extract (c57_green_roof_extract.npz):
+(proofs/evidence_7a57fa3f6e/URBAN_CPU_ALL_FRAMES.json) and its 42x42 extract (c57_green_roof_extract.npz):
 QGR(t0) == Noah-MP SMOIS top layer; QGR(t>0) keeps it except urban columns, which bep_bem resets
 to 0; the three other fields are +0 with WRF's green roof / PV branches off (the only admitted case).
 """
@@ -17,7 +17,7 @@ import pytest
 from gpuwrf.coupling import urban_multilayer_hook as hook
 
 ROOT = Path(__file__).resolve().parents[2]
-PROOF = ROOT / 'proofs/t_classd'
+PROOF = ROOT / 'proofs/evidence_7a57fa3f6e'
 NAMES = ('QGR_URB4D', 'TGR_URB4D', 'DRAINGR_URB3D', 'EP_PV_URB3D')
 
 
@@ -184,7 +184,7 @@ def _corrupt(urban, kind):
 
 @pytest.mark.parametrize('kind', ['missing', 'shape', 'precision', 'nan', 'group'])
 def test_native_checkpoint_refuses_bad_qgr_on_save_and_authenticated_read(_urban_native, kind):
-    """rv-t-classd F1: the public native store binds BEP/BEM selection+domain and validates QGR_URB3D."""
+    """evidence-af7f149441 F1: the public native store binds BEP/BEM selection+domain and validates QGR_URB3D."""
     build, identity, rewrite, store_for = _urban_native
     grid, nl, carry = build(3)
     bad = carry.replace(urban_bep=_corrupt(carry.urban_bep, kind))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Multi-GPU domain-decomposition benchmark + correctness check (lane o2-multigpu; written for a 2x RTX 4090 box).
+"""Multi-GPU domain-decomposition benchmark + correctness check (lane evidence-a480da131e; written for a 2x RTX 4090 box).
 
 One process, P GPUs. Loads a real case (default: the bundled Swiss example), optionally crops / mirror-tiles it
 into a large synthetic-from-real domain, then:

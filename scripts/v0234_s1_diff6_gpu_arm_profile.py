@@ -22,7 +22,7 @@ from typing import Any, Mapping
 
 REPO = Path(__file__).resolve().parents[1]
 SPRINT_NAME = "2026-07-18-v0234-s1-diff6-gpt-gpu-arm"
-SPRINT = REPO / ".agent/sprints" / SPRINT_NAME
+SPRINT = REPO / "evidence-f9b8cd6a1c58" / SPRINT_NAME
 CONTRACT = SPRINT / "CONTRACT.md"
 CONTRACT_SHA256 = "43c0658250b94141e82cf72dd15915bdf2cf77e91e92c00ccd4fc19616ea380e"
 LAUNCHER = SPRINT / "s1-diff6-exact-launch-command.sh"
@@ -63,7 +63,7 @@ DUMP_PIN_NAME = "s1-diff6-validation-autotune-results.pb"
 TASKSET_TOKEN = "/usr/bin/taskset -c 13-15,29-31"
 
 FROZEN_ATTRIBUTION = (
-    REPO / ".agent/sprints/2026-07-18-v0234-s1-dyn-attribution-fable5/"
+    REPO / "evidence-38067254668d"
     "s1-attribution-analysis.json"
 )
 FROZEN_ATTRIBUTION_SELF = (

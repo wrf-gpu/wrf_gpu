@@ -3,8 +3,8 @@
 **Status:** CPU root-cause + fix + regression tests COMPLETE and PROVEN. GPU
 9-nest cold→warm re-confirm RUNNING (cold compiling under a fresh cache; warm to
 follow). Owner: cheapkey-9nest-fix agent. Worktree
-`<USER_HOME>/src/wrf_gpu2_wt/parallel-compile` (branch
-`worker/opus/vnext-parallel-compile`).
+`evidence-46891004c91d` (branch
+`review-ref-2fbf0f10fac5`).
 
 ---
 

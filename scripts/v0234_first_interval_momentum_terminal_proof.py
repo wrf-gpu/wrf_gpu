@@ -14,9 +14,9 @@ import json
 import subprocess
 from pathlib import Path
 
-REPO = Path("<USER_HOME>/src/wrf_gpu2_wt/v0234-first-interval-momentum-kimi")
-SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-first-interval-momentum-kimi"
-GPT_SPRINT = REPO / ".agent/sprints/2026-07-18-v0234-deterministic-wake-closure-gpt"
+REPO = Path("evidence-e576f577ef16")
+SPRINT = REPO / "evidence-0f53b9b1b120"
+GPT_SPRINT = REPO / "evidence-9ba378a86e89"
 LINEAGE = Path(
     "<DATA_ROOT>/wrf_downscale/artifacts/cpu_oracles/"
     "tenerife_operational_v2_fullbuffer_111x93/20250228_18z/corrected_ni_rca_max_22c2bd7a"

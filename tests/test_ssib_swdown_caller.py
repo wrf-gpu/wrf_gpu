@@ -1,4 +1,4 @@
-"""c40 release blocker: SSiB must receive WRF's SWDOWN (lane t-ysuqc, 2026-10-16).
+"""c40 release blocker: SSiB must receive WRF's SWDOWN (lane evidence-6a03ccd90e, 2026-10-16).
 
 surface_driver.F:1918-1936: only slope_rad=1 runs TOPO_RAD_ADJ_DRVR, which
 rewrites SWDOWN with the topographic flux before the LSMs. The SSiB radiation
@@ -27,7 +27,7 @@ class _Stop(Exception):
 
 
 def _daytime_case(tmp_path):
-    from test_s2_ssib_wiring import _case
+    from test_evidence_3dbe242892_wiring import _case
     from gpuwrf.coupling.physics_couplers import RRTMGRadiationStatic
     from gpuwrf.coupling.ssib_surface_hook import ssib_radiation
     from gpuwrf.runtime import operational_mode as om

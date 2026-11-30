@@ -15,7 +15,7 @@ from scripts import v0234_corrected_ni_ordinary_bisection as bisection
 
 
 SPRINT_DIR = Path(
-    ".agent/sprints/2026-07-13-v0234-corrected-ni-ordinary-bisection"
+    'validation_records/historical/evidence-7305b71ca90d'
 )
 
 

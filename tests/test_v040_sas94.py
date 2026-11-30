@@ -215,7 +215,7 @@ def test_pgcon_aux_composes_with_observation_lake_and_ccn_tails(pgcon,stochastic
 
 def test_adapter_reads_dynamic_exner_and_hydro_pressure(monkeypatch):
     # Recorded CPU-WRF phy_prep values distinguish dynamic and hydrostatic P.
-    row = json.loads((ROOT/"tests/v025/b_phys/fixtures/mynn_phy_exner_h1.json").read_text())
+    row = json.loads((ROOT/"tests/v025/physics_kernels/fixtures/mynn_phy_exner_h1.json").read_text())
     raw = {k:np.asarray(row[k],np.float32) for k in ("p_dyn","p_hyd","pi_phy","theta","qv","qc","qi")}
     b,k = raw["p_dyn"].shape
     field = lambda a:jnp.asarray(a.T[:,:,None],jnp.float32)

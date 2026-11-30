@@ -23,7 +23,7 @@ MYNN budget histories with 0/1 are not qualified and are refused. Negative
 PDF selections remain unsupported. Both native and legacy column paths
 contain the PDF formulas. Full GPU/nested forecast qualification is pending;
 the numerical evidence packet records the precise completed CPU scope.
-The [review report](../proofs/v45_mynnopts/REPORT.md) includes the fresh original-WRF
+The [review report](../proofs/evidence_671ddf4f0a/REPORT.md) includes the fresh original-WRF
 recapture, compiled rounding guard, runtime/restart tests and default identity proof.
 
 Case 0 uses WRF's explicit DOUBLE variance island (`t3sq/r3sq/c3sq`), not an
@@ -33,7 +33,7 @@ d01 120×70×44 these are 2.82 and 1.41 MiB. Moments stay resident during the
 timestep; checkpoint and snapshot payloads can grow by these bytes. No extra
 output-time physics solve is added. Actual native latency, kernel count, scratch,
 peak VRAM and compile/readiness cost remain unmeasured; see the
-[preregistered plan](../proofs/v45_mynnopts/GPU_PLAN.md).
+[preregistered plan](../proofs/evidence_671ddf4f0a/GPU_PLAN.md).
 
 This feature makes additional WRF configurations available. It does not
 establish improved cloud or station skill.

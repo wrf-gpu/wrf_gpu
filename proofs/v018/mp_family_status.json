@@ -1,7 +1,7 @@
 {
   "schema": "gpuwrf-v018-mp-family-status-v1",
   "date": "2026-06-16",
-  "branch": "worker/gpt/v018-mp",
+  "branch": "review-ref-d6460f76f8cc",
   "full_ship_gate": true,
   "still_open": [],
   "closer_scope": [

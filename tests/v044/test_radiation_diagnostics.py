@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 sys.path[:0] = [str(Path(__file__).parents[1]),
-               str(Path(__file__).parents[1] / "v025/fid_q2")]
+               str(Path(__file__).parents[1] / "v025/evidence_44968f439a")]
 from test_v022_camuw_pbl import _grid, _namelist, _state
 from rrtmg_mp_re_fixture import load, HEATING_BOUND
 from gpuwrf.coupling import physics_couplers as pc

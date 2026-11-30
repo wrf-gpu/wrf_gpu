@@ -32,9 +32,8 @@ _COMPONENTS = ("program_config", "fn_identity", "source_fingerprint", "static_co
 # Cache locations redirected into the private directory (subdirectory per variable). Only
 # key-inert variables: the cheap key ignores the two JAX cache dirs (aot_cheap_key
 # HLO_AFFECTING_ENV_DENYLIST / not GPUWRF_*) and the Triton/CUDA caches. JAX_COMPILATION_CACHE_DIR
-# outranks GPUWRF_CACHE and the per-user default (compile_cache.resolve_cache_dir), so the keyed
-# GPUWRF_CACHE and GPUWRF_XLA_AUTOTUNE_CACHE_DIR (E32) stay untouched; a CPU process writes no
-# autotune results.
+# outranks GPUWRF_CACHE and the per-user default (compile_cache.resolve_cache_dir).
+# Preserve the user's autotune inputs for executable admission.
 _PRIVATE_CACHE_ENV = {"JAX_COMPILATION_CACHE_DIR": "jax", "GPUWRF_JAX_CACHE_DIR": "jax",
                       "TRITON_CACHE_DIR": "triton", "CUDA_CACHE_PATH": "cuda"}
 _CACHE_ENV = (*_PRIVATE_CACHE_ENV, "GPUWRF_CACHE", "GPUWRF_XLA_AUTOTUNE_CACHE_DIR")
@@ -152,7 +151,7 @@ def removed_on_signal(path: Path) -> Iterator[None]:
     process with that signal (default disposition, exit status -N / 128+N); handlers restored on exit.
 
     A default SIGTERM kills the process without unwinding, so ``TemporaryDirectory`` cannot clean
-    up the private cache (cr-w42-aotkey lifecycle probe). Ignored signals stay ignored; only the
+    up the private cache (evidence-26de6c4a76 lifecycle probe). Ignored signals stay ignored; only the
     main thread can install handlers.
     """
     def handler(signum, _frame):

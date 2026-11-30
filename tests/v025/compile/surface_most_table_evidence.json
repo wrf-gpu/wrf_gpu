@@ -57,5 +57,5 @@
     "target_sha256": "f46c185780fdbd4aab62ef20293385bb8de31a71bd260e9ce62cbfc21f196a23",
     "jaxlib_version": "0.10.0"
   },
-  "artifacts": "<USER_HOME>/wrf_gpu2_lanes/compile/phase2/deviceless/surface_table_proposal"
+  "artifacts": "<USER_HOME>/wrf_validation/run-evidence/phase2/deviceless/surface_table_proposal"
 }

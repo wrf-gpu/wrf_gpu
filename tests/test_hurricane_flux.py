@@ -10,7 +10,7 @@ from gpuwrf.physics.surface_layer import _surface_layer_impl
 from gpuwrf.physics.sfclay_revised_mm5 import SfclayRevisedMM5ColumnState,sfclay_revised_mm5_run
 from gpuwrf.physics.sfclay_old_mm5 import sfclay_old_mm5_columns
 
-DATA=Path(__file__).resolve().parents[1]/'proofs/s2_oml/fixtures/flux.json'
+DATA=Path(__file__).resolve().parents[1]/'proofs/evidence_c771ae7c66/fixtures/flux.json'
 OUTPUTS=('ust','mol','rmol','zol','regime','psim','psih','br','flhc','flqc','hfx','qfx','lh','qsfc','qgh',
          'chs','chs2','cqs2','ch','wspd','gz1oz0','u10','v10','th2','t2','q2','cpm','wstar','qstar','znt','ustm')
 INPUTS=('u','v','temperature','qv','pressure','dz','rho','u2','v2','dz2','mavail','pblh','xland','tsk','psfc',

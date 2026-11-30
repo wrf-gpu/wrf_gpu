@@ -17,7 +17,7 @@ caller wiring of ``module_first_rk_step_part2.F`` (diff_opt=2 block):
   ``t_tendf/msfty``); moist/scalar increments are the unscaled ``moist_tend``/
   ``scalar_tend`` (``sc_tend``) contributions reused by every ``rk_update_scalar``.
 
-CPU-oracle-qualified against pristine WRF REAL4 (proofs/o1_smag3d); GPU and
+CPU-oracle-qualified against pristine WRF REAL4 (proofs/evidence_d984f1a8eb); GPU and
 coupled-forecast qualification pending.
 """
 

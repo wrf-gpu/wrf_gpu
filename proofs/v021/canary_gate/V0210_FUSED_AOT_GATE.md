@@ -1,7 +1,7 @@
 # V0210 Fused+AOT Gate
 
 Date: 2026-06-25
-Branch: `worker/opus/vnext-parallel-compile`
+Branch: `review-ref-2fbf0f10fac5`
 
 ## Verdict
 

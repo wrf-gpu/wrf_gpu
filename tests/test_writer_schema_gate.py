@@ -9,7 +9,7 @@ import pytest
 from gpuwrf.io.netcdf_lock import Dataset
 
 ROOT=Path(__file__).parents[1]
-spec=importlib.util.spec_from_file_location('writer_schema_gate',ROOT/'proofs/t_writer/compare_schema.py')
+spec=importlib.util.spec_from_file_location('writer_schema_gate',ROOT/'proofs/evidence_940c5be611/compare_schema.py')
 gate=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 

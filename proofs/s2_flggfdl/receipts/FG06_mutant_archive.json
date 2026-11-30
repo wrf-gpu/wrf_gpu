@@ -1,7 +1,0 @@
-{
-  "mutation": "delete actual rayleigh_pressure implementation -> zeros",
-  "killed": true,
-  "assertion": "WRF leaf parity: 1760 outside; max ratio 1047418.435354887",
-  "setup_errors": 0,
-  "clean_git_archive_assets": "PASS 63 tables and both fixture SHA256 matches"
-}

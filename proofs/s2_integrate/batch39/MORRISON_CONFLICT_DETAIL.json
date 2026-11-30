@@ -1,6 +1,0 @@
-{
-  "UTC": "2026-10-15T18:35:28.410930+00:00",
-  "finding": "ClassD test_operational_seed_and_post_rk_context asserts precip is None with both return flags True",
-  "implication": "Requires authored composed product/expected-precip assertion and same-critic delta; not integration-only test stub",
-  "source": "065409847:tests/v040/test_classd_morrison_radar.py"
-}
