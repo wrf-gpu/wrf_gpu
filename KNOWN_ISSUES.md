@@ -11,6 +11,12 @@ geopotential, pressure after microphysics and specified root boundaries.
   flag off, legacy and diagnostic runs use Eddington two-stream
   (`kmodts=1`). This differs from stock WRF and can occur with
   `GPUWRF_FAST_DEFAULTS=0`. A fix is planned for v0.6.1.
+- **Opt-in pre-step inspection.** With `WRF_K1_PRESTEP_DIR` enabled, a cold
+  start stops before the first step: the gate compares the compiled step
+  program with its exported copy, and the export uses a different serialized
+  format, so the identity check fails. Warm starts and runs without the gate
+  are not affected. A fix is planned for v0.6.1.
+
 
 ## v0.5.2
 

@@ -68,8 +68,8 @@ have not been compared with CPU-WRF.
 
 ## Why wrf_gpu
 
-- **Checked against WRF.** Each release compares hourly fields with original
-  Fortran WRF on the same inputs, against preset limits.
+- **Built around WRF inputs.** Compare hourly fields with original Fortran
+  WRF using the same inputs and preset limits.
 - **Fits existing WRF workflows.** Use the same inputs, namelist and outputs.
   Fixed nests and checkpoint restart are supported.
 - **Broad physics.** More than 80 WRF options run on the GPU.
@@ -81,9 +81,12 @@ Measured on an **RTX 5090** with a **Ryzen 9 9950X** host. A fair version
 comparison uses the same case, session and timing window. Stepping excludes
 startup; time to the last output includes it.
 
-**v0.6.0 vs v0.5.2** on matched runs. Warm wall time ‹speed %›,
-device memory ‹VRAM %›, host RSS ‹RSS %› and cold compile ‹compile %›.
-[Cases and timing windows](release_notes/RELEASE_NOTES_v0.6.0.md#speed-memory-and-compile-time).
+**v0.6.0 vs v0.5.2.** Two pairs of three-hour runs per case on the same RTX 5090
+used warm caches. v0.5.2 ran first in each pair. The caches used a read-only
+lower layer and a writable overlay per run. Median stepping time showed no
+resolved change (N/O 0.96 for the Canary Islands and 0.97 for Tenerife).
+Peak GPU memory fell **23% / 14%**, while peak host RSS rose **10% / 15%**,
+respectively. [Warm results and separate cold-start measurements](release_notes/RELEASE_NOTES_v0.6.0.md#speed-memory-and-compile-time).
 
 **v0.4.6:** stepping N/O 1.0020, S=0.0416, upper bound 1.0436<1.10: no
 resolved speed change. VRAM 0.9959×; RSS 1.0003×. Cold-minus-warm compile
@@ -171,8 +174,8 @@ Grid and terrain fields must match exactly.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/release/v040_figures/readme_validation_dark.png"><img src="docs/release/v040_figures/readme_validation.png" alt="Hourly differences between wrf_gpu and CPU-WRF over a 24-hour, three-domain Tenerife forecast for ten fields, all far below the dotted acceptance limits"></picture>
 
-In this 24-hour, three-domain Tenerife forecast, every field stays below a
-quarter of its limit; 2 m temperature differs by at most 0.09 K.
+In the historical v0.4.0 Tenerife example above, every field stays below
+a quarter of its limit. The largest 2 m temperature difference is 0.09 K.
 
 For v0.4.0 this check passed on **66 different physics configurations**, and
 the default physics passed on five real cases over the Canary Islands and the
@@ -180,15 +183,12 @@ Swiss Alps. The comparisons also found real bugs: an error in how the Tiedtke
 cumulus scheme was called made the accumulated-rain difference peak at 1.1 mm;
 after the fix it peaks at 0.03 mm.
 
-From v0.4.1 on, every release is also
-[checked the way operational users run it](release_notes/RELEASE_NOTES_v0.4.1.md#appendix-real-world-release-checks):
-from a warm compile cache, on a new forecast date with longer input files, as
-a 72-hour three-domain forecast compared with CPU-WRF, and from the release
-bundle on several dates.
+For v0.6.0 the full release validation report and the Swiss comparison
+with CPU-WRF will follow. Status as of 1 December 2026.
 
-Results are close to WRF, not bit-identical. GPUs round floating-point
-arithmetic differently, and weather is chaotic, so small differences grow
-with forecast length. In our 72-hour comparisons most late differences are
+In earlier comparisons, small differences grew with forecast length. GPUs
+round floating-point arithmetic differently. In those 72-hour comparisons
+most late differences were
 about as large as those between two CPU-WRF runs started from slightly
 different conditions. The [validation page](docs/release/VALIDATION_v0.4.0.md)
 has every result, including the cases that exceed the limits late in long
@@ -229,8 +229,7 @@ gpuwrf run --input-dir examples/switzerland_d01 \
 
 The first run compiles for several minutes; later runs reuse the programs.
 Open `runs/switzerland` NetCDF history with xarray, ncview or your usual
-tools. The [example page](examples/switzerland_d01/README.md) compares it
-with original CPU-WRF.
+tools. The [example page](examples/switzerland_d01/README.md) shows how to run it.
 
 ## Run your own case
 
@@ -286,7 +285,7 @@ shows the largest parts of a time step.
 - The first run of a new grid or physics selection compiles for several
   minutes and needs more host memory.
 - Portability checks depend on the GPU generation.
-  [Supported test setups](release_notes/RELEASE_NOTES_v0.6.0.md#portability).
+  [Release portability notes](release_notes/RELEASE_NOTES_v0.6.0.md#portability).
 - Heavy rain can differ from CPU-WRF in long forecasts: one 72-hour case has
   about 12–15 % fewer heavy-rain cells on days 2 and 3
   ([under investigation](KNOWN_ISSUES.md#v042-heavy-rain-cells-on-the-1-km-tenerife-domain)).

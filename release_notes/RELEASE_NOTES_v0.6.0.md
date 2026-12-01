@@ -28,9 +28,11 @@ through initialization and stepping.
   `GPUWRF_ACOUSTIC_B4=1`. On the tested RTX 5090 compile the enabled path
   used 432 bytes of per-thread stack in one root kernel, above the release
   limit of 256 bytes.
-- **Pre-dispatch inspection** is opt-in through `WRF_K1_PRESTEP_DIR`. It
-  lets an external checker inspect the native executable before the first
-  step. This release's check of the hook uses the CPU path.
+- **Pre-dispatch inspection.** With `WRF_K1_PRESTEP_DIR` enabled, a cold start
+  stops before the first step: the gate compares the compiled step program with
+  its exported copy, and the export uses a different serialized format, so the
+  identity check fails. Warm starts and runs without the gate are not affected.
+  A fix is planned for v0.6.1.
 - **Straight-step execution (B1)** stays out. Warm 24-hour repeats resolved
   no speed gain and peaked about 24% higher in device memory.
 - **Eager initialization cache (B5)** stays out. Its measured gain with
@@ -39,35 +41,57 @@ through initialization and stepping.
 
 ## Speed, memory and compile time
 
-Matched v0.5.2 and v0.6.0 runs on the same RTX 5090 use the same inputs,
-host CPU allocation and output cadence. Stepping time covers the main
-loop. Wall time includes startup and the final output. Cold compilation is
-timed from process start until the first root step returns, with one pair
-per case. Warm readiness runs from process start to first dispatch.
+We ran two pairs of three-hour forecasts per case on the same RTX 5090.
+v0.5.2 ran first in each pair. Each version used its own warm cache, mounted
+as a read-only lower layer with a fresh writable overlay per run. Stepping
+uses the median interval between hourly root outputs. Peak GPU memory and
+peak host RSS are for the model process.
 
-| Case and metric | v0.5.2 → v0.6.0 |
-|---|---|
-| Canary Islands 9/3 km, warm stepping per forecast hour | ‹Part C Canary stepping % and timings› |
-| Canary Islands 9/3 km, warm wall per forecast hour | ‹Part C Canary wall % and timings› |
-| Tenerife 9/3/1 km, warm stepping and wall per forecast hour | ‹Part C Tenerife stepping and wall % and timings› |
-| Peak GPU memory and host RSS on warm runs | ‹Part C peaks and % by case› |
-| Warm readiness | ‹Part C readiness % and timings by case› |
-| Canary Islands and Tenerife cold compilation | ‹Part C compile % and timings by case, plus cold peak RSS› |
+| Case and metric | v0.5.2 runs | v0.6.0 runs | N/O | Repeat spread S | Upper bound | Result |
+|---|---:|---:|---:|---:|---:|---|
+| Canary Islands 9/3 km, stepping (s) | 3.075 / 2.971 | 3.005 / 2.773 | 0.956 | 8.0% | 1.036 | no resolved change |
+| Canary Islands 9/3 km, peak GPU memory (MiB) | 3,898 / 3,898 | 2,988 / 2,988 | 0.767 | 0.0% | 0.767 | resolved decrease (−23%) |
+| Canary Islands 9/3 km, peak host RSS (KiB) | 4,810,068 / 5,073,760 | 5,452,768 / 5,413,344 | 1.099 | 5.3% | 1.153 | resolved increase (+10%) |
+| Tenerife 9/3/1 km, stepping (s) | 5.704 / 5.378 | 4.918 / 5.782 | 0.966 | 16.2% | 1.127 | no resolved change |
+| Tenerife 9/3/1 km, peak GPU memory (MiB) | 5,202 / 5,202 | 4,462 / 4,462 | 0.858 | 0.0% | 0.858 | resolved decrease (−14%) |
+| Tenerife 9/3/1 km, peak host RSS (KiB) | 5,841,432 / 5,841,800 | 6,672,364 / 6,802,756 | 1.153 | 1.9% | 1.173 | resolved increase (+15%) |
+
+N/O is the ratio of the two version medians. S is the larger relative spread
+across repeats. A decrease is resolved when N/O + S is below 1. An increase
+is resolved when N/O − S is above 1. The stepping interval crosses 1 in both
+cases, so neither resolves a speed change.
+
+### Single cold-start measurements
+
+With a fresh cache in each run, the first model step finished **20.3% sooner**
+for the Canary Islands (442.29 → 352.47 s) and **0.6% sooner** for Tenerife
+(644.42 → 640.62 s). The sum of instrumented compiler-call durations fell
+**13.9%** in the Canary Islands case and rose **1.3%** in Tenerife. Each
+comparison has one run per release. The compile-call totals are diagnostic.
+The tests did not alternate the releases in repeated runs. We have no
+general compile-wall comparison.
 
 ## Portability
 
-‹Final sm_61 confirmation on GTX 1080 Ti with CUDA 12 and stock Triton.
-Report cold/warm Swiss 1 h and Canary Islands 9/3 km 3 h, finite outputs
-and exact history bytes on replay.›
+Tested on an RTX 5090 (sm_120) and a GeForce GTX 1080 Ti (sm_61).
+The GTX 1080 Ti compiled and ran v0.6.0 with CUDA 12 on an unsupported
+opt-in path. That setup requires `GPUWRF_PRE_AMPERE_KERNEL_CALL=1` and
+`GPUWRF_ALLOW_UNSUPPORTED_GPU=1`. The two-domain Canary Islands run also
+used `GPUWRF_MIN_FREE_VRAM_GIB=8`.
+
+The release cache is specific to its device and software environment.
+A new environment builds its own programs on first use.
 
 ## Release checks
 
-‹Original CPU-WRF Swiss 24 h and WN3 Tenerife 72 h, output integrity,
-warm and cross-date replays, strict executable scans and bundle replay
-results for the frozen release.›
+Six warm startup checks against the sealed CUDA bundle loaded the stored
+step programs for the Canary Islands, Tenerife and nine-domain cases
+without compiling a step program.
 
-‹Swiss Alps example refresh after the 24-hour A3 comparison against
-original CPU-WRF. Link the updated demo and its 25-pair evidence.›
+The full release validation report and the Swiss comparison with CPU-WRF
+will follow. Status as of 1 December 2026. The [Swiss Alps example](../examples/switzerland_d01/README.md)
+is a runnable demo. The frozen v0.6.0 executable produced finite lead-zero
+and first-hour history files on an RTX 5090.
 
 ## Known differences from CPU-WRF
 
