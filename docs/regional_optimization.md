@@ -1,14 +1,14 @@
 # Tune WRF for your region
 
-## Availability in v0.6.0
+## Availability in v0.6.1
 
 Physics selection and continuous ensemble Kalman inversion are unavailable
-in v0.6.0. The bundled physics list was qualified for v0.4.0. The model
+in v0.6.1. The bundled physics list was qualified for v0.4.0. The model
 admits it on v0.4.x, and both the discrete and continuous study launchers
 check this list before selecting a physics configuration. The optimizer
 study commands below document that earlier workflow.
 
-For v0.6.0 forecasts, the [case setup](onboarding.md), [station comparison](station_verification.md)
+For v0.6.1 forecasts, the [case setup](onboarding.md), [station comparison](station_verification.md)
 and [surface parameter controls](surface_params.md) below can be used directly.
 
 Optimizer runs stop after every iteration/rung for external review. See

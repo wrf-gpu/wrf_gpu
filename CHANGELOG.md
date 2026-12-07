@@ -7,12 +7,33 @@ WRF v4 GPU port — see `PROJECT_PLAN.md`).
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [0.6.0]
+## [0.6.1]
+
+- Transfer the scheduled auxinput4 activation steps with
+  `jax.device_put(np.asarray(steps, dtype=np.int32))`. This removes the
+  shape-specific startup compile on the nine-record input that failed
+  v0.6.0's counted RW2 and RW4 release replay.
+- The GPU rehearsal passed cold compilation, strict compiled-program
+  inspection, Joint Seal and three warm replays with zero new compiles.
+  The counted warm replays and the 24-hour Swiss comparison passed. The
+  release notes describe the separate 72-hour evidence.
+- Revert the attempted cold-start executable-attestation change. The opt-in
+  pre-dispatch gate can still stop on a cold start. The qualification
+  workflow uses cold runs with post-run inspection (Way B).
+- Use the Joint Sealer for the release bundle. The stock sealer rejected
+  the sibling autotune directory in the earlier rehearsal. Integrating
+  joint sealing into the in-tree tool is planned for v0.6.2.
+- [Release notes and verification status](release_notes/RELEASE_NOTES_v0.6.1.md)
+
+## [0.6.0] (unpublished candidate)
 
 - Acoustic pressure now uses the selected WRF hypsometric option. The first
   RRTMG call uses WRF cloud fraction for supported inputs with hydrometeors.
 - Native nests use the selected `--namelist` for initialization and stepping.
 - Selected boundary, scalar, Thompson and radiation paths use revised GPU kernels.
+- The counted warm replay on the real 48-hour input failed RW2 and RW4.
+  A new auxinput4 startup compile violated the zero-new-compile criterion.
+  Publication was held.
 - [Release notes](release_notes/RELEASE_NOTES_v0.6.0.md)
 
 ## [0.5.2] — 2026-11-21

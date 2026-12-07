@@ -409,7 +409,7 @@ Technical evidence for each item, kept out of the summary above:
 
 | Item | Evidence |
 | --- | --- |
-| Data assimilation | [core qualification](../proofs/evidence_c4d0ae21de/QUALIFICATION.md), [ensemble design](../proofs/letkf/ens/ENS_DESIGN.md), [cycle tools](../proofs/evidence_242efd7251/) |
+| Data assimilation | [core qualification](../proofs/evidence_c4d0ae21de/QUALIFICATION.md), [ensemble design](../proofs/letkf/ens/ENS_DESIGN.md), cycle tools |
 | `topo_wind` | [GPU comparisons](../proofs/evidence_b44797f4c2/GPU_ARMS.json), [WRF start-up oracle](../proofs/evidence_b44797f4c2/CTOPO_ORACLE.json) |
 | `aer_opt` | [oracle and forecast receipts](../proofs/evidence_b19f705e0d/) |
 | `icloud` | [oracle](../proofs/evidence_941400d07f/), [`icloud=2` GPU comparison](../proofs/evidence_517c0b02b1/README.md) |

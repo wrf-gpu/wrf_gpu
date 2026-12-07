@@ -7,7 +7,7 @@
 the measured arithmetic only in one helper docstring; source locations and
 arithmetic AST are unchanged. The coupler file is byte-identical to the
 measured version. Per-file patch IDs and SHA256s are in the
-[gate packet](receipts/GATE_PACKET.json).
+gate packet.
 
 The two constant families use host REAL4 quotients. Dynamic sites use the
 manager-authorized RN-emulation f64 island: REAL4 inputs, binary64 division,
@@ -16,7 +16,7 @@ actual compiled site retains `div.rn.f64` and `cvt.rn.f32.f64`, bound through
 the original protobuf caller stack and native thunk table to emitted PTX.
 Root solar/ozone lead/60 sharing is proved by the actual optimized dependency
 path. No custom kernel, State leaf, host transfer or host synchronization was
-added. See the [S2 inventory](S2_ISLANDS.md) for operation/element counts.
+added. See the S2 inventory for operation/element counts.
 
 ## Scientific and lowering gates
 
@@ -33,7 +33,7 @@ no GPU execution or forecast validation is claimed.
 
 The existing solar/ozone suite also passed **50 tests in 6.89 s**. Source
 fixtures, reference asset hashes and tolerances were unchanged. The
-[known-issues snippet](KNOWN_ISSUES_E84.md) preserves all 13 deferred families,
+known-issues snippet preserves all 13 deferred families,
 un-cleared physical/KF divisions, and the pre-existing CPU transcendental/FMA
 differences. Those differences are identical in base and candidate.
 
@@ -68,7 +68,7 @@ cached-readiness or VRAM claim follows from these CompileOnly arms.
 
 ## Review and remaining release work
 
-[Receipts](receipts/GATE_PACKET.json) include all five RN/ELF prescreens,
+Receipts include all five RN/ELF prescreens,
 four unchanged-source baselines, resource counts, per-site scalar fusion
 inventories, genuine mutation results, operand ranges and original-WRF
 component comparisons. Exact optimized HLO/protobuf and compressed PTX/thunk

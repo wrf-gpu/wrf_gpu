@@ -4,7 +4,7 @@ Source candidate: `329b4d525ae79c6ec06769ce1c57d936eb4ca83f`.
 Measured detached candidate: `eeabf575d75bd1c1f7a1cce739719a2ad07c8bc1`.
 The rebase added only the manager's unrelated lane contract. `src` and `tests`
 tree objects are byte-identical; numerical validation was not repeated.
-Full receipts/hashes: [VALIDATION.json](VALIDATION.json).
+Full receipts/hashes: VALIDATION.json.
 
 * [M CPU] 420 unique composed checks pass: own 37 tests, ensemble/station
   consumers and all nine mandatory shared modules. Initial sparse fixture skips
@@ -54,7 +54,7 @@ without a held-out score. Fitting now refuses the entire model if any exported
 station/variable lacks chronological held-out support; application also refuses
 unqualified groups in legacy saved models. Bias and MOS regressions cover both
 paths and keep qualified legacy stations usable. The serializer whitespace is
-removed; its AST is unchanged. See [F1_FIX.json](F1_FIX.json).
+removed; its AST is unchanged. See F1_FIX.json.
 
 [M CPU] The targeted correction gate passes 22 calibration/nonfinite/NetCDF-lock
 checks, including the existing no-future-leakage test. Disabling the new support

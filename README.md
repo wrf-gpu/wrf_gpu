@@ -1,6 +1,6 @@
 # wrf_gpu
 
-[![Version](https://img.shields.io/badge/version-v0.6.0-2ea44f)](release_notes/RELEASE_NOTES_v0.6.0.md)
+[![Version](https://img.shields.io/badge/version-v0.6.1-2ea44f)](release_notes/RELEASE_NOTES_v0.6.1.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-user%20guide-informational)](https://wrf-gpu.github.io/wrf_gpu/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
@@ -16,14 +16,17 @@ history for your existing tools. It aims to use less time and energy per forecas
 [User guide](https://wrf-gpu.github.io/wrf_gpu/) ·
 [Published support matrix (v0.4.4)](docs/release/SUPPORT_MATRIX_v0.4.4.md) ·
 [Validation](docs/release/VALIDATION_v0.4.0.md) ·
-[Release notes](release_notes/RELEASE_NOTES_v0.6.0.md)
+[Release notes](release_notes/RELEASE_NOTES_v0.6.1.md)
 
 `wrf_gpu` is an independent project, not WRF itself, and is not affiliated
 with or endorsed by UCAR/NCAR.
 
-## What's new in v0.6.0
+## What's new in v0.6.1
 
-- **Pressure and clouds follow WRF more closely.** The acoustic solver
+**v0.6.1 missed its preset 72-hour accuracy limit.** On one Tenerife case its errors against CPU-WRF were larger than those of v0.5.2 by a geometric mean of 4% (9 km), 16% (3 km) and 14% (1 km). The per-domain limit was 5%. Both versions passed the field check after the noise-floor adjustment. Both failed the unadjusted check. The cause is open and the runs show no speed gain. [Qualification results](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
+
+- **Warm-cache startup.** Shorter scheduled surface inputs reuse the compiled setup.
+- **WRF pressure and first-call cloud options.** The acoustic solver
   honors the namelist's hypsometric option. Supported RRTMG starts use
   WRF's first-call cloud fraction when the input contains hydrometeors.
 - **Nested runs honor your chosen namelist.** A file passed with
@@ -33,15 +36,15 @@ with or endorsed by UCAR/NCAR.
   starts can skip the initial radiation call when no lead-zero frame is
   requested.
 
-[Release notes](release_notes/RELEASE_NOTES_v0.6.0.md) · [Known issues](KNOWN_ISSUES.md)
+[Release notes](release_notes/RELEASE_NOTES_v0.6.1.md) · [Known issues](KNOWN_ISSUES.md)
 
 ## Tune WRF for your region
 
 Compare forecasts with stations and test [surface parameters](docs/surface_params.md)
 on held-out dates. The bundled physics list applies to v0.4.x.
 Physics selection and continuous ensemble Kalman inversion require a
-list qualified for the installed version and are unavailable in v0.6.0.
-[Regional tuning guide](docs/regional_optimization.md#availability-in-v060)
+list qualified for the installed version and are unavailable in v0.6.1.
+[Regional tuning guide](docs/regional_optimization.md#availability-in-v061)
 
 ## Your first forecast in three steps
 
@@ -81,16 +84,15 @@ Measured on an **RTX 5090** with a **Ryzen 9 9950X** host. A fair version
 comparison uses the same case, session and timing window. Stepping excludes
 startup; time to the last output includes it.
 
-**v0.6.0 vs v0.5.2.** Two pairs of three-hour runs per case on the same RTX 5090
-used warm caches. v0.5.2 ran first in each pair. The caches used a read-only
+**v0.6.1 vs v0.5.2.** Across six old and four new Tenerife runs, time to model end per forecast hour rose 2.44% on average and 4.47% at the median. [Run data and measurement limits](release_notes/RELEASE_NOTES_v0.6.1.md#72-hour-tenerife-qualification-rw3).
+
+**v0.6.0 vs v0.5.2.** Each RTX 5090 case used two warm three-hour pairs, with v0.5.2 first. The caches used a read-only
 lower layer and a writable overlay per run. Median stepping time showed no
 resolved change (N/O 0.96 for the Canary Islands and 0.97 for Tenerife).
 Peak GPU memory fell **23% / 14%**, while peak host RSS rose **10% / 15%**,
 respectively. [Warm results and separate cold-start measurements](release_notes/RELEASE_NOTES_v0.6.0.md#speed-memory-and-compile-time).
 
-**v0.4.6:** stepping N/O 1.0020, S=0.0416, upper bound 1.0436<1.10: no
-resolved speed change. VRAM 0.9959×; RSS 1.0003×. Cold-minus-warm compile
-proxy: 473.13 versus 489.90 s, separate from forecast speed.
+**v0.4.6:** VRAM 0.9959× and RSS 1.0003×. The separate compile proxy was 473.13 versus 489.90 s.
 
 | Same-session comparison | Earlier version | Later version | What it shows |
 |---|---:|---:|---|
@@ -101,10 +103,7 @@ proxy: 473.13 versus 489.90 s, separate from forecast speed.
 | Canary Islands 9/3 km, 3-hour probe, stepping | v0.3.2: 2.904 s per forecast hour | v0.4.3: 3.131 s | Inconclusive: v0.3.2 repeat spread 8.71% exceeded the 5% noise limit |
 | Tenerife 9/3/1 km, three 24-hour pairs, stepping | v0.4.3: 5.920 s per forecast hour | v0.4.4: 5.911 s | No resolved speed change; repeat spread 2.79% |
 
-The old 3.3- and 4.8-second whole-run figures used different memory allocation
-and shared-host conditions; their gap is not a measured version regression.
-The old-version 72-hour arm did not run. The v0.4.5 comparison uses **two fresh
-same-session 24-hour pairs**; the earlier v0.4.4 comparison used three pairs.
+Those historical 3.3- and 4.8-second figures used different allocation and host conditions. The matched 24-hour pairs above provide the version comparison.
 [Methods and measurements](release_notes/RELEASE_NOTES_v0.4.4.md#matched-release-day-speed-and-memory).
 
 **Historical v0.3.2 benchmarks.** These plots and table retain their original
@@ -167,8 +166,7 @@ each option. Unsupported choices stop before the run with a clear reason.
 ## How we check it against WRF
 
 We compare original Fortran WRF and `wrf_gpu` from identical inputs, checking
-every hourly field over the whole grid. Limits are fixed beforehand and
-never loosened afterwards: root-mean-square differences of 1.5 K for 2 m
+hourly fields on the full grid. Example tolerances are 1.5 K for 2 m
 temperature, 120 Pa for surface pressure and 1 mm for accumulated rain.
 Grid and terrain fields must match exactly.
 
@@ -183,8 +181,7 @@ Swiss Alps. The comparisons also found real bugs: an error in how the Tiedtke
 cumulus scheme was called made the accumulated-rain difference peak at 1.1 mm;
 after the fix it peaks at 0.03 mm.
 
-For v0.6.0 the full release validation report and the Swiss comparison
-with CPU-WRF will follow. Status as of 1 December 2026.
+The project owner accepted the missed limit. Production qualification on driver 595.112 remains open. [Details](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
 
 In earlier comparisons, small differences grew with forecast length. GPUs
 round floating-point arithmetic differently. In those 72-hour comparisons
@@ -245,7 +242,7 @@ gpuwrf run --input-dir /path/to/case --output-dir runs/my_case \
 
 **Nested runs.** Keep settings in `<input-dir>/namelist.input` or pass
 another file with `--namelist`. If you used a separate file with an older
-version, rerun with v0.6.0 to apply that file to the nested model.
+version, rerun with v0.6.1 to apply that file to the nested model.
 
 Independent cases can share the card. The launcher checks GPU and host memory
 and queues the rest:
@@ -261,16 +258,9 @@ products and verification. AI assistants can follow [AI_OPERATOR.md](AI_OPERATOR
 
 ## How it works
 
-The model retains WRF's Runge–Kutta and acoustic time stepping, staggered
-Arakawa C grid and column physics. JAX traces each grid and physics selection,
-XLA compiles for the GPU, and Pallas kernels handle hot spots.
-
-Precision follows WRF: like the standard WRF build, the model works in single
-precision. Double precision is retained where WRF needs it and in small
-reviewed clock-division islands that round back to single precision.
-The forecast state stays on the GPU for the whole run; output is written in
-the background. A [profile of where the GPU time goes](docs/release/S4_ENDPOINT_RC3.md)
-shows the largest parts of a time step.
+The model retains WRF time integration, staggered grids and column physics.
+JAX, XLA and Pallas run the forecast in WRF precision on the GPU.
+Double precision remains where WRF requires it and output is asynchronous.
 
 ## Limitations
 
@@ -285,7 +275,7 @@ shows the largest parts of a time step.
 - The first run of a new grid or physics selection compiles for several
   minutes and needs more host memory.
 - Portability checks depend on the GPU generation.
-  [Release portability notes](release_notes/RELEASE_NOTES_v0.6.0.md#portability).
+  [Release portability notes](release_notes/RELEASE_NOTES_v0.6.1.md#portability).
 - Heavy rain can differ from CPU-WRF in long forecasts: one 72-hour case has
   about 12–15 % fewer heavy-rain cells on days 2 and 3
   ([under investigation](KNOWN_ISSUES.md#v042-heavy-rain-cells-on-the-1-km-tenerife-domain)).
@@ -296,7 +286,8 @@ shows the largest parts of a time step.
 
 | Version | Highlights |
 |---|---|
-| v0.6.0 | WRF pressure and cloud-fraction fixes, quicker kernel paths and nested namelist binding |
+| v0.6.1 | Warm-cache fix for shorter inputs |
+| v0.6.0 candidate | WRF pressure and cloud-fraction fixes, quicker kernels, nested namelist binding |
 | v0.5.2 | WRF-clock SST and nudging input, plus opt-in MYNN restart controls |
 | v0.5.1 | Experimental bare-ground roughness control with grid-locked files |
 | v0.5.0 | Experiment toolkit: branch series, stochastic physics in nests, patches, in-run evaluation output, AFWA wind maximum |
@@ -319,7 +310,7 @@ If you use `wrf_gpu` in your work, please cite the software and WRF itself:
   title   = {wrf_gpu: a GPU rewrite of the WRF ARW model in JAX},
   author  = {{wrf_gpu contributors}},
   year    = {2026},
-  version = {0.6.0},
+  version = {0.6.1},
   url     = {https://github.com/wrf-gpu/wrf_gpu}
 }
 ```

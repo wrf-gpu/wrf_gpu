@@ -74,6 +74,38 @@ def test_loader_ordinary_aux4_needs_no_seam(tmp_path):
     assert type(boundary).__name__ == "LowerBoundary"
 
 
+def test_shorter_aux4_input_reuses_primed_window_without_compile(tmp_path, monkeypatch):
+    import jax
+    from jax._src import compiler
+    from gpuwrf.integration.record_windows import RecordWindows, WINDOW_RECORDS
+    from gpuwrf.io.lower_boundary import lower_boundary_fields
+
+    def initial_window(records):
+        _write_aux4(tmp_path / "wrflowinp_d01",
+                    offsets=tuple(3600 * i for i in range(records)), lai=False)
+        boundary = load_checked_lower_boundary(tmp_path, _namelist(), "d01", **LOADER)
+        assert boundary.activation_steps.shape == (records,)
+        window = RecordWindows(dt_s=18, lower_boundary=boundary).initial_lower_boundary()
+        assert window.activation_steps.shape == (WINDOW_RECORDS,)
+        return window
+
+    @jax.jit
+    def first_sst(window):
+        return lower_boundary_fields(window, 0)["SST"]
+
+    # Prime once with the 72 h record count. The 48 h loader and the same
+    # windowed call must succeed with all compile-or-cache lookups forbidden.
+    full = np.asarray(first_sst(initial_window(13)))
+
+    def unexpected_compile(*args, **kwargs):
+        pytest.fail("the shorter AUX4 input requested a JAX executable")
+
+    monkeypatch.setattr(compiler, "compile_or_get_cached", unexpected_compile)
+    short = np.asarray(first_sst(initial_window(9)))
+    assert full.dtype == short.dtype
+    assert full.tobytes() == short.tobytes()
+
+
 # --- pre-JAX preflight ---
 
 def test_preflight_admits_active_root_only_with_seam(tmp_path):

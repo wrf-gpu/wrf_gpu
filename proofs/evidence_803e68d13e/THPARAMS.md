@@ -23,7 +23,7 @@ sensitivity ranking. Definitions below refer to pristine
 | 1 | Nt_c (:88) | Droplet size, autoconversion, freezing, sedimentation and cloud radius | Runtime nu/closures/index; complete WRF gamma/Nc grids are Nt-independent and reusable | CPU and GPU component gates pass; product-root GPU gate pending |
 | 2 | ATO (:189), TNO (:188) | Ice-nucleation number, exponential temperature sensitivity (:2625); cold-cloud and precipitation pathways | Pure scalars, no dependent initialization/table rebuild | Implement now |
 | 3 | AV_C (:163) | Cloud-droplet fallout, especially low cloud; smaller direct rain effect | Pure scalar in mass/number fall laws (:3661/3663); mp8 carries mass only | Retained candidate under the manager's documented round-off rule; TP14 changed-WRF gate passes |
-| 4 | Autoconversion threshold/rate (:2180/:2186) | Warm-rain activation and conversion rate | Pure source-literal scalars; original limiters retained | Separate CPU gates pass; [evidence](AUTOCONVERSION.md) |
+| 4 | Autoconversion threshold/rate (:2180/:2186) | Warm-rain activation and conversion rate | Pure source-literal scalars; original limiters retained | Separate CPU gates pass; evidence |
 | 5 | Rain/snow/ice fall laws | Broad precipitation/collection response | Ice av_i is scalar; rain av_r needs scalar init coefficients; snow av_s changes collision/collection tables | av_i/av_r separately CPU-qualified; snow deferred, no partial av_s substitution |
 
 `ccn_conc` is not a Thompson control. WRF Registry.EM_COMMON:2668 defines it,
@@ -35,7 +35,7 @@ uses its separate Nt_c PARAMETER. No ccn_conc-to-Nt_c alias is provided.
 - OFF: Swiss b977712f / PROD 321aa651 canonical release identities and raw native HLO.
 - ON default: compiled output byte identity or the manager-authorized localized round-off class; changed values with one traced signature/AOT key.
 - Original WRF recompiled with changed constants on real-structured cloudy/ice/graupel columns; frozen mixed-phase increment tolerances, finite checks first.
-- Asserted GPU, E41 cubin on actual product programs, warm-root A/B and memory/ops/copies. Preparation is split into four bounded 900-second arms sharing one cache; [recovery and measured cap basis](NIGHT_RECOVERY.md).
+- Asserted GPU, E41 cubin on actual product programs, warm-root A/B and memory/ops/copies. Preparation is split into four bounded 900-second arms sharing one cache; recovery and measured cap basis.
 - Shared registry/binder from evidence-a442cefdbf; the assigned evidence-7656ac4fc6 critic reviews CPU/source evidence before the GPU window, then the GPU receipts in the same review.
 
 ## CPU evidence so far
@@ -180,13 +180,13 @@ records that and the nonvacuous cloudy/ice/graupel component gate remains mandat
   observer. Its 664-instruction fusion failure remains a retained finding.
   The manager requires normal E201/E41 on the corrected product `d01`/`d02`
   programs; no release failure is waived or inferred from another program.
-- [Autoconversion](AUTOCONVERSION.md): source-literal threshold and coefficient,
+- Autoconversion: source-literal threshold and coefficient,
   CPU default 20/20 BYTE, two changed original-WRF gates and omission controls,
   native value-independent HLO, 97 focused tests.
-- [Ice fall law](AV_I.md): changed original-WRF gate and omission control,
+- Ice fall law: changed original-WRF gate and omission control,
   native OFF identity and value-independent ON HLO; isolated default class
   reaches four REAL ulps, with one widened-REAL ice-precipitation difference.
-- [Rain fall law](AV_R.md): all dependent scalar initializers included; changed
+- Rain fall law: all dependent scalar initializers included; changed
   original-WRF gate and omission control, OFF/native-key evidence, 94 tests;
   isolated default rain-number difference reaches six REAL ulps.
 

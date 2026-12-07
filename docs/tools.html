@@ -22,7 +22,7 @@
         <img src="_assets/logo.svg" alt="wrf_gpu logo">
         <span class="brand-text">
           <span class="brand-name">wrf_gpu</span>
-          <span class="brand-sub">User's Guide · v0.6.0</span>
+          <span class="brand-sub">User's Guide · v0.6.1</span>
         </span>
       </a>
       <div class="search-box">
@@ -103,7 +103,7 @@ claim of better forecast skill.</p>
 <tr><td><code>calibrate fit</code>, <code>calibrate apply</code></td><td>Station bias correction or simple linear MOS, trained on past dates only.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
 <tr><td><code>perturb</code></td><td>Creates ensemble member cases with perturbed winds in the initial and boundary conditions (<code>--ic-only</code>: initial conditions only).</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/stochastic.md">perturbations</a></td></tr>
 <tr><td><code>ens prepare</code>, <code>ens launch</code>, <code>ens products</code>, <code>ens verify</code></td><td>Plans and launches ensemble members, then computes ensemble statistics and probabilistic scores.</td><td>CPU; GPU for <code>launch</code></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ensemble.md">ensemble guide</a></td></tr>
-<tr><td><code>optimize identity</code>, <code>released</code>, <code>plan</code>, <code>run</code>, <code>score</code></td><td>Historical v0.4.x study workflow. Physics selection and continuous inversion require a qualified physics list for the installed version and are unavailable in v0.6.0.</td><td>CPU; GPU for <code>run</code></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
+<tr><td><code>optimize identity</code>, <code>released</code>, <code>plan</code>, <code>run</code>, <code>score</code></td><td>Historical v0.4.x study workflow. Physics selection and continuous inversion require a qualified physics list for the installed version and are unavailable in v0.6.1.</td><td>CPU; GPU for <code>run</code></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
 <tr><td><code>da check</code>, <code>da analyse</code>, <code>da cycle</code>, <code>da members</code></td><td>New in v0.4.1: ensemble data assimilation (LETKF) for the outer domain, and forecast/analysis cycles with all members in one process. <span class="pill optin">Experimental</span></td><td>CPU analysis; GPU for the member forecasts</td><td><a href="#data-assimilation">below</a></td></tr>
 <tr><td><code>surface-params basis</code>, <code>expand</code>, <code>eki</code>, <code>osse</code></td><td>New in v0.4.1: Noah-MP surface-parameter sets for <code>run --surface-controls</code>, changed without recompiling. <span class="pill optin">Experimental</span></td><td>CPU; GPU for <code>run</code></td><td><a href="#surface-parameters">below</a></td></tr>
 <tr><td><code>aot-key</code></td><td>New in v0.4.1: prints the cache key of every compiled program of a nested case and, for two cases, which programs they share, so you can see whether a compile cache or bundle prepared on one case serves another. Needs no GPU and compiles nothing; since v0.4.2 it never writes into a compile cache or bundle.</td><td>CPU</td><td><a href="#compiled-programs">below</a></td></tr>
@@ -243,7 +243,7 @@ of a table of physics combinations that passed the 24-hour comparison with CPU-W
 (v0.4.1); nested runs are not checked yet. See the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ensemble.md">ensemble guide</a> and the
 <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/stochastic.md">stochastic guide</a>.</p>
 <h2 id="optimise">Regional physics studies in v0.4.x<a class="headerlink" href="#optimise" aria-label="Permalink">¶</a></h2>
-<p>Physics selection and continuous inversion are unavailable in v0.6.0. The commands below
+<p>Physics selection and continuous inversion are unavailable in v0.6.1. The commands below
 describe studies that use the bundled v0.4.0 physics list.</p>
 <pre><code class="language-bash">gpuwrf optimize released --max-dom 1 --e41 PASS   # configurations a study may use
 gpuwrf optimize plan --study study.json --output runs/study_plan.json

@@ -1,4 +1,41 @@
-# Known issues — v0.6.0
+# Known issues — v0.6.1
+
+## v0.6.1
+
+- **Production qualification.** K1 Way B on NVIDIA driver 595.112
+  remains open. ALISIOS Nightly continues to use its existing kernel.
+- **Long-run evidence.** v0.6.1 missed the preset limit in the 72-hour
+  comparison with CPU-WRF. The project owner accepted the result for this
+  release. The cause remains open. All five warm-comparison attempts ended
+  before a complete block.
+  [Timing and qualification details](release_notes/RELEASE_NOTES_v0.6.1.md#72-hour-tenerife-qualification-rw3).
+- **Graupel traces.** The 72-hour Tenerife check found CPU-WRF traces on
+  the innermost domain at hours 67, 69–72. Both the CPU and GPU had traces
+  at hours 69 and 70. The GPU had zero at hours 67, 71 and 72. The raw
+  integrity check failed, and the existing disclosed exception applies
+  at hour 72.
+- **Coverage of the bundle check (K0).** v0.6.1 is the first K0 check to
+  use the bundle loader shipped with the product. The v0.6.0 candidate
+  used a separately installed test loader. It covered the normal launch
+  indirectly.
+- **Cold start with pre-dispatch inspection.** Setting `WRF_K1_PRESTEP_DIR`
+  with an empty executable cache can stop initialization before the first
+  forecast step. The gate expects the serialized bytes of the in-memory
+  executable. The published executable can use a different serialization
+  format. The ordinary startup path has this inspection switched off.
+- **Stock bundle sealer.** The in-tree tool refuses per-fusion autotune
+  files stored beside the executable cache. The release build uses the
+  Joint Sealer, which includes both directories. In-tree support is
+  planned for v0.6.2.
+- **Qualification workflow (Way B).** Run the cold case and its comparison
+  without the in-process gate. Inspect the resulting stored GPU programs
+  before the warm replay. The warm replay still uses the strict in-process
+  gate. This preserves the inspection requirement while the cold gate
+  issue remains open.
+
+[Details](release_notes/RELEASE_NOTES_v0.6.1.md#known-issues)
+
+- **Observation data.** The optional path guard for observation data is ineffective in the public package, so users must enforce their own path restrictions.
 
 ## v0.6.0
 
@@ -10,12 +47,12 @@ geopotential, pressure after microphysics and specified root boundaries.
   WRF 4.7.1. With `GPUWRF_RRTMG_SW_REFTRA_WRF` or either SW/LW fusion
   flag off, legacy and diagnostic runs use Eddington two-stream
   (`kmodts=1`). This differs from stock WRF and can occur with
-  `GPUWRF_FAST_DEFAULTS=0`. A fix is planned for v0.6.1.
+  `GPUWRF_FAST_DEFAULTS=0`. This remains open in v0.6.1.
 - **Opt-in pre-step inspection.** With `WRF_K1_PRESTEP_DIR` enabled, a cold
   start stops before the first step: the gate compares the compiled step
   program with its exported copy, and the export uses a different serialized
   format, so the identity check fails. Warm starts and runs without the gate
-  are not affected. A fix is planned for v0.6.1.
+  are not affected. The attempted fix was reverted. See [v0.6.1](#v061) for the open issue.
 
 
 ## v0.5.2
@@ -547,7 +584,7 @@ The localized defect is in jaxlib/XLA's bundled Triton pipeline: a minimal
 reproducer lost live input loads and wrote zeros, while stock Triton retained
 them and passed the small actual-GPU activity gate. This does not by itself
 qualify the full native CAM-MG forecast. The retained localization packet is
-[proofs/evidence_8aed7e08f2/LOCALIZATION.json](proofs/evidence_8aed7e08f2/LOCALIZATION.json).
+proofs/evidence_8aed7e08f2/LOCALIZATION.json.
 
 
 `km_opt=3` is GPU-refused by the integrated pre-JAX/pre-device guard.
@@ -588,7 +625,7 @@ every GPU amplitude or repair. Residual GPU/original extremum ratios are
 1.164901 for WDM Nr [M]. WDM snow/graupel visit-count differences also remain
 OPEN; counts are repeated phase-field visits, not unique events. No extra
 clip or new acceptance band was introduced.
-[Original-WRF comparison and disposition](proofs/evidence_62a5836cf7/REPORT.md).
+Original-WRF comparison and disposition.
 
 The final hail quartet retains negative-event justification as OPEN. Its
 observed nonfinite counters are zero, but qh is absent from the counted field
@@ -607,7 +644,7 @@ original bodies compiled under the documented ZERO convention; raw-original
 results and initialization spread remain preserved. Blanket compiler
 initialization can affect other undefined sites too. Frozen D6 bounds do not
 change. [Upstream source proof](proofs/evidence_78145c3b73/UPSTREAM_WRF_BUGS.md),
-[original/ZERO reference disposition](proofs/evidence_78145c3b73/DISPOSITION.md).
+original/ZERO reference disposition.
 
 The retained P3 native column replay has 240 strict deviations; eight values
 remain outside the independently reproduced original 44-level FMA envelope
@@ -615,7 +652,7 @@ remain outside the independently reproduced original 44-level FMA envelope
 not relabelled as a strict column pass. MP52's compiler repair produced an original-CPU 24-hour bounded D6 PASS and
 actual E41 PASS at its measured source. Newer P3 50–53 receipts also close
 full history inventory; the earlier missing-field reports remain historical.
-Final composed-source approval is **TBD-VALIDATION**. [P3 numerical disposition](proofs/evidence_78145c3b73/DISPOSITION.md),
+Final composed-source approval is **TBD-VALIDATION**. P3 numerical disposition,
 [MP52 successor](proofs/t_p3compile/QUALIFICATION.json),
 [later radar retention](proofs/evidence_940c5be611_p3_radar/QUALIFICATION.json).
 
@@ -629,7 +666,7 @@ PASS or a new tolerance. [Two-call original-kind evidence](proofs/evidence_4eb15
 Jensen's existing compiled CPU column implementation has 335 values outside
 its independent enclosure across 17 finite columns [M]; those remain small
 experimental deviations, not strict enclosure passes.
-[Original column qualification](proofs/evidence_96c1ce07ed/jensen55/STATUS55.json).
+Original column qualification.
 Its expanded ice diagnostics preserve previous operational outputs,
 but 165 values across 17 original columns exceed the unchanged input-ULP/FMA
 enclosure, with maximum relative excess 1.43e-5 [M]. The small diagnostic
@@ -647,7 +684,7 @@ deviation is explicitly disclosed; full coupled GPU qualification remains
   admitted initialized/held branches and active refusals listed below. CPU
   producer proofs do not qualify final GPU trajectories or repair old missing
   inventories. [Composition](proofs/evidence_374c5585c6/batch40/QUALIFICATION.json),
-  [independent caller review](proofs/evidence_af7f149441/composition_review/VERDICT_COMPOSITION.md).
+  independent caller review.
 - The earlier Shin-Hong diagnostic deviation has a later caller/kernel
   correction with source44b7b226b c07 full24h D6/coverage PASS and E41FAIL;
   final-source identity and the disclosed native quantum residual remain separate.
@@ -660,15 +697,15 @@ deviation is explicitly disclosed; full coupled GPU qualification remains
   and GBM is still not written (needs a step-program change). GPU 24 h re-runs
   (MYJ, BouLac, Shin-Hong `shinhong_tke_diag=1`) and a 6 h CAM-UW run pass D6
   against original CPU-WRF; lead-0 `TKE_PBL` is byte-identical.
-  [Measurement and fix](proofs/evidence_59512bc6f1/README.md).
+  Measurement and fix.
   GBM mixing diagnostics retain small strict residuals. Their investigation
   is separate from finite output or bounded forecast comparisons.
-  [CAM-MG/PBL caller audit](proofs/evidence_b13acb22c5/README.md),
-  [GBM repair qualification](proofs/evidence_64dbec8c76/NAN_REPAIRS_QUALIFICATION.json).
+  CAM-MG/PBL caller audit,
+  GBM repair qualification.
 - MP28's startup emission-height correction follows the measured mismatch
   between WRF interface height and the port's mass-averaged height. Its
   CPU producer evidence does not establish a new full GPU trajectory PASS.
-  [Measured mismatch](proofs/v040/gpuqual_mp28_followup/summary.md),
+  Measured mismatch,
   [subsequent fix](proofs/evidence_940c5be611_mp28_emission/QUALIFICATION.json).
 - Final composed-candidate gates, station campaigns, full CPU-suite closure
   and real multi-GPU scaling remain **TBD-VALIDATION**. Heavy tests have a
@@ -712,7 +749,7 @@ cover every cell of all 25 frames ([proofs/evidence_7a57fa3f6e](proofs/evidence_
 | `EP_PV_URB3D` | BEP+BEM; c57 | +0 without PV; with `PV_FRAC_ROOF>0` (v0.4.1): WRF's panel production sum (`hsfluxpv`) | none |
 | `QNBCA` | Thompson aerosol-aware `mp_physics=28/38`; c19/c65 | +0: `mp_gt_driver` zeroes black carbon unless `wif_input_opt=2`; nonzero `QNBCA` input is refused | `wif_input_opt=2` black-carbon aerosol (`QNBCA`) |
 | `TAOD5502D` | `mp_physics=28/38`; c19/c65 | +0 unless `aer_opt=3` with RRTMG SW; under `aer_opt=3` (v0.4.1) the computed column AOD ([aerosol guide](docs/AEROSOL.md)) | none |
-| `MSKF_REFL_10CM` | Morrison aerosol `mp_physics=40`; c20 | +0 with `do_radar_ref=0` (WRF assigns it only under `do_radar_ref=1`). With `do_radar_ref=1` it equals the computed `REFL_10CM`: its MSKF cumulus hydrometeor arrays exist only for `aercu_opt>0` and are unallocated in WRF otherwise ([upstream note](proofs/evidence_7a57fa3f6e/UPSTREAM_WRF_BUGS.md)) | `aercu_opt>0`, MSKF + CESM aerosol (`MSKF_REFL_10CM`) |
+| `MSKF_REFL_10CM` | Morrison aerosol `mp_physics=40`; c20 | +0 with `do_radar_ref=0` (WRF assigns it only under `do_radar_ref=1`). With `do_radar_ref=1` it equals the computed `REFL_10CM`: its MSKF cumulus hydrometeor arrays exist only for `aercu_opt>0` and are unallocated in WRF otherwise (upstream note) | `aercu_opt>0`, MSKF + CESM aerosol (`MSKF_REFL_10CM`) |
 
 One-moment NSSL (`mp_physics=19/21`) `REFL_10CM` is computed with WRF's one-moment
 `radardd02` branch (byte-exact against pristine WRF REAL4 column output). Morrison
@@ -725,7 +762,7 @@ by up to15.45dBZ. Missing exact MP-exit operands is an attribution hypothesis,
 not a demonstrated cause or coupled PASS. The pristine oracle on the
 reconstructed operands equals the port byte for byte. Preserve this distinction
 from the routine-boundary oracle and final trajectory gate.
-[Class-D evidence and limits](proofs/evidence_7a57fa3f6e/README.md).
+Class-D evidence and limits.
 
 Jensen55 now retains its actual pre-sedimentation `REFL_10CM` every MP call;
 it is not reconstructed at output time. Its routine-boundary CPU oracle is
@@ -736,7 +773,7 @@ disclosed above. CAM-MG `DLF2` is WRF's initialized +0 only in the admitted
 shallow-off branch. NSSL/Jensen `REFD_MAX` is initialized +0 only under the
 documented inactive diagnostic controls. These repairs do not relabel old
 INCOMPLETE outputs or establish affected-source GPU cost/fidelity.
-[Jensen/NTU review](proofs/evidence_af7f149441/jensen_review/VERDICT_JENSEN.md),
+Jensen/NTU review,
 [DLF2 source/CPU proof](proofs/evidence_672e0b1147/README.md#dlf2-history-field-mp11-2026-10-16),
 [exact inactive branches](src/gpuwrf/io/producer_history.py).
 
@@ -773,7 +810,7 @@ INCOMPLETE for QHAIL and E41 FAIL (STACK3496B). The QHAIL writer and NTU
 performance repairs are now merged; final affected-source D6, resources and
 performance/VRAM qualification remain pending.
 [Final-source integration](proofs/evidence_374c5585c6/batch57/QUALIFICATION.json).
-See the [qualification and sealed replay inputs](proofs/evidence_d4647f4d81/README.md)
+See the qualification and sealed replay inputs
 and [measured F2 ledger](proofs/evidence_d4647f4d81/QUALIFICATION.json).
 
 ## Noah-MP glacier points in shipped versions through v0.3.4
@@ -883,7 +920,7 @@ See the [current matrix](docs/release/SUPPORT_MATRIX_v0.4.0.md) and
 moisture/number candidates are not justified as blanket roundoff; this CPU
 defect fix does not establish GPU forecast qualification or close F2. See the
 [CPU composition evidence](proofs/evidence_c2e6c4cbbf/COMPOSITION.json) and
-[re-qualification plan](proofs/evidence_c2e6c4cbbf/REQUALIFICATION.json).
+re-qualification plan.
 
 **Accumulations in checkpoints written by older affected versions are not
 repaired or migrated.** Resuming preserves the existing erroneous totals;

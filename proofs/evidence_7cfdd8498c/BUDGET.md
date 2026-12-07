@@ -24,7 +24,7 @@ arity bug) are fixed in tests only: 437 seam tests and `tests/v025/restart`
 Swiss `b977712f`, PROD `321aa651` EXACT ([receipts](receipts/CURRENT_GATE.json)).
 GPU launchers v7 (model `snapshot_p68`) pass the E225 dry-run and alignment
 checks; the component-only CUDA mini passes all phases on CPU (P69). See
-[CUDA_MINI.md](CUDA_MINI.md). Coupled GPU BYTE, GPU term checks, E41 on the new
+CUDA_MINI.md. Coupled GPU BYTE, GPU term checks, E41 on the new
 executables and GPU cost are still pending.
 
 Truth is pristine WRF 4.7.1. `inventory.py` extracts the exact 21 requested names,

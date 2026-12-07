@@ -226,6 +226,7 @@ def load_checked_lower_boundary(run_dir, namelist, domain, *, run_start, dt_s, s
         AUX4_FIELDS, Dataset, DelayedLowerBoundary, DelayedLowerBoundaryWithLAI,
         LowerBoundary, LowerBoundaryWithLAI, _domain_value,
     )
+    import jax
     import jax.numpy as jnp
 
     index = int(domain[1:]) - 1
@@ -312,4 +313,7 @@ def load_checked_lower_boundary(run_dir, namelist, domain, *, run_start, dt_s, s
         for source in sources.values():
             source.verify()
         checkpoint_sources.update(sources)
-    return kind(jnp.asarray(steps, dtype=jnp.int32), *(jnp.asarray(a) for a in fields))
+    # The record count varies with the input horizon. A Python tuple passed to
+    # jnp.asarray traces a separate identity conversion for each record count.
+    activation_steps = jax.device_put(np.asarray(steps, dtype=np.int32))
+    return kind(activation_steps, *(jnp.asarray(a) for a in fields))

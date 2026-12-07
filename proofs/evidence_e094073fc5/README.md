@@ -27,18 +27,18 @@ Rebase checks passed 95 tests, including `cycle` and `perturb` CLI paths; anothe
 five initializer/CLI checks passed after retaining main's two-way initialization
 overrides. The transfer and device-restore operations remain AST-identical
 apart from the added host checks. Unaffected prior forecast/shared/identity
-validation is carried forward. [Correction seal](receipts/column_fix.json).
+validation is carried forward. Correction seal.
 
 The complete corrected offline command measured 0.191–0.197 s across the three
 Swiss frames, at 119.28 MiB peak RSS, with JAX still unloaded. Host column arrays
 are the only added work; no GPU operations or carry fields were introduced.
 This is an absolute measurement, not a matched speedup claim.
-[Correction timing](receipts/column_timing.json).
+Correction timing.
 
 ## Original qualification and retained reference evidence
 
 The scientific reference is original CPU-WRF, not a previous GPU port. The
-[CPU receipt](receipts/original_cpu_receipt.json) identifies the executable,
+CPU receipt identifies the executable,
 namelist and retained Swiss hourly outputs. The mandatory tracked reference is
 `tests/fixtures/cycling/swiss_cpu_land.npz`: 58,384 bytes, 204 unmodified arrays,
 including snow, glacier and vegetated cells at hours 1–3. The adjacent manifest
@@ -57,7 +57,7 @@ was corrected and passed in the final suites. No shared consumer failed.
 
 Both genuine deletion mutants were caught by assertions, with zero setup
 errors: removing the transfer breaks the literal TSK reference; removing the
-loader restore breaks original CPU-WRF SH2O bytes. See [mutants](receipts/mutants.json).
+loader restore breaks original CPU-WRF SH2O bytes. See mutants.
 
 One full Swiss operational CPU step (44 levels, 42×42 cells, dt=18 s) from
 cycled state produced **zero nonfinite values and zero guards**; soil temperature
@@ -66,7 +66,7 @@ not GPU qualification or a trajectory fidelity claim. The later device-select
 restore preserved all 117 land/static leaves byte for byte in both precisions,
 allowing that smoke to be carried forward without another numerical run.
 The parity proof is regression evidence; the independent fidelity reference
-remains CPU-WRF. [Smoke](receipts/coupled_smoke.json), [carry parity](receipts/carry_identity.json).
+remains CPU-WRF. Smoke, carry parity.
 
 The final native-facade Swiss release jaxpr remains
 `2bf12cb8374d3a84a440e47dea4b77b0c7436108fc2ee2616bba6ec79b17962a`.
@@ -74,7 +74,7 @@ Main's late BEP/BEM merge changes opt-in urban paths; this lane's code and
 Noah-MP input loader stayed byte-identical across the rebase. Main's existing
 urban-off program-identity proofs, the fresh composed release identity, and
 the final source binding justify reusing CY04's completed physics smoke.
-[Source binding](receipts/final_source_binding.json), [identity](receipts/release_identity.json).
+Source binding, identity.
 
 The complete offline operation measured 0.301/0.316/0.366 s across the three
 Swiss frames and peaked at 118.86 MiB CPU RSS, without importing JAX. It includes
@@ -83,7 +83,7 @@ the OS page cache was uncontrolled. The restore uses initialization-only device
 selects and source uploads; fallback buffers stay on device. The timestep code,
 default forecast program and persistent carry schema stay unchanged. The opt-in
 initializer may compile small selects; GPU init cost and forecast-skill benefit
-remain unmeasured. [Timing](receipts/timing.json).
+remain unmeasured. Timing.
 
 Reproduce the targeted checks from an immutable checkout, honoring QUIET:
 

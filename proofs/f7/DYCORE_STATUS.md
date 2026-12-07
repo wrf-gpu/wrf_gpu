@@ -6,7 +6,7 @@ This file exists so future agents do NOT waste tokens re-investigating already-c
 ## ✅ v0.4.0 CLOSE (2026-06-03) — 4 WRF-faithful dycore fixes consolidated; standalone wind bias is a DOCUMENTED forecast-skill item, NOT a fidelity bug
 
 See `evidence-94bc1f8cbd82` and the proof
-object [`proofs/v040/v040_close_proof.json`](../v040/v040_close_proof.json).
+object [`proofs/v040/v040_close_proof.json`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.23.4/proofs/v040/v040_close_proof.json).
 
 Four WRF-faithful dycore fixes were consolidated onto the v0.6.0 integration trunk (`350a7c6`),
 each savepoint-PASS vs the WRF oracle, each leaving the idealized/periodic path **bit-identical**

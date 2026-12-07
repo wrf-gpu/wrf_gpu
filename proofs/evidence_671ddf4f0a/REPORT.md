@@ -1,6 +1,6 @@
 # V045 MYNN options — CPU gate ready for independent review
 
-The [F1/F2 follow-up](F1_F2_FIX.md) supersedes the ambient test-mode and cache/launcher
+The F1/F2 follow-up supersedes the ambient test-mode and cache/launcher
 packaging below: explicit isolated CPU conditions, per-PDF private caches, retained
 native export/E41 wiring,68 unique ordinary-CPU passes and21,247-node clean collection.
 The reviewed model source and original numerical receipts are unchanged.

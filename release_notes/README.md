@@ -1,6 +1,7 @@
 # Release notes
 
-- [v0.6.0 — acoustic pressure, first-call clouds and faster kernel paths](RELEASE_NOTES_v0.6.0.md)
+- [v0.6.1 — warm-cache reuse for shorter scheduled inputs](RELEASE_NOTES_v0.6.1.md)
+- [v0.6.0 candidate — acoustic pressure, first-call clouds and faster kernel paths](RELEASE_NOTES_v0.6.0.md)
 - [v0.5.2 — WRF-clock inputs and restart controls](RELEASE_NOTES_v0.5.2.md)
 - [v0.5.1 — experimental bare-ground roughness](RELEASE_NOTES_v0.5.1.md)
 - [v0.5.0 — experiment toolkit](RELEASE_NOTES_v0.5.0.md)

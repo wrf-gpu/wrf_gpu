@@ -36,7 +36,7 @@ coverage, and local geography-directory availability. A populated file receives
 only `CANDIDATE_REQUIRES_PROVENANCE_AND_PRISTINE_ORACLE`; this tool never grants
 scientific qualification. It does not change the CLI's admission policy.
 
-The sealed [qualification packet](QUALIFICATION.json) links source hashes,
+The sealed qualification packet links source hashes,
 the original trajectory, final coupled/restart checks, both caller bindings,
 cache regressions, default identities and CPU artifact accounting. Rebuild
 the unedited original routines with `python proofs/evidence_d68d0cfe6b/build_oracles.py

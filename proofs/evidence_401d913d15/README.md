@@ -66,7 +66,7 @@ CPU byte equality is not a GPU-byte or original-WRF fidelity proof.
   four wet comparisons whose constructed theta could default to float64. Those
   four are limited regression evidence and do not qualify nativeREAL32 carry.
   A further4 radius-enabled cases on that earlier fixture also passed.
-  [component_carry.json](evidence/component_carry.json) records the60 carried
+  component_carry.json records the60 carried
   passes and exact structural-test AST/shared-test source proof.
 - Corrected fixture explicitly types theta float32 and asserts theta/qv dtypes
   on entry and exit through the registered operational dispatch. WDM5/7 already
@@ -79,11 +79,11 @@ CPU byte equality is not a GPU-byte or original-WRF fidelity proof.
   finite and byte-identical. All8 PASS in111.28s. Deletion control produces2
   genuine assertion kills and0 setup errors. The component count is68:
   60 carried+8 fresh, excluding the earlier mixed-theta wet comparisons. See
-  [component_final.json](evidence/component_final.json). The full shared-consumer
+  component_final.json. The full shared-consumer
   FAST0 run passed336/336 with no errors or skips in1834.41s; see
-  [cpu_shared.json](evidence/cpu_shared.json). Both official frozen defaults match EXACT:
+  cpu_shared.json. Both official frozen defaults match EXACT:
   Swiss3356e249…7c57 and PROD196aed9f…911e; full hashes and receipts are in
-  [default_identity.json](evidence/default_identity.json).
+  default_identity.json.
 - The initial full shared-consumer process hit its6G hard cap after23 progress
   dots and produced no JUnit report. Those dots are not counted as passes.
   `evidence/consumer_oom.json` retains the systemd `oom-kill`/6GiB peak proof.
@@ -93,7 +93,7 @@ CPU byte equality is not a GPU-byte or original-WRF fidelity proof.
   process high-water RSS. One KF fixture lacks held rates and three restart
   fixtures lack held effective radii under FAST1. This remains an extra FAST1
   compatibility result, not a passing required CPU gate; see
-  [shared_fast1.json](evidence/shared_fast1.json). The full unchanged336-test
+  shared_fast1.json. The full unchanged336-test
   selection passed under explicit FAST0/CENSUS0/x64 with the established
   per-test executable-cache cleanup and12G cap. All336 test setups had x64
   enabled; process high-water RSS was10,902,244KiB. No model code or assertions
@@ -104,7 +104,7 @@ CPU byte equality is not a GPU-byte or original-WRF fidelity proof.
 
 ## Reproduction and retained evidence
 
-Completed compiler packet: [compiler_evidence.json](evidence/compiler_evidence.json),
+Completed compiler packet: compiler_evidence.json,
 SHA256 `a37a5b92db1a9de797d3851cb6e9321df970348ac9d791cb728e682c1b0dec79`.
 It includes exact input/work hashes, compiled memory totals, native ELF hashes
 and full remaining E41 flags. It is independent of the completed CPU gates.
@@ -150,7 +150,7 @@ binary was preserved with SHA256
 Its full real-binary scan has1/1 coverage, no transpose body over500 HLO
 instructions, no non-leaf callee over1000 SASS and no unknown callgraph.
 The remaining536/400-byte stacks keep overall E41 FAIL. See
-[gpu_c10_cubin.json](evidence/gpu_c10_cubin.json).
+gpu_c10_cubin.json.
 
 The corrected replay loaded that exact native binary with source/input/ABI/
 allocation guards and no root backend compile. Initialization plus lower/load
@@ -163,7 +163,7 @@ lock197s. The exact scanned binary ran200 steps/1400 acoustic trips/7 radiation
 tendency calls plus1 init call, with all201 returned leaves finite and observed
 pre-mask nonfinite0. Negative phase visits335,483 include271,667 interior visits;
 F2 remains OPEN. No root backend compile or duplicate cubin scan was needed.
-See [gpu_c10_smoke.json](evidence/gpu_c10_smoke.json).
+See gpu_c10_smoke.json.
 
 The separate c18 cold arm completed: lower/compile299.719s, segment15.032s,
 200 steps,1400 acoustic trips,7 radiation tendency calls plus1 init call;
@@ -175,8 +175,8 @@ pre-mask values. This coverage gap is a separate open F2 issue.
 The c18 actual native scan has1/1 coverage and confirms the residual
 625-instruction transpose/368-byte stack, with no non-leaf callee over1000 SASS
 and no unknown callgraph; overall E41 remains FAIL. See
-[gpu_c18_cubin.json](evidence/gpu_c18_cubin.json) and
-[gpu_c18_smoke.json](evidence/gpu_c18_smoke.json). These are component segment
+gpu_c18_cubin.json and
+gpu_c18_smoke.json. These are component segment
 measurements, with no GPU baseline pair or original-WRF comparison.
 Total official GPU lock time across all four attempts was1263s (21.05min),
 within the final25min grant. The final replay completed, so the conditional
