@@ -9,7 +9,7 @@
 
 `wrf_gpu` rewrites WRF v4 ARW dynamics and physics in JAX, XLA and Pallas.
 It reads WPS/`real.exe` inputs and `namelist.input`, and writes WRF NetCDF
-history for your existing tools. It aims to use less time and energy per forecast hour.
+history. It aims to use less time and energy per forecast hour.
 
 
 [First forecast](#your-first-forecast-in-three-steps) ·
@@ -23,18 +23,17 @@ with or endorsed by UCAR/NCAR.
 
 ## What's new in v0.6.1
 
-- **Warm starts for more input lengths.** Forecasts with shorter scheduled
-  surface inputs reuse the compiled programs. Warm release checks needed
-  no new compilation.
+- **Warm starts for shorter inputs.** With a matching warm cache, shorter
+  scheduled surface inputs reuse compiled programs. The counted Tenerife warm
+  replays needed no new compilation.
 - **WRF pressure and first-call cloud options.** The acoustic solver
   honors the namelist's hypsometric option. Supported RRTMG starts use
   WRF's first-call cloud fraction when the input contains hydrometeors.
 - **Nested runs honor your chosen namelist.** A file passed with
   `--namelist` now sets the nested model's configuration.
-- **Revised GPU kernels.** Boundary tiles, scalar updates, Thompson
-  microphysics and the RRTMG cloud mask do less work. Eligible
-  starts can skip the initial radiation call when no lead-zero frame is
-  requested.
+- **GPU kernel updates.** Boundary tiles, scalar updates, Thompson
+  microphysics and the RRTMG cloud mask use revised kernels. Eligible cold
+  starts can skip initial radiation when no lead-zero frame is requested.
 
 [Release notes](release_notes/RELEASE_NOTES_v0.6.1.md) · [Known issues](KNOWN_ISSUES.md)
 
@@ -84,7 +83,10 @@ Measured on an **RTX 5090** with a **Ryzen 9 9950X** host. A fair version
 comparison uses the same case, session and timing window. Stepping excludes
 startup; time to the last output includes it.
 
-**v0.6.1 vs v0.5.2.** Across six old and four new Tenerife runs, time to model end per forecast hour rose 2.44% on average and 4.47% at the median. [Run data and measurement limits](release_notes/RELEASE_NOTES_v0.6.1.md#72-hour-tenerife-qualification-rw3).
+**v0.6.1 vs v0.5.2.** There was no measured speed gain in our runs. Across
+six v0.5.2 and four v0.6.1 Tenerife runs, time to model end per forecast hour
+rose 2.44% on average and 4.47% at the median.
+[Run data and measurement limits](release_notes/RELEASE_NOTES_v0.6.1.md#72-hour-tenerife-qualification-rw3).
 
 **v0.6.0 vs v0.5.2.** Each RTX 5090 case used two warm three-hour pairs, with v0.5.2 first. The caches used a read-only
 lower layer and a writable overlay per run. Median stepping time showed no
@@ -181,17 +183,15 @@ Swiss Alps. The comparisons also found real bugs: an error in how the Tiedtke
 cumulus scheme was called made the accumulated-rain difference peak at 1.1 mm;
 after the fix it peaks at 0.03 mm.
 
-v0.6.1 passed the 24-hour Swiss comparison. It missed its 72-hour accuracy
-limit in one Tenerife case ([numbers](#limitations)). Production qualification
-on driver 595.112 is open. [All results](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
+One v0.6.1 Swiss forecast passed the 24-hour CPU-WRF field comparison and
+output integrity check. v0.6.1 missed its 72-hour accuracy limit in one
+Tenerife case ([numbers](#limitations)). Production qualification on driver
+595.112 is open. [All results](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
 
-In earlier comparisons, small differences grew with forecast length. GPUs
-round floating-point arithmetic differently. In those 72-hour comparisons
-most late differences were
-about as large as those between two CPU-WRF runs started from slightly
-different conditions. The [validation page](docs/release/VALIDATION_v0.4.0.md)
-has every result, including the cases that exceed the limits late in long
-runs.
+Earlier v0.3.3 comparisons put late forecast differences alongside the
+spread between two CPU-WRF runs with slightly different starts. The
+[validation report](docs/release/VALIDATION_v0.4.0.md#v033-seventy-two-hour-comparisons)
+includes the late limit exceedances.
 
 ## Install
 
@@ -260,9 +260,9 @@ products and verification. AI assistants can follow [AI_OPERATOR.md](AI_OPERATOR
 
 ## How it works
 
-The model retains WRF time integration, staggered grids and column physics.
-JAX, XLA and Pallas run the forecast in WRF precision on the GPU.
-Double precision remains where WRF requires it and output is asynchronous.
+The GPU model retains WRF time integration, staggered grids and column
+physics. It uses WRF precision, including double precision where required,
+and writes output asynchronously.
 
 ## Limitations
 
@@ -278,10 +278,12 @@ Double precision remains where WRF requires it and output is asynchronous.
   minutes and needs more host memory.
 - Portability checks depend on the GPU generation.
   [Release portability notes](release_notes/RELEASE_NOTES_v0.6.1.md#portability).
-- **72-hour accuracy in v0.6.1, work in progress.** In one Tenerife case the
-  errors against CPU-WRF were on average 4% (9 km), 16% (3 km) and 14%
-  (1 km) larger than with v0.5.2. Our limit is 5% per domain. We are looking
-  for the cause ([details](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)).
+- **72-hour accuracy in v0.6.1, work in progress.** On one Tenerife case,
+  errors against CPU-WRF were larger than with v0.5.2 by a geometric mean
+  of 4% (9 km), 16% (3 km) and 14% (1 km). The limits were 5% per domain
+  and 15% for any field. Both runs passed the field check that accounts for
+  the CPU-WRF noise floor. Both failed the raw field and output integrity
+  checks. We are investigating ([details](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)).
 - Heavy rain can differ from CPU-WRF in long forecasts: one 72-hour case has
   about 12–15 % fewer heavy-rain cells on days 2 and 3
   ([under investigation](KNOWN_ISSUES.md#v042-heavy-rain-cells-on-the-1-km-tenerife-domain)).
@@ -304,8 +306,7 @@ Double precision remains where WRF requires it and output is asynchronous.
 | v0.4.0 | More than 80 WRF 4.7.1 physics options, nudging, two-way nesting, stochastic physics, ensembles and forecast tools; 66 configurations checked against CPU-WRF |
 | v0.3.2 | Historical speed and energy measurements shown above |
 
-Older versions and every change are in the [changelog](CHANGELOG.md) and the
-[release notes](release_notes/README.md).
+See the [changelog](CHANGELOG.md) and [release notes](release_notes/README.md).
 
 ## Citing
 
