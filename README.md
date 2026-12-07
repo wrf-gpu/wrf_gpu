@@ -23,16 +23,16 @@ with or endorsed by UCAR/NCAR.
 
 ## What's new in v0.6.1
 
-**v0.6.1 missed its preset 72-hour accuracy limit.** On one Tenerife case its errors against CPU-WRF were larger than those of v0.5.2 by a geometric mean of 4% (9 km), 16% (3 km) and 14% (1 km). The per-domain limit was 5%. Both versions passed the field check after the noise-floor adjustment. Both failed the unadjusted check. The cause is open and the runs show no speed gain. [Qualification results](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
-
-- **Warm-cache startup.** Shorter scheduled surface inputs reuse the compiled setup.
+- **Warm starts for more input lengths.** Forecasts with shorter scheduled
+  surface inputs reuse the compiled programs. Warm release checks needed
+  no new compilation.
 - **WRF pressure and first-call cloud options.** The acoustic solver
   honors the namelist's hypsometric option. Supported RRTMG starts use
   WRF's first-call cloud fraction when the input contains hydrometeors.
 - **Nested runs honor your chosen namelist.** A file passed with
   `--namelist` now sets the nested model's configuration.
-- **Less work per forecast.** Boundary tiles, scalar updates, Thompson
-  microphysics and the RRTMG cloud mask use revised kernels. Eligible
+- **Revised GPU kernels.** Boundary tiles, scalar updates, Thompson
+  microphysics and the RRTMG cloud mask do less work. Eligible
   starts can skip the initial radiation call when no lead-zero frame is
   requested.
 
@@ -181,7 +181,9 @@ Swiss Alps. The comparisons also found real bugs: an error in how the Tiedtke
 cumulus scheme was called made the accumulated-rain difference peak at 1.1 mm;
 after the fix it peaks at 0.03 mm.
 
-The project owner accepted the missed limit. Production qualification on driver 595.112 remains open. [Details](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
+v0.6.1 passed the 24-hour Swiss comparison. It missed its 72-hour accuracy
+limit in one Tenerife case ([numbers](#limitations)). Production qualification
+on driver 595.112 is open. [All results](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)
 
 In earlier comparisons, small differences grew with forecast length. GPUs
 round floating-point arithmetic differently. In those 72-hour comparisons
@@ -276,6 +278,10 @@ Double precision remains where WRF requires it and output is asynchronous.
   minutes and needs more host memory.
 - Portability checks depend on the GPU generation.
   [Release portability notes](release_notes/RELEASE_NOTES_v0.6.1.md#portability).
+- **72-hour accuracy in v0.6.1, work in progress.** In one Tenerife case the
+  errors against CPU-WRF were on average 4% (9 km), 16% (3 km) and 14%
+  (1 km) larger than with v0.5.2. Our limit is 5% per domain. We are looking
+  for the cause ([details](release_notes/RELEASE_NOTES_v0.6.1.md#verification-status)).
 - Heavy rain can differ from CPU-WRF in long forecasts: one 72-hour case has
   about 12–15 % fewer heavy-rain cells on days 2 and 3
   ([under investigation](KNOWN_ISSUES.md#v042-heavy-rain-cells-on-the-1-km-tenerife-domain)).
@@ -286,7 +292,7 @@ Double precision remains where WRF requires it and output is asynchronous.
 
 | Version | Highlights |
 |---|---|
-| v0.6.1 | Warm-cache fix for shorter inputs |
+| v0.6.1 | Warm starts for shorter inputs, WRF pressure and cloud fixes, nested namelist selection, revised kernels. Missed its 72-hour accuracy limit; [being worked on](#limitations) |
 | v0.6.0 candidate | WRF pressure and cloud-fraction fixes, quicker kernels, nested namelist binding |
 | v0.5.2 | WRF-clock SST and nudging input, plus opt-in MYNN restart controls |
 | v0.5.1 | Experimental bare-ground roughness control with grid-locked files |
