@@ -75,8 +75,8 @@
         <div class="breadcrumb"><a href="index.html">User's Guide</a> › Performance &amp; validation › Boundaries &amp; Known Issues</div>
         <h1>Boundaries and known issues</h1>
 <p class="lead">What wrf_gpu v0.4.2 does not cover yet, in plain words. The full technical record is in
-the repository's <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/KNOWN_ISSUES.md">known issues</a> and the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">support matrix</a>.</p>
+the repository's <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/KNOWN_ISSUES.md">known issues</a> and the
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">support matrix</a>.</p>
 <h2 id="planned-parameters">Planned parameter overrides<a class="headerlink" href="#planned-parameters" aria-label="Permalink">¶</a></h2>
 <p>Diffusion/damping parameter overrides, including <code>c_s</code>, are
 <strong>not shipped in v0.4.4</strong> after failing GPU qualification. They may
@@ -86,7 +86,7 @@ component and short two-domain GPU root checks passed (default bytes identical,
 same cached programs with no new native blobs, compiled-resource checks passed).
 Three-nest D6, station comparisons and 24–72-hour drift are not qualified.
 The default forecast and existing static namelist support are unaffected.
-See <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/runtime-parameters.md">family status and evidence</a>.</p>
+See <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/runtime-parameters.md">family status and evidence</a>.</p>
 <h2 id="gates">What the validation covers<a class="headerlink" href="#gates" aria-label="Permalink">¶</a></h2>
 <ul>
 <li>wrf_gpu is compared with the <strong>original CPU-WRF</strong> run from the same inputs, not with
@@ -140,7 +140,7 @@ before the same clean-up WRF applies. These events are counted and reported, not
 contains no NaN or infinite values.</li>
 <li>The original WRF MYNN scheme reads one variable before setting it on a cold start (an upstream WRF
 bug). Where it matters, the comparisons use a WRF build in which this variable starts at zero; see the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/proofs/evidence_78145c3b73/UPSTREAM_WRF_BUGS.md">upstream WRF note</a>.</li>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/proofs/evidence_78145c3b73/UPSTREAM_WRF_BUGS.md">upstream WRF note</a>.</li>
 <li>P3, Jensen-ISHMAEL, WDM5 and NTU microphysics show small known differences from WRF's own arithmetic
 (rounding, diagnostics, small undershoots); their forecasts still pass the limits. The known issues
 describe each one.</li>
@@ -160,7 +160,7 @@ differs between dates only over water, where it is masked out of the output. On 
 grid, a 24-hour forecast run this way wrote all 72 history files byte-identical to a fresh compile; for
 the nine-domain Canary grid the same follows from identical land values, without an end-to-end run. With
 v0.3.x, set <code>GPUWRF_AOT_VERIFY=1</code> when one cache serves several dates, or upgrade: v0.4.1
-passes these inputs at run time. See the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/KNOWN_ISSUES.md#v030v034-nested-programs-from-a-compile-cache-shared-across-dates">known issues</a>.</li>
+passes these inputs at run time. See the <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/KNOWN_ISSUES.md#v030v034-nested-programs-from-a-compile-cache-shared-across-dates">known issues</a>.</li>
 <li id="v042-findings">Found in v0.4.2 (also in v0.4.0 and v0.4.1): in one 72-hour Tenerife forecast, the 1 km
 domain has about 12–15 % fewer cells with at least 10 mm of rain than CPU-WRF on days 2 and 3, while the
 domain total is not systematically lower. On the same day two CPU-WRF runs that differ only in how the
@@ -179,7 +179,7 @@ roughly 14 hours; the normal boundary relaxation avoids this.</li>
 6.23 s per case-hour for three Tenerife forecasts in parallel (19.8× CPU-WRF on 3 × 4
 cores); energy was not measured again. The v0.4.1 figures (4.4 s, 21×; 6.1 s, 20×) were measured with the
 pre-v0.4.2 benchmark harness, which used on-demand GPU memory allocation. See the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.2.md#speed">release notes</a>.</li>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.2.md#speed">release notes</a>.</li>
 <li>Only the RTX 5090 is tested. An NVIDIA Ampere or newer GPU is required; older cards (Pascal, Turing)
 are not supported.</li>
 <li>The first run of a new grid or physics selection compiles the model, which takes minutes and more
@@ -188,7 +188,7 @@ host memory than the forecast itself.</li>
 <h2 id="release-files">Release files<a class="headerlink" href="#release-files" aria-label="Permalink">¶</a></h2>
 <p>Large microphysics lookup tables, including the Thompson tables of the default physics, are
 downloaded on first use from the GitHub release and checked against pinned checksums. See
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">runtime tables</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">runtime tables</a>.</p>
 <h2 id="history">Earlier releases<a class="headerlink" href="#history" aria-label="Permalink">¶</a></h2>
 <p>The <a href="validation.html">validation page</a> keeps the 72-hour comparisons of v0.3.3, including
 the fields that went over their limits late in those forecasts.</p>
@@ -202,8 +202,8 @@ the fields that went over their limits late in those forecasts.</p>
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

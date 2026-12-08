@@ -34,8 +34,8 @@ def test_rewrite_links_reports_missing_targets_and_anchors():
         '<a href="onboarding.md#install-the-container">5</a><a href="../KNOWN_ISSUES.md">6</a>'
         '<a href="no_such_guide.md">7</a>',
         "a", ROOT, {"a": {"x"}, "b": {"y"}}, problems)
-    assert 'href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/onboarding.md#install-the-container"' in out
-    assert 'href="https://github.com/wrf-gpu/wrf_gpu/blob/main/KNOWN_ISSUES.md"' in out
+    assert 'href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/onboarding.md#install-the-container"' in out
+    assert 'href="https://github.com/science-to-gpu/wrf_gpu/blob/main/KNOWN_ISSUES.md"' in out
     assert 'href="b.html#y"' in out
     assert sorted(problems) == ["a: missing anchor #z", "a: missing anchor b.html#nope",
                                 "a: missing target no_such_guide.md"]

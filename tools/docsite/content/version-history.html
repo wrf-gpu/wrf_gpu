@@ -79,7 +79,7 @@ falls 9.9% (3.669 to 3.305 s/hour under contention). N=4 × 24 h aggregate is
 5.507 s/case-hour, 22.4× the CPU-WRF 3×4-core rate, including init/load and
 without compression. The two-domain Canary case is bit-identical to v0.3.1; the inner Tenerife domains
 differ at rounding level and pass the limits (innermost surface pressure 8.66 Pa versus 4.49 Pa, limit 120 Pa).
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/V0.3.2.md">Measurements and independent release verdict</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/V0.3.2.md">Measurements and independent release verdict</a>.</p>
 
 <h2 id="v031">v0.3.1 — WRF-order fixes and performance (2026-10-05)</h2>
 <p>Open-top and per-record boundary-mass fixes, WRF edge-wind order, Andreas snow
@@ -88,7 +88,7 @@ warm-ice corrections, water/glacier history parity. the blocked acoustic vertica
 are defaults; warm admission and three-nest memory planning are repaired.</p>
 <p>Measured Canary 24-hour rate: 3.604 s/forecast hour (RTX 5090, AMD Ryzen 9 9950X),
 versus v0.3.0 4.126. Original CPU-WRF twelve-core reference: 92.3 s/hour. The Swiss January
-comparison and strict output checks pass all 25 frames in each domain. <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/V0.3.1.md">Evidence, clocks and limits</a>.</p>
+comparison and strict output checks pass all 25 frames in each domain. <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/V0.3.1.md">Evidence, clocks and limits</a>.</p>
 
 
 <p class="lead">A release-by-release summary. <code>stability &gt; identity</code> is the top
@@ -188,5 +188,5 @@ rebaseline, as v0.23.4 and v0.3.0 do. Full per-release notes live in the
 </div>
 
 <p style="margin-top:1.4rem;">The complete, unabridged notes for every release are in the
-<a href="https://github.com/wrf-gpu/wrf_gpu/tree/main/release_notes">release_notes/</a> folder and
+<a href="https://github.com/science-to-gpu/wrf_gpu/tree/main/release_notes">release_notes/</a> folder and
 <code>CHANGELOG.md</code> of the repository.</p>

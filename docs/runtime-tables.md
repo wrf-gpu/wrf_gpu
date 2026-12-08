@@ -10,7 +10,7 @@ downloaded on first use from the GitHub release of your version (the v0.4.0 tabl
 
 - **Where they come from:** neither the wheel nor the public git repository contains them. `gpuwrf run`
   downloads the tables of the selected microphysics scheme once before the model starts, from
-  `https://github.com/wrf-gpu/wrf_gpu/releases/download/v<version>/<asset>`, checks the SHA-256 and stores them in
+  `https://github.com/science-to-gpu/wrf_gpu/releases/download/v<version>/<asset>`, checks the SHA-256 and stores them in
   `~/.cache/gpuwrf/tables/<sha256>/` (set `GPUWRF_TABLES_DIR` to use another directory, e.g. a shared or container
   volume). Later runs read the cached copy, which is checked against its SHA-256 once per run. Importing gpuwrf
   never downloads anything; library code that uses a table without `gpuwrf run` downloads it on first use.

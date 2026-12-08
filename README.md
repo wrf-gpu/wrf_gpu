@@ -2,7 +2,7 @@
 
 [![Version](https://img.shields.io/badge/version-v0.6.1-2ea44f)](release_notes/RELEASE_NOTES_v0.6.1.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Docs](https://img.shields.io/badge/docs-user%20guide-informational)](https://wrf-gpu.github.io/wrf_gpu/)
+[![Docs](https://img.shields.io/badge/docs-user%20guide-informational)](https://science-to-gpu.github.io/wrf_gpu/)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 
 **WRF-compatible regional weather forecasts on a single NVIDIA GPU, checked against the original Fortran WRF.**
@@ -13,7 +13,7 @@ history. It aims to use less time and energy per forecast hour.
 
 
 [First forecast](#your-first-forecast-in-three-steps) ·
-[User guide](https://wrf-gpu.github.io/wrf_gpu/) ·
+[User guide](https://science-to-gpu.github.io/wrf_gpu/) ·
 [Published support matrix (v0.4.4)](docs/release/SUPPORT_MATRIX_v0.4.4.md) ·
 [Validation](docs/release/VALIDATION_v0.4.0.md) ·
 [Release notes](release_notes/RELEASE_NOTES_v0.6.1.md)
@@ -200,7 +200,7 @@ driver, Python 3.11+ and WRF v4 runtime tables. Testing used an RTX 5090;
 the three-domain Tenerife v0.3.2 benchmark used about 5 GB of GPU memory.
 
 ```bash
-git clone https://github.com/wrf-gpu/wrf_gpu.git
+git clone https://github.com/science-to-gpu/wrf_gpu.git
 cd wrf_gpu
 pip install "jax[cuda13]==0.10.*"
 pip install -e .
@@ -211,7 +211,7 @@ Large microphysics lookup tables, including the Thompson tables the
 quickstart needs, are downloaded on first use from the GitHub release and
 checked against pinned checksums.
 
-The [installation guide](https://wrf-gpu.github.io/wrf_gpu/installation.html)
+The [installation guide](https://science-to-gpu.github.io/wrf_gpu/installation.html)
 covers optional dependencies and offline table caches.
 
 ## Quickstart
@@ -318,7 +318,7 @@ If you use `wrf_gpu` in your work, please cite the software and WRF itself:
   author  = {{wrf_gpu contributors}},
   year    = {2026},
   version = {0.6.1},
-  url     = {https://github.com/wrf-gpu/wrf_gpu}
+  url     = {https://github.com/science-to-gpu/wrf_gpu}
 }
 ```
 
@@ -329,7 +329,7 @@ doi:10.5065/1dfh-6p97.
 ## Get involved
 
 Questions, bug reports and ideas are welcome as
-[GitHub issues](https://github.com/wrf-gpu/wrf_gpu/issues). Please include
+[GitHub issues](https://github.com/science-to-gpu/wrf_gpu/issues). Please include
 your namelist, where the inputs came from, the version and the output
 cadence. Independent validation on your own cases is especially valuable.
 Start with [CONTRIBUTING.md](CONTRIBUTING.md); changes to the numerics need a

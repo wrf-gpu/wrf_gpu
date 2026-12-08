@@ -89,30 +89,30 @@ history files accept CPU-WRF <code>wrfout</code> files as well as wrf_gpu output
 the CPU; they never change forecast results, and a statistics or calibration tool is not by itself a
 claim of better forecast skill.</p>
 <div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th><th>Runs on</th><th>Guide</th></tr></thead><tbody>
-<tr><td><code>quickstart</code></td><td>Sets up a forecast for your own region from open NOAA GFS data, using the original WPS and <code>real.exe</code>, and can start the forecast. <span class="pill optin">Experimental</span></td><td>CPU; GPU with <code>--run</code></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/onboarding.md">region guide</a></td></tr>
+<tr><td><code>quickstart</code></td><td>Sets up a forecast for your own region from open NOAA GFS data, using the original WPS and <code>real.exe</code>, and can start the forecast. <span class="pill optin">Experimental</span></td><td>CPU; GPU with <code>--run</code></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/onboarding.md">region guide</a></td></tr>
 <tr><td><code>run</code></td><td>Runs a forecast (single domain or fixed nests), with checkpoints and resume.</td><td>GPU</td><td><a href="running.html">running</a></td></tr>
 <tr><td><code>override</code></td><td>Edits checked private copies of initial input fields.</td><td>CPU</td><td><a href="#input-overrides">input overrides</a></td></tr>
 <tr><td><code>precompile</code></td><td>Plans namelist variants and, with <code>--execute</code>, primes their cache through ordinary forecasts.</td><td>CPU plan; GPU execution</td><td><a href="#precompile">precompile queue</a></td></tr>
 <tr><td><code>run --branch-from</code></td><td>Forks a checked checkpoint with declared changes into a new history stream.</td><td>GPU forecast</td><td><a href="#checkpoint-branch">checkpoint branches</a></td></tr>
 <tr><td><code>run --runtime-parameters</code></td><td>Family-specific support only. Diffusion/damping overrides are refused in v0.4.4; they may come in a later release after GPU qualification; no date or commitment. MYNN is experimental: component/short two-domain GPU root checks only.</td><td>GPU forecast</td><td><a href="#runtime-parameters">runtime parameter families</a></td></tr>
-<tr><td><code>doctor</code></td><td>Checks a case before you run it: inputs, options, time step and GPU memory.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/doctor.md">doctor guide</a></td></tr>
+<tr><td><code>doctor</code></td><td>Checks a case before you run it: inputs, options, time step and GPU memory.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/doctor.md">doctor guide</a></td></tr>
 <tr><td><code>namelist-support</code></td><td>Lists every physics option code the program knows and whether it accepts it.</td><td>CPU</td><td><a href="physics.html">physics</a></td></tr>
-<tr><td><code>manifest</code>, <code>reproduce</code></td><td>Records checksums of a case's inputs, source and environment, and checks them again later. <code>reproduce</code> never starts a forecast.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/doctor.md">doctor guide</a></td></tr>
-<tr><td><code>post</code></td><td>Derived products: wind, cloud, precipitation, snow, thermal comfort, instability, helicity, freezing level, synthetic radar and application products for wind energy, solar, icing, frost, visibility and fire weather.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/post.md">products</a>, <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/post_apps.md">applications</a>, <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/radar.md">radar</a></td></tr>
-<tr><td><code>verify</code></td><td>Compares forecasts with station observations from a CSV file, or downloads METAR or ISD-Lite reports when asked.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/station_verification.md">station verification</a></td></tr>
-<tr><td><code>calibrate fit</code>, <code>calibrate apply</code></td><td>Station bias correction or simple linear MOS, trained on past dates only.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
-<tr><td><code>perturb</code></td><td>Creates ensemble member cases with perturbed winds in the initial and boundary conditions (<code>--ic-only</code>: initial conditions only).</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/stochastic.md">perturbations</a></td></tr>
-<tr><td><code>ens prepare</code>, <code>ens launch</code>, <code>ens products</code>, <code>ens verify</code></td><td>Plans and launches ensemble members, then computes ensemble statistics and probabilistic scores.</td><td>CPU; GPU for <code>launch</code></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ensemble.md">ensemble guide</a></td></tr>
-<tr><td><code>optimize identity</code>, <code>released</code>, <code>plan</code>, <code>run</code>, <code>score</code></td><td>Historical v0.4.x study workflow. Physics selection and continuous inversion require a qualified physics list for the installed version and are unavailable in v0.6.1.</td><td>CPU; GPU for <code>run</code></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
+<tr><td><code>manifest</code>, <code>reproduce</code></td><td>Records checksums of a case's inputs, source and environment, and checks them again later. <code>reproduce</code> never starts a forecast.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/doctor.md">doctor guide</a></td></tr>
+<tr><td><code>post</code></td><td>Derived products: wind, cloud, precipitation, snow, thermal comfort, instability, helicity, freezing level, synthetic radar and application products for wind energy, solar, icing, frost, visibility and fire weather.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/post.md">products</a>, <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/post_apps.md">applications</a>, <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/radar.md">radar</a></td></tr>
+<tr><td><code>verify</code></td><td>Compares forecasts with station observations from a CSV file, or downloads METAR or ISD-Lite reports when asked.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/station_verification.md">station verification</a></td></tr>
+<tr><td><code>calibrate fit</code>, <code>calibrate apply</code></td><td>Station bias correction or simple linear MOS, trained on past dates only.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
+<tr><td><code>perturb</code></td><td>Creates ensemble member cases with perturbed winds in the initial and boundary conditions (<code>--ic-only</code>: initial conditions only).</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/stochastic.md">perturbations</a></td></tr>
+<tr><td><code>ens prepare</code>, <code>ens launch</code>, <code>ens products</code>, <code>ens verify</code></td><td>Plans and launches ensemble members, then computes ensemble statistics and probabilistic scores.</td><td>CPU; GPU for <code>launch</code></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/ensemble.md">ensemble guide</a></td></tr>
+<tr><td><code>optimize identity</code>, <code>released</code>, <code>plan</code>, <code>run</code>, <code>score</code></td><td>Historical v0.4.x study workflow. Physics selection and continuous inversion require a qualified physics list for the installed version and are unavailable in v0.6.1.</td><td>CPU; GPU for <code>run</code></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a></td></tr>
 <tr><td><code>da check</code>, <code>da analyse</code>, <code>da cycle</code>, <code>da members</code></td><td>New in v0.4.1: ensemble data assimilation (LETKF) for the outer domain, and forecast/analysis cycles with all members in one process. <span class="pill optin">Experimental</span></td><td>CPU analysis; GPU for the member forecasts</td><td><a href="#data-assimilation">below</a></td></tr>
 <tr><td><code>surface-params basis</code>, <code>expand</code>, <code>eki</code>, <code>osse</code></td><td>New in v0.4.1: Noah-MP surface-parameter sets for <code>run --surface-controls</code>, changed without recompiling. <span class="pill optin">Experimental</span></td><td>CPU; GPU for <code>run</code></td><td><a href="#surface-parameters">below</a></td></tr>
 <tr><td><code>aot-key</code></td><td>New in v0.4.1: prints the cache key of every compiled program of a nested case and, for two cases, which programs they share, so you can see whether a compile cache or bundle prepared on one case serves another. Needs no GPU and compiles nothing; since v0.4.2 it never writes into a compile cache or bundle.</td><td>CPU</td><td><a href="#compiled-programs">below</a></td></tr>
-<tr><td><code>export</code></td><td>Writes CF-NetCDF, Zarr or GRIB2 subsets: surface fields, pressure levels, regions.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/export.md">export guide</a></td></tr>
-<tr><td><code>tslist-export</code></td><td>Converts WRF station time-series files (<code>*.TS</code>) to CSV or NetCDF.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/TSLIST.md">tslist guide</a></td></tr>
-<tr><td><code>stream-check</code></td><td>Checks a regional output stream file (<code>gpuwrf.streams.json</code>) before a run.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/REGIONAL_STREAMS.md">streams guide</a></td></tr>
+<tr><td><code>export</code></td><td>Writes CF-NetCDF, Zarr or GRIB2 subsets: surface fields, pressure levels, regions.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/export.md">export guide</a></td></tr>
+<tr><td><code>tslist-export</code></td><td>Converts WRF station time-series files (<code>*.TS</code>) to CSV or NetCDF.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/TSLIST.md">tslist guide</a></td></tr>
+<tr><td><code>stream-check</code></td><td>Checks a regional output stream file (<code>gpuwrf.streams.json</code>) before a run.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/REGIONAL_STREAMS.md">streams guide</a></td></tr>
 <tr><td><code>cycle --native-atmosphere</code></td><td>Carries a previous forecast's atmosphere into a new run with WRF's cycling rules. Experimental.</td><td>CPU file preparation; GPU forecast</td><td><a href="#atmospheric-warm-start">atmospheric warm start</a></td></tr>
-<tr><td><code>cycle</code></td><td>Carries soil and snow state from a previous forecast into a new <code>wrfinput</code>.</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/cycling.md">cycling guide</a></td></tr>
-<tr><td><code>python -m gpuwrf.assets</code></td><td>Lists, downloads or verifies the large physics tables (<code>list</code>, <code>fetch</code>, <code>verify</code>).</td><td>CPU</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">runtime tables</a></td></tr>
+<tr><td><code>cycle</code></td><td>Carries soil and snow state from a previous forecast into a new <code>wrfinput</code>.</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/cycling.md">cycling guide</a></td></tr>
+<tr><td><code>python -m gpuwrf.assets</code></td><td>Lists, downloads or verifies the large physics tables (<code>list</code>, <code>fetch</code>, <code>verify</code>).</td><td>CPU</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">runtime tables</a></td></tr>
 <tr><td><code>scripts/run_parallel_cases.sh</code></td><td>Runs several forecasts side by side on one GPU or across several GPUs.</td><td>GPU</td><td><a href="#several-forecasts">below</a></td></tr>
 </tbody></table></div>
 <h2 id="region">Set up a forecast for your region<a class="headerlink" href="#region" aria-label="Permalink">¶</a></h2>
@@ -121,7 +121,7 @@ gpuwrf quickstart --bbox -17 28 -16 28.6 --resolution-km 9 \
   --date 2026-10-12T00 --hours 3 --case-dir work/tenerife --run</code></pre>
 <p>Without <code>--prepare</code> or <code>--run</code> the command only prints a plan. <code>--prepare</code>
 downloads the GFS data and runs WPS and <code>real.exe</code>; <code>--run</code> also starts the GPU
-forecast. Use a recent GFS cycle as the date. The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/onboarding.md">region guide</a> covers the
+forecast. Use a recent GFS cycle as the date. The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/onboarding.md">region guide</a> covers the
 container that builds WPS and WRF for you, the geography data and each step. Region set-up is
 <span class="pill optin">Experimental</span>: its preparation steps are tested on three areas, but GPU
 forecasts for new regions have not yet been compared with CPU-WRF, and the grid sizes from
@@ -143,41 +143,41 @@ product needs <code>pip install 'gpuwrf[apps]'</code>. <code>--product radar</co
 tops and vertically integrated liquid from the history fields.</p>
 <h2 id="regional-tuning">Tune WRF for your region<a class="headerlink" href="#regional-tuning" aria-label="Permalink">¶</a></h2>
 <p>Start with a control case and local observations. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">regional tuning guide</a> walks through
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">regional tuning guide</a> walks through
 station verification, surface parameters, physics selection, land cycling and
 ensembles, with each tool's qualification limits and costs. It also tracks the
 radiation, turbulence, atmospheric warm-start and initial-override tools under
 development for v0.4.4. Keep later dates out of tuning and score them separately.</p>
 <h3 id="input-overrides">gpuwrf override: checked input edits<a class="headerlink" href="#input-overrides" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/initial_overrides.md">Input overrides</a> write new copies and record
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/initial_overrides.md">Input overrides</a> write new copies and record
 checks, masks and explicit waivers. Host/file behavior is tested; edited GPU forecast
 validation remains pending.</p>
 <h3 id="soil-porosity">Soil porosity checks<a class="headerlink" href="#soil-porosity" aria-label="Permalink">¶</a></h3>
-<p>The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/soil_porosity.md">porosity helper</a> checks already-loaded soil
+<p>The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/soil_porosity.md">porosity helper</a> checks already-loaded soil
 water against an explicit effective cap. It changes no arrays and does not qualify
 a new parameter scheme.</p>
 <h3 id="radiation-diagnostics">rad_diag and QI_BL: radiation diagnostics<a class="headerlink" href="#radiation-diagnostics" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/radiation_diagnostics.md">Radiation history</a> includes heating and
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/radiation_diagnostics.md">Radiation history</a> includes heating and
 the condensates passed to RRTMG; QI_BL exposes PBL cloud ice. Original-WRF tests
 and a three-nest GPU comparison are documented with their cost and limits.</p>
 <h3 id="radiation-clouds">icloud_bl: PBL clouds in radiation<a class="headerlink" href="#radiation-clouds" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/radiation_pbl_clouds.md">icloud_bl</a> controls the MYNN subgrid-cloud
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/radiation_pbl_clouds.md">icloud_bl</a> controls the MYNN subgrid-cloud
 merge into radiation. It is one WRF value shared across nests, not a way to switch
 off MYNN itself.</p>
 <h3 id="land-use-admission">MMINLU: Noah-MP land-use admission<a class="headerlink" href="#land-use-admission" aria-label="Permalink">¶</a></h3>
-<p>The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/noahmp_land_use.md">land-use check</a> refuses unsupported
+<p>The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/noahmp_land_use.md">land-use check</a> refuses unsupported
 non-MODIS inputs instead of silently using the wrong tables. Relabelling a dataset
 does not convert its categories.</p>
 <h3 id="checkpoint-branch">Checkpoint branch and short forecast windows<a class="headerlink" href="#checkpoint-branch" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/checkpoint-branching.md">Checkpoint branches</a> use
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/checkpoint-branching.md">Checkpoint branches</a> use
 <code>run --branch-from</code> with a declared manifest. Short windows accept
 <code>--minutes</code> or <code>--end-time</code>; GPU branch validation is pending.</p>
 <h3 id="precompile">gpuwrf precompile: prepare a variant cache<a class="headerlink" href="#precompile" aria-label="Permalink">¶</a></h3>
-<p>The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/precompile.md">precompile queue</a> plans work on CPU and primes
+<p>The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/precompile.md">precompile queue</a> plans work on CPU and primes
 programs through ordinary GPU forecasts when executed. Deviceless compilation followed by GPU loading is unavailable in
 v0.4.4; queue preparation does not install such artifacts.</p>
 <h3 id="terrain-radiation">topo_shading and slope_rad: terrain shading in nests<a class="headerlink" href="#terrain-radiation" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/topographic_radiation.md">Terrain radiation</a> keeps each nest's
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/topographic_radiation.md">Terrain radiation</a> keeps each nest's
 shadow height and WRF's separate shadow clock. Existing slope-plus-shadow cases
 intentionally change; the composed release's gate is separate from
 the original-WRF operator evidence.</p>
@@ -188,22 +188,22 @@ and may come in a later release after GPU qualification; no date or commitment.
 MYNN overrides such as <code>sqfac</code>
 ship as <strong>experimental</strong>: component and short two-domain GPU root
 checks passed; three-nest D6, stations and 24–72-hour drift are not qualified.
-The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/runtime-parameters.md">family status page</a> explains these
+The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/runtime-parameters.md">family status page</a> explains these
 limitations. Existing static namelist support and the default forecast are unaffected.</p>
 <h3 id="thompson-parameters">nt_c and other Thompson coefficients<a class="headerlink" href="#thompson-parameters" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/thompson-parameters.md">Thompson coefficients</a> such as the droplet
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/thompson-parameters.md">Thompson coefficients</a> such as the droplet
 number <code>nt_c</code> change between runs through the same
 <code>--runtime-parameters</code> file, without a new compiled program for each
 value. They are gpuwrf extensions; WRF needs a recompiled module for the same
 test. Research candidate: CPU checks against original WRF and a GPU column check
 pass; the forecast-level GPU checks are pending.</p>
 <h3 id="mynn-budgets">tke_budget, bl_mynn_output and bl_mynn_edmf: MYNN budgets<a class="headerlink" href="#mynn-budgets" aria-label="Permalink">¶</a></h3>
-<p>The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/mynn-budgets.md">MYNN budget page</a> writes WRF's TKE budget terms
+<p>The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/mynn-budgets.md">MYNN budget page</a> writes WRF's TKE budget terms
 and EDMF plume profiles to history; <code>bl_mynn_edmf=0</code> turns the plume mass
 flux off. Experimental and off by default: CPU checks against the original WRF
 driver pass; the composed GPU forecast check and its cost are pending.</p>
 <h3 id="atmospheric-warm-start">cycle --native-atmosphere: atmospheric warm start<a class="headerlink" href="#atmospheric-warm-start" aria-label="Permalink">¶</a></h3>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/atmospheric-warm-start.md">Atmospheric warm start</a> carries a previous
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/atmospheric-warm-start.md">Atmospheric warm start</a> carries a previous
 forecast's atmosphere, land and snow into a new run and follows WRF's cycling
 initialization. Experimental: checks against original WRF/WRFDA code and a CPU-WRF
 cycling reference pass; GPU initialization and forecast checks are pending.</p>
@@ -216,7 +216,7 @@ gpuwrf calibrate apply --model station-model.json \
   --forecasts future-forecasts.csv --output corrected-stations.csv</code></pre>
 <p><code>verify</code> downloads observations only with <code>--fetch-observations metar</code> or
 <code>isd-lite</code>; with <code>--obs</code> it stays offline. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/station_verification.md">station verification guide</a> explains station heights, wind
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/station_verification.md">station verification guide</a> explains station heights, wind
 heights, land-aware sampling and precipitation intervals.</p>
 <h2 id="ensembles">Ensembles<a class="headerlink" href="#ensembles" aria-label="Permalink">¶</a></h2>
 <pre><code class="language-bash">gpuwrf perturb --case CASE --output runs/wind-members \
@@ -240,8 +240,8 @@ WRF, and refuses combinations that would not perturb anything. <code>--mode mult
 of a table of physics combinations that passed the 24-hour comparison with CPU-WRF in v0.4.0;
 <code>--schemes skebs</code> adds SKEBS on top. Stochastic physics is
 <span class="pill optin">Experimental</span>: single-domain 24-hour runs pass the comparison with CPU-WRF using the same seeds
-(v0.4.1); nested runs are not checked yet. See the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ensemble.md">ensemble guide</a> and the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/stochastic.md">stochastic guide</a>.</p>
+(v0.4.1); nested runs are not checked yet. See the <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/ensemble.md">ensemble guide</a> and the
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/stochastic.md">stochastic guide</a>.</p>
 <h2 id="optimise">Regional physics studies in v0.4.x<a class="headerlink" href="#optimise" aria-label="Permalink">¶</a></h2>
 <p>Physics selection and continuous inversion are unavailable in v0.6.1. The commands below
 describe studies that use the bundled v0.4.0 physics list.</p>
@@ -258,7 +258,7 @@ memory allow, and can stop after a time budget (<code>--chunk-minutes</code>, ex
 with <code>--resume</code>. Host memory, about 6–6.5 GB for each member that compiles, is usually the
 first limit. The result is a held-out comparison for your dates, not a validated choice of scheme.
 <code>optimize identity</code> prints the model version the study is bound to.
-The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a> describes the study file.</p>
+The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/regional_optimization.md">optimisation guide</a> describes the study file.</p>
 <h2 id="data-assimilation">Ensemble data assimilation (new in v0.4.1)<a class="headerlink" href="#data-assimilation" aria-label="Permalink">¶</a></h2>
 <pre><code class="language-bash">gpuwrf da check   --config da.json            # validates and lists every input
 gpuwrf da analyse --config da.json --out analysis_00z
@@ -271,13 +271,13 @@ compiled program; on the GPU each further member then takes seconds instead of a
 <span class="pill optin">Experimental</span>, outer domain only, no cloud or radiance observations.
 Better forecasts are not established, and the optional ensemble settings give too much spread in their
 test (prior spread about 2.3–2.6 times the actual error). See the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/da.md">data-assimilation guide</a>, <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/da_ensemble.md">ensemble options</a> and
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/da-cycle.md">cycling in one process</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/da.md">data-assimilation guide</a>, <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/da_ensemble.md">ensemble options</a> and
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/da-cycle.md">cycling in one process</a>.</p>
 <h2 id="surface-parameters">Noah-MP surface parameters without recompiling (new in v0.4.1)<a class="headerlink" href="#surface-parameters" aria-label="Permalink">¶</a></h2>
 <p>The nine new soil/canopy/snow controls, including <code>smcmax</code>,
 <code>dksat</code>, <code>hvt</code> and <code>rsmin</code>, are refused in v0.4.4.
 Older surface controls such as <code>z0mvt</code> remain available; see the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/surface_params.md#noah-mp-soil-canopy-and-snow-parameters-research-candidate">family limits</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/surface_params.md#noah-mp-soil-canopy-and-snow-parameters-research-candidate">family limits</a>.</p>
 <pre><code class="language-bash">JAX_PLATFORMS=cpu gpuwrf surface-params basis --input-dir CASE --output basis.npz
 gpuwrf surface-params expand --basis basis.npz --output rough.npz \
     --class z0mvt:2=1.25 --set albdry=0.95      # entries without a prefix are d01
@@ -293,7 +293,7 @@ table edit (median response amplitudes within 1.5 %; patterns closest for surfac
 looser for skin and 2 m temperature).
 <span class="pill optin">Experimental</span>: Noah-MP only; a resume with different controls is refused;
 the ensemble Kalman inversion tools (<code>eki</code>, <code>osse</code>) are checked on synthetic twin
-experiments only. See <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/surface_params.md">surface parameters</a>.</p>
+experiments only. See <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/surface_params.md">surface parameters</a>.</p>
 <h2 id="compiled-programs">Check compiled-program reuse (new in v0.4.1)<a class="headerlink" href="#compiled-programs" aria-label="Permalink">¶</a></h2>
 <pre><code class="language-bash">gpuwrf aot-key --input-dir /path/to/case_a \
   --compare-input-dir /path/to/case_b --json keys.json</code></pre>
@@ -321,7 +321,7 @@ gpuwrf tslist-export --input runs/my_case/STATION.d01.TS --output station.csv</c
   --wrfinput new_case/wrfinput_d01 --output new_case/wrfinput_cycled_d01</code></pre>
 <p>The source history must be valid at the new start time and on the same grid. The command writes a new
 file and never overwrites the template. Cycling is not data assimilation and is different from restarting
-a stopped forecast; see the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/cycling.md">cycling guide</a>.</p>
+a stopped forecast; see the <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/cycling.md">cycling guide</a>.</p>
 <h2 id="several-forecasts">Several forecasts and several GPUs<a class="headerlink" href="#several-forecasts" aria-label="Permalink">¶</a></h2>
 <pre><code class="language-bash">scripts/run_parallel_cases.sh --out-root runs/batch CASE_A CASE_B CASE_C -- \
   --domains-from-namelist --hours 24
@@ -332,14 +332,14 @@ case never stops the others. With <code>--gpus</code> each forecast runs on one 
 very large domain can also be split across GPUs with <code>gpuwrf run --decompose 2x1</code>.
 <span class="pill optin">Experimental</span>: both multi-GPU paths are tested on simulated devices only;
 no run on real multi-GPU hardware has been measured yet. See
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/MULTI_GPU.md">several GPUs</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/MULTI_GPU.md">several GPUs</a>.</p>
 <h2 id="tables">Runtime tables<a class="headerlink" href="#tables" aria-label="Permalink">¶</a></h2>
 <pre><code class="language-bash">python -m gpuwrf.assets list      # every table and where it is found
 python -m gpuwrf.assets fetch --all
 python -m gpuwrf.assets verify</code></pre>
 <p>Large microphysics lookup tables, including the Thompson tables of the default physics, are
 downloaded on first use from the GitHub release and checked against pinned checksums.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">Runtime tables</a> explains the cache and offline use.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">Runtime tables</a> explains the cache and offline use.</p>
 
         <nav class="page-nav">
 <a class="prev" href="running.html"><span class="pn-dir">← Previous</span><span class="pn-title">Running the Model</span></a>
@@ -350,8 +350,8 @@ downloaded on first use from the GitHub release and checked against pinned check
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

@@ -101,7 +101,7 @@ gpuwrf run --input-dir examples/switzerland_d01 \
 <p>The first run compiles the model for your GPU before the forecast starts, which can take several
 minutes. Later runs with the same grid and physics reuse the compiled program and start quickly; a new
 grid, a different physics selection or a new version compiles again. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/examples/switzerland_d01/README.md">example notes</a> list the dates, schemes and expected
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/examples/switzerland_d01/README.md">example notes</a> list the dates, schemes and expected
 output, and the <a href="quickstart.html">quickstart</a> shows how to read it.</p>
 <h2 id="run-your-own-prepared-case">Run your own case<a class="headerlink" href="#run-your-own-prepared-case" aria-label="Permalink">¶</a></h2>
 <p>Prepare the case with WPS and <code>real.exe</code> as for WRF, or let
@@ -141,7 +141,7 @@ continues in the same output directory:</p>
 checked before use and a mismatching one is refused. With <code>--extend-run</code> a resumed forecast
 can continue past its original end time, as long as the boundary data cover the longer period.
 Checkpoints from earlier versions may not resume; see the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">upgrade notes</a>. The namelist <code>restart</code> settings do not
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">upgrade notes</a>. The namelist <code>restart</code> settings do not
 replace these checkpoints.</p>
 <a id="vram-preflight"></a>
 <h2 id="memory">GPU memory<a class="headerlink" href="#memory" aria-label="Permalink">¶</a></h2>
@@ -175,8 +175,8 @@ export, ensembles and soil/snow cycling: see <a href="tools.html">tools and comm
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

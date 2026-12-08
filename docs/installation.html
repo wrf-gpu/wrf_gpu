@@ -91,7 +91,7 @@ before a run.</p>
 <p><strong>Minimum: NVIDIA Ampere, compute capability 8.0</strong>, for the
 GPU kernels. Older cards (Pascal, Turing) are not supported: on a GTX 1080 Ti only a slow debug
 path ran, about 3.5 times slower than CPU-WRF on six CPU cores.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.0.md#gpu-requirements">Hardware requirements</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.0.md#gpu-requirements">Hardware requirements</a>.</p>
 <p>The tested card is an RTX 5090 (CUDA 13) with a Ryzen 9 9950X host; other NVIDIA GPUs are
 untested. How much memory a forecast needs depends on the grid, the physics and the number of nests:
 <code>gpuwrf doctor</code> estimates it for a case and <code>gpuwrf quickstart --profiles</code> gives
@@ -100,8 +100,8 @@ See <a href="running.html#memory">GPU memory</a>.</p>
 <div class="admon note"><div class="admon-title">Release tables</div>
 <p>Large microphysics lookup tables, including the Thompson tables of the default physics, are
 downloaded on first use from the GitHub release and checked against pinned checksums. See
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">runtime tables</a> for the cache and offline use.</p></div>
-<p>Prefer a container? The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/onboarding.md#install-the-container">onboarding container</a>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/runtime-tables.md">runtime tables</a> for the cache and offline use.</p></div>
+<p>Prefer a container? The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/onboarding.md#install-the-container">onboarding container</a>
 builds wrf_gpu together with the original WPS and WRF tools for region set-up.</p>
 <h2 id="install">Full install<a class="headerlink" href="#install" aria-label="Permalink">¶</a></h2>
 
@@ -109,7 +109,7 @@ builds wrf_gpu together with the original WPS and WRF tools for region set-up.</
 interpreter; the package requires <strong>Python&nbsp;≥&nbsp;3.10</strong>. Install
 the CUDA build of JAX <em>first</em>, then the package.</p>
 
-<pre><code>git clone https://github.com/wrf-gpu/wrf_gpu.git
+<pre><code>git clone https://github.com/science-to-gpu/wrf_gpu.git
 cd wrf_gpu
 
 # Isolated environment (venv or conda both work):
@@ -147,7 +147,7 @@ this path was verified end-to-end on a clean machine.</p>
 
 <pre><code># Shallow, no-checkout clone, then cone-sparse-checkout only what `run` needs:
 git clone --depth 1 --no-checkout \
-    https://github.com/wrf-gpu/wrf_gpu.git wrf_gpu &amp;&amp; cd wrf_gpu
+    https://github.com/science-to-gpu/wrf_gpu.git wrf_gpu &amp;&amp; cd wrf_gpu
 git sparse-checkout init --cone
 # In cone mode the root files (pyproject.toml, README.md, LICENSE, ...) come
 # automatically; add the source package and the vendored runtime data tables
@@ -215,8 +215,8 @@ it.</p>
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

@@ -40,6 +40,6 @@ Small misses can be disclosed only under the Owner's full rule: plausible trajec
 
 ## Upgrading
 
-`GPUWRF_LAYOUT_PIN` now defaults to `ac_carry_cols_cum`. Remove explicit old layout settings to use the release default. A changed layout may require fresh compatible executable caches; do not bypass admission checks. See the [user guide](https://wrf-gpu.github.io/wrf_gpu/) for installation and your first forecast.
+`GPUWRF_LAYOUT_PIN` now defaults to `ac_carry_cols_cum`. Remove explicit old layout settings to use the release default. A changed layout may require fresh compatible executable caches; do not bypass admission checks. See the [user guide](https://science-to-gpu.github.io/wrf_gpu/) for installation and your first forecast.
 
 **Release identity:** v0.3.3 · `be0dd543c9f7f6d619a8b504348b11267ffe913f` · measured-source mappings in the appendix.

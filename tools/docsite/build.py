@@ -201,7 +201,7 @@ def add_headerlinks(content):
     return re.sub(r'<(h[23])([^>]*)>(.*?)</\1>', repl, content, flags=re.S)
 
 
-GITHUB_BLOB = "https://github.com/wrf-gpu/wrf_gpu/blob/main/"
+GITHUB_BLOB = "https://github.com/science-to-gpu/wrf_gpu/blob/main/"
 _HREF = re.compile(r'href="([^"]*)"')
 
 

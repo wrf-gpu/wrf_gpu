@@ -154,7 +154,7 @@ not bitwise); the opt-ins are for speed, capability, or debugging.</p>
 <tr><td><code>GPUWRF_NESTED_FUSE</code></td><td>on (fused)</td><td>The nested runtime default is the fused cascade (measured higher-throughput executable). <code>=0</code> selects the eager per-domain path, which is bit-identical to the fused path — used for identity/debug comparisons.</td></tr>
 <tr><td><code>GPUWRF_BITWISE</code></td><td>off</td><td><code>=1</code> forces the eager, non-fused per-domain path for bitwise/debug comparison against a reference. Same eager path as <code>GPUWRF_NESTED_FUSE=0</code>.</td></tr>
 <tr><td><code>GPUWRF_FINITE_CHECK</code></td><td>on</td><td>Default-on fail-fast finite guard: on the first non-finite prognostic value the run aborts with the exact <code>{domain, field, level, step, sim-time, index}</code> instead of propagating a NaN. Set <code>=0</code> to opt out. There is no masking/clamping — see <a href="validation.html">Validation</a>.</td></tr>
-<tr><td><code>GPUWRF_SWDDIR_V040_SPLIT</code></td><td>off</td><td>New in v0.4.2. <code>=1</code> restores the v0.4.0 split of surface shortwave into direct and diffuse (<code>SWDDIR</code>/<code>SWDDIF</code>, and the diffuse fraction used by <code>slope_rad=1</code> and <code>topo_shading=1</code>). The default since v0.4.1 follows WRF; the switch reproduces v0.4.0, not WRF, and is meant for continuity comparisons only. Read when wrf_gpu is imported, so set it before the process starts; it compiles its own programs and cannot be combined with <code>aer_opt=1/3</code>. See the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.2.md#restore-the-v040-shortwave-split-gpuwrf_swddir_v040_split">command guide</a>.</td></tr>
+<tr><td><code>GPUWRF_SWDDIR_V040_SPLIT</code></td><td>off</td><td>New in v0.4.2. <code>=1</code> restores the v0.4.0 split of surface shortwave into direct and diffuse (<code>SWDDIR</code>/<code>SWDDIF</code>, and the diffuse fraction used by <code>slope_rad=1</code> and <code>topo_shading=1</code>). The default since v0.4.1 follows WRF; the switch reproduces v0.4.0, not WRF, and is meant for continuity comparisons only. Read when wrf_gpu is imported, so set it before the process starts; it compiles its own programs and cannot be combined with <code>aer_opt=1/3</code>. See the <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.2.md#restore-the-v040-shortwave-split-gpuwrf_swddir_v040_split">command guide</a>.</td></tr>
 <tr><td><code>GPUWRF_K2_EXPERIMENTAL</code></td><td>off</td><td><code>=1</code> (alias <code>GPUWRF_K2_ENABLED=1</code>) dispatches to the opt-in sharded, multi-GPU runner. <span class="pill optin">Experimental</span> lab-only; the default single-GPU forecast path never touches it. Not a supported production mode.</td></tr>
 </tbody>
 </table>
@@ -222,8 +222,8 @@ before the long compile if the card is too full, and select the GPU allocator. S
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

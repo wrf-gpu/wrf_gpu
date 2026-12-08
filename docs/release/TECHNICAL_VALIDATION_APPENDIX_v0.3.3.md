@@ -28,7 +28,7 @@ The native REAL Noah-MP radiation kernel is the intended speed-up and fusion-bou
 
 ## Use, limitations and publication
 
-The README user-guide link remains immediately below the title: https://wrf-gpu.github.io/wrf_gpu/. The guide keeps its user-first entry layout. Original source-labelled raw failures, near-threshold ledger decisions, replica flags and trace exceptions remain available: [the final ledger](RELEASE_LEDGER_v0.3.3.md). No universal observational equivalence, training GO or public release is inferred from completed runs. Source/docs/plots parity, approved history cleanup, tag/push, live site readback and manager-only message service/ALISIOS handoff remain final publication steps.
+The README user-guide link remains immediately below the title: https://science-to-gpu.github.io/wrf_gpu/. The guide keeps its user-first entry layout. Original source-labelled raw failures, near-threshold ledger decisions, replica flags and trace exceptions remain available: [the final ledger](RELEASE_LEDGER_v0.3.3.md). No universal observational equivalence, training GO or public release is inferred from completed runs. Source/docs/plots parity, approved history cleanup, tag/push, live site readback and manager-only message service/ALISIOS handoff remain final publication steps.
 
 
 ## Final eight-arm results

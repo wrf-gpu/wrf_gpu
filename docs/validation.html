@@ -119,9 +119,9 @@ three-domain cases, a two-domain Canary Islands case and the Swiss Alps example.
 For example, an error in how the Tiedtke cumulus scheme was called made the accumulated-rain difference
 peak at 1.1 mm; after the fix it peaks at 0.03 mm.</li>
 </ul>
-<p>The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/VALIDATION_v0.4.0.md">v0.4.0 validation report</a> has the method in detail, the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/FINAL_COMPOSITES_v0.4.0.md">table of all 66 configurations</a> and the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/FIXES_v0.4.0.md">list of fixes</a>, each with its evidence.</p>
+<p>The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/VALIDATION_v0.4.0.md">v0.4.0 validation report</a> has the method in detail, the
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/FINAL_COMPOSITES_v0.4.0.md">table of all 66 configurations</a> and the
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/FIXES_v0.4.0.md">list of fixes</a>, each with its evidence.</p>
 <a id="final-wave"></a>
 <h2 id="v033-72h">v0.3.3: 72-hour forecasts<a class="headerlink" href="#v033-72h" aria-label="Permalink">¶</a></h2>
 <p>v0.3.3 was compared over 72 hours: six Tenerife runs from three dates (including runs with slightly
@@ -131,13 +131,13 @@ cloud-ice fields went over their limits late in some runs; most of these late di
 large as those between two CPU-WRF runs started from slightly different conditions, which points to the
 chaotic growth of tiny differences. Every hour of every run is plotted, failures included.</p>
 <div class="card-grid"><a class="card" href="release/evidence/v033/final_w3/index.html"><div class="card-title">All 72-hour comparison plots</div><div class="card-desc">Hourly error curves, bias, spatial spread and cross-case summaries for every v0.3.3 run.</div></a>
-<a class="card" href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md"><div class="card-title">Technical appendix</div><div class="card-desc">Every field that exceeded a limit, with the rules used to judge it.</div></a></div>
+<a class="card" href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md"><div class="card-title">Technical appendix</div><div class="card-desc">Every field that exceeded a limit, with the rules used to judge it.</div></a></div>
 <h2 id="result">Earlier result: v0.3.0 release gate<a class="headerlink" href="#result" aria-label="Permalink">¶</a></h2>
 <div class="admon measured">
   <div class="admon-title">v0.3.0 release gate — six Tenerife cases</div>
   <p>The release gate covers <strong>6 Tenerife cases × 3 domains × 24&nbsp;h</strong>: 375 output fields compared with original CPU-WRF, 62 of them with fixed per-variable limits, <strong>0 bound failures</strong>, all compared values finite. Beyond 24&nbsp;h, a complete six-case comparison on an earlier internal build of v0.3.0 (identical
 except the Noah-MP albedo/snow-aging fix) exceeds those limits for some 1&nbsp;km wind/rain fields in two
-of the six 72&nbsp;h cases; every affected frame is listed in the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/VALIDATION.md">validation report</a>. Output integrity: a strict check flags a few trace-level fields (ice/snow
+of the six 72&nbsp;h cases; every affected frame is listed in the <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/VALIDATION.md">validation report</a>. Output integrity: a strict check flags a few trace-level fields (ice/snow
   traces, canopy dew onset, one known writer field); every exception is listed in the validation
   report. Station verification is done separately by an operational forecasting project in the Canary Islands.</p>
 </div>
@@ -241,8 +241,8 @@ and <code>docs/REPRODUCIBILITY.md</code>.</p>
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

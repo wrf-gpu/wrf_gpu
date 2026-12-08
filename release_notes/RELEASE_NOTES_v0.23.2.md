@@ -38,7 +38,7 @@ python -m gpuwrf.cli run \
   replicated batch, useful for perturbation / bit-identity work).
 - The run payload records the resolved `input_dirs` and per-lane `run_starts`.
 
-Full guidance: [User's Guide → Performance → Batched ensemble → Distinct-init batches](https://wrf-gpu.github.io/wrf_gpu/performance.html#batched-ensemble-distinct-init).
+Full guidance: [User's Guide → Performance → Batched ensemble → Distinct-init batches](https://science-to-gpu.github.io/wrf_gpu/performance.html#batched-ensemble-distinct-init).
 
 ## Validation
 

@@ -89,7 +89,7 @@ values and [I] estimates.</p>
 92.3 s per forecast hour for its main loop alone: about <strong>28 times</strong> longer. The host was
 busy with other work during the run, so this is a conservative number. Steady stepping alone took
 2.6 s per forecast hour, and start-up about 15 seconds.</p>
-<p><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/V0.3.2.md">Measurement report: exact
+<p><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/V0.3.2.md">Measurement report: exact
 cases, clocks and raw timings</a>.</p>
 <a id="batched-ensemble"></a>
 <h2 id="several-cases">Several forecasts on one GPU<a class="headerlink" href="#several-cases" aria-label="Permalink">¶</a></h2>
@@ -105,7 +105,7 @@ samples; adding an estimated 67 W host share gives about 0.78 Wh. The twelve-cor
 at about 6.9 Wh per case-hour, assuming 200 W. No whole-machine power meter was used, so these are board
 and estimated host figures, not wall-socket measurements.</p>
 <h2 id="larger-gpus">Larger GPUs (estimates)<a class="headerlink" href="#larger-gpus" aria-label="Permalink">¶</a></h2>
-<p>The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/V032_BEST_CASE_SCALING.md">scaling method</a> extrapolates the measured RTX 5090
+<p>The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/V032_BEST_CASE_SCALING.md">scaling method</a> extrapolates the measured RTX 5090
 rates to H100, B200 and B300 cards from their memory bandwidth and capacity. These are best-case
 estimates: no forecast has been run on those cards. Runs across several GPUs are possible but
 experimental, and their speed has not been measured (<a href="tools.html#several-forecasts">several
@@ -144,8 +144,8 @@ allocator settings always win. See <a href="environment.html">environment variab
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

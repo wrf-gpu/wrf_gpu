@@ -99,30 +99,30 @@ compiled GPU code exceeds our code-quality limits for speed and robustness (it r
 speed is not measured).</p>
 <div class="table-scroll"><table><thead><tr><th>Feature</th><th>Namelist settings</th><th>Status</th><th>Guide</th></tr></thead><tbody>
 <tr><td>Analysis (grid) nudging</td><td><code>grid_fdda=1</code> with <code>wrffdda</code> input</td><td><span class="pill op">Validated 24 h</span></td><td><a href="#grid-fdda">below</a></td></tr>
-<tr><td>Spectral nudging</td><td><code>grid_fdda=2</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/spectral_nudging.md">spectral nudging</a></td></tr>
-<tr><td>Surface analysis nudging</td><td><code>grid_sfdda=1/2</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/surface_nudging.md">surface nudging</a></td></tr>
-<tr><td>Observation nudging</td><td><code>obs_nudge_opt=1</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/OBSERVATION_NUDGING.md">observation nudging</a></td></tr>
+<tr><td>Spectral nudging</td><td><code>grid_fdda=2</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/spectral_nudging.md">spectral nudging</a></td></tr>
+<tr><td>Surface analysis nudging</td><td><code>grid_sfdda=1/2</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/surface_nudging.md">surface nudging</a></td></tr>
+<tr><td>Observation nudging</td><td><code>obs_nudge_opt=1</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/OBSERVATION_NUDGING.md">observation nudging</a></td></tr>
 <tr><td>Digital filter initialization</td><td><code>dfi_opt=1/2/3</code> (single domain)</td><td><span class="pill op">Validated 24 h</span></td><td><a href="#dfi">below</a></td></tr>
-<tr><td>Single-layer urban canopy</td><td><code>sf_urban_physics=1</code> (single domain)</td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/urban_lcz.md">urban guide</a></td></tr>
-<tr><td>LCZ land use, urban morphology, anthropogenic heat</td><td><code>use_wudapt_lcz=1</code>, <code>distributed_ahe_opt</code> (with <code>sf_urban_physics=1</code>)</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/urban_lcz.md">urban guide</a></td></tr>
-<tr><td>Multi-layer urban (BEP, BEP+BEM)</td><td><code>sf_urban_physics=2/3</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/URBAN_BEP_BEM.md">BEP/BEM guide</a></td></tr>
-<tr><td>Rooftop solar panels and green roofs in BEP+BEM (v0.4.1)</td><td><code>PV_FRAC_ROOF</code>, <code>GR_FLAG=1</code>/<code>GR_FRAC_ROOF</code>/<code>GR_TYPE</code> in <code>URBPARM.TBL</code> (with <code>sf_urban_physics=3</code>)</td><td><span class="pill optin">Experimental</span><sup>1</sup>: checked column by column against WRF; no 24-hour comparison</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/URBAN_BEP_BEM.md">BEP/BEM guide</a></td></tr>
-<tr><td>Lake model</td><td><code>sf_lake_physics=1</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/lake-model.md">lake guide</a></td></tr>
-<tr><td>Ocean mixed layer</td><td><code>sf_ocean_physics=1</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ocean-mixed-layer.md">ocean guide</a></td></tr>
-<tr><td>Hurricane surface fluxes</td><td><code>isftcflx=1/2</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ocean-mixed-layer.md">ocean guide</a></td></tr>
+<tr><td>Single-layer urban canopy</td><td><code>sf_urban_physics=1</code> (single domain)</td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/urban_lcz.md">urban guide</a></td></tr>
+<tr><td>LCZ land use, urban morphology, anthropogenic heat</td><td><code>use_wudapt_lcz=1</code>, <code>distributed_ahe_opt</code> (with <code>sf_urban_physics=1</code>)</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/urban_lcz.md">urban guide</a></td></tr>
+<tr><td>Multi-layer urban (BEP, BEP+BEM)</td><td><code>sf_urban_physics=2/3</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/URBAN_BEP_BEM.md">BEP/BEM guide</a></td></tr>
+<tr><td>Rooftop solar panels and green roofs in BEP+BEM (v0.4.1)</td><td><code>PV_FRAC_ROOF</code>, <code>GR_FLAG=1</code>/<code>GR_FRAC_ROOF</code>/<code>GR_TYPE</code> in <code>URBPARM.TBL</code> (with <code>sf_urban_physics=3</code>)</td><td><span class="pill optin">Experimental</span><sup>1</sup>: checked column by column against WRF; no 24-hour comparison</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/URBAN_BEP_BEM.md">BEP/BEM guide</a></td></tr>
+<tr><td>Lake model</td><td><code>sf_lake_physics=1</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/lake-model.md">lake guide</a></td></tr>
+<tr><td>Ocean mixed layer</td><td><code>sf_ocean_physics=1</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/ocean-mixed-layer.md">ocean guide</a></td></tr>
+<tr><td>Hurricane surface fluxes</td><td><code>isftcflx=1/2</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/ocean-mixed-layer.md">ocean guide</a></td></tr>
 <tr><td>SST updates from <code>wrflowinp</code></td><td><code>sst_update=1</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="input-data.html#sst-forcing">input data</a></td></tr>
 <tr><td>Slope radiation and terrain shading</td><td><code>slope_rad=1</code>, <code>topo_shading=1</code></td><td><span class="pill op">Validated 24 h</span></td><td><a href="input-data.html#native-cadence">input data</a></td></tr>
 <tr><td>Terrain correction of surface winds (v0.4.1)</td><td><code>topo_wind=1/2</code> (with YSU or Shin-Hong)</td><td><span class="pill optin">Experimental</span><sup>1</sup>: passed 24-hour comparisons</td><td><a href="#topo-wind">below</a></td></tr>
-<tr><td>Aerosol in RRTMG shortwave (v0.4.1)</td><td><code>aer_opt=1/3</code></td><td><span class="pill optin">Experimental</span>: passed 24-hour comparisons; <code>aer_opt=3</code><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/AEROSOL.md">aerosol guide</a></td></tr>
-<tr><td>Radiation cloud fraction (v0.4.1, <code>icloud=0</code> v0.4.2)</td><td><code>icloud=3</code>, <code>icloud=2</code>, <code>icloud=0</code></td><td><span class="pill optin">Experimental</span>: each passed a 24-hour comparison</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/radiation-cloud-fraction.md">cloud-fraction guide</a></td></tr>
-<tr><td>Wind farms (Fitch)</td><td><code>windfarm_opt=1</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/wind-farms.md">wind-farm guide</a></td></tr>
-<tr><td>Passive tracers</td><td><code>tracer_opt=2</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/tracers.md">tracer guide</a></td></tr>
+<tr><td>Aerosol in RRTMG shortwave (v0.4.1)</td><td><code>aer_opt=1/3</code></td><td><span class="pill optin">Experimental</span>: passed 24-hour comparisons; <code>aer_opt=3</code><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/AEROSOL.md">aerosol guide</a></td></tr>
+<tr><td>Radiation cloud fraction (v0.4.1, <code>icloud=0</code> v0.4.2)</td><td><code>icloud=3</code>, <code>icloud=2</code>, <code>icloud=0</code></td><td><span class="pill optin">Experimental</span>: each passed a 24-hour comparison</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/radiation-cloud-fraction.md">cloud-fraction guide</a></td></tr>
+<tr><td>Wind farms (Fitch)</td><td><code>windfarm_opt=1</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/wind-farms.md">wind-farm guide</a></td></tr>
+<tr><td>Passive tracers</td><td><code>tracer_opt=2</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/tracers.md">tracer guide</a></td></tr>
 <tr><td>Two-way nesting</td><td><code>feedback=1</code>, <code>smooth_option</code></td><td><span class="pill op">Validated 24 h</span><sup>1</sup> on one two-domain set-up; default physics only</td><td><a href="nesting.html#two-way">nesting</a></td></tr>
 <tr><td>Noah-MP options</td><td><code>&amp;noah_mp</code> selectors</td><td>Defaults validated; others mostly <span class="pill optin">Experimental</span></td><td><a href="physics.html#noah-mp-options">physics</a></td></tr>
-<tr><td>Stochastic physics and perturbations</td><td><code>skebs</code>, <code>sppt</code>, <code>spp</code>, <code>spp_conv/pbl/lsm</code>, <code>rand_perturb</code>, <code>stoch_force_opt</code></td><td><span class="pill optin">Experimental</span>; in v0.4.1 <code>skebs</code>, <code>sppt</code> and <code>spp</code> passed a single-domain 24-hour comparison with the same seeds</td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/stochastic.md">stochastic guide</a></td></tr>
-<tr><td>Online diagnostics</td><td><code>prec_acc_dt</code>, <code>nwp_diagnostics=1</code>, <code>do_radar_ref=1</code>, WRF-Solar diagnostics</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/ONLINE_DIAGNOSTICS.md">diagnostics guide</a></td></tr>
-<tr><td>Station time series</td><td>a <code>tslist</code> file in the case directory</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/TSLIST.md">tslist guide</a></td></tr>
-<tr><td>Regional output streams</td><td><code>gpuwrf.streams.json</code> next to the namelist</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/REGIONAL_STREAMS.md">streams guide</a></td></tr>
+<tr><td>Stochastic physics and perturbations</td><td><code>skebs</code>, <code>sppt</code>, <code>spp</code>, <code>spp_conv/pbl/lsm</code>, <code>rand_perturb</code>, <code>stoch_force_opt</code></td><td><span class="pill optin">Experimental</span>; in v0.4.1 <code>skebs</code>, <code>sppt</code> and <code>spp</code> passed a single-domain 24-hour comparison with the same seeds</td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/stochastic.md">stochastic guide</a></td></tr>
+<tr><td>Online diagnostics</td><td><code>prec_acc_dt</code>, <code>nwp_diagnostics=1</code>, <code>do_radar_ref=1</code>, WRF-Solar diagnostics</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/ONLINE_DIAGNOSTICS.md">diagnostics guide</a></td></tr>
+<tr><td>Station time series</td><td>a <code>tslist</code> file in the case directory</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/TSLIST.md">tslist guide</a></td></tr>
+<tr><td>Regional output streams</td><td><code>gpuwrf.streams.json</code> next to the namelist</td><td><span class="pill optin">Experimental</span></td><td><a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/REGIONAL_STREAMS.md">streams guide</a></td></tr>
 </tbody></table></div>
 <h2 id="grid-fdda">Analysis nudging (grid FDDA)<a class="headerlink" href="#grid-fdda" aria-label="Permalink">¶</a></h2>
 <p>With <code>grid_fdda=1</code>, WRF's analysis nudging relaxes wind, temperature and water vapour
@@ -186,9 +186,9 @@ files lack WRF's global attributes <code>FGDT</code>, <code>GUV</code>, <code>GT
 <p><strong>Restart.</strong> The nudging state is part of the checkpoints, so a resumed run continues
 nudging where it stopped. Checkpoints from versions without this state are refused.</p>
 <p>Spectral nudging (<code>grid_fdda=2</code>) reads the same file
-(<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/spectral_nudging.md">spectral nudging guide</a>); surface nudging (<code>grid_sfdda</code>)
-adds a surface analysis file (<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/surface_nudging.md">surface nudging guide</a>); observation
-nudging can run alongside (<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/OBSERVATION_NUDGING.md">observation nudging guide</a>).</p>
+(<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/spectral_nudging.md">spectral nudging guide</a>); surface nudging (<code>grid_sfdda</code>)
+adds a surface analysis file (<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/surface_nudging.md">surface nudging guide</a>); observation
+nudging can run alongside (<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/OBSERVATION_NUDGING.md">observation nudging guide</a>).</p>
 <h2 id="v041-options">New options in v0.4.1<a class="headerlink" href="#v041-options" aria-label="Permalink">¶</a></h2>
 <p>Three <code>&amp;physics</code> settings are new in v0.4.1. Leaving them out keeps the v0.4.0
 behaviour. Each passed a 24-hour comparison with the original CPU-WRF in the set-ups named below,
@@ -220,7 +220,7 @@ our per-thread memory limit; results are correct, the speed cost is not measured
 <tr><td>3</td><td>Thompson aerosol-aware water- and ice-friendly aerosol; writes <code>TAOD5502D</code></td><td><code>mp_physics=28</code> on a single domain, <code>wif_input_opt=1</code>, <code>ra_sw_physics=4</code></td><td>24 h: Swiss Alps 3 km<sup>1</sup></td></tr>
 </tbody></table></div>
 <p>Longwave radiation carries no aerosol, as in WRF without WRF-Chem. Details in the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/AEROSOL.md">aerosol guide</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/AEROSOL.md">aerosol guide</a>.</p>
 <h3 id="icloud">Radiation cloud fraction: <code>icloud</code><a class="headerlink" href="#icloud" aria-label="Permalink">¶</a></h3>
 <div class="table-scroll"><table><thead><tr><th>Value</th><th>Meaning</th><th>Checked against CPU-WRF</th></tr></thead><tbody>
 <tr><td>1</td><td>default WRF treatment, including MYNN sub-grid clouds (<code>icloud_bl=1</code>)</td><td>default physics</td></tr>
@@ -232,12 +232,12 @@ our per-thread memory limit; results are correct, the speed cost is not measured
 the cloud fraction radiation saw. Both need RRTMG longwave and shortwave; <code>icloud=3</code> refuses
 <code>mp_physics=0/1/3</code>. <code>icloud=0</code> turns clouds off for radiation only, as in WRF: pair it with a
 normal run of the same case, from the same compile cache, to separate the radiative effect of clouds. Details in the
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/radiation-cloud-fraction.md">cloud-fraction guide</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/radiation-cloud-fraction.md">cloud-fraction guide</a>.</p>
 <h2 id="dfi">Digital filter initialization<a class="headerlink" href="#dfi" aria-label="Permalink">¶</a></h2>
 <p>Single-domain cases support <code>dfi_opt=1/2/3</code> (DFL, DDFI and TDFI) with WRF's filter and
 window settings. DFL keeps its natural shifted timestamps, as in WRF. Nested DFI is not supported.
 With <code>dfi_opt=0</code> or no setting nothing is filtered, and a resumed run does not filter again.
-The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">upgrade notes</a> list the remaining restrictions.</p>
+The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">upgrade notes</a> list the remaining restrictions.</p>
 <h2 id="turbulence">Turbulence, diffusion and advection<a class="headerlink" href="#turbulence" aria-label="Permalink">¶</a></h2>
 <div class="table-scroll"><table><thead><tr><th>Setting</th><th>Status</th></tr></thead><tbody>
 <tr><td><code>diff_opt=1</code> with <code>km_opt=4</code> (2-D Smagorinsky, WRF's real-data default)</td><td><span class="pill op">Default</span></td></tr>
@@ -267,12 +267,12 @@ updates, or with an even <code>parent_grid_ratio</code>.</li>
 <a href="physics.html">physics page</a>.</li>
 </ul>
 <p>Options that have only single-domain evidence still run inside nests, but are not validated there.
-The <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">support matrix</a> lists the exact tested
+The <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">support matrix</a> lists the exact tested
 configurations and the evidence for each row.</p>
 <h2 id="upgrade">Coming from v0.3<a class="headerlink" href="#upgrade" aria-label="Permalink">¶</a></h2>
 <p>v0.3.3 and earlier could silently run the default schemes when a different scheme was requested.
 If you ran non-default physics with those versions, run the forecasts again. Checkpoints from earlier
-versions may not resume; see the <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">upgrade notes</a>.</p>
+versions may not resume; see the <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">upgrade notes</a>.</p>
 <a id="preflight"></a>
 
         <nav class="page-nav">
@@ -284,8 +284,8 @@ versions may not resume; see the <a href="https://github.com/wrf-gpu/wrf_gpu/blo
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

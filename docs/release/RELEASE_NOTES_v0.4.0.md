@@ -21,8 +21,8 @@ The numbers below are a sealed00:26Z checkpoint; c11 now has a changed-source fu
   `7bb5ae669b2e4b863d6bafdd659a03fea026004f`.
 - Public annotated `v0.4.0` tag object:
   `4d91b7dff2fdabb6cde15232b002df9c8c786b74` →
-  [`99a9e8e6571c361a7230cac8ba14dbeda16b62eb`](https://github.com/wrf-gpu/wrf_gpu/tree/99a9e8e6571c361a7230cac8ba14dbeda16b62eb).
-- The prepared [GitHub release v0.4.0](https://github.com/wrf-gpu/wrf_gpu/releases/tag/v0.4.0)
+  [`99a9e8e6571c361a7230cac8ba14dbeda16b62eb`](https://github.com/science-to-gpu/wrf_gpu/tree/99a9e8e6571c361a7230cac8ba14dbeda16b62eb).
+- The prepared [GitHub release v0.4.0](https://github.com/science-to-gpu/wrf_gpu/releases/tag/v0.4.0)
   distribution contains **20 assets plus `SHA256SUMS`**, whose SHA-256 is
   `95a772ffb1ad23ca38ee2370945293210f3b3586ef3dbfe7c32314d227190b4d`.
 

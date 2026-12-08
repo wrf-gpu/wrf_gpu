@@ -3,7 +3,7 @@
 **v0.4.1, released 18 October 2026.** This page is the per-option record of what
 `wrf_gpu` v0.4.1 runs and how each option was checked. It is technical on purpose; the
 [release notes](../../release_notes/RELEASE_NOTES_v0.4.1.md) and the
-[user guide](https://wrf-gpu.github.io/wrf_gpu/) say the same in plain words.
+[user guide](https://science-to-gpu.github.io/wrf_gpu/) say the same in plain words.
 
 ## What changed since v0.4.0
 

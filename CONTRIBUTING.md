@@ -25,7 +25,7 @@ separately in `CONTRIBUTING_AGENT.md` and the
 ## Development setup
 
 ```bash
-git clone https://github.com/wrf-gpu/wrf_gpu.git && cd wrf_gpu
+git clone https://github.com/science-to-gpu/wrf_gpu.git && cd wrf_gpu
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"          # CPU jax + pytest; import-checks without a GPU
 pip install --upgrade "jax[cuda13]"   # add the CUDA build to actually run on GPU

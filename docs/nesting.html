@@ -146,7 +146,7 @@ speed has not been measured.</p></div>
 <p>The default physics are validated inside nests. Since v0.4.2 the YSU, Shin-Hong, ACM2 and EEPS boundary
 layers (<code>bl_pbl_physics=1/11/7/16</code>, with <code>sf_sfclay_physics=1</code>) are validated inside nests too:
 each passed the 24-hour comparison with the original CPU-WRF on all three domains of a Tenerife 9/3/1 km forecast
-(<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/NESTED_PBL_QUALIFICATION_v0.4.2.md">results</a>). Most other options were checked in single-domain
+(<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/NESTED_PBL_QUALIFICATION_v0.4.2.md">results</a>). Most other options were checked in single-domain
 forecasts only: they run inside nests but are not validated there. A few are refused in nested runs:
 the RUC land model, the single-layer urban model, the 3-D TKE turbulence options (<code>km_opt=2/5</code>),
 digital filter initialization and splitting a domain across GPUs; <code>gpuwrf doctor</code> and <code>gpuwrf run</code> name them before the forecast starts.</p>
@@ -166,8 +166,8 @@ digital filter initialization and splitting a domain across GPUs; <code>gpuwrf d
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

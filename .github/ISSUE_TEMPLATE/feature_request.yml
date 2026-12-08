@@ -7,9 +7,9 @@ body:
     attributes:
       value: |
         Thanks for suggesting an improvement to **wrf_gpu**! No email or personal data needed — this
-        lands in the repository's [Issues](https://github.com/wrf-gpu/wrf_gpu/issues) tab.
-        Before filing, a quick look at the [User's Guide](https://wrf-gpu.github.io/wrf_gpu/) and the
-        [port-completion roadmap](https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/PORT_COMPLETION_ROADMAP.md)
+        lands in the repository's [Issues](https://github.com/science-to-gpu/wrf_gpu/issues) tab.
+        Before filing, a quick look at the [User's Guide](https://science-to-gpu.github.io/wrf_gpu/) and the
+        [port-completion roadmap](https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/PORT_COMPLETION_ROADMAP.md)
         may show the feature is already planned or available.
   - type: textarea
     id: what

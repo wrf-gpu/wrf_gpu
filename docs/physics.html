@@ -99,7 +99,7 @@ numbers you put in the <code>&amp;physics</code> section of a WRF <code>namelist
 <li>Passed the comparison, but its compiled GPU code exceeds our code-quality limits for speed and
 robustness (for example large per-thread memory use). It runs correctly; its speed has not been
 measured and may be lower than with the default physics. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/E41_LEDGER_v0.4.0.md">resource list</a> names each case.</li>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/E41_LEDGER_v0.4.0.md">resource list</a> names each case.</li>
 <li>Needs the Triton 3.6 compiler (<code>pip install "triton==3.6.*"</code>). The code-quality scan of
 its compiled GPU code could not be completed.</li>
 <li>Runs, but cannot be validated: the original WRF crashes on the test case at its first output.
@@ -121,7 +121,7 @@ wind farms, used cases that contain them. The
 outside the default suite have not been validated inside nested domains, except the YSU, Shin-Hong, ACM2
 and EEPS boundary layers (v0.4.2, see below). The RUC land model
 (<code>sf_surface_physics=3</code>) is refused in nested runs. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">support matrix</a> records the exact configuration and
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">support matrix</a> records the exact configuration and
 companion settings behind each row.</p></div>
 <h2 id="pairings">Schemes that must be paired<a class="headerlink" href="#pairings" aria-label="Permalink">¶</a></h2>
 <p>As in WRF, some schemes only work together. <code>gpuwrf run</code> and <code>gpuwrf doctor</code>
@@ -295,7 +295,7 @@ other values, <code>dveg=7/8/9</code>, <code>opt_run=8</code> and <code>opt_infd
 <p>Crop, irrigation, tile drainage and groundwater options need the matching geography from WPS
 (for example the groundwater fields for <code>opt_run=5</code>) and the original <code>MPTABLE.TBL</code>
 parameters. Surface mosaic (<code>sf_surface_mosaic=1</code>) is not supported. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/noahmp-options.md">Noah-MP options guide</a> lists the inputs for each branch.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/noahmp-options.md">Noah-MP options guide</a> lists the inputs for each branch.</p>
 <h2 id="surface-features">Lakes, cities, ocean and other surface options<a class="headerlink" href="#surface-features" aria-label="Permalink">¶</a></h2>
 <p>The lake model, urban canopy models, the ocean mixed layer, SST updates and terrain-aware
 radiation are namelist features rather than physics selectors. Their status is on the
@@ -304,7 +304,7 @@ radiation are namelist features rather than physics selectors. Their status is o
 <h2 id="earlier-releases">Earlier releases<a class="headerlink" href="#earlier-releases" aria-label="Permalink">¶</a></h2>
 <p>v0.3.4 and earlier ran a much smaller set of schemes; v0.3.3 and older could silently run the
 default schemes when a different one was requested. The
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.3.4.md">v0.3.4 support matrix</a> keeps that release's record.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.3.4.md">v0.3.4 support matrix</a> keeps that release's record.</p>
 
         <nav class="page-nav">
 <a class="prev" href="namelist.html"><span class="pn-dir">← Previous</span><span class="pn-title">Namelist Compatibility</span></a>
@@ -315,8 +315,8 @@ default schemes when a different one was requested. The
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>

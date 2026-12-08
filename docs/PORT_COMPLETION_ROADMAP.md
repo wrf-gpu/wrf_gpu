@@ -295,7 +295,7 @@ Closing the columns above makes the **coverage** complete; it does **not** by it
 vs CPU-WRF (T2/U10/V10) remains open. v0.23.4 closes its specific 24-hour SP2
 chain and one-hour nine-nest fixture, but a "complete WRF v4 port" claim requires
 **both**: an all-green support matrix
-**and** the skill gate closed. See the [User's Guide → Validation](https://wrf-gpu.github.io/wrf_gpu/validation.html).
+**and** the skill gate closed. See the [User's Guide → Validation](https://science-to-gpu.github.io/wrf_gpu/validation.html).
 
 ---
 

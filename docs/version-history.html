@@ -87,16 +87,16 @@
 <p>Initialization/clock fixes, nested shading, experimental MYNN coefficients and
 explicit refusals. The 72-hour gate passes with the disclosed CPU-twin rain-floor
 and registered graupel-trace exceptions.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/release_notes/RELEASE_NOTES_v0.4.4.md">Release notes</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.4.md">Support matrix</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/release_notes/RELEASE_NOTES_v0.4.4.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.4.md">Support matrix</a>.</p>
 <h2 id="v043">v0.4.3 — 21 October 2026<a class="headerlink" href="#v043" aria-label="Permalink">¶</a></h2>
 <p>A qualification release on the v0.4.2 forecast model: the model source is unchanged apart from the version
 string, and the compiled programs were compared with those of v0.4.2. It adds a three-nest, 72-hour
 qualification table against CPU-WRF (Tenerife 9/3/1 km, two kinds of driving data), a status for every item an
 operational user reported, and a record in the run receipt of whether the computer was suspended during a run.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.3.md">Release notes</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.3.md">Support matrix</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.3.md">Command guide</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.3.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.3.md">Support matrix</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.3.md">Command guide</a>.</p>
 <h2 id="v042">v0.4.2 — 19 October 2026<a class="headerlink" href="#v042" aria-label="Permalink">¶</a></h2>
 <p>A follow-up release on the v0.4.1 forecast model. The v0.4.1 direct-beam shortwave fix was checked
 against WRF's code path and stays the default, with an opt-out (<code>GPUWRF_SWDDIR_V040_SPLIT=1</code>) for
@@ -104,11 +104,11 @@ continuity with v0.4.0; history <code>COSZEN</code> now follows WRF; WDM6 microp
 faster with identical output; YSU, Shin-Hong, ACM2 and EEPS are validated inside nested domains; new opt-in
 <code>icloud=0</code> (radiation without clouds). <code>gpuwrf aot-key</code> no longer writes into compile
 caches. A heavy-rain finding on one Tenerife forecast is disclosed. The v0.4.1 release notes now also carry
-a <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.1.md#addendum-19-october-2026-rw3-speed-measured-again">re-measurement
+a <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.1.md#addendum-19-october-2026-rw3-speed-measured-again">re-measurement
 of v0.4.1 against v0.4.0 speed</a>.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.2.md">Release notes</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">Support matrix</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.2.md">Command guide</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.2.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.2.md">Support matrix</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.2.md">Command guide</a>.</p>
 <h2 id="v041">v0.4.1 — 18 October 2026<a class="headerlink" href="#v041" aria-label="Permalink">¶</a></h2>
 <p>Opt-in additions on top of the v0.4.0 default physics (two default-path fixes are listed in the
 release notes): experimental ensemble data
@@ -122,9 +122,9 @@ instead of once per forecast date; the new <code>gpuwrf aot-key</code> shows whi
 cases share. For v0.3.0 to v0.3.4, a compile cache shared across dates could load another date's nested
 program; on the tested Tenerife grid this changed no output (see the
 <a href="limitations.html#v03-shared-cache">note</a>).
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.1.md">Release notes</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.1.md">Support matrix</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.1.md">Command guide</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.1.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.1.md">Support matrix</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/USER_GUIDE_v0.4.1.md">Command guide</a>.</p>
 <h2 id="v040">v0.4.0 — 17 October 2026<a class="headerlink" href="#v040" aria-label="Permalink">¶</a></h2>
 <p>The feature release. More than 80 WRF 4.7.1 physics options run on the GPU (microphysics, cumulus,
 boundary layer, surface layer, land and radiation), together with analysis, spectral, surface and
@@ -136,23 +136,23 @@ NetCDF, Zarr or GRIB2, choose physics for a region and cycle land and snow state
 hours), and the default physics passed on five real cases. These comparisons also found and fixed many
 errors in how WRF schemes were called. An NVIDIA Ampere or newer GPU is required. The large microphysics
 lookup tables are attached to the GitHub release.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.0.md">Release notes</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/VALIDATION_v0.4.0.md">Validation report</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.0.md">Support matrix</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">Upgrade notes</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.4.0.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/VALIDATION_v0.4.0.md">Validation report</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.4.0.md">Support matrix</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/UPGRADE_v0.4.0.md">Upgrade notes</a>.</p>
 <h2 id="v034">v0.3.4 — 10 October 2026<a class="headerlink" href="#v034" aria-label="Permalink">¶</a></h2>
 <p>Fix release. <code>gpuwrf run</code> now uses or refuses every namelist physics option; v0.3.3 and
 earlier silently ran the default schemes when a different one was requested, so re-run such forecasts.
 Several schemes became available as experimental options. The default compiled program is unchanged; the
 first run recompiles once because the cache is tied to the version.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.3.4.md">Release notes</a> ·
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.3.4.md">Support matrix</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.3.4.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/SUPPORT_MATRIX_v0.3.4.md">Support matrix</a>.</p>
 <h2 id="v033">v0.3.3 — 9 October 2026<a class="headerlink" href="#v033" aria-label="Permalink">¶</a></h2>
 <p>Faster native Noah-MP radiation, corrected GPU memory layouts, Thompson snow fall speeds and
 stability safeguards for small grids. Seven 72-hour forecasts and the 24-hour Swiss case were compared
 with the original CPU-WRF; fields that went over their limits late in long runs are shown on the
 <a href="validation.html#v033-72h">validation page</a>.
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.3.3.md">Release notes</a> ·
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/RELEASE_NOTES_v0.3.3.md">Release notes</a> ·
 <a href="release/evidence/v033/final_w3/index.html">72-hour comparison plots</a>.</p>
 <h2 id="earlier">Earlier releases<a class="headerlink" href="#earlier" aria-label="Permalink">¶</a></h2>
 
@@ -163,7 +163,7 @@ falls 9.9% (3.669 to 3.305 s/hour under contention). N=4 × 24 h aggregate is
 5.507 s/case-hour, 22.4× the CPU-WRF 3×4-core rate, including init/load and
 without compression. The two-domain Canary case is bit-identical to v0.3.1; the inner Tenerife domains
 differ at rounding level and pass the limits (innermost surface pressure 8.66 Pa versus 4.49 Pa, limit 120 Pa).
-<a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/V0.3.2.md">Measurements and independent release verdict</a>.</p>
+<a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/V0.3.2.md">Measurements and independent release verdict</a>.</p>
 
 <h2 id="v031">v0.3.1 — WRF-order fixes and performance (2026-10-05)<a class="headerlink" href="#v031" aria-label="Permalink">¶</a></h2>
 <p>Open-top and per-record boundary-mass fixes, WRF edge-wind order, Andreas snow
@@ -172,7 +172,7 @@ warm-ice corrections, water/glacier history parity. the blocked acoustic vertica
 are defaults; warm admission and three-nest memory planning are repaired.</p>
 <p>Measured Canary 24-hour rate: 3.604 s/forecast hour (RTX 5090, AMD Ryzen 9 9950X),
 versus v0.3.0 4.126. Original CPU-WRF twelve-core reference: 92.3 s/hour. The Swiss January
-comparison and strict output checks pass all 25 frames in each domain. <a href="https://github.com/wrf-gpu/wrf_gpu/blob/main/docs/release/V0.3.1.md">Evidence, clocks and limits</a>.</p>
+comparison and strict output checks pass all 25 frames in each domain. <a href="https://github.com/science-to-gpu/wrf_gpu/blob/main/docs/release/V0.3.1.md">Evidence, clocks and limits</a>.</p>
 
 
 <p class="lead">A release-by-release summary. <code>stability &gt; identity</code> is the top
@@ -272,7 +272,7 @@ rebaseline, as v0.23.4 and v0.3.0 do. Full per-release notes live in the
 </div>
 
 <p style="margin-top:1.4rem;">The complete, unabridged notes for every release are in the
-<a href="https://github.com/wrf-gpu/wrf_gpu/tree/main/release_notes">release_notes/</a> folder and
+<a href="https://github.com/science-to-gpu/wrf_gpu/tree/main/release_notes">release_notes/</a> folder and
 <code>CHANGELOG.md</code> of the repository.</p>
 
         <nav class="page-nav">
@@ -284,8 +284,8 @@ rebaseline, as v0.23.4 and v0.3.0 do. Full per-release notes live in the
         <p><strong>wrf_gpu</strong> · a GPU-native, WRF-compatible regional weather model ·
            an AI-written rewrite validated against <a href="https://www2.mmm.ucar.edu/wrf/users/">WRF</a> as an oracle.<br>
            WRF is developed at <a href="https://www.mmm.ucar.edu/">NCAR/UCAR</a>. This project is not affiliated with or endorsed by UCAR/NCAR.
-           · <a href="https://github.com/wrf-gpu/wrf_gpu">Source on GitHub</a>
-           · <a href="https://github.com/wrf-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu">Source on GitHub</a>
+           · <a href="https://github.com/science-to-gpu/wrf_gpu/issues/new?template=feature_request.yml">💡 Request a feature</a></p>
       </footer>
     </div>
   </div>
