@@ -2,7 +2,7 @@
 
 Method that found them: unmodified WRF v4 Fortran (pristine build) run as an **oracle** on the same column/operator
 inputs, plus full GPU-vs-CPU-WRF forecasts scored against frozen tolerances. A fix counts only with a gate test that
-fails when the fix is removed. IDs refer to `evidence-a8ff0f28ddf0`.
+fails when the fix is removed. IDs refer to `.agent/kernel/FINDINGS.md`.
 Status legend: **main** = merged on the default path · **fast path** = fixed in the fp32 kernels that are the v0.3
 default (RC defaults) · **open** = known, not fixed in v0.3. `[verify]` until the final-tree audit at release.
 
@@ -48,6 +48,6 @@ to −0.02/−0.02 K on d02 (validation-lane report, 2026-10-03 21:35Z).
 The 0614 24 h follow-up also checks the second night against original CPU-WRF: d02 land-mean T2 at +24 h
 improves from −0.96 K to **−0.11 K [M]**, and d03 from −0.08 K to −0.04 K. On the islands the d02 residual is
 −0.04 K; the remaining colder spread is mainly over African barren land. This is the G05 component-validation
-run on main `b9f43aa26`, with the q2/cloud fixes, not the final release tree (evidence-44968f439a report, 2026-10-04 01:08Z;
-receipt `evidence-44968f439a/G05/20260614_18z_a1/receipt.json`, reduction `evidence-44968f439a/N01/main_0614_24h.txt`).
+run on main `b9f43aa26`, with the q2/cloud fixes, not the final release tree (fid-q2 report, 2026-10-04 01:08Z;
+receipt `fid-q2/G05/20260614_18z_a1/receipt.json`, reduction `fid-q2/N01/main_0614_24h.txt`).
 The final-tree 24/72 h D6, strict integrity and formal twin verdict remain required.

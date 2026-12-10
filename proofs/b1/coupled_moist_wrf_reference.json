@@ -1,0 +1,42 @@
+{
+  "closure_column_no_rain_frozen_k_ge_13": {
+    "closure_relative_limit": 0.001,
+    "column_rule": "qr = 0 and Nr = 0 for k >= 13 (no rain in frozen layers)",
+    "dt_s": 60.0,
+    "wrf_dm_kg_m2": -0.32178975444830615,
+    "wrf_m0_kg_m2": 21.841856249656622,
+    "wrf_precip_kg_m2": 0.32349151372909546,
+    "wrf_relative_residual": 7.791275894035146e-05,
+    "wrf_residual_kg_m2": 0.0017017592807893056
+  },
+  "description": "Stored pristine WRF 4.7.1 mp_gt_driver reference values for the synthetic 32-level Thompson moist-column tests (dt = 60 s, using the exact adapter input column rho * dz weighting).",
+  "original_extreme_mixed_phase_column": {
+    "column_rule": "Original B1 cloudy column pack (rain overlaps snow/ice at k = 13..15 below 0 C)",
+    "dt_s": 60.0,
+    "per_field_parity_gated": false,
+    "sedimentation_order_disclosure": "No per-field check on this extreme column is shown as green. Rain, snow, and graupel fall speeds in wrf_gpu use temperature and density after cloud condensation, whereas WRF uses them before; on this extreme column surface rain is 0.6% higher and snow differs by up to 2.3% (60 s step; 1.0% at 18 s). Effect in real forecasts is not measured; deferred to the next release.",
+    "total_residual_abs_tolerance_kg_m2": 0.001,
+    "total_residual_rel_tolerance": 0.0001,
+    "why_wrf_does_not_close_on_this_column": "In unmodified WRF 4.7.1 module_mp_thompson.F, at levels k = 13..15 where rain coexists with snow and ice below 0 C, the rain limiter caps rain loss (prr_rcs and prr_rci) without capping the matching graupel production (prg_rcs and prg_rci), creating +0.583320 kg/m2 (2.6259%) of total water in one 60 s step.",
+    "wrf_dm_kg_m2": 0.26004928720353765,
+    "wrf_m0_kg_m2": 22.213711744294514,
+    "wrf_precip_kg_m2": 0.3232707679271698,
+    "wrf_relative_residual": 0.026259459105501825,
+    "wrf_residual_kg_m2": 0.5833200551307074
+  },
+  "provenance": {
+    "driver_note": "Standalone single-column Fortran driver linked against unmodified WRF 4.7.1 mp_gt_driver (gfortran -O2, REAL*4 default, TH=T, PII=1).",
+    "wrf_lookup_tables_sha256": {
+      "CCN_ACTIVATE.BIN": "f2b8d3916560f9046f89f8ac5f32c5292a1800498fd75301e422f147c82a3dbd",
+      "freezeH2O.dat": "05497b0ed3f8dee78c9db25374f3e7f3da891580b15974453b608631433cce46",
+      "qr_acr_qg_V4.dat": "441bd8361b4df2ac6c6007fc7aceb333372496722a50adc94897422905dbfff8",
+      "qr_acr_qsV2.dat": "910fb31d5bc53b9b89ba5238b50efd4806a5877c859570b8d5ef3badc3f942c0"
+    },
+    "wrf_original_column_input_bin_sha256": "ba5be34da63348db2b61a4cedf3ea54db1e0de35ee09e409082df34c366be6ad",
+    "wrf_original_column_output_bin_sha256": "93b1da972738541519b894294498147194701597a387e49ccaabcde55955850e",
+    "wrf_source_file": "phys/module_mp_thompson.F",
+    "wrf_source_sha256": "fabf19e2a9073cff886e882b187080bfdf089d3fd40c0fce1d19bc93b1e5e802",
+    "wrf_version": "4.7.1"
+  },
+  "schema": "gpuwrf.b1.coupled_moist_wrf_reference.v1"
+}

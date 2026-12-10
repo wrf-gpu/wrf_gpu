@@ -26,7 +26,7 @@ Seven 72-hour forecasts—six Tenerife runs including initial-condition members 
 | Storm Monica | 72 h | PASS | PASS | D6 and all-frame integrity pass. |
 | Shipped Swiss | 24 h | PASS | PASS | D6 and all-frame integrity pass; 25 frames on one domain. |
 
-[Hourly plots](evidence/v033/final_w3/index.html) show RMSE, signed bias and spatial error bands. [The technical appendix](TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md) retains source identities, unchanged limits, raw failures and replica qualifications.
+[Hourly plots](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz) show RMSE, signed bias and spatial error bands. [The technical appendix](TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md) retains source identities, unchanged limits, raw failures and replica qualifications.
 
 ## Known deviations
 

@@ -57,11 +57,11 @@ not an end-to-end forecast benchmark or a precise subpercent slowdown claim.
 It does not qualify three-nest D6, station skill, 24–72-hour drift, release
 real-world gates or full-process peak VRAM.
 
-See the [recorded qualification scope](../proofs/evidence_6a2b88c24d/receipts/DOC44_MYNN_SCOPE.json)
+See the recorded qualification scope
 for the pinned GPU evidence. Normal resume still requires the same parameter
 values; [checkpoint branches](checkpoint-branching.md) have their own admission
 and forecast qualification limits.
 
 The development evidence is recorded in
-[PARAMS.md](../proofs/evidence_a442cefdbf/PARAMS.md). Earlier CPU-only results there
+PARAMS.md. Earlier CPU-only results there
 must not be read as release qualification for these overrides.

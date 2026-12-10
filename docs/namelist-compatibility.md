@@ -419,7 +419,7 @@ From v0.3.4 (`src/gpuwrf/io/namelist_binding.py`):
 
 <!-- O1NLBIND_MATRIX -->
 
-Measured by tracing the production step (`_advance_chunk_fori`, one step) through the real CLI loader on the bundled Swiss case with the release defaults (CPU, `proofs/evidence_d69ca80d5b/probe.py`; raw data `proofs/evidence_d69ca80d5b/cli_support_matrix.json`). *traces* = the namelist value reaches the bound `OperationalNamelist` and the program builds; it is **not** a forecast or GPU qualification. *refused/crash* rows show what the pipeline did before the v0.3.4 CLI refusals (the CLI now stops these before compute). The `diff_opt=2, km_opt=2/5` rows trace, but executing them under the release defaults gives NaN (evidence-b768c9c41e, 2026-10-10): the CLI refuses both in v0.3.4.
+Measured by tracing the production step (`_advance_chunk_fori`, one step) through the real CLI loader on the bundled Swiss case with the release defaults (CPU, `proofs/o1_nlbind/probe.py`; raw data `proofs/o1_nlbind/cli_support_matrix.json`). *traces* = the namelist value reaches the bound `OperationalNamelist` and the program builds; it is **not** a forecast or GPU qualification. *refused/crash* rows show what the pipeline did before the v0.3.4 CLI refusals (the CLI now stops these before compute). The `diff_opt=2, km_opt=2/5` rows trace, but executing them under the release defaults gives NaN (rel034, 2026-10-10): the CLI refuses both in v0.3.4.
 
 | namelist edit (bundled Swiss case d01, release defaults) | bound | program changes | result | evidence |
 |---|---|---|---|---|
@@ -631,5 +631,5 @@ analysis is the model state at step 1 (WRF `fddagd_driver`). The coupled tendenc
 held rates are restart fields. Refused: `grid_fdda=2` (spectral), `grid_sfdda` (surface/FASDAS),
 `obs_nudge_opt`, WRF-fatal `gfdda_begin_*`/`gfdda_end_{y,d,m,s}`/`gfdda_interval_{y,d,h,s}`, `gfdda_interval_m<=0`,
 negative coefficients, unknown `&fdda` keys. Spectral/surface/observation-only keys are ignored as WRF's
-`fddagd` does. Status: CPU-oracle-qualified (pristine-WRF oracle, `proofs/evidence_d72b560b65/`); GPU/coupled-forecast
+`fddagd` does. Status: CPU-oracle-qualified (pristine-WRF oracle, `proofs/o2_fdda/`); GPU/coupled-forecast
 qualification pending.

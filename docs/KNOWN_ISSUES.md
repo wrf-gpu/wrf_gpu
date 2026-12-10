@@ -85,7 +85,7 @@ dynamics/numerics robustness edge over steep terrain, not a pure precision-overf
    bound when one operand is NaN, preventing NaN propagation in the qke solver.
 
 **Proof:** `proofs/v0110/d031km_v0110.json`, `proofs/v0110/val_d031km.md` (branch
-`review-ref-c640282bfc8e`). The d03 Tenerife replay ran 24 h finite in gated-fp32
+`worker/gpt/v0110-val-d031km`). The d03 Tenerife replay ran 24 h finite in gated-fp32
 (force_fp64=False, qke cold-start seed=True) with all prognostic fields finite. Final-lead
 T2 RMSE 1.61 K / U10 5.13 m/s / V10 6.63 m/s (all within operational bars).
 
@@ -192,7 +192,7 @@ add a model-top layer at low pressure (~100 Pa) rather than duplicating the topm
 layer. Fix: either regenerate the oracle at the current convention (Fix A, preferred) or
 implement the correct top-layer pressure (Fix B). Target: v0.13.0.
 
-**Proof:** `proofs/v0110/rrtmg_finite_recheck.json`, `proofs/v0110/rrtmg_slope_parity.json`; analysis in `evidence-f949d674aed3` (s6 report).
+**Proof:** `proofs/v0110/rrtmg_finite_recheck.json`, `proofs/v0110/rrtmg_slope_parity.json`; analysis in `.agent/reviews/2026-06-06-gpt-rrtmg-taug-characterization.md` (s6 report).
 
 ---
 
@@ -357,7 +357,7 @@ guard replacements: 0. Proof: `proofs/v0110/conservation_budgets_closed.json`.
 ## Deferred to v0.14+ (deliberate scope boundaries, not silent gaps)
 
 The next roadmap is **Tier 3 (the scheme long-tail toward v1.0.0) + these carry-overs**. See
-`../PROJECT_PLAN.md` and `evidence-f52f6b3470f3`.
+`../PROJECT_PLAN.md` and `.agent/decisions/V0130-ROADMAP.md`.
 
 - **24 h forecast-skill closure (T2/U10/V10) vs CPU-WRF** (KI-9) — the credibility gate for any
   "operational / replacement" claim. Hard dynamics-`ph'` / MYNN / `*_tendf` GPU work, no cheap knob.
@@ -385,7 +385,7 @@ The next roadmap is **Tier 3 (the scheme long-tail toward v1.0.0) + these carry-
 
 ## KI-8 (cosmetic, carried) — outdated source-pattern test guards
 
-**Severity:** evidence-21a237a5dd only; not a forecast-correctness or operational defect.
+**Severity:** test-hygiene only; not a forecast-correctness or operational defect.
 
 A handful of brittle tests assert exact *source-text* patterns in `operational_mode.py` and
 others (`test_m6b_rk1_d2h_acceptance`, `test_m6b_d2h_warmed_zero`, the m6x_c2 / s3narrow /

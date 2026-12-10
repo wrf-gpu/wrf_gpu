@@ -2,7 +2,7 @@
  "inputs": "docs/release/showcase_inputs.json",
  "tree": "FINAL-b dead7d004 (0.3.0)",
  "prod_endpoint": {
-  "benchmark_receipt": "<USER_HOME>/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
+  "benchmark_receipt": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
   "src_tree": "7a353f10ac1fc49f111a8f3504f12e12a7a16643",
   "arm": "extra24h",
   "hours": 24,
@@ -66,7 +66,7 @@
  },
  "wn3_arms": [
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n1",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n1",
    "tree": "dead7d004",
    "n": 1,
    "hours": 6.0,
@@ -77,13 +77,13 @@
    "fb_peak_mib": NaN,
    "timing_method": "first-publication polling (1 s); includes output; excludes first forecast hour",
    "label": "M",
-   "ref": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n1/parallel_run.json",
+   "ref": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n1/parallel_run.json",
    "gpu_energy_j": 19690.5,
    "gpu_kj_per_case_h": 3.28175,
    "gpu_mean_w": 198.8939393939394
   },
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n2",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n2",
    "tree": "dead7d004",
    "n": 2,
    "hours": 6.0,
@@ -94,13 +94,13 @@
    "fb_peak_mib": NaN,
    "timing_method": "first-publication polling (1 s); includes output; excludes first forecast hour",
    "label": "M",
-   "ref": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n2/parallel_run.json",
+   "ref": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n2/parallel_run.json",
    "gpu_energy_j": 36498.0,
    "gpu_kj_per_case_h": 3.0414999999999996,
    "gpu_mean_w": 233.96153846153845
   },
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n3",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n3",
    "tree": "dead7d004",
    "n": 3,
    "hours": 6.0,
@@ -111,13 +111,13 @@
    "fb_peak_mib": NaN,
    "timing_method": "first-publication polling (1 s); includes output; excludes first forecast hour",
    "label": "M",
-   "ref": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n3/parallel_run.json",
+   "ref": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n3/parallel_run.json",
    "gpu_energy_j": 51393.0,
    "gpu_kj_per_case_h": 2.855166666666667,
    "gpu_mean_w": 298.79651162790697
   },
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n4",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n4",
    "tree": "dead7d004",
    "n": 4,
    "hours": 6.0,
@@ -128,7 +128,7 @@
    "fb_peak_mib": NaN,
    "timing_method": "first-publication polling (1 s); includes output; excludes first forecast hour",
    "label": "M",
-   "ref": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n4/parallel_run.json",
+   "ref": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n4/parallel_run.json",
    "gpu_energy_j": 68880.0,
    "gpu_kj_per_case_h": 2.8699999999999997,
    "gpu_mean_w": 296.8965517241379
@@ -138,7 +138,7 @@
   "gpu_board_kj_per_fch": 1.3775000000000002,
   "mean_w": 330.6,
   "label": "M",
-  "ref": "<USER_HOME>/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/nvidia-smi.dmon.log",
+  "ref": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/nvidia-smi.dmon.log",
   "cpu_kj_per_fch_lo": 18.46,
   "cpu_kj_per_fch_hi": 18.46,
   "cpu_label": "I"

@@ -200,7 +200,7 @@ all kernel bodies) and history files are byte-identical.
 The plane is saved exactly in both restart formats and in native checkpoints. A restart is refused if the plane
 is missing or mismatched, if the `U10`/`V10` history operands are missing or not in the surface-history carry
 (`HistoryDiagnostics`), or if the history cadence differs from the saved one.
-Oracle and generator: `proofs/evidence_7b146c20c6/`.
+Oracle and generator: `proofs/v50_gust/`.
 
 ## WRF-Solar surface interpolation
 
@@ -241,6 +241,6 @@ bytes. Those numbers exclude solar geometry, RRTMG, Noah-MP and whole-forecast
 overhead; GPU launches, peak memory and compile time have not been measured.
 
 Reproducible oracle/probe tools and the small operator fixture are in
-`proofs/evidence_5bea44a8e2/`. The original CPU-WRF Swiss run used a private, checksum-verified
+`proofs/u2_diag/`. The original CPU-WRF Swiss run used a private, checksum-verified
 copy of the executable with its own output directory; no reference inputs are
 modified.

@@ -1,12 +1,12 @@
 {
- "source_path": "~/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/d6_24h",
+ "source_path": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/d6_24h",
  "domains": {
   "d01": {
    "schema": "wrfout-grid-comparison-v1",
    "inputs": {
     "cpu_dir": "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260120_18z_a1/run/run",
     "domain": "d01",
-    "gpu_dir": "~/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/gpu_24h"
+    "gpu_dir": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/gpu_24h"
    },
    "summaries": {
     "comparable_field_count": 374,
@@ -860,7 +860,7 @@
    },
    "tolerances": {
     "field_count": 62,
-    "path": "~/wrf_validation/run-evidence/W9/source/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
+    "path": "~/wrf_gpu2_lanes/wn3/W9/source/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
     "policy": "Tolerances are read before comparison and never tuned by this script.",
     "supplied": true,
     "supported_metrics": [
@@ -17752,7 +17752,7 @@
    "inputs": {
     "cpu_dir": "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260120_18z_a1/run/run",
     "domain": "d02",
-    "gpu_dir": "~/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/gpu_24h"
+    "gpu_dir": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/gpu_24h"
    },
    "summaries": {
     "comparable_field_count": 374,
@@ -18606,7 +18606,7 @@
    },
    "tolerances": {
     "field_count": 62,
-    "path": "~/wrf_validation/run-evidence/W9/source/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
+    "path": "~/wrf_gpu2_lanes/wn3/W9/source/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
     "policy": "Tolerances are read before comparison and never tuned by this script.",
     "supplied": true,
     "supported_metrics": [
@@ -35498,7 +35498,7 @@
    "inputs": {
     "cpu_dir": "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260120_18z_a1/run/run",
     "domain": "d03",
-    "gpu_dir": "~/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/gpu_24h"
+    "gpu_dir": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/gpu_24h"
    },
    "summaries": {
     "comparable_field_count": 374,
@@ -36352,7 +36352,7 @@
    },
    "tolerances": {
     "field_count": 62,
-    "path": "~/wrf_validation/run-evidence/W9/source/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
+    "path": "~/wrf_gpu2_lanes/wn3/W9/source/proofs/v014/grid_delta_atlas/tolerance_manifest_candidate.json",
     "policy": "Tolerances are read before comparison and never tuned by this script.",
     "supplied": true,
     "supported_metrics": [

@@ -1,4 +1,106 @@
-# Known issues — v0.6.1
+# Known issues — v0.6.2
+
+## v0.6.2 Known Limitations
+
+- **Thompson sedimentation fall-speed order (deferred to next release):**
+  In `wrf_gpu`, rain, snow, and graupel fall speeds and sedimentation fluxes
+  use temperature and air density *after* cloud condensation/evaporation,
+  whereas original WRF 4.7.1 computes them *before*. On an extreme synthetic
+  moist column, surface rain is `0.6%` higher and snow differs by up to `2.3%`
+  over a `60 s` step (`1.0%` at `18 s`). The effect in real forecasts is not
+  measured; fixing this changes forecast outputs and is deferred to the next
+  release.
+- **Synthetic Thompson moist-column `2.63%` water residual (WRF 4.7.1
+  behaviour, not a `wrf_gpu` defect):** On the original extreme mixed-phase
+  column (`proofs/b1/coupled_moist_smoke.py`) where rain coexists with snow
+  and ice below `0 °C`, original WRF 4.7.1 creates the same water
+  (`+0.583320 kg/m²`, `2.6259%` vs. `wrf_gpu` `+0.583324 kg/m²`, `2.6260%`)
+  because WRF's own Thompson rain limiter caps rain loss without capping the
+  matching graupel gain (`module_mp_thompson.F`). Accordingly,
+  `scripts/verify_reproducibility.sh` runs two checks: (1) water
+  closure against the unchanged `0.1%` (`1e-3`) limit on the column where
+  WRF itself closes (`qr = Nr = 0` for `k >= 13`; WRF `7.79e-5`, `wrf_gpu`
+  `7.85e-5`), and (2) total-residual parity of the original column against
+  the stored pristine WRF 4.7.1 reference (`proofs/b1/coupled_moist_wrf_reference.json`;
+  no per-field check on that column is shown as green). Classic RRTM LW
+  (`proofs/v060/run_rrtm_lw_parity.py`, not included in this repository) is
+  excluded from the standalone CPU script because `ra_lw_rrtm.py` requires a
+  pristine WRF checkout (`GPUWRF_WRF_ROOT`).
+- **Open 72-hour raw field-limit exceedance on `0227`:** The binding criterion,
+  set before the run and unchanged from v0.6.1, is the field check that accounts
+  for the CPU-WRF noise floor, together with output integrity and the v0.5.2
+  accuracy limits. The strict raw field limits are always reported but do not
+  decide the result. v0.6.1 missed on the v0.5.2 accuracy limit. In the final
+  v0.6.2 release check (`0227`), the binding criterion passed (`PASS`): noise-floor
+  check `PASS`, frame output-integrity check `PASS`, and v0.5.2 accuracy limits
+  `PASS` (9/3/1 km geometric mean `0.888`/`0.791`/`0.890` vs. limit `1.05`; no
+  exception disposition required). Strict raw field limits failed (`FAIL`) with
+  7 exceedances on 1 km in hours 67–72 (rain 6 hours `1.090–2.510 mm` vs. limit
+  `1.0 mm`; vertical wind 1 hour at hour 69 `0.306 m/s` vs. limit `0.3 m/s`;
+  candidate run had `1.116–2.509 mm` and `0.346 m/s`).
+- **Cloud-water (`QCLOUD`) altitude bands (candidate run):** Pooled 3 km / 1 km
+  `QCLOUD` error ratios remained below the `1.05` guard in all three cases (max
+  `1.0387`), but individual altitude bands exceeded `1.05`, notably `0502` 3 km
+  `900–<1300 m` (`1.7249`, `1.72`), `0614` 9 km `>= 1300 m` (`2.4088`, `2.41`),
+  `0227` 3 km / 1 km `>= 1300 m` (`1.0713` / `1.0674`), and `0502` 9 km
+  `>= 1300 m` (`1.0923`).
+- **New `0502` 9 km hour-36 `QGRAUP` finding (being analysed) & historical
+  `0227` 1 km hour-72 trace `QGRAUP` class:**
+  - On `0502`, v0.6.2 produced `d01 QGRAUP` hour `36` `GPU = 0.0 kg/kg` across
+    all `369,600` cells (`RMSE 16.27e-9 kg/kg`) vs. CPU-WRF max
+    `5.628777e-6 kg/kg` (output integrity `FAIL`). By contrast, v0.6.1 control
+    runs produced non-zero graupel in hours `36` and `37` (`h36 RMSE 2.1477e-9`
+    and `11.1373e-9 kg/kg` against the same CPU-WRF reference). Zero graupel at
+    hour `36` was historically documented in v0.4.3; its duration and root cause
+    in v0.6.2 remain open and are currently being analysed. This lies outside
+    the historical `0227` exception (disclosed open; under analysis — `0502`
+    was not re-run in the 72-hour `0227` release check).
+  - Historical `0227` 1 km hour-72 trace class (origin: v0.4.2 / v0.4.5,
+    `docs/release/evidence/v045/MANAGER_DECISION_V045_QGRAUP_20261029.md`):
+    bounded exception applies strictly to `0227`, `d03`, hour `72`, `<= 3` cells,
+    `<= 6.58e-12 kg/kg`, `gpu_max = 0.0` (does not transfer to `h67`, `h71`,
+    `0502`, or other domains; exact h71→h72 root cause open). Observed again in
+    v0.6.2 `0227` (`GPU = 0.0` vs. CPU max `6.57752e-12 kg/kg`, output integrity
+    `FAIL`; in the final `0.6.2` release-bundle run the hour-72 trace was not
+    observed, while a 1-cell trace at hour 67 (CPU `3.03e-12 kg/kg`) was, see
+    below).
+  - **Full 219-output trace scan (final release check):** A scan of all 219
+    outputs found 14 field-hours across 9 trace fields (`ACSNOM`, `CANICE`,
+    `ECAN`, `EVC`, `QGRAUP`, `QNICE`, `QRAINXY`, `QSNOW`, `QSNOWXY`) where GPU
+    trace fields (snow, ice, graupel, canopy) are zero and CPU-WRF has traces,
+    against 24 field-hours across 17 fields in the same-session v0.6.1 control
+    (no core field, no new field family; passed under the rule set before the
+    run). Includes `QGRAUP` 1 km hour 67 (1 cell, CPU `3.03e-12 kg/kg`; also
+    present in the v0.6.1 control). Full list in `release_notes/RELEASE_NOTES_v0.6.2.md`.
+- **Four-nest checkpoint memory (`d01–d04` — unqualified):** Checkpoint and
+  resume with four nests are not qualified. In one CPU replay of
+  `RestartStore.save` on real four-nest end-of-run state (`789,041,475 B` =
+  `752.49 MiB` payload), host RAM rose by `+1.667 GB` (`2.73 → 4.40 GB`) in
+  stock save and `+2.122 GB` (`2.36 → 4.48 GB`) with an emulated extra host copy
+  modeling GPU materialization (different serialized payload); both peaks
+  occurred during readback. A real four-nest GPU run under a `12 GiB` no-swap
+  limit hit out-of-memory and was not scored; `13.98 GiB` and `16 GiB` were
+  planning estimates, and revised admission uses `20 GiB` with no swap.
+- **Post-microphysics pressure & horizontal pressure-gradient scope:**
+  `_refresh_grid_p_after_microphysics` computes dry-air column mass from
+  `mub + mu` rather than carried `muts` (and stays inactive without `base_state`
+  when `GPUWRF_FAST_DEFAULTS=0`); large-step `large_step_horizontal_pgf` is
+  unchanged from v0.6.1.
+- **Cold-start executable attestation & default bundle sealer:** Cold-start
+  pre-dispatch executable attestation (`WRF_K1_PRESTEP_DIR`) remains open from
+  v0.6.1 (qualification uses normal cold compile with post-run binary inspection
+  and strict pre-dispatch checks on warm replays). Release bundles are sealed
+  with the joint bundle tool (`compile_bundle.py`); integrating joint sealing
+  into the default in-tree sealer remains open.
+- **Observation data path guard (still applies):** The optional path guard for
+  observation data is ineffective in the public package; enforce your own path
+  restrictions.
+- **9-nest operational qualification scope:** A 3-hour 9-nest check passed for
+  v0.6.2, but multi-day 9-nest operational runs are not requalified and continue
+  running their existing kernel.
+- **Qualification note:** A first 72-hour run was stopped by our own cleanup
+  command and not counted. Confirmed 72-hour candidate results come from clean
+  recovery runs.
 
 ## v0.6.1
 
@@ -435,7 +537,7 @@ C5′ MYNN default. Release identities are Swiss **3356e249** and PROD d01
 FINAL composite checkpoint is **66/66 accepted-scope scientific D6 PASS (65 full24h + c45 accepted6h)** at 00:26Z on 17 October.
 Source code and tags are published. Large microphysics lookup tables, including the Thompson tables of the default
 physics, are downloaded automatically on first use from the
-[v0.4.0 GitHub release](https://github.com/wrf-gpu/wrf_gpu/releases/tag/v0.4.0) and checked against pinned SHA-256 sums.
+[v0.4.0 GitHub release](https://github.com/science-to-gpu/wrf_gpu/releases/tag/v0.4.0) and checked against pinned SHA-256 sums.
 See [runtime tables](docs/runtime-tables.md).
 Historical f672a573/6fc715a2 receipts remain pre-F20 baseline evidence.
 
@@ -954,7 +1056,7 @@ All eight original-CPU scoring readers are closed. The manager accepts the discl
 - Unclipped WRF-order source/transport may briefly produce negative moisture: qc−3.84e-6,qv−4.20e-6kg/kg;634857censusvisits,0nonfinite/newclass. This is not a claim of pure round-off.
 - Swiss≤4096-column stability firewall:+12%kernels/~8%ordinary-root time, notwholewall; larger WN/Mon programs unchanged.
 
-[All final plots](docs/release/evidence/v033/final_w3/index.html) · [Raw reports, scope and ledger](docs/release/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md#final-eight-arm-results).
+[All final plots](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz) · [Raw reports, scope and ledger](docs/release/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md#final-eight-arm-results).
 
 ## ≤ v0.3.4: `moist_adv_opt = 0` or an omitted `moist_adv_opt` ran without moisture transport (fixed after v0.3.4, lane evidence-1bcf1d7e28)
 
@@ -1065,7 +1167,7 @@ acceptance. Original 69d8a9a7d evidence is retained as **pre-W2**.
   0.452; realization-class disposition, no named code cause.
 - **W2 Monica/Swiss:** Monica diagnostic available with E41 HARD FAIL;
   W2 Swiss cancelled. Old identity/benchmarks stay on
-  69d8a9a7d. The new [W2 bands](docs/release/evidence/v033/w2/index.html)
+  69d8a9a7d. The new [W2 bands](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz)
   cover 657 paired domain-hours. This source-dated candidate was held.
 - **W2 Monica E41: HARD FAIL [M].** Two-domain fused d01 contains three
   STACK results 664/520/648 B, above 256 B. Their small measured runtime
@@ -1111,7 +1213,7 @@ acceptance. Original 69d8a9a7d evidence is retained as **pre-W2**.
   measurement is claimed.
 
 [Current validation and exact annexes](docs/release/V0.3.3.md),
-[per-hour statistical bands](docs/release/evidence/v033/final33v/index.html),
+[per-hour statistical bands](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz),
 and the [verbatim candidate history](docs/release/evidence/v033/CANDIDATE_HISTORY.txt)
 keep source scopes and old failures visible. Candidate history is not the final
 release verdict.

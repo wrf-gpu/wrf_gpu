@@ -4508,10 +4508,10 @@
     "pass": true,
     "gate_scope": "D6 full24h release milestone only",
     "twin_thresholds": {
-      "path": "<REVIEW_RECEIPT>",
+      "path": "<DATA_ROOT>/alisios/state/manager/cross/TO_WRF_GPU2_WN3_TWIN_THRESHOLDS_v1.json",
       "sha256": "89f4b37c8be1bdff71305ca9d1720423da65803c98ad267b21cb9da5fa8e95d0"
     },
-    "training_equivalence": "separate twin gate: frozen thresholds v1 via pinned R32-01 code, verdict by release_operator; binding twins 0227/0502 (0614 validation only); 24 h provisional, 72 h decisive",
+    "training_equivalence": "separate twin gate: frozen thresholds v1 via pinned R32-01 code, verdict by alisios_mgr; binding twins 0227/0502 (0614 validation only); 24 h provisional, 72 h decisive",
     "output_integrity_pass": true
   },
   "wn3_integrity": {
@@ -4729,7 +4729,7 @@
     }
   },
   "critic": {
-    "artifact": "evidence-62079cc682:VAL32_release_verdict.json",
+    "artifact": "review-s2small:VAL32_release_verdict.json",
     "sha256": "22bd8a18354d0d3fb3c0524510c766c93c9170660cbb7a9ca5ff977bdd9f56fe"
   }
 }

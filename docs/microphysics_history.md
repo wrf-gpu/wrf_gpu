@@ -26,7 +26,7 @@ Registry `#` characters in number-concentration units; this metadata is retained
 
 Legacy19/21 suppress number fields belonging to other schemes in full,
 operational and subset streams. Legacy21 also suppresses all hail/volume/CCN
-extras. See the [original one-moment inventory](../proofs/evidence_96c1ce07ed/nssl1mom/HISTORY.md).
+extras. See the original one-moment inventory.
 
 The following CPU history slots are **not provided by the operational port**.
 They are omitted, including in the full stream, unless the caller supplies an
@@ -40,7 +40,7 @@ zeros merely because a particular CPU reference has inactive values.
 
 `QNBCA`/`TAOD5502D` (mp=28/38) and `MSKF_REFL_10CM` (mp=40) are written as WRF's
 own +0 under the admitted branches (`wif_input_opt/=2`, `aer_opt/=3`,
-`do_radar_ref=0`; `gpuwrf.io.producer_history`, proofs/evidence_7a57fa3f6e). Morrison mp=10/40
+`do_radar_ref=0`; `gpuwrf.io.producer_history`, proofs/t_classd). Morrison mp=10/40
 with `do_radar_ref=1` hold `REFL_10CM` from WRF `refl10cm_hm` (full column at history
 alarms, `MAX(-35,dBZ)`); mp=40 writes `MSKF_REFL_10CM` equal to it (no MSKF cumulus
 hydrometeors under `aercu_opt=0`).
@@ -50,7 +50,7 @@ lifetime (full depth at history alarms, bottom level on the first step or with
 `nwp_diagnostics=1`; WRF `check_a_mundo` forces `compute_radar_ref=1` for every
 NSSL selector). The one-moment selectors 19/21 use `radardd02`'s `ipconc=0`
 intercept branches (fp32 byte-exact against the pristine S5->S6 column fixtures,
-`proofs/evidence_7a57fa3f6e/`). `REFD_MAX` is WRF's untouched allocation zero when
+`proofs/t_classd/`). `REFD_MAX` is WRF's untouched allocation zero when
 `nwp_diagnostics=0` (`gpuwrf.io.producer_history`).
 
 These omissions remain visible to the full CPU/GPU inventory gate. This writer
@@ -59,7 +59,7 @@ failure. HFX_FDDA belongs to the grid-FDDA producer and its separate qualificati
 mp16's CPU reference does not allocate QHAIL; mp26 does.
 
 Tests use inventories/metadata from each of the six original CPU-WRF runs and
-small real final-frame samples, committed under `proofs/evidence_fbb21e9388/`. They exercise
+small real final-frame samples, committed under `proofs/t_mpout/`. They exercise
 full, operational and subset output, reject NaN/Inf, and verify absent sources
 are not fabricated. The samples qualify output transcription, not model physics.
 
@@ -81,4 +81,4 @@ serialized variables remain byte-exact. The two changed IO modules are outside
 the actual 267-file traced-source closure, so this change does not alter the
 model's source fingerprint. The official native-facade Swiss jaxpr remains
 `2bf12cb8`. Evidence and the explicit residual inventory are in
-`proofs/evidence_fbb21e9388/QUALIFICATION.json`.
+`proofs/t_mpout/QUALIFICATION.json`.

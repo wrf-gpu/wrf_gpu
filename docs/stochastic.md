@@ -205,7 +205,7 @@ The existing OFF output schema is retained.
 
 With stochastic physics off, there is no extra device state or step work; the
 default forecast programs are checked to be unchanged with
-`proofs/evidence_18ed5b8e69/release_identity.py`.
+`proofs/s1_port/release_identity.py`.
 With it on, the model uses FFTs, fused pointwise forcing and an exact parallel
 form of WRF's serial random stream. Every polar Gaussian proposal consumes
 exactly two uniform numbers, so parallel lanes can start at known positions of
@@ -222,8 +222,8 @@ host round trips per time step. Vertical-constant fields are stored with one
 level; child domains keep only fields.
 
 Reproduce the component checks with `tests/test_stochastic_*.py`. Original arithmetic
-fixtures and compiler/source hashes are tracked in `tests/fixtures/evidence_63791d3e12_real4.*`;
-build recipes and the actual CPU-WRF reference staging are in `proofs/evidence_63791d3e12/`.
+fixtures and compiler/source hashes are tracked in `tests/fixtures/u2_stoch_real4.*`;
+build recipes and the actual CPU-WRF reference staging are in `proofs/u2_stoch/`.
 Temporary originals are copied privately, preserving executable `.text` bytes.
 
 ## Stochastic ensembles
@@ -239,7 +239,7 @@ spectral setup cannot resolve on the case grid. See
 [ensemble.md](ensemble.md#stochastic-and-multiphysics-presets) for usage, the
 physics table and the Berner et al. (2011) comparison of the two approaches.
 A plan for that comparison on the Tenerife three-nest cases is in
-`proofs/evidence_5d1c6fbd23/BERNER_PLAN_V050.md`.
+`proofs/w41_stoch/BERNER_PLAN_V050.md`.
 
 ## GPU qualification (Swiss d01, 24 h)
 
@@ -249,7 +249,7 @@ cumulus; 43x43x45 at 3 km, dt 18 s) for 24 h on an RTX 5090 with only an
 **identical namelist and seeds**. Gates: the frozen D6 manifest over every
 paired hourly frame (`proofs/v040/final_validation/score.py`: all original
 history fields present on GPU, raw finite audit of both arms), every stochastic
-history field and seed array against CPU-WRF (`proofs/evidence_5d1c6fbd23/pattern_compare.py`,
+history field and seed array against CPU-WRF (`proofs/w41_stoch/pattern_compare.py`,
 pre-registered bound `8e-6 + 64 eps` of the field maximum, seeds exact) and the
 compiled-kernel resource check. Gaussian length scales are 15 km (see the length-scale note).
 
@@ -279,7 +279,7 @@ parallel stream gives 1.12 s with identical patterns and seeds.
 
 Times are the median of hours 2-24 of cold single-process runs on a shared
 machine, not benchmarks; the OFF run is from another session and source tree,
-so the differences are indicative only. Records: `proofs/evidence_5d1c6fbd23/GPU_QUALIFICATION.md`.
+so the differences are indicative only. Records: `proofs/w41_stoch/GPU_QUALIFICATION.md`.
 
 ## GPU qualification (Tenerife three-nest, 24 h, v0.5.0)
 

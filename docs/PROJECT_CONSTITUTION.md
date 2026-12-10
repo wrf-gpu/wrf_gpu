@@ -12,7 +12,7 @@ Build an open, professional-forkable, GPU-native regional NWP system that is WRF
 - WRF compatibility means useful interfaces, variables, namelist mapping, fixtures, and validation behavior, not inherited architecture.
 - Canary Islands operational value comes before general WRF replacement scope.
 - The project must remain clear enough for professionals to fork, audit, and extend.
-- Rules, memory, skills, and contracts are production assets. They may change only through patch, evidence, review, and versioned merge: the manager edits the kernel (`AGENTS.md`, `evidence-3a587f80e40d`, `evidence-4ef48deceead`) in `kernel:` commits that name the evidence.
+- Rules, memory, skills, and contracts are production assets. They may change only through patch, evidence, review, and versioned merge: the manager edits the kernel (`AGENTS.md`, `.agent/kernel/`, `.agent/skills/`) in `kernel:` commits that name the evidence.
 - Scope expansion and irreversible architecture decisions require human approval.
 
 ## Amendment Rule

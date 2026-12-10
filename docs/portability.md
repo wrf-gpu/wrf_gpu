@@ -94,7 +94,7 @@ Status: the whole production step compiles for gfx942, gfx90a and gfx1100 with
 XLA-ROCm on a CPU host (no device). No AMD device has executed it, no WRF oracle
 has run on AMD hardware, and ROCm command buffers cannot hold conditional/while
 nodes, so control flow is host-driven. Treat it as unqualified. Evidence:
-`proofs/evidence_36c4ea7891/REPORT.md` (October 2026 development tree; the v0.5.0 result is in
+`proofs/o5_port/REPORT.md` (October 2026 development tree; the v0.5.0 result is in
 [v0.5.0 compile check](#v050-compile-check)).
 
 `GPUWRF_ROCM_INTERPRET_KERNELS=name1,name2` keeps individual kernels on the
@@ -138,8 +138,8 @@ gates retain their original tolerances; none are widened by backend dispatch.
 CPU contraction, reduction order and subnormal handling differ from CUDA PTX RN32,
 so interpreter success does not imply GPU byte equality.
 
-`proofs/evidence_18ed5b8e69/FAMILY_INVENTORY.json` maps all 31 Pallas modules to component
-checks and source-identity receipts. `proofs/evidence_18ed5b8e69/release_identity.py` adapts
+`proofs/s1_port/FAMILY_INVENTORY.json` maps all 31 Pallas modules to component
+checks and source-identity receipts. `proofs/s1_port/release_identity.py` adapts
 the established release probe for CPU-only native-program tracing: initialization
 uses the portable route, then the local facade selects the original callable for
 the trace. Merely mocking `jax.default_backend()` no longer establishes CUDA
@@ -180,9 +180,9 @@ Times use the monotonic clock; the host suspended during this arm, extending its
 calendar duration. The receipt retains the existing REAL-context dtype warning.
 The default event census was disabled (`null`), so this smoke establishes final
 carry finiteness rather than a pre-mask event or trajectory-fidelity qualification.
-The receipt is `proofs/evidence_18ed5b8e69/receipts/PORT32_cpu_smoke.json`.
+The receipt is `proofs/s1_port/receipts/PORT32_cpu_smoke.json`.
 
-The final gate seal is `proofs/evidence_18ed5b8e69/receipts/QUALIFICATION.json`. Required shared
+The final gate seal is `proofs/s1_port/receipts/QUALIFICATION.json`. Required shared
 consumers cover 252 cases: 251 executed passes and one previously qualified CAM
 pass reused after exact program and all 80 constants matched. A clean tracked
 archive passed 19 portability checks and 21 CLI checks; all 526 archived source

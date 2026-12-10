@@ -2,12 +2,12 @@
  "source_path": "docs/release/img/identity_curves_wn3.json",
  "content": {
   "cases": {
-   "0227": "~/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/d6_24h",
-   "0502": "~/wrf_validation/run-evidence/W9/finalb_r3/20260502_18z_a1/d6_24h",
-   "0614": "~/wrf_validation/run-evidence/W9/finalb_r3/20260614_18z_a1/d6_24h",
-   "0220": "~/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/d6_24h",
-   "0608": "~/wrf_validation/run-evidence/W9/finalb_r3/20260608_18z_a1/d6_24h",
-   "0120": "~/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/d6_24h"
+   "0227": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/d6_24h",
+   "0502": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260502_18z_a1/d6_24h",
+   "0614": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260614_18z_a1/d6_24h",
+   "0220": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/d6_24h",
+   "0608": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260608_18z_a1/d6_24h",
+   "0120": "~/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/d6_24h"
   },
   "fields": {
    "T2": {

@@ -6,7 +6,7 @@
 | Goddard radiation, LW/SW 5 | Exact-equator climatology reads profile 11 outside the 10-profile table (`:2491`) | Exact-equator input is refused before forecasting. |
 | Stochastic SPPT/SPP/RAND Gaussian patterns | A length scale far above the domain size underflows the REAL normalization `ZGAMMAN` (`dyn_em/module_stoch.F:739-768`); coefficients become NaN and the clipped pattern is the constant +cutoff | The port's spectral setup refuses the configuration at initialization; `gpuwrf ens prepare` refuses it before writing members. |
 
-[Source hashes, reproduction and measured sensitivity](../proofs/evidence_1ad8632eed/UPSTREAM_WRF_BUGS.md).
+Source hashes, reproduction and measured sensitivity.
 
 ## NUDAPT frontal-area direction reads undefined output winds
 

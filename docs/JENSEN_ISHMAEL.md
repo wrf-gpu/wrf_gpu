@@ -10,7 +10,7 @@ through its original public wrapper. The literal REAL4/REAL8 port matches all
 steps evolve the ice habits and exercise 245 nonzero REAL4 aggregation mass
 transfers, compared with zero on the first step. The compiler-defined zero
 initialization reference and alternate initialization give identical public
-outputs. See `proofs/evidence_96c1ce07ed/jensen55/UPSTREAM_WRF_BUGS.md`.
+outputs. See `proofs/s2_mpmore/jensen55/UPSTREAM_WRF_BUGS.md`.
 
 The compiled arithmetic has known rounding deviations that fall outside the
 spread produced by small input-rounding and fused multiply-add changes in the

@@ -31,11 +31,11 @@
   "ref": "host CPU share of a GPU run: 1 busy dispatch thread + helpers on 4 pinned cores (estimate)"
  },
  "prod": {
-  "bench_json": "<USER_HOME>/wrf_validation/run-evidence/FINALb/bench/finalb_s1/bench.json",
+  "bench_json": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/bench.json",
   "whole_run_arm": "extra24h",
   "whole_run_hours": 24,
-  "endpoint_receipt": "<USER_HOME>/wrf_validation/release-evidence/FINALb/prod_s1_publication_times.json",
-  "dmon": "<USER_HOME>/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/nvidia-smi.dmon.log"
+  "endpoint_receipt": "<USER_HOME>/wrf_gpu2_lanes/release-docs/FINALb/prod_s1_publication_times.json",
+  "dmon": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/nvidia-smi.dmon.log"
  },
  "wn3_solo": {
   "warm_s_per_simh": {
@@ -46,19 +46,19 @@
  },
  "wn3_arms": [
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n1",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n1",
    "tree": "dead7d004"
   },
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n2",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n2",
    "tree": "dead7d004"
   },
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n3",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n3",
    "tree": "dead7d004"
   },
   {
-   "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n4",
+   "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n4",
    "tree": "dead7d004"
   }
  ],
@@ -116,12 +116,12 @@
     "d03"
    ],
    "cases": {
-    "0227": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/d6_24h",
-    "0502": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260502_18z_a1/d6_24h",
-    "0614": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260614_18z_a1/d6_24h",
-    "0220": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/d6_24h",
-    "0608": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260608_18z_a1/d6_24h",
-    "0120": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/d6_24h"
+    "0227": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/d6_24h",
+    "0502": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260502_18z_a1/d6_24h",
+    "0614": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260614_18z_a1/d6_24h",
+    "0220": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/d6_24h",
+    "0608": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260608_18z_a1/d6_24h",
+    "0120": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/d6_24h"
    }
   },
   {
@@ -134,7 +134,7 @@
     "d02"
    ],
    "cases": {
-    "PROD": "<USER_HOME>/wrf_validation/release-evidence/FINALb/prod162"
+    "PROD": "<USER_HOME>/wrf_gpu2_lanes/release-docs/FINALb/prod162"
    }
   }
  ],
@@ -144,7 +144,7 @@
    "domain": "d03",
    "lead": 72,
    "cpu_dir": "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run",
-   "gpu_dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/wrfout",
+   "gpu_dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/wrfout",
    "footer": "FINAL-b dead7d004, Tenerife0227 d03; originalCPU-WRF identical inputs"
   }
  ],
@@ -153,12 +153,12 @@
    "name": "points_d03",
    "domain": "d03",
    "cpu_dir": "<DATA_ROOT>/server/work/src/alisios/wrf_gen/wg_20260227_18z_a1/run/run",
-   "gpu_dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/wrfout",
+   "gpu_dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/wrfout",
    "footer": "FINAL-b dead7d004, Tenerife0227 d03; originalCPU-WRF identical inputs"
   }
  ],
  "b200": {
-  "arm_dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r4w_n4",
+  "arm_dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n4",
   "sat_n": 4,
   "case_vram_gib": 4.41796875,
   "rtx_board_w": 296.8965517241379,
@@ -166,12 +166,12 @@
   "tree": "dead7d004"
  },
  "gate_d6_dirs": [
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/d6_24h",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260502_18z_a1/d6_24h",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260614_18z_a1/d6_24h",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/d6_24h",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260608_18z_a1/d6_24h",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/d6_24h"
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/d6_24h",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260502_18z_a1/d6_24h",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260614_18z_a1/d6_24h",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/d6_24h",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260608_18z_a1/d6_24h",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/d6_24h"
  ],
  "manual": {
   "TREE": "dead7d004",
@@ -186,53 +186,53 @@
   "OUTPUT_INTEGRITY_STATUS": "[disclosed exceptions](docs/release/VALIDATION.md#wn3-output-integrity) (raw FAIL retained)"
  },
  "output_integrity_jsons": [
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/integrity_24h.json",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260502_18z_a1/integrity_24h.json",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260614_18z_a1/integrity_24h.json",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/integrity_24h.json",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260608_18z_a1/integrity_24h.json",
-  "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/integrity_24h.json"
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/integrity_24h.json",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260502_18z_a1/integrity_24h.json",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260614_18z_a1/integrity_24h.json",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/integrity_24h.json",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260608_18z_a1/integrity_24h.json",
+  "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/integrity_24h.json"
  ],
  "output_integrity_approvals": [
   {
-   "report": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260227_18z_a1/integrity_24h.json",
-   "exception": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_exception_20260227_18z_a1.json",
+   "report": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260227_18z_a1/integrity_24h.json",
+   "exception": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_exception_20260227_18z_a1.json",
    "approval_reference": "2026-10-04T12:25:19Z",
-   "delivery_note": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_approval_20260227_18z_a1.md"
+   "delivery_note": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_approval_20260227_18z_a1.md"
   },
   {
-   "report": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260502_18z_a1/integrity_24h.json",
-   "exception": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_exception_20260502_18z_a1.json",
+   "report": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260502_18z_a1/integrity_24h.json",
+   "exception": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_exception_20260502_18z_a1.json",
    "approval_reference": "2026-10-04T12:25:19Z",
-   "delivery_note": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_approval_20260502_18z_a1.md"
+   "delivery_note": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_approval_20260502_18z_a1.md"
   },
   {
-   "report": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260614_18z_a1/integrity_24h.json",
-   "exception": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_exception_20260614_18z_a1.json",
+   "report": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260614_18z_a1/integrity_24h.json",
+   "exception": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_exception_20260614_18z_a1.json",
    "approval_reference": "2026-10-04T12:25:19Z",
-   "delivery_note": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_approval_20260614_18z_a1.md"
+   "delivery_note": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_approval_20260614_18z_a1.md"
   },
   {
-   "report": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260220_18z_a1/integrity_24h.json",
-   "exception": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_exception_20260220_18z_a1.json",
+   "report": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260220_18z_a1/integrity_24h.json",
+   "exception": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_exception_20260220_18z_a1.json",
    "approval_reference": "2026-10-04T12:25:19Z",
-   "delivery_note": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_approval_20260220_18z_a1.md"
+   "delivery_note": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_approval_20260220_18z_a1.md"
   },
   {
-   "report": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260608_18z_a1/integrity_24h.json",
-   "exception": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_exception_20260608_18z_a1.json",
+   "report": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260608_18z_a1/integrity_24h.json",
+   "exception": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_exception_20260608_18z_a1.json",
    "approval_reference": "2026-10-04T12:25:19Z",
-   "delivery_note": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_approval_20260608_18z_a1.md"
+   "delivery_note": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_approval_20260608_18z_a1.md"
   },
   {
-   "report": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3/20260120_18z_a1/integrity_24h.json",
-   "exception": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_exception_20260120_18z_a1.json",
+   "report": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3/20260120_18z_a1/integrity_24h.json",
+   "exception": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_exception_20260120_18z_a1.json",
    "approval_reference": "2026-10-04T12:25:19Z",
-   "delivery_note": "<USER_HOME>/wrf_validation/release-evidence/RD34/release_approval_20260120_18z_a1.md"
+   "delivery_note": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/release_approval_20260120_18z_a1.md"
   }
  ],
  "production_batch": {
-  "dir": "<USER_HOME>/wrf_validation/run-evidence/W9/finalb_r3"
+  "dir": "<USER_HOME>/wrf_gpu2_lanes/wn3/W9/finalb_r3"
  },
  "publication_wn3_lead_h": 24,
  "_publication_decision": "manager2026-10-04T12:01:52Z priority: all6 24h gate before release;72h reporting/deliveries may follow"

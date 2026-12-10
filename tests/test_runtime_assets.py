@@ -159,7 +159,7 @@ def test_assets_cli_lists_every_table():
     assert rc.returncode == 0, rc.stderr
     assert sum(" repo " in line for line in rc.stdout.splitlines()) == len(assets.manifest()["assets"])
     assert json.loads((ROOT / "src/gpuwrf/assets_manifest.json").read_text())["url_template"].startswith(
-        "https://github.com/wrf-gpu/wrf_gpu/releases/download/v{version}/")
+        "https://github.com/science-to-gpu/wrf_gpu/releases/download/v{version}/")
 
 
 def test_onboarding_container_builds_the_wheel_with_every_bundle_file():

@@ -1,5 +1,5 @@
 {
- "source_path": "~/wrf_validation/run-evidence/W9/finalb_r4w_n4/20260227_18z_a1",
+ "source_path": "~/wrf_gpu2_lanes/wn3/W9/finalb_r4w_n4/20260227_18z_a1",
  "schema": "gpuwrf-parallel-case-v1",
  "tag": null,
  "name": "20260227_18z_a1",

@@ -337,7 +337,7 @@
   "new_GPU_arms": 0,
   "product_changes": 0,
   "provenance": {
-    "artifact:physics-kernels/BP83/ROOFLINE_RC3.json": "ddd5a79106027313e95b0b752c5eaf2f42e874e9b327814edcb2114fd1c52590",
+    "artifact:b-phys/BP83/ROOFLINE_RC3.json": "ddd5a79106027313e95b0b752c5eaf2f42e874e9b327814edcb2114fd1c52590",
     "artifact:compile/v032/whole_run_anatomy.json": "29f65d332e4ef93450735c245b289bac198900f39a999fe84f28c8e2a7b6cfb8"
   }
 }

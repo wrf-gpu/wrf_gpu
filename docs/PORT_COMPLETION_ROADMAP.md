@@ -6,7 +6,7 @@
 > port, support-matrix expansion, or other item in this document may run in parallel or consume an
 > agent sprint before then. After that release, this inventory may inform the following version
 > only through a fresh explicit roadmap/contract decision; it does not auto-resume. Performance
-> work on already operational schemes remains governed by `evidence-ec7e3664fb43`.
+> work on already operational schemes remains governed by `.agent/decisions/V0250-ROADMAP.md`.
 
 **Historical/future goal (formerly "v0.24 and beyond"): make the support matrix all-green.**
 This is an inventory, not a current execution plan. v0.23.4 closes the
@@ -245,11 +245,11 @@ non-RK3 `rk_order`, and higher `w_damping` variants — each a bounded dycore ta
 
 | Capability | Switch | Status | To close |
 |---|---|---|---|
-| Digital-filter init (DFI) | `dfi_opt` | 🟡 DFL/DDFI/TDFI (`dfi_opt=1/2/3`) single-domain, CPU-oracle-qualified (evidence-b061767413, evidence-dfefd2b17c) | GPU qualification; nested DFI; `dfi_savehydmeteors=1` |
-| Grid / analysis nudging (FDDA) | `grid_fdda=1` | 🟡 implemented, CPU-oracle-qualified (v0.4.0 lane evidence-d72b560b65); GPU/coupled-forecast qualification pending | GPU smoke + nudged hindcast vs CPU-WRF |
+| Digital-filter init (DFI) | `dfi_opt` | 🟡 DFL/DDFI/TDFI (`dfi_opt=1/2/3`) single-domain, CPU-oracle-qualified (o2-dfi, s1-dfi12) | GPU qualification; nested DFI; `dfi_savehydmeteors=1` |
+| Grid / analysis nudging (FDDA) | `grid_fdda=1` | 🟡 implemented, CPU-oracle-qualified (v0.4.0 lane o2-fdda); GPU/coupled-forecast qualification pending | GPU smoke + nudged hindcast vs CPU-WRF |
 | Observation nudging | `obs_nudge_opt=1` | 🟡 root domain, MYNN PBL/SFCLAY; CPU-oracle-qualified reader/error/profile/source chain, resident cadence and restart | GPU/coupled-forecast qualification pending; other PBL/SFCLAY and rotated latitude/longitude maps |
 | Surface analysis nudging | `grid_sfdda` | ⚫ out-of-scope | surface FDDA |
-| Spectral nudging | `grid_fdda=2` | 🟡 implemented, CPU-oracle-qualified (v0.4.0 lane evidence-b89fa86e57); GPU/coupled-forecast qualification pending | [Spectral FDDA](spectral_nudging.md); GPU smoke + nudged hindcast vs CPU-WRF |
+| Spectral nudging | `grid_fdda=2` | 🟡 implemented, CPU-oracle-qualified (v0.4.0 lane s1-specnudge); GPU/coupled-forecast qualification pending | [Spectral FDDA](spectral_nudging.md); GPU smoke + nudged hindcast vs CPU-WRF |
 
 Today only **lateral-boundary relaxation** is implemented (the operational forcing path).
 
@@ -261,7 +261,7 @@ plausibly **v1.0** boundaries). All fail closed with a named reason and a disabl
 | Subsystem | Switch(es) | Note |
 |---|---|---|
 | Urban canopy — single-layer UCM + LCZ/NUDAPT/AHE | `sf_urban_physics=1`, `use_wudapt_lcz=1`, `distributed_ahe_opt=1/2` | ✅ implemented v0.4.0 with Noah-MP; LCZ51–61 and zero-initialized pristine NUDAPT caller; CPU-oracle-qualified, GPU/coupled qualification pending; [input definitions and limits](urban_lcz.md) |
-| Urban canopy — BEP / BEM | `sf_urban_physics=2/3` | ✅ implemented v0.4.0 with Noah-MP4, YSU1/BouLac8, SF1 and RRTMG4/4; [CPU-oracle-qualified full driver and urban PBL](../proofs/v040/urban_bep_bem/README.md), restart and CPU coupled smoke; GPU/coupled-forecast qualification pending; MYJURB/LCZ/NUDAPT refused; v0.4.1: rooftop PV and green roofs (BEP+BEM) [pristine-oracle-qualified](../proofs/evidence_03514a3b0d/README.md), no coupled-forecast comparison |
+| Urban canopy — BEP / BEM | `sf_urban_physics=2/3` | ✅ implemented v0.4.0 with Noah-MP4, YSU1/BouLac8, SF1 and RRTMG4/4; [CPU-oracle-qualified full driver and urban PBL](../proofs/v040/urban_bep_bem/README.md), restart and CPU coupled smoke; GPU/coupled-forecast qualification pending; MYJURB/LCZ/NUDAPT refused; v0.4.1: rooftop PV and green roofs (BEP+BEM) pristine-oracle-qualified, no coupled-forecast comparison |
 | Lake model | `sf_lake_physics=1` | 🟡 reference-only (v0.23 oracle staged) |
 | WRF-Chem (coupled chemistry/aerosols) | `chem_opt` | large coupled subsystem |
 | WRF-Fire (SFIRE) | `ifire` | coupled fire-spread |

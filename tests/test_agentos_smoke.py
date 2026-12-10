@@ -6,7 +6,17 @@ import sys
 from pathlib import Path
 
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
+_HAS_PRIVATE_AGENTOS = (
+    (ROOT / "PROJECT_CONSTITUTION.md").is_file()
+    and (ROOT / ".agent" / "skills").is_dir()
+)
+pytestmark = pytest.mark.skipif(
+    not _HAS_PRIVATE_AGENTOS,
+    reason="private development AgentOS files omitted from public tree",
+)
 
 
 def test_validate_agentos_passes() -> None:

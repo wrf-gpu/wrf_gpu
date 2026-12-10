@@ -55,7 +55,7 @@ case. Most fields stayed within their limits for all 72 hours. Accumulated rain 
 cloud-ice fields went over their limits late in some runs; most of these late differences are about as
 large as those between two CPU-WRF runs started from slightly different conditions, which points to the
 chaotic growth of tiny differences. Every hour of every run is plotted, failures included.</p>
-<div class="card-grid"><a class="card" href="release/evidence/v033/final_w3/index.html"><div class="card-title">All 72-hour comparison plots</div><div class="card-desc">Hourly error curves, bias, spatial spread and cross-case summaries for every v0.3.3 run.</div></a>
+<div class="card-grid"><a class="card" href="https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz"><div class="card-title">All 72-hour comparison plots</div><div class="card-desc">Hourly error curves, bias, spatial spread and cross-case summaries for every v0.3.3 run.</div></a>
 <a class="card" href="release/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md"><div class="card-title">Technical appendix</div><div class="card-desc">Every field that exceeded a limit, with the rules used to judge it.</div></a></div>
 <h2 id="result">Earlier result: v0.3.0 release gate</h2>
 <div class="admon measured">
@@ -154,5 +154,5 @@ against itself. No masking, clamps, or <code>nan_to_num</code>.</p>
   --asset-dir  docs/assets/&lt;case&gt;/identity_proof</code></pre>
 <p>Every claim on this page has a proof object under <code>proofs/</code> in the repository, and
 the equivalence demo (<code>scripts/equivalence_demo.py</code>) and reproducibility harness
-(<code>scripts/verify_reproducibility.sh</code>) run on CPU. See also <code>docs/VALIDATION.md</code>
+(<code>scripts/verify_reproducibility.sh</code>, running 2 Thompson moist-column checks — closure at the unchanged 0.1% limit where WRF 4.7.1 closes and total-residual parity against stored pristine WRF 4.7.1's 2.63% rain-limiter residual on the original extreme column, with no per-field check shown as green — plus 6 WRF-oracle CPU savepoint proofs after <code>pip install -e ".[dev]"</code> and fetching the three pinned Thompson release assets with <code>PYTHONPATH="$PWD/src" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz</code>; classic RRTM LW requires a pristine WRF checkout) run on CPU. See also <code>docs/VALIDATION.md</code>
 and <code>docs/REPRODUCIBILITY.md</code>.</p>

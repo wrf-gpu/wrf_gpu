@@ -14,6 +14,8 @@ here.  Divergence-damping pressure memory is applied per WRF lines 548-567:
 
 from __future__ import annotations
 
+import os
+
 import jax
 import jax.numpy as jnp
 
@@ -24,6 +26,12 @@ from gpuwrf.dynamics.core.small_step_prep import SmallStepPrepState
 # WRF EM default external/internal divergence damping coefficient
 # (``namelist smdiv``; WRF Registry default ``0.1``).
 WRF_SMDIV_DEFAULT = 0.1
+
+# GPUWRF_CALC_P_RHO_STEP0_TSAVE (v0.6.2 N1, default ON; =0 restores v0.6.1
+# prep.theta_1; resolved at import): WRF solve_em.F:1109-1116 passes
+# ``grid%t_save`` (stage-entry theta perturbation) as the 6th argument to
+# ``calc_p_rho(..., step=0)``, not ``grid%t_1`` (step-start theta).
+_STEP0_TSAVE = os.environ.get("GPUWRF_CALC_P_RHO_STEP0_TSAVE", "1") != "0"
 
 
 @jax.tree_util.register_pytree_node_class
@@ -122,14 +130,15 @@ def calc_p_rho_wrf(
     if not bool(non_hydrostatic):
         raise NotImplementedError("F7.A implements the nonhydrostatic calc_p_rho path only")
 
-    # WRF solve_em.F:2628-2635 passes ``grid%muts`` (the full small-step total
-    # dry mass) as the ``Mut`` denominator into calc_p_rho, NOT ``grid%mut``.
+    # WRF solve_em.F:1109-1116 passes ``grid%t_save`` (stage theta) as the 6th
+    # argument (``t_1`` formal parameter) and ``grid%muts`` (full small-step
+    # total dry mass) as ``Mut`` into calc_p_rho(..., 0).
     al, p = _calc_al_p(
         mu_work=prep.mu_work,
         muts_total=prep.muts,
         ph_work=prep.ph_work,
         theta_work=prep.theta_work,
-        theta_1=prep.theta_1,
+        theta_1=prep.t_save if _STEP0_TSAVE else prep.theta_1,
         c2a=prep.c2a,
         alt=prep.alt,
         c1h=prep.c1h,

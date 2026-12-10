@@ -196,10 +196,10 @@ observations in 0.041 s. This repeats warm cached weather and uses an invented
 50 km correlation length; it is a component cost proxy for an hourly 72-hour
 case. Actual full 72-hour real-MSG scoring wall time remains unmeasured. It
 does not establish a forecast or optimizer speedup. Source-bound receipts,
-scope and checks are in `proofs/evidence_378042ff75/GATE.json`.
+scope and checks are in `proofs/v45_cloudscore/GATE.json`.
 
 The current admission rule is recorded in
-`proofs/evidence_378042ff75/CORRELATION_GATE.json`. Earlier scorer and rebase receipts
+`proofs/v45_cloudscore/CORRELATION_GATE.json`. Earlier scorer and rebase receipts
 remain immutable history. The rebase receipt's native-positive check established
 memory capacity only and is superseded for statistical admission by P1.5.
 Superobservations remain the default; there is no automatic native fallback.

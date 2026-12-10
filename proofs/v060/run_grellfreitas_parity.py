@@ -278,7 +278,7 @@ def main() -> int:
     if report["failures"]:
         for failure in report["failures"][:20]:
             print(f"  {failure}")
-    if args.fail_on_parity_fail and report["verdict"] != "PASS":
+    if report["verdict"] != "PASS":
         return 1
     return 0
 

@@ -1,6 +1,6 @@
 {
- "source_path": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
- "benchmark_receipt": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
+ "source_path": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
+ "benchmark_receipt": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
  "src_tree": "7a353f10ac1fc49f111a8f3504f12e12a7a16643",
  "arm": "extra24h",
  "hours": 24,

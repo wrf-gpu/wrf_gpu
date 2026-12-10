@@ -113,8 +113,8 @@ Its `iofields_filename` can request existing Registry fields:
 For exact `*_RAD` comparison, an instrumented original WRF caller is needed
 after cloud mediation. Standard condensate history is context only. Source,
 field metadata, oracle scope and cost limits are in the merged
-[RADDIAG report](../proofs/evidence_ee487388d0/RADDIAG.md),
-[CPU receipt](../proofs/evidence_ee487388d0/CPU_RECEIPT.json) and
-[GPU receipt](../proofs/evidence_ee487388d0/GPU_RECEIPT.json).
+RADDIAG report,
+CPU receipt and
+GPU receipt.
 
 Return to [Tune WRF for your region](regional_optimization.md).

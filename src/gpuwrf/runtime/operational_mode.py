@@ -81,7 +81,12 @@ from gpuwrf.coupling.boundary_apply import (
     tangential_bdy_work_target_v,
     _full_ring_target_from_leaf,
 )
-from gpuwrf.coupling.root_spec_walk import root_walk_rates
+from gpuwrf.coupling.root_spec_walk import (
+    _ROOT_SPEC_COUPLED_E3,
+    root_walk_rates,
+    root_walk_relax,
+    root_walk_spec_final,
+)
 from gpuwrf.coupling.physics_couplers import (
     dudhia_sw_theta_tendency,
     gsfc_sw_theta_tendency,
@@ -3703,6 +3708,95 @@ def _refresh_grid_p_from_finished(next_state: State, prep: SmallStepPrepState, n
     )
 
 
+# GPUWRF_POST_MP_PRESSURE_REFRESH (v0.6.2 D1, FA-C2-D1, default ON; =0 restores
+# v0.6.1 behaviour; resolved at import): WRF re-diagnoses grid%p/al with
+# calc_p_rho_phi AFTER moist_physics_finish_em (solve_em.F:4185-4204, interior
+# ids+sz..ide-1-sz or full x when periodic_x, jds+sz..jde-1-sz; sz=spec_zone on
+# specified or nested domains, 0 otherwise).  RK1 of the next step (rk_tendency
+# horizontal PGF, pg_buoy_w, small_step_prep), phy_prep and history P read that
+# carried pressure.
+_POST_MP_PRESSURE_REFRESH = os.environ.get("GPUWRF_POST_MP_PRESSURE_REFRESH", "1") != "0"
+
+
+def _post_mp_pressure_interior_mask(
+    namelist: OperationalNamelist, ny: int, nx: int
+) -> jax.Array | None:
+    """WRF ``solve_em.F:4185-4193`` interior mask for post-MP ``calc_p_rho_phi``."""
+    sz = _microphysics_spec_zone(namelist)
+    if sz <= 0:
+        return None
+    periodic_x, _, _ = _acoustic_lateral_bc_flags(namelist)
+    periodic_x = bool(
+        periodic_x
+        or getattr(namelist, "periodic_x", False)
+        or getattr(getattr(namelist, "grid", None), "bc", None) is not None
+        and getattr(namelist.grid.bc, "periodic_x", False)
+    )
+    rows = jnp.arange(ny)
+    y_mask = (rows >= sz) & (rows < ny - sz)
+    if periodic_x:
+        return jnp.broadcast_to(y_mask[:, None], (ny, nx))
+    cols = jnp.arange(nx)
+    x_mask = (cols >= sz) & (cols < nx - sz)
+    return y_mask[:, None] & x_mask[None, :]
+
+
+def _refresh_grid_p_after_microphysics(
+    state: State,
+    base_state: BaseState,
+    namelist: OperationalNamelist,
+    *,
+    muts: jax.Array | None = None,
+) -> State:
+    """WRF ``calc_p_rho_phi`` after microphysics (``solve_em.F:4185-4204``).
+
+    Re-diagnoses carried ``p``/``p_total``/``p_perturbation`` on the WRF
+    interior mask (excluding ``spec_zone`` on specified/nested domains; full x
+    when ``periodic_x``), leaving the spec zone bitwise untouched.  Accepts
+    ``muts`` (``carry.muts``) solely as an H1 seam parameter; it is currently
+    discarded because ``diagnose_pressure_al_alt`` forms ``mub + mu`` as
+    before.
+    """
+    del muts  # seam for H1 carried-EOS (diagnose_pressure_al_alt currently forms mub+mu)
+    _keep_base = (
+        is_mixed_perturb_fp32_mode(namelist.acoustic_precision_mode)
+        or os.environ.get("GPUWRF_DYN_RK_FP32", "0") == "1"
+    )
+    if _keep_base:
+        base = base_state
+    else:
+        base = BaseState(
+            pb=base_state.pb,
+            phb=state.ph_total - state.ph_perturbation,
+            mub=base_state.mub,
+            t0=base_state.t0,
+            theta_base=base_state.theta_base,
+            alb=base_state.alb,
+        )
+    p_pert, _al, _alt = diagnose_pressure_al_alt(
+        state, base, namelist.metrics, hypsometric_opt=int(namelist.hypsometric_opt)
+    )
+    p_pert = p_pert.astype(state.p_perturbation.dtype)
+    if _keep_base:
+        p_total = (
+            jnp.asarray(base_state.pb, dtype=state.p_total.dtype)
+            + p_pert.astype(state.p_total.dtype)
+        )
+    else:
+        p_base = state.p_total - state.p_perturbation
+        p_total = p_base + p_pert.astype(state.p_total.dtype)
+    ny, nx = (int(n) for n in state.theta.shape[-2:])
+    interior = _post_mp_pressure_interior_mask(namelist, ny, nx)
+    if interior is not None:
+        mask3 = interior[None, :, :]
+        p_pert = jnp.where(mask3, p_pert, state.p_perturbation)
+        p_total = jnp.where(mask3, p_total, state.p_total)
+        p_out = jnp.where(mask3, p_total, state.p)
+    else:
+        p_out = p_total
+    return state.replace(p=p_out, p_total=p_total, p_perturbation=p_pert)
+
+
 def _carry_from_finished_stage(
     carry: OperationalCarry,
     prep: SmallStepPrepState,
@@ -4304,6 +4398,12 @@ def _root_spec_walk_active(namelist: OperationalNamelist) -> bool:
     )
 
 
+def _root_spec_e3_active(namelist: OperationalNamelist) -> bool:
+    """Static gate for E3 (coupled d01 boundary): active ONLY with E1=walk and GPUWRF_ROOT_SPEC_COUPLED_E3!=0."""
+
+    return bool(_ROOT_SPEC_COUPLED_E3 and _root_spec_walk_active(namelist))
+
+
 def _nested_frozen_wrf_boundary_active(namelist: OperationalNamelist) -> bool:
     """Static gate for the coherent v0.23.4 live-child boundary bundle."""
 
@@ -4429,9 +4529,9 @@ def _specified_bdy_relax(
 
     if lead_seconds is None or not _specified_bdy_cadence_active(namelist):
         return None
-    return specified_relax_dry_tendencies(
-        reference,
-        lead_seconds,
+    relax = root_walk_relax if _root_spec_e3_active(namelist) else specified_relax_dry_tendencies
+    return relax(  # v0.6.2 E3 (coupled d01 boundary): relax toward COUPLED wrfbdy records under walk
+        reference, lead_seconds,
         namelist.metrics,
         float(namelist.dt_s),
         namelist.boundary_config,
@@ -11455,6 +11555,15 @@ def _physics_boundary_step_in_window(
         else:
             next_state = _apply_post_rk_microphysics(
                 next_state, namelist, **nssl_kwargs)
+        if (
+            _POST_MP_PRESSURE_REFRESH
+            and carry.base_state is not None
+            and bool(namelist.run_physics)
+            and int(namelist.mp_physics) != 0
+        ):
+            next_state = _refresh_grid_p_after_microphysics(
+                next_state, carry.base_state, namelist, muts=carry.muts
+            )
         carry = carry.replace(state=next_state)
         if carry.h_diabatic is not None:
             # moist_physics_finish_em (use_theta_m=1): h_diabatic*dt is exactly the
@@ -11497,10 +11606,8 @@ def _physics_boundary_step_in_window(
         pre_bdry_u = next_state.u
         pre_bdry_v = next_state.v
     if bool(namelist.run_boundary):
-        # WRF cadence: in-loop pins + frozen RK1 relax own the dry boundary band.
-        # Released specified/replay paths retain their ring-0 end sync.  The
-        # exact live-nest candidate performs no dry end-step overwrite and only
-        # consumes the coupled moist/scalar records (WRF never forces p'/pb).
+        # WRF cadence: in-loop pins + frozen RK1 relax own the dry boundary band; released specified/replay paths
+        # keep their ring-0 end sync, the live-nest candidate only consumes coupled moist/scalar records (no p'/pb).
         bounded = apply_lateral_boundaries(
             next_state, boundary_lead_seconds, float(namelist.dt_s), namelist.boundary_config, namelist.metrics,
             dry_spec_only=(
@@ -11514,6 +11621,8 @@ def _physics_boundary_step_in_window(
                 (root_scalar_flux["relaxed"], root_scalar_flux["flow"]) if root_scalar_flux else None
             ),
         )
+        if _root_spec_e3_active(namelist):  # v0.6.2 E3 (coupled d01 boundary): WRF spec_bdy_final of dry spec zone (no EOS)
+            bounded = root_walk_spec_final(bounded, next_state, boundary_lead_seconds, namelist.metrics, namelist.boundary_config)
         carry = carry.replace(census=observe_f2_state(
             carry.census, "pre_boundary_guard", bounded, step_index))
         carry = carry.replace(census=count_boundary_guards(carry.census, bounded))

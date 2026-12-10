@@ -45,8 +45,8 @@ or qualify a different dataset.
 The guard reads a string from an already-open input once per domain. It adds
 no timestep arithmetic, state leaf or device allocation by source inspection;
 host elapsed overhead and GPU speed/VRAM deltas are unmeasured [U]. The
-details are in the merged [LUTAB report](../proofs/evidence_877aafc0bb/LUTAB.md) and
-[receipt](../proofs/evidence_877aafc0bb/RECEIPT.json). See the
+details are in the merged LUTAB report and
+receipt. See the
 [Noah-MP option contract](noahmp-options.md) for the existing LCZ requirements.
 
 ## CPU-WRF comparison history

@@ -1,6 +1,6 @@
 # Public identity evidence inventory — v0.3.3 preparation
 
-**This source-dated candidate was held.** Current six Tenerife executions are `cf873d2152906e429a34e48ab5d850716c2bcb3d`; Monica and Swiss actually executed `b6b69175d916fdeff5833fc71c425d0ef5069514`. Numerical basis168 is linked by an explicit accepted BYTE/source bridge; executed labels are never replaced. [Current eight-arm bundle](evidence/v033/current_w3/index.html) covers1,485 domain-hours; strict0115rain/0408rain+graupel/0115stationWS10A-B failures remain. [Exact current evidence](CURRENT_W3_EVIDENCE.md). Every older gallery keeps its source/IC scope.
+**This source-dated candidate was held.** Current six Tenerife executions are `cf873d2152906e429a34e48ab5d850716c2bcb3d`; Monica and Swiss actually executed `b6b69175d916fdeff5833fc71c425d0ef5069514`. Numerical basis168 is linked by an explicit accepted BYTE/source bridge; executed labels are never replaced. [Current eight-arm bundle](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz) covers1,485 domain-hours; strict0115rain/0408rain+graupel/0115stationWS10A-B failures remain. [Exact current evidence](CURRENT_W3_EVIDENCE.md). Every older gallery keeps its source/IC scope.
 
 | Source group | Ready | Publication work / missing |
 |---|---|---|
@@ -33,7 +33,7 @@ uses cores 12/13, nice 19, JAX CPU and QUIET. Observed extraction peaks are
 458,740 KiB (three-nest) and 358,888 KiB (Monica); they are analysis RSS,
 not forecast admission sizes. Estimated refresh after frame readiness:
 5–10 minutes per case on the shared two cores [I]. Final model/scorer ETA
-belongs to review-ref-fa0b36a86f8f; it is not inferred from image-render timing.
+belongs to integrate/wn3; it is not inferred from image-render timing.
 
 ## Exact refresh commands
 

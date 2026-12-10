@@ -15,7 +15,7 @@ uses proof SHA `7a167497bcf5e644a396eb55e249fd0bdca97fcf3723d75e003373edfafbec20
 and sole critic SHA `389caff4964a154142774d61fe36c88403d95b42bc127c1ca23225973806a7ed`.
 Carry is explicit; CF executions are never renamed b6 executions.
 
-[All eight case galleries and primary-only summary](evidence/v033/current_w3/index.html)
+[All eight case galleries and primary-only summary](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz)
 provide PNG and HTML. Six × 73 × 3 + 73 × 2 + 25 × 1 = **1,485 domain-hours**.
 Variables: T2, PSFC, U10, V10, accumulated RAINNC and hourly increment,
 T, U, V, W, QVAPOR. Every native cell is used; complete operands must be

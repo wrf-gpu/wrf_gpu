@@ -163,11 +163,11 @@ not been established on a whole-root native executable. Internal cuts
 would add materialization/traffic and launches and require fresh native
 measurements; fixed-loop rewrites also require the same byte gate.
 
-C03 E41 disclosure/remedies belong to `evidence-ee6e2e8db7` by manager transfer.
+C03 E41 disclosure/remedies belong to `t-e41opt` by manager transfer.
 SF1/PBL numerical files retain their owners; they were not edited. Their retained failures are
 listed for complete disclosure, without claiming a fix or transferring
 runtime between similarly named fusions. MP40 bounded D6 passed, but its
-full comparison is INCOMPLETE: 12 CPU fields are missing. `evidence-940c5be611` owns
+full comparison is INCOMPLETE: 12 CPU fields are missing. `t-writer` owns
 that independent coverage issue.
 
 EO03, the initial whole-root CPU harness, reused a donated buffer and
@@ -176,12 +176,12 @@ logged; it is neither a candidate numerical failure nor a passing gate.
 
 ## Evidence
 
-Active inventory/maps are in `proofs/evidence_ee6e2e8db7_updates/c26_qnse/`; earlier sealed packets remain unchanged.
+Active inventory/maps are in `proofs/t_e41opt_updates/c26_qnse/`; earlier sealed packets remain unchanged.
 `INVENTORY.json` binds every producer gate and input manifest by SHA256.
 Producer `e41/pins` retain actual native executables and complete scans;
 the attribution maps bind those PINs, decompressed blobs and rich HLO.
 `SOURCE_MAPS.json` preserves the current compact attribution evidence;
-`proofs/evidence_ee6e2e8db7/CPU_NEUTRALITY.json` retains the original MP24/26 byte checks.
+`proofs/t_e41opt/CPU_NEUTRALITY.json` retains the original MP24/26 byte checks.
 Full maps reside at the exact paths recorded in the inventory and source maps,
 including `<DATA_ROOT>/wrf_gpu2/scratch/`. Producer artifacts were read-only.
 Separate firewall candidates and their pre-screen scratch have their own
@@ -196,7 +196,7 @@ remain FAIL. The new Lin fusion uses 392 B; its source stack includes
 `microphysics_lin.lin_run`, `_lin_update._conservation_and_update`,
 `microphysics_lin._process_block` and `_lin_graupel._graupel_block`.
 
-The earlier evidence-689a1c6733 C03 five-flag / D6 FAIL arm is historical evidence, preserved
+The earlier v-prep C03 five-flag / D6 FAIL arm is historical evidence, preserved
 unchanged in the original packet at commit `8c4ede6fc`, and under `historical_c03`
 in the successor inventory. It is not relabelled as passing. At that update, the inventory
 had 12 configurations and 38 flags; the MP18 update increased that to 14 receipts and 43 flags. No Lin/GSFC firewall is shipped.
@@ -205,10 +205,10 @@ had 12 configurations and 38 flags; the MP18 update increased that to 14 receipt
 GSFC shortwave `ra_sw_gsfc._deledd` / `_sagpol`, not Eta surface code. The
 exact rich-HLO body census attributes 1,979/2,095; 1,842/1,933; 964/1,103;
 964/1,103; and 1,652/1,723 instructions to `ra_sw_gsfc.py`. These counts
-are static source attribution, not runtime weights. `proofs/evidence_ee6e2e8db7_updates/c03_final/SOURCE_FAMILIES.json`
+are static source attribution, not runtime weights. `proofs/t_e41opt_updates/c03_final/SOURCE_FAMILIES.json`
 binds the complete body census to the retained blob and rich-HLO SHA.
 
-The separate MP24/26 output-firewall branch `evidence-8acf703656e0` (`c4c9ddb65`)
+The separate MP24/26 output-firewall branch `lane/t-e41opt-firewall` (`c4c9ddb65`)
 has 322/322 CPU caller results BYTE and exact Swiss/PROD default identities,
 but remains NOT ADMITTED pending captured-target native STACK clearance and
 the next actual MP24/MP26 GPU arms. It is not part of this disclosure update.
@@ -243,16 +243,16 @@ The C02/MP28 update brought the inventory to 16 source/selector receipts and 53 
 No SF1/PBL numerical code was edited. No E41 waiver or runtime-cost
 claim follows from source attribution, and no firewall is shipped.
 
-evidence-689a1c6733 C13 and C19 reuse these exact MP18+CU5 and MP28 native receipts,
+V-prep C13 and C19 reuse these exact MP18+CU5 and MP28 native receipts,
 respectively. Their own matched original CPU-WRF rescoring is also
 INCOMPLETE over 25 frames with no bounded failures or nonfinite values.
-`proofs/evidence_ee6e2e8db7_updates/c02_mp28/ALIAS_RECEIPTS.json` binds both reuse decisions and D6 reports. They
+`proofs/t_e41opt_updates/c02_mp28/ALIAS_RECEIPTS.json` binds both reuse decisions and D6 reports. They
 retain the corresponding E41 FAILs and add no new native realization
 or duplicated flags to the count above.
 
 ## Separate MP24 firewall pre-screen disposition
 
-The separate `evidence-8acf703656e0` candidate is NOT ADMITTED. Its
+The separate `lane/t-e41opt-firewall` candidate is NOT ADMITTED. Its
 captured-RTX-target CPU native pre-screen reproduced baseline STACK
 1,216 B, then measured candidate STACK 9,616 B and 20 nonleaf-over-1k
 findings. Cold compile elapsed was 237.250 s versus 740.405 s; native
@@ -263,7 +263,7 @@ replay: the paired control used captured CAM options with autotune zero.
 Semantic options were byte-equal after removing two private path fields.
 
 The negative packet is retained only on that candidate branch at
-`39abddfd4`, in `proofs/evidence_ee6e2e8db7_firewall/native_prescreen/`. No GPU arm
+`39abddfd4`, in `proofs/t_e41opt_firewall/native_prescreen/`. No GPU arm
 was queued and no MP26 native arm was spent on this failed combined
 candidate. Its caches and detached snapshot were cleaned after E41.
 The separate C03 Lin/GSFC candidate remains CPU-neutrality-only and
@@ -358,7 +358,7 @@ not isolated: the coupling graphs differ and no radar-only native A/B
 was measured. `gs_a.py`, `gs_b.py`, `gs_c.py`, `mathfun.py` and
 `diagnostics.py` are byte-identical between the old and new sources.
 Static source counts are not runtime weights or a speed/memory ratio.
-`proofs/evidence_ee6e2e8db7_updates/nssl_round3/STACK_COMPARISON.json` seals the complete census and byte proof.
+`proofs/t_e41opt_updates/nssl_round3/STACK_COMPARISON.json` seals the complete census and byte proof.
 
 The NSSL round3 update covered 22 source/selector receipts, 77 flagged fusions and
 three nonleaf callee findings (the latter remain the earlier C15 arm).
@@ -367,7 +367,7 @@ for this disclosure. No remedy or firewall is admitted.
 
 ## C26 QNSE actual native resources
 
-The reviewed `evidence-28cd60c2b8` packet is `17943b8b2`; the actual paid GPU
+The reviewed `t-qnsecompile` packet is `17943b8b2`; the actual paid GPU
 source is `4dba72ce4`, with the entire model tree byte-identical between
 them. C26 has full original CPU-WRF D6 PASS over 25 frames, 62 bounded
 fields and 360 fields in the complete CPU inventory: zero bounded

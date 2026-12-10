@@ -1,6 +1,6 @@
 {
   "source_artifact": "V31/sweep/summary.json",
-  "owner_lane": "release operator",
+  "owner_lane": "wn3",
   "source_sha256": "4f6f7c7ba4f3a0befaf969dd38ee6d149c40d7c4df824f11d5c18812b4874e36",
   "hours": 6,
   "cpu_reference_s_per_case_hour": 123.4,

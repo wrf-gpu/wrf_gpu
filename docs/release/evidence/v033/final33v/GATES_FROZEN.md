@@ -1,9 +1,9 @@
-# FINAL33V release gates — FROZEN by evidence-f94e629c68 (2026-10-07 ~01:10Z, before any final-tree frame; integrate 01:03:06Z list, corrected)
+# FINAL33V release gates — FROZEN by mass-opus (2026-10-07 ~01:10Z, before any final-tree frame; integrate 01:03:06Z list, corrected)
 Final arms: V0227 / V0408 / V0115, WN3 3-nest 72 h cold, FAST_PATH_DEFAULTS only (18-key DELTA incl. PLUME_CLOUD_BASE, SHSM_FLOORS,
 TKEPROD_UP, ELH_BUDGET, RHOSFC_WRF, CONDENSATION_WRF + D1/D2/D3), full wrfout; truth = CPU-WRF R (wg_<case>_a1). E200 first: finite +
 219/219 frames per case or NO verdict. Every gate below is binding unless marked (disclosed).
 P0 PRECONDITION (before the GPU claim): step-1 MATCHED + step-2 MATCHED-2 (STEP1 1eee56e4 + STEP2 363639e8) on d01 AND d02 for the
-   product key set on the final source (dynamics-core harness, OFF identity included) + evidence-f94e629c68 independent read (mo_matched_read{,2}.py).
+   product key set on the final source (b-core harness, OFF identity included) + mass-opus independent read (mo_matched_read{,2}.py).
 G-D6 (wn3 frozen wn3_score/d6_verdict, all 3 cases): d01 and d02 PASS. d03 failing FIELD set ⊆ the wave RC's set on the same case
    (rc33g, 136c6e51c: 0227 {RAINNC, U10, V10}; 0115 {RAINNC, V10}; 0408 {} ); any NEW field must be FLOOR-LIMITED under D6_FLOOR_RULE
    a9e6811d with the case's pair (0227: CPU P0227; 0115: GPU IC pair rc33g_b4 20260115_18z_a1_icp20261005 vs rc33g_b2 twin, rule S/X ≥ .5
@@ -23,11 +23,11 @@ G-F1'' final_gate.py d4e5d5b5 UNCHANGED on V0227 τ0–30 frames (subset of the 
    valid time, run length does not enter).
 G-OVG 0227 overgrowth: G1–G3 overgrowth.py b25389f05f82 and G4/G5 overgrowth72.py 421240e5, control OFF = retained MYNNSET72OFF frames
    (cbc31d75b, keys off; disclosed: pre-D1/D2/D3 tree) → integrate RETAIN MYNNSET72OFF until the final verdict.
-Disclosed (not gates): x1_score 41642771 and xs_cold ad506a8e on V0227; BD92(c) re-measure (diffusion-kernels); WAKE H (diffusion-kernels, a283d5bc0aef) vs
+Disclosed (not gates): x1_score 41642771 and xs_cold ad506a8e on V0227; BD92(c) re-measure (b-diff); WAKE H (b-diff, a283d5bc0aef) vs
    MYNNSET72OFF; alisios station re-check = alisios's own frozen rule (they decide DAMAGE/NO-DAMAGE); E41 cubin gate (integrate).
 AMENDMENT A1 (pre-data, 2026-10-07 ~01:10Z, before any final frame or GPU claim): ACSNOM added to the snow-companion family with the
-   SNOW cap (thompson-kernels INTEGRITY/README.md lists it in the mechanism-2 family; trace_evidence.py e9e9ae45a41a). Nothing else changed.
-AMENDMENT A2 (pre-data, 2026-10-07 ~01:12Z; thompson-kernels 01:07:06Z data point): ACSNOM and TAUSS are ACCUMULATORS/AGES, so an
+   SNOW cap (b-thompson INTEGRITY/README.md lists it in the mechanism-2 family; trace_evidence.py e9e9ae45a41a). Nothing else changed.
+AMENDMENT A2 (pre-data, 2026-10-07 ~01:12Z; b-thompson 01:07:06Z data point): ACSNOM and TAUSS are ACCUMULATORS/AGES, so an
    instantaneous cap misfires (MYNNSET72OFF CPU ACSNOM 8.77e-3 kg/m², 2 cells, GPU 0). Replaces their A1/(iii) caps: ACSNOM explained iff
    the CPU per-frame increment at every flagged cell ≤ 1e-3 kg/m² AND the CPU value ≤ 2.5e-2 kg/m²; TAUSS iff CPU value ≤ 5e-2. All other
    (i)–(iv) conditions unchanged (GPU exactly 0, family, ≤ 200 cells).

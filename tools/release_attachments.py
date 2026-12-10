@@ -35,7 +35,7 @@ from pathlib import Path
 SCHEMA = "gpuwrf-release-attachment-v1"
 SUFFIX = ".attachment.json"
 ROOT = Path(__file__).resolve().parents[1]
-URL = "https://github.com/wrf-gpu/wrf_gpu/releases/download/{tag}/{asset}"
+URL = "https://github.com/science-to-gpu/wrf_gpu/releases/download/{tag}/{asset}"
 ASSET_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 _CHUNK = 1 << 20
 

@@ -100,7 +100,7 @@ dtype/shape, changed-cell counts, external array/mask hashes, checks, waivers
 and no-effect warnings. Failed admission leaves no final output directory.
 
 CPU known-answer, no-op, transaction, nonfinite, array-admission and deletion
-tests are recorded in the merged [OVERRIDE report](../proofs/evidence_fef3b57c90/OVERRIDE.md).
+tests are recorded in the merged OVERRIDE report.
 On original 0227 three-nest files, empty specs preserve all files byte for
 byte; explicitly waived QV/T edits change only requested storage. Those host
 operations measured 0.421 s empty / 0.914 s edited, with 541 MiB peak process

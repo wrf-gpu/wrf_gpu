@@ -1,6 +1,6 @@
 {
  "cases": {
-  "PROD": "<USER_HOME>/wrf_validation/release-evidence/FINALb/prod162"
+  "PROD": "<USER_HOME>/wrf_gpu2_lanes/release-docs/FINALb/prod162"
  },
  "fields": {
   "T2": {

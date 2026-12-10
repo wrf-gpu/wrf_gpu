@@ -7,7 +7,7 @@ experimental CPU qualification, supported pairings, coupled/restart evidence
 and pending GPU/D6 limits, see [CUMULUS_CUPLUS.md](../CUMULUS_CUPLUS.md) and
 [QUALIFICATION.json](../../proofs/v040/cuplus/QUALIFICATION.json).
 
-At that stage, `evidence-e755d10633` provided standalone REAL32 KF-CuP components in
+At that stage, `s2-cuplus` provided standalone REAL32 KF-CuP components in
 `gpuwrf.physics.cumulus_kfcup_support`, and cu_physics=7, 10 and 11 remained
 fail-closed. A qualified helper alone did not qualify a complete scheme.
 

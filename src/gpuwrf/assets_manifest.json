@@ -153,5 +153,5 @@
  },
  "max_bundle_bytes": 10485760,
  "schema": "gpuwrf-runtime-assets-v1",
- "url_template": "https://github.com/wrf-gpu/wrf_gpu/releases/download/v{version}/{asset}"
+ "url_template": "https://github.com/science-to-gpu/wrf_gpu/releases/download/v{version}/{asset}"
 }

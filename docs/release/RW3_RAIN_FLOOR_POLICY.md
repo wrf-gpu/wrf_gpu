@@ -40,6 +40,6 @@ This report command does not adjudicate or modify an earlier release receipt.
 
 The rise in X67 from approximately 0.50 mm in v0.4.3 to 1.06 mm in v0.4.4
 still needs causal attribution. A3 addresses the floor interpretation; the
-[pre-registered bisection](../../proofs/evidence_d17e3bd79a/GPU_BISECTION.md) investigates
+pre-registered bisection investigates
 TOPO, QSQ and E84 separately against original CPU-WRF. No corrected physics or
 speed claim follows from the metadata recovery.

@@ -28,4 +28,4 @@ This summary compresses the three seed research files. The original files remain
 
 ## Project-Specific Correction
 
-Do not use the old global `wrf-gpu-port` skill. This repository owns its local skills under `evidence-88d9618ca307`, and those files are part of the git-tracked project state.
+Do not use the old global `wrf-gpu-port` skill. This repository owns its local skills under `.agent/skills`, and those files are part of the git-tracked project state.

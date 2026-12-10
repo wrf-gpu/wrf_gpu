@@ -2,7 +2,7 @@
 
 Archived pre-W2 **v0.3.3** results are in [V0.3.3.md](V0.3.3.md): 803 full-hour
 comparisons, strict 24 h D6, explicit 72 h floor/trace annexes, unchanged caps,
-manager judgements and BD92(c) residual. The new [band galleries](evidence/v033/final33v/index.html)
+manager judgements and BD92(c) residual. The new [band galleries](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz)
 retain every raw exceedance. R32-60 observational station DAMAGE holds publication; W2 fixes/reruns pending.
 
 ## Earlier validation records

@@ -22,7 +22,7 @@
           "station_not_materially_worse": true
         },
         "ledger": {
-          "path": "evidence-2532e40da95d",
+          "path": "<USER_HOME>/src/wrf_gpu2/.agent/decisions/V033-RELEASE-LEDGER.md",
           "sha256": "93d8f0c059dde0ab5577ac580812c900ce92ce230fb924f9b3df578244d54d48"
         }
       }
@@ -30,13 +30,13 @@
     "approved_source_bridge": {
       "from_revision": "7a0c93ff4d19b1892067711d884739d246432344",
       "to_revision": "be0dd543c9f7f6d619a8b504348b11267ffe913f",
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINAL_BE0_IDENTITY_20261009/FINAL_BE0_WN_MON_ACTUAL_NATIVE_BYTE_PACKET.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/compile/FINAL_BE0_IDENTITY_20261009/FINAL_BE0_WN_MON_ACTUAL_NATIVE_BYTE_PACKET.json",
       "sha256": "628de15196b6a18aa2c73964ed5c0759a89729e616aee698effa0fd4d52b4c75",
       "manager_authority": "EXPLICIT_FINAL_SOURCE_BYTE_REUSE",
       "scope": "WN3 andMon; Swiss excluded; actual7a labels preserved"
     },
-    "notes_template": "<USER_HOME>/wrf_validation/release-evidence/FINAL_PIPELINE_20261008/RELEASE_NOTES_PUBLIC_v0.3.3.md",
-    "technical_appendix": "<USER_HOME>/wrf_validation/release-evidence/FINAL_PIPELINE_20261008/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md",
+    "notes_template": "<USER_HOME>/wrf_gpu2_lanes/release-docs/FINAL_PIPELINE_20261008/RELEASE_NOTES_PUBLIC_v0.3.3.md",
+    "technical_appendix": "<USER_HOME>/wrf_gpu2_lanes/release-docs/FINAL_PIPELINE_20261008/TECHNICAL_VALIDATION_APPENDIX_v0.3.3.md",
     "public_release_state": "v0.3.3 validation accepted with disclosed deviations; all eight readers closed."
   },
   "rows": [

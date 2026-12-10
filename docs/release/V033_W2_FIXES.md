@@ -62,7 +62,7 @@ new immutable W2 validation runs against the same original CPU references.
 Do not transfer 69d8 PASS labels, source hashes, trace judgements or benchmark
 numbers to a new tree without its receipts. The shipped Swiss 24-hour case
 and its README must be refreshed again on the released numerical source.
-The new [W2 galleries](evidence/v033/w2/index.html) contain the measured
+The new [W2 galleries](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz) contain the measured
 W2bR/W0408/W0115 histories. W0115's 32 annex-real wind rows and station
 WS10 OPEN result remain binding. Y0 is a pinned replay; distinct ZR/ZP
 attribution, W2 Monica and

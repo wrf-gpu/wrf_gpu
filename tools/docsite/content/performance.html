@@ -23,7 +23,6 @@ cases, clocks and raw timings</a>.</p>
 cores each (123.4 s per case-hour). While all four were running, the rate was 4.9 s per case-hour.
 Running more cases at once raises total throughput but can make each single forecast take longer.</p>
 <h2 id="scaling-energy">Energy</h2>
-<figure style="margin:1.2rem 0;"><picture><source media="(prefers-color-scheme: dark)" srcset="release/img/v032_energy_dark.png"><img src="release/img/v032_energy.png" alt="Energy per case-forecast-hour: about 6.9 Wh for CPU-WRF versus 0.78 Wh for the RTX 5090 run" style="max-width:100%;height:auto;"></picture></figure>
 <p>For the same four forecasts the GPU board used 0.68 Wh per case-hour, measured from timestamped power
 samples; adding an estimated 67 W host share gives about 0.78 Wh. The twelve-core CPU-WRF run is estimated
 at about 6.9 Wh per case-hour, assuming 200 W. No whole-machine power meter was used, so these are board

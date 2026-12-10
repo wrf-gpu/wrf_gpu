@@ -69,5 +69,5 @@ shadow height and the direct/diffuse split are not; request them in
 ```
 
 Compare like with like: SWDOWN is horizontal, SWNORM is slope- and
-shadow-adjusted. The [evidence report](../proofs/evidence_7ab4d5c114/TOPO.md) gives the
+shadow-adjusted. The evidence report gives the
 exact scope, tolerances and pending gates.

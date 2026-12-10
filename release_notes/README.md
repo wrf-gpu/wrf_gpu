@@ -1,5 +1,6 @@
 # Release notes
 
+- [v0.6.2 — coupled root boundaries, post-microphysics pressure refresh & science-to-gpu migration](RELEASE_NOTES_v0.6.2.md)
 - [v0.6.1 — warm-cache reuse for shorter scheduled inputs](RELEASE_NOTES_v0.6.1.md)
 - [v0.6.0 candidate — acoustic pressure, first-call clouds and faster kernel paths](RELEASE_NOTES_v0.6.0.md)
 - [v0.5.2 — WRF-clock inputs and restart controls](RELEASE_NOTES_v0.5.2.md)

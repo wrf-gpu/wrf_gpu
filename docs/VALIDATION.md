@@ -11,30 +11,34 @@ savepoint-parity collection); together they describe everything an outsider can
 reproduce on a CPU-only machine, and exactly which claims need a GPU or data that
 cannot be redistributed.
 
-## TL;DR — one command
+## Current runnable CPU suite vs. historical v0.13 gates
+
+**Current runnable CPU suite (from this checkout + `pip install -e ".[dev]"` + three pinned Thompson release assets):**
 
 ```bash
-bash scripts/community_validation.sh
+pip install -e ".[dev]"
+PYTHONPATH="$PWD/src" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz
+bash scripts/verify_reproducibility.sh
 ```
 
-- Forces `JAX_PLATFORMS=cpu` (no GPU context is created — the GPU is owned by the
-  live/nested forecast lanes).
-- Requires **nothing beyond this repository**: no GPU, no WRF source tree, no corpus.
-- Pins Python/JAX to CPU cores 0–3 (`taskset`); the nightly CPU-WRF runs own
-  cores 4–31 and are never touched.
-- Runs in ~3 minutes (the two idealized dycore integrations dominate; the
-  conservation and restart gates are seconds).
-- Exit `0` = every CPU community gate is green; non-zero = a gate failed.
-- Emits the aggregator proof object `proofs/v013/community_validation.json` and
-  prints a per-gate summary + the honest CPU-vs-GPU/data gap list.
+- Forces `JAX_PLATFORMS=cpu` and pins Python/JAX to CPU cores 0–3 by default.
+- Runs the pinned-asset checks, Thompson/RRTMG loader tests, 2 Thompson moist-column
+  checks (closure at the unchanged `0.1%` limit on the column where WRF 4.7.1 closes,
+  plus original-column total-residual parity against stored pristine WRF 4.7.1 where
+  WRF's own Thompson rain limiter creates `2.63%` water), and 6 WRF-oracle CPU
+  savepoint-parity proofs (details in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)).
 
-The suite runs three community-standard gates:
+**Historical v0.13 community-standard gates (recorded below, not runnable as a single command in this tree):**
+Gates 1–3 below record historical CPU results captured in `proofs/v013/community_validation.json`.
+The v0.13 aggregator driver (`proofs/v013/community_validation.py`, not included in this repository)
+is not shipped here, and Gate 3 (structural NetCDF restart round-trip) is currently recorded as
+**REGRESSED** (2026-07-31; see Gate 3 below).
 
-| Gate | What | Needs |
+| Historical gate | What | Recorded status |
 |------|------|-------|
-| 1 | Idealized dycore benchmarks — Straka 1993 density current + Skamarock/Bryan–Fritsch warm bubble vs the published spec | repo only |
-| 2 | Closed-domain conservation budgets — dry-mass / total-water / moist-static-energy closure (fp64) | repo only |
-| 3 | Bitwise restart — full state+carry+stochastic-seed NetCDF `wrfrst` write→read→compare bit-identity | repo only |
+| 1 | Idealized dycore benchmarks — Straka 1993 density current + Skamarock/Bryan–Fritsch warm bubble vs the published spec | Historical PASS (fp64) |
+| 2 | Closed-domain conservation budgets — dry-mass / total-water / moist-static-energy closure (fp64) | Historical PASS (fp64) |
+| 3 | Bitwise restart — full state+carry+stochastic-seed NetCDF `wrfrst` write→read→compare bit-identity | **REGRESSED** (2026-07-31, 4 roundtrips fail) |
 
 ---
 
@@ -160,22 +164,30 @@ The serializer foundation remains, but structural restart is not currently green
 
 ## CPU-vs-GPU/data gap — what an outsider runs on CPU vs what needs more
 
-Honest accounting of what this suite proves on CPU from the repo alone, versus
-what is out of scope because it needs an NVIDIA GPU or the (non-redistributable)
+Honest accounting of what is runnable on CPU from this checkout (+ CPU Python
+dependencies and three pinned Thompson release assets), what is recorded as
+historical results, and what needs an NVIDIA GPU or the (non-redistributable)
 CPU-WRF corpus.
 
-### CPU-reproducible from this repo alone
+### CPU-reproducible today from this checkout (+ `pip install -e ".[dev]"` and three pinned Thompson release assets)
+- 2 Thompson moist-column checks + 6 WRF-oracle CPU physics savepoint-parity proofs — `pip install -e ".[dev]" && PYTHONPATH="$PWD/src" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz && bash scripts/verify_reproducibility.sh`
+  (`proofs/b1/coupled_moist_smoke.py --mode closure` at the unchanged `0.1%` limit on the
+  column where WRF 4.7.1 closes, `--mode wrf-residual` matching pristine WRF 4.7.1's `2.63%`
+  total water residual created by WRF's own Thompson rain limiter on the original extreme
+  column with no per-field check shown as green, plus Kessler, BouLac PBL, Dudhia SW,
+  WSM3/WSM5, Grell–Freitas, and Tiedtke vs vendored unmodified-WRF Fortran savepoints;
+  classic RRTM LW `proofs/v060/run_rrtm_lw_parity.py` (not included in this repository)
+  requires a pristine WRF checkout via `GPUWRF_WRF_ROOT`).
+
+### Historical v0.13 CPU gate records (aggregator driver not included in this repository)
 - Idealized dycore benchmarks (Straka density current, Skamarock/Bryan–Fritsch
-  warm bubble) — Gate 1 above.
-- Closed-domain dry-mass / total-water / moist-static-energy budget closure — Gate 2.
-- Bitwise restart (full state+carry+stochastic-seed `wrfrst` round-trip) — Gate 3.
-- CPU physics savepoint-parity proofs — `bash scripts/verify_reproducibility.sh`
-  (Kessler, BouLac PBL, Dudhia SW, RRTM LW, WSM, Grell–Freitas, Tiedtke, coupled
-  moist closure, vs vendored unmodified-WRF Fortran savepoints).
+  warm bubble) — Gate 1 above (historical PASS).
+- Closed-domain dry-mass / total-water / moist-static-energy budget closure — Gate 2 (historical PASS).
+- Bitwise restart (full state+carry+stochastic-seed `wrfrst` round-trip) — Gate 3 (**REGRESSED**, 2026-07-31).
 
 ### Needs an NVIDIA GPU (out of scope here)
 - Speedup / throughput / per-watt and multi-GPU (DGX) claims — require a GPU and
-  profiler artifacts (`proofs/perf/*`, `proofs/multigpu_dgx/*`).
+  profiler artifacts (`proofs/perf/*`, `proofs/multigpu_dgx/*` (not included in this repository)).
 - 1 km nested live-forecast stability gates (d03) and GWD-nested gates.
 - Multi-hour restart **forecast-continuity acceptance** (restart trajectory ==
   uninterrupted trajectory) — the structural bit-identity above is CPU; the
@@ -183,7 +195,7 @@ CPU-WRF corpus.
 - Open-domain 24 h LBC-corrected conservation budgets (full forecast).
 
 ### Needs the purged CPU-WRF corpus (not redistributable; `<DATA_ROOT>`)
-- TOST operational equivalence vs 28-rank CPU-WRF (`proofs/m20/*`) — needs real
+- TOST operational equivalence vs 28-rank CPU-WRF (`proofs/m20/*`, not included in this repository) — needs real
   CPU-WRF `wrfout` + AIFS forcing.
 - Multi-day operational skill-vs-obs gates and station scoring.
 
@@ -191,8 +203,8 @@ CPU-WRF corpus.
 
 ## Proof object
 
-`scripts/community_validation.sh` writes `proofs/v013/community_validation.json`
-(schema `v013_community_validation_v1`): overall pass/fail, per-gate verdicts and
+`proofs/v013/community_validation.json` (schema `v013_community_validation_v1`) preserves
+the historical v0.13 aggregator snapshot: overall pass/fail, per-gate verdicts and
 values, the published benchmark spec + reference URLs for the idealized cases, the
 predeclared conservation tolerances, the restart schema, and the machine-readable
 CPU-vs-GPU/data gap list. It records `jax_backend: "cpu"` and `cpu_only: true`.

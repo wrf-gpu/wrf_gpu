@@ -1789,24 +1789,35 @@ def root_scalar_bdy_rk1_enabled() -> bool:
 ROOT_SPEC_WALK = 3
 
 
-def root_spec_stage_clock_mode() -> int:
-    """GPUWRF_ROOT_SPEC_STAGE_CLOCK (evidence-816023abb4): ring-0 boundary clock of a specified root.
-
-    The step clock ``lead_seconds = step_index*dt`` is the END of the step (WRF dtbc after solve_em.F:378).
-    WRF walks the spec zone from t_n by dts_rk*btend after every acoustic substep (spec_bdyupdate), so after
-    substep m of stage k the ring holds the boundary trajectory at t_n + m*dts_k.  The released root pins hold
-    ``lead_seconds + dt_rk`` (mass/theta/ph/tangential) and ``lead_seconds`` (normal u/v) from the first substep
-    on, i.e. one root step ahead.  Values: ``walk`` = exact WRF walk (opt-in, rates in ``coupling.root_spec_walk``;
-    default OFF until the GPU walk arm passes); ``0`` (unset) = released clock; ``1`` = absolute pins at the
-    stage end ``lead_seconds - dt + dt_rk`` and ``2`` = at the stage midpoint ``lead_seconds - dt + dt_rk/2``
-    (diagnostics only).
-    """
-    value = os.environ.get("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "0").strip().lower()
+def _parse_root_spec_stage_clock_mode(raw: str) -> int:
+    value = raw.strip().lower()
     if value == "walk":
         return ROOT_SPEC_WALK
     if value not in {"0", "1", "2"}:
         raise ValueError(f"GPUWRF_ROOT_SPEC_STAGE_CLOCK must be walk, 0, 1 or 2, got {value!r}")
     return int(value)
+
+
+# GPUWRF_ROOT_SPEC_STAGE_CLOCK (v0.6.2 E1, default walk; =0 restores v0.6.1
+# released clock; resolved at import): registered in IMPORT_TIME_ENV_CONSTANTS.
+_ROOT_SPEC_STAGE_CLOCK_MODE: int = _parse_root_spec_stage_clock_mode(
+    os.environ.get("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "walk")
+)
+
+
+def root_spec_stage_clock_mode() -> int:
+    """GPUWRF_ROOT_SPEC_STAGE_CLOCK (v0.6.2 E1 / evidence-816023abb4): ring-0 boundary clock of a specified root.
+
+    The step clock ``lead_seconds = step_index*dt`` is the END of the step (WRF dtbc after solve_em.F:378).
+    WRF walks the spec zone from t_n by dts_rk*btend after every acoustic substep (spec_bdyupdate), so after
+    substep m of stage k the ring holds the boundary trajectory at t_n + m*dts_k.  The v0.6.1 root pins held
+    ``lead_seconds + dt_rk`` (mass/theta/ph/tangential) and ``lead_seconds`` (normal u/v) from the first substep
+    on, i.e. one root step ahead.  Values (resolved at import): ``walk`` (default) = exact WRF walk (rates in
+    ``coupling.root_spec_walk``); ``0`` = v0.6.1 released clock; ``1`` = absolute pins at the stage end
+    ``lead_seconds - dt + dt_rk`` and ``2`` = at the stage midpoint ``lead_seconds - dt + dt_rk/2``
+    (diagnostics only).
+    """
+    return _ROOT_SPEC_STAGE_CLOCK_MODE
 
 
 def root_spec_stage_lead(lead_seconds, dt_s: float, dt_rk: float, released):

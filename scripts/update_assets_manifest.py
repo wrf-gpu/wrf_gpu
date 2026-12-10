@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "src" / "gpuwrf" / "assets_manifest.json"
 MAX_BUNDLE_BYTES = 10 * 1024 * 1024  # = the public curation MAX_NEW_BLOB gate
-URL_TEMPLATE = "https://github.com/wrf-gpu/wrf_gpu/releases/download/v{version}/{asset}"
+URL_TEMPLATE = "https://github.com/science-to-gpu/wrf_gpu/releases/download/v{version}/{asset}"
 # Runtime files the package reads from outside src/gpuwrf (repo-root relative). Grep for
 # `parents[3] / "data"` / `scripts/` readers in src before adding a new one.
 OUT_OF_PACKAGE = (

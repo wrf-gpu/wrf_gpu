@@ -38,9 +38,9 @@ heat caps, wind branches, one/two street directions and heating/cooling/comfort,
 including the mutated HVAC latent demand INOUT.
 
 Original REAL8, state and geometry gates remain fixed. The manager approved
-the pre-registered [ROUND01](https://github.com/wrf-gpu/wrf_gpu/blob/v0.5.2/proofs/v040/urban_bep_bem/evidence/ROUND01.json) WRF-operand roundoff budget
+the pre-registered [ROUND01](https://github.com/science-to-gpu/wrf_gpu/blob/v0.5.2/proofs/v040/urban_bep_bem/evidence/ROUND01.json) WRF-operand roundoff budget
 only for conditioned REAL4 fluxes/tendencies. Its generator
-[`roundoff_budget.py`](https://github.com/wrf-gpu/wrf_gpu/blob/v0.5.2/proofs/v040/urban_bep_bem/roundoff_budget.py) read no candidate results: calibrated
+[`roundoff_budget.py`](https://github.com/science-to-gpu/wrf_gpu/blob/v0.5.2/proofs/v040/urban_bep_bem/roundoff_budget.py) read no candidate results: calibrated
 wall/flat operands, analytic Louis/saturation sensitivity, positive
 urban_meso/Noah-MP weights, original PBL update/gradient rounding intervals.
 All 87 original arrays remain BYTE with the WRITE-only observer; all
@@ -72,7 +72,7 @@ sign outside it. They require numerical failures with zero setup errors.
 Tests cover active initialization, exact restart roundtrips, incomplete-state
 refusal, actual SF1 frozen oracle gates, admission/pairing refusals and archive
 assets. Historical partial receipts are separate from the final
-[qualification](https://github.com/wrf-gpu/wrf_gpu/blob/v0.5.2/proofs/v040/urban_bep_bem/evidence/qualification.json).
+[qualification](https://github.com/science-to-gpu/wrf_gpu/blob/v0.5.2/proofs/v040/urban_bep_bem/evidence/qualification.json).
 
 Authentic Madrid smoke uses 42×42×44 points, 31 urban cells, dt=50 s and three
 own-steps in one production chunk. CPU Pallas interpretation and REAL instruction

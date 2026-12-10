@@ -46,7 +46,7 @@ All eight original-CPU scoring readers are closed. The manager accepts the discl
 | Storm Monica | 72 h | PASS | PASS | D6 and all-frame integrity pass. |
 | Shipped Swiss | 24 h | PASS | PASS | D6 and all-frame integrity pass; 25 frames on one domain. |
 
-All raw integrity and D6 reports, scoped annexes and their hashes are retained with the [final galleries](evidence/v033/final_w3/index.html) and [manifest](evidence/v033/final_w3/PLOT_MANIFEST.json). Strict24 uses 25 paired frames per domain; full72 uses 73. Swiss uses the same unchanged raw 24 h report for strict and full-window readings.
+All raw integrity and D6 reports, scoped annexes and their hashes are retained with the [final galleries](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz) and [manifest](evidence/v033/final_w3/PLOT_MANIFEST.json). Strict24 uses 25 paired frames per domain; full72 uses 73. Swiss uses the same unchanged raw 24 h report for strict and full-window readings.
 
 Primary 0115 all-frame integrity: d02 hour60, 50 horizontal columns; QICE ≤2.282946e-7 kg/kg, QNICE ≤2.4e4/kg versus GPU zero. Fresh-R replica: d03 hour63,112 columns; QICE ≤2.1445631048777614e-8 kg/kg,QNICE ≤45033.7421875/kg versus GPU zero. These are different realized slots in the disclosed cirrus-lifetime class, not identical flags or a rewritten PASS.
 

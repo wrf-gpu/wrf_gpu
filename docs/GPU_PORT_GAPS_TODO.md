@@ -13,7 +13,7 @@ Executive summary (historical): the then-current code was a real single-domain G
 
 ## Audit Context
 
-- Repository inspected at `5319b8d` on local branch `review-ref-8d493756efaf`; the requested branch name was `review-ref-6843786e555a`, but the requested HEAD matched.
+- Repository inspected at `5319b8d` on local branch `manager-2026-05-23`; the requested branch name was `worker/opus/final-verdict`, but the requested HEAD matched.
 - Corpus namelist found: `../canairy_meteo/Gen2/surface_geo_v2_1/physics_sweep/_baseline/namelist.input`. No `wrf_l2` or `wrf_l3` namelist files were present under this workspace search.
 - Canary namelist anchors: `max_dom=5`, 9/3/1 km grid hierarchy, and parent ratios in `namelist.input:31-50`; physics suite in `namelist.input:56-74`; dynamics and advection options in `namelist.input:77-93`; specified/nested boundary flags in `namelist.input:96-102`.
 - Radiation actually present: RRTMG-style SW and LW column kernels (`src/gpuwrf/physics/rrtmg_sw.py:1`, `src/gpuwrf/physics/rrtmg_lw.py:1`) called through a WRF-style held `RTHRATEN` cadence (`src/gpuwrf/runtime/operational_mode.py:1563-1598`). This is not a configurable WRF radiation suite.
@@ -64,7 +64,7 @@ Executive summary (historical): the then-current code was a real single-domain G
 - Canary impact: downstream postprocessing, archive comparison, restart-after-failure, cycling, and operational handoff remain incomplete. A nightly replacement must produce enough WRF-compatible output for existing consumers and must resume after interruptions without rerunning from t0.
 - Effort: L to XL, depending on required downstream variable set.
 - Priority: P0.
-- TODO: wire the full-carry format into real single- and multi-domain execution; add configurable cadence, byte/count budgets, rotating verified generations, reserve/disk-full refusal, atomic write plus hash receipt, last-verified retention and crash-safe cleanup; then prove a fresh-process d01+d02 resume against an uninterrupted GPU control, including fields, precipitation/physics accumulators, AOT/prepared-state behavior, restart time and storage budget. The binding v0.25 release gate is in `evidence-ec7e3664fb43`.
+- TODO: wire the full-carry format into real single- and multi-domain execution; add configurable cadence, byte/count budgets, rotating verified generations, reserve/disk-full refusal, atomic write plus hash receipt, last-verified retention and crash-safe cleanup; then prove a fresh-process d01+d02 resume against an uninterrupted GPU control, including fields, precipitation/physics accumulators, AOT/prepared-state behavior, restart time and storage budget. The binding v0.25 release gate is in `.agent/decisions/V0250-ROADMAP.md`.
 
 ### P0-6: Real-terrain, map-factor, and specified/nested-boundary dynamics closure
 

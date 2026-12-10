@@ -1,33 +1,33 @@
 {
-  "schema": "release-evidence.identity-chunks.v1",
+  "schema": "release-docs.identity-chunks.v1",
   "scope": "ten plotted fields only; original reports govern the D6 gate",
   "source_reports": [
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_24h.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_24h.json",
       "sha256": "6f5bd3d986c3f25d3c8c3511d582fa41b105d6b9dff19e47baab439da5789a60"
     },
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_l25-48.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_l25-48.json",
       "sha256": "1ab0c4984fe8062c099548f07ae238a089fb58b49a91efc9674ab1f3d74a4ebd"
     },
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_l49-72.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_l49-72.json",
       "sha256": "ddedb480f55caf52cb230cea39a28260676d192acea2306960310cc128edd936"
     },
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_l73-96.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_l73-96.json",
       "sha256": "70603a60d115b4dd39725d62fb6a6315c1c34081093465ea9727874172320fe8"
     },
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_l97-120.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_l97-120.json",
       "sha256": "c8e8456495405e7258c1ff98f1fe0d51b09e34163d47e9840f6e78a5b46d5024"
     },
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_l121-144.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_l121-144.json",
       "sha256": "c5f47b9fbbeb403728f256d474c4120337f94856bc5ce1109665c8f38fad9e22"
     },
     {
-      "path": "<USER_HOME>/wrf_validation/run-evidence/FINALb/scoring/r2_d02_vs_d5_l145-162.json",
+      "path": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/scoring/r2_d02_vs_d5_l145-162.json",
       "sha256": "11d8ca4eada05706338e86e4499434fcd56d3446275f8818eb234e468d6efc4e"
     }
   ],
@@ -63256,7 +63256,7 @@
   "inputs": {
     "cpu_dir": "<DATA_ROOT>/alisios/runs/20260725_18z/wn2_wrf/alisios_operational_d01_121x71_d02_268x118_oldgrid_v1/attempt_001/cpu_case",
     "domain": "d02",
-    "gpu_dir": "<USER_HOME>/wrf_validation/run-evidence/FINALb/bench/finalb_r2_162h/extra162h/run/wrfout"
+    "gpu_dir": "<USER_HOME>/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_r2_162h/extra162h/run/wrfout"
   },
   "model_commit": "dead7d0042a3398eba2a0dac8d809938fa16df05"
 }

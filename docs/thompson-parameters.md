@@ -129,7 +129,7 @@ Snow's `av_s` also changes collision/collection tables; changing only its
 sedimentation use would not reproduce a changed WRF `av_s` PARAMETER.
 
 The evolving evidence, integration dependencies and release-note disclosure
-are in [THPARAMS.md](../proofs/evidence_803e68d13e/THPARAMS.md).
+are in THPARAMS.md.
 
 ## Compare with original CPU-WRF
 
@@ -156,6 +156,6 @@ per domain; output/alias sizes do not change. The combined JAX-live peak is not
 an individual-process framebuffer peak. Baseline root-replay transfers remain;
 this does not prove a transfer-free timestep or global device-operation limit.
 
-The [release facts](../proofs/evidence_6a2b88c24d/receipts/V044_RELEASE_FACTS.json) bind the
+The release facts bind the
 final four-name gate evidence. Thompson is microphysics, not PBL mixing. The
 unqualified ice/rain fall-law and autoconversion extensions remain refused.

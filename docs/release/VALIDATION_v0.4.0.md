@@ -140,7 +140,7 @@ Ratios above 1 remain raw failures. In 0227, accumulated-rain RMSE rises from 1.
 
 All eight original-CPU scoring readers are closed. The manager accepts the disclosed deviations under the Owner rule; raw failed checks remain failed.
 
-[All final identity plots](evidence/v033/final_w3/index.html) show per-hour RMSE, bias and spatial bands against original CPU-WRF. Seven 72 h runs include six Tenerife primary/IC/replica arms and Storm Monica; the shipped Swiss case is 24 h.
+[All final identity plots](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz) show per-hour RMSE, bias and spatial bands against original CPU-WRF. Seven 72 h runs include six Tenerife primary/IC/replica arms and Storm Monica; the shipped Swiss case is 24 h.
 
 | Comparison | Forecast | Strict 24 h (raw) | Full-window D6 (raw) | Interpretation |
 |---|---:|---|---|---|
@@ -157,7 +157,7 @@ All eight original-CPU scoring readers are closed. The manager accepts the discl
 
 Whole-run speed/energy figures above remain dated v0.3.2 measurements; no new throughput benchmark is inferred from this science wave.
 
-Earlier W2 results remain available in the [source-dated historical gallery](evidence/v033/w2/index.html); their raw failures are retained.
+Earlier W2 results remain available in the [source-dated historical gallery](https://github.com/science-to-gpu/wrf_gpu/releases/download/v0.6.2/v0.3.3-evidence-gallery-from-v0.6.1.tar.gz); their raw failures are retained.
 
 ## v0.3.3: limitations and what is not claimed
 

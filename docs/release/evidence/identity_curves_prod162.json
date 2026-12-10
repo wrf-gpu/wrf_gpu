@@ -2,7 +2,7 @@
  "source_path": "docs/release/img/identity_curves_prod162.json",
  "content": {
   "cases": {
-   "PROD": "~/wrf_validation/release-evidence/FINALb/prod162"
+   "PROD": "~/wrf_gpu2_lanes/release-docs/FINALb/prod162"
   },
   "fields": {
    "T2": {

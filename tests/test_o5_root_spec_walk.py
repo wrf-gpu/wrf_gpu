@@ -1,4 +1,4 @@
-"""CPU gates for the exact WRF spec-zone walk of a specified ROOT (evidence-816023abb4, GPUWRF_ROOT_SPEC_STAGE_CLOCK).
+"""CPU gates for the exact WRF spec-zone walk of a specified ROOT (o5-coast, GPUWRF_ROOT_SPEC_STAGE_CLOCK).
 
 Oracle = scripts/o5_root_spec_walk_oracle.py (pristine WRF formulas, no gpuwrf imports): real.exe couples every
 wrfbdy record with its own mass, spec_bdy_dry hands (rec[l+1]-rec[l])/interval to spec_bdyupdate, which adds
@@ -156,28 +156,45 @@ def test_walk_ring_times_per_rk_stage_match_wrf_and_released_clock_does_not(monk
             exact = recs[0]["mu"] + t * (recs[1]["mu"] - recs[0]["mu"]) / INTERVAL
             np.testing.assert_allclose(value[0, :], exact[0, :], rtol=1e-12, atol=1e-9)
     assert _walk_ring_times("walk") == wrf
-    monkeypatch.setenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "0")
+    monkeypatch.setattr(ba, "_ROOT_SPEC_STAGE_CLOCK_MODE", 0)
     released = _walk_ring_times("released")
     lead = [r[-1] - w[-1] for r, w in zip(released, wrf)]
     assert lead == [DT, DT, DT], "released root clock must be one step ahead at every stage end"
 
 
-def test_mode_selection_default_off_and_env_walk(monkeypatch) -> None:
-    """Merged default OFF (manager 2026-10-24 18:51Z): unset = released clock until the GPU WALK arm passes;
-    the release candidate flips FAST_PATH_DEFAULTS to walk in one line (separate commit)."""
-    from gpuwrf._fast_defaults import FAST_PATH_DEFAULTS
+def test_mode_selection_default_walk_and_opt_out_zero(monkeypatch) -> None:
+    """v0.6.2 E1: GPUWRF_ROOT_SPEC_STAGE_CLOCK resolves at import; unset = walk, =0 restores v0.6.1 clock."""
+    import json
+    import os
+    from pathlib import Path
+    import subprocess
+    import sys
 
+    from gpuwrf._fast_defaults import FAST_PATH_DEFAULTS
+    from gpuwrf.runtime import aot_cheap_key
+
+    assert ("gpuwrf.coupling.boundary_apply", "_ROOT_SPEC_STAGE_CLOCK_MODE") in aot_cheap_key.IMPORT_TIME_ENV_CONSTANTS
     assert "GPUWRF_ROOT_SPEC_STAGE_CLOCK" not in FAST_PATH_DEFAULTS
-    monkeypatch.delenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", raising=False)
-    assert ba.root_spec_stage_clock_mode() == 0
-    monkeypatch.setenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "walk")
-    assert ba.root_spec_stage_clock_mode() == ba.ROOT_SPEC_WALK
-    monkeypatch.setenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "0")
+
+    def _probe(val: str | None) -> int:
+        env = {k: v for k, v in os.environ.items() if k != "GPUWRF_ROOT_SPEC_STAGE_CLOCK"}
+        env.update(JAX_PLATFORMS="cpu", CUDA_VISIBLE_DEVICES="", PYTHONPATH=str(Path(__file__).resolve().parents[1] / "src"))
+        if val is not None:
+            env["GPUWRF_ROOT_SPEC_STAGE_CLOCK"] = val
+        cp = subprocess.run(
+            [sys.executable, "-B", "-c", "import json; from gpuwrf.coupling import boundary_apply as ba; print(json.dumps(ba.root_spec_stage_clock_mode()))"],
+            env=env, check=True, capture_output=True, text=True, timeout=120,
+        )
+        return int(json.loads(cp.stdout.strip().splitlines()[-1]))
+
+    assert _probe(None) == ba.ROOT_SPEC_WALK
+    assert _probe("walk") == ba.ROOT_SPEC_WALK
+    assert _probe("0") == 0
+    monkeypatch.setattr(ba, "_ROOT_SPEC_STAGE_CLOCK_MODE", 0)
     assert ba.root_spec_stage_clock_mode() == 0
     assert ba.root_spec_stage_lead(10.0, 3.0, 1.0, 11.0) == 11.0
-    monkeypatch.setenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "bogus")
     with pytest.raises(ValueError):
-        ba.root_spec_stage_clock_mode()
+        ba._parse_root_spec_stage_clock_mode("bogus")
 
 
 def test_env_walk_activates_production_gate_only_for_a_specified_root(monkeypatch) -> None:
@@ -186,14 +203,12 @@ def test_env_walk_activates_production_gate_only_for_a_specified_root(monkeypatc
                                grid=SimpleNamespace(bc=SimpleNamespace(source="wrfbdy")),
                                boundary_config=SimpleNamespace(force_geopotential=force_geopotential,
                                                                nested_frozen_wrf_boundary_bundle=nested_bundle))
-    monkeypatch.setenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "walk")
+    monkeypatch.setattr(ba, "_ROOT_SPEC_STAGE_CLOCK_MODE", ba.ROOT_SPEC_WALK)
     assert om._root_spec_walk_active(namelist())
     assert not om._root_spec_walk_active(namelist(cadence=False))
     assert not om._root_spec_walk_active(namelist(force_geopotential=False, nested_bundle=True))  # live nest
     assert not om._root_spec_walk_active(namelist(run_boundary=False))
-    monkeypatch.setenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", "0")
-    assert not om._root_spec_walk_active(namelist())
-    monkeypatch.delenv("GPUWRF_ROOT_SPEC_STAGE_CLOCK", raising=False)
+    monkeypatch.setattr(ba, "_ROOT_SPEC_STAGE_CLOCK_MODE", 0)
     assert not om._root_spec_walk_active(namelist())
 
 
@@ -217,7 +232,7 @@ def test_production_wiring_uses_walk_rates_and_wrf_ring_kernels() -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Production-path numerics (critic evidence-7693ff85d0 2026-10-24): call the NATIVE acoustic boundary adapters that the release
+# Production-path numerics (critic cr-o5-coast 2026-10-24): call the NATIVE acoustic boundary adapters that the release
 # path executes, compiled, with fp32 operands; expected values from WRF's spec_bdyupdate / spec_bdyupdate_ph formulas.
 class _Fields(SimpleNamespace):
     def replace(self, **updates):

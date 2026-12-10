@@ -93,6 +93,6 @@ importing a generic carry does not recover its output journal. Homogeneous
 batching and CPU-history replay are refused. WRF tslist can coexist on fresh
 runs; tslist's own restart restriction still applies.
 
-Qualification records are in `proofs/evidence_85fe242ed9/`. A component comparison
+Qualification records are in `proofs/u2_streams/`. A component comparison
 with original CPU-WRF auxhist fields checks the sampling and window arithmetic,
 not a long coupled forecast or station RMSE.

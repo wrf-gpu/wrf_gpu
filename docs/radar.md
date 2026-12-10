@@ -56,7 +56,7 @@ rounding and the used initialization constants. Forty 44-level columns cover
 24 real Swiss history-field columns and 16 constructed active rain, snow,
 graupel, melting and clear regimes. Maximum difference was 3.82e-6 dBZ;
 the checked-in fixture pins a 5e-6 dBZ tolerance. Source hashes and compiler
-flags are in `proofs/evidence_cf49b1f85b/oracle_manifest.json`; the generator stages
+flags are in `proofs/u2_radar/oracle_manifest.json`; the generator stages
 copies in a caller-selected build directory.
 
 **Sampling limitation:** mp=8's `ng1d` evolves privately during microphysics and

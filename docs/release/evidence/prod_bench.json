@@ -1,5 +1,5 @@
 {
- "source_path": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/bench.json",
+ "source_path": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/bench.json",
  "content": {
   "schema": "wrf_gpu2.bench.v1",
   "tag": "finalb_s1",
@@ -11,10 +11,10 @@
    "git_head": "dead7d0042a3398eba2a0dac8d809938fa16df05",
    "src_tree": "7a353f10ac1fc49f111a8f3504f12e12a7a16643"
   },
-  "cache_dir": "~/wrf_validation/run-evidence/FINALb/bench/cache/7a353f10ac1f",
+  "cache_dir": "~/wrf_gpu2_lanes/integrate/FINALb/bench/cache/7a353f10ac1f",
   "arms": {
    "warm1": {
-    "receipt": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/warm1/run/receipt.json",
+    "receipt": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/warm1/run/receipt.json",
     "rc": 0,
     "end_reason": "completed",
     "t_end_s": 32.24,
@@ -77,10 +77,10 @@
     "host_vmhwm_kb": 4947488,
     "errors": [],
     "env": {
-     "GPUWRF_XLA_AUTOTUNE_CACHE_DIR": "~/wrf_validation/run-evidence/FINALb/cache/7a353f10ac1fc49f111a8f3504f12e12a7a16643/autotune",
+     "GPUWRF_XLA_AUTOTUNE_CACHE_DIR": "~/wrf_gpu2_lanes/integrate/FINALb/cache/7a353f10ac1fc49f111a8f3504f12e12a7a16643/autotune",
      "GPUWRF_NEST_PERF_TIMERS": "1",
      "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25",
-     "GPUWRF_JAX_CACHE_DIR": "~/wrf_validation/run-evidence/FINALb/bench/cache/7a353f10ac1f",
+     "GPUWRF_JAX_CACHE_DIR": "~/wrf_gpu2_lanes/integrate/FINALb/bench/cache/7a353f10ac1f",
      "GPUWRF_GPU_LOCK_FD": "9",
      "GPUWRF_GPU_LOCK_HELD": "1",
      "XLA_PYTHON_CLIENT_PREALLOCATE": "true",
@@ -91,12 +91,12 @@
      "GPUWRF_GPU_LOCK_TOKEN": "gpuwrf-lock-1213874-25202-1791107306502458570",
      "GPUWRF_GPU_LOCK_HOLDER_FILE": "/tmp/wrf_gpu2_gpu.lock.holder",
      "GPUWRF_GPU_LOCK_FILE": "/tmp/wrf_gpu2_gpu.lock",
-     "GPUWRF_GPU_LOCK_LABEL": "evidence-f521bba064",
+     "GPUWRF_GPU_LOCK_LABEL": "b-rad",
      "GPUWRF_BENCH_FLAGS_ENV": ""
     }
    },
    "warm2": {
-    "receipt": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/warm2/run/receipt.json",
+    "receipt": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/warm2/run/receipt.json",
     "rc": 0,
     "end_reason": "completed",
     "t_end_s": 33.267,
@@ -159,10 +159,10 @@
     "host_vmhwm_kb": 4951012,
     "errors": [],
     "env": {
-     "GPUWRF_XLA_AUTOTUNE_CACHE_DIR": "~/wrf_validation/run-evidence/FINALb/cache/7a353f10ac1fc49f111a8f3504f12e12a7a16643/autotune",
+     "GPUWRF_XLA_AUTOTUNE_CACHE_DIR": "~/wrf_gpu2_lanes/integrate/FINALb/cache/7a353f10ac1fc49f111a8f3504f12e12a7a16643/autotune",
      "GPUWRF_NEST_PERF_TIMERS": "1",
      "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25",
-     "GPUWRF_JAX_CACHE_DIR": "~/wrf_validation/run-evidence/FINALb/bench/cache/7a353f10ac1f",
+     "GPUWRF_JAX_CACHE_DIR": "~/wrf_gpu2_lanes/integrate/FINALb/bench/cache/7a353f10ac1f",
      "GPUWRF_GPU_LOCK_FD": "9",
      "GPUWRF_GPU_LOCK_HELD": "1",
      "XLA_PYTHON_CLIENT_PREALLOCATE": "true",
@@ -173,12 +173,12 @@
      "GPUWRF_GPU_LOCK_TOKEN": "gpuwrf-lock-1213874-25202-1791107306502458570",
      "GPUWRF_GPU_LOCK_HOLDER_FILE": "/tmp/wrf_gpu2_gpu.lock.holder",
      "GPUWRF_GPU_LOCK_FILE": "/tmp/wrf_gpu2_gpu.lock",
-     "GPUWRF_GPU_LOCK_LABEL": "evidence-f521bba064",
+     "GPUWRF_GPU_LOCK_LABEL": "b-rad",
      "GPUWRF_BENCH_FLAGS_ENV": ""
     }
    },
    "extra24h": {
-    "receipt": "~/wrf_validation/run-evidence/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
+    "receipt": "~/wrf_gpu2_lanes/integrate/FINALb/bench/finalb_s1/extra24h/run/receipt.json",
     "rc": 0,
     "end_reason": "completed",
     "t_end_s": 99.013,
@@ -493,10 +493,10 @@
     "host_vmhwm_kb": 4947576,
     "errors": [],
     "env": {
-     "GPUWRF_XLA_AUTOTUNE_CACHE_DIR": "~/wrf_validation/run-evidence/FINALb/cache/7a353f10ac1fc49f111a8f3504f12e12a7a16643/autotune",
+     "GPUWRF_XLA_AUTOTUNE_CACHE_DIR": "~/wrf_gpu2_lanes/integrate/FINALb/cache/7a353f10ac1fc49f111a8f3504f12e12a7a16643/autotune",
      "GPUWRF_NEST_PERF_TIMERS": "1",
      "XLA_PYTHON_CLIENT_MEM_FRACTION": "0.25",
-     "GPUWRF_JAX_CACHE_DIR": "~/wrf_validation/run-evidence/FINALb/bench/cache/7a353f10ac1f",
+     "GPUWRF_JAX_CACHE_DIR": "~/wrf_gpu2_lanes/integrate/FINALb/bench/cache/7a353f10ac1f",
      "GPUWRF_GPU_LOCK_FD": "9",
      "GPUWRF_GPU_LOCK_HELD": "1",
      "XLA_PYTHON_CLIENT_PREALLOCATE": "true",
@@ -507,7 +507,7 @@
      "GPUWRF_GPU_LOCK_TOKEN": "gpuwrf-lock-1213874-25202-1791107306502458570",
      "GPUWRF_GPU_LOCK_HOLDER_FILE": "/tmp/wrf_gpu2_gpu.lock.holder",
      "GPUWRF_GPU_LOCK_FILE": "/tmp/wrf_gpu2_gpu.lock",
-     "GPUWRF_GPU_LOCK_LABEL": "evidence-f521bba064",
+     "GPUWRF_GPU_LOCK_LABEL": "b-rad",
      "GPUWRF_BENCH_FLAGS_ENV": ""
     }
    }
@@ -528,7 +528,7 @@
   },
   "env": {
    "python": "3.13.11",
-   "host": "user-reference_host",
+   "host": "user-battlestation",
    "jax": "0.10.0"
   },
   "census_manifests": {},

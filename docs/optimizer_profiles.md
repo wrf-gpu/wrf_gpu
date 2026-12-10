@@ -71,7 +71,7 @@ logical uncompressed column values, not physical NetCDF/HDF5 chunk IO.
   is excluded. The profile, RMS and maximum absolute residual are reported.
   The original WRF residual is nonzero; there is **no invented zero-closure
   tolerance**. The existing pristine day/night residuals span maximum absolute
-  0.0004031–0.013866 m²/s³ ([existing evidence](../proofs/evidence_7cfdd8498c/BUDGET.md)).
+  0.0004031–0.013866 m²/s³ (existing evidence).
 - `pbl_water_tendency` integrates RQVBLTEN+RQCBLTEN+RQIBLTEN in kg/m²/s.
   `pbl_radiation_sensible_energy_tendency` integrates Cp·Exner times
   RTHBLTEN+RTHRATLW+RTHRATSW in W/m². These are **partial, instantaneous held

@@ -8,18 +8,50 @@
       "path": "data/fixtures/thompson-tables-v1.npz",
       "checksum_sha256": "a76b0f28e8b910df0a5dde529f02460b5e7a3ea92d9e543f673c43e2a5b02f9f",
       "bytes": 29429841,
-      "vendored": true,
+      "vendored": false,
       "consumed_by": [
         "src/gpuwrf/physics/thompson_tables.py (load_thompson_tables -> THOMPSON_TABLES)",
-        "proofs/b1/coupled_moist_smoke.py",
-        "proofs/v090/thompson_savepoint_parity.py",
         "tests/test_m5_thompson_tier1.py",
         "tests/test_m5_thompson_constants.py (pins this exact sha256)"
       ],
       "pinned_in": "fixtures/manifests/analytic-thompson-column-v1.yaml",
       "pin_verified": true,
-      "rebuild_cmd": "JAX_PLATFORMS=cpu WRF_PRISTINE_ROOT=/path/to/WRF python3 scripts/extract_thompson_tables.py",
-      "rebuild_notes": "Compiles a tiny Fortran harness against the UNMODIFIED pristine WRF module_mp_thompson.F, dumps the freezeH2O / qr_acr_qg / qr_acr_qs / collision-efficiency lookup tables, and packs them into the .npz. Requires gfortran + a WRF checkout. The 29 MB binary is vendored in this repo so an outsider does NOT need to rebuild it; rebuild is only for provenance regeneration. This is the asset the v0.11 critique flagged as the FULL-collection blocker (it was excluded from the v0.0.1 public push)."
+      "rebuild_cmd": "JAX_PLATFORMS=cpu GPUWRF_WRF_ROOT=/path/to/WRF python3 scripts/extract_thompson_tables.py",
+      "rebuild_notes": "Pinned >10 MiB release asset (29,429,841 B, registered in src/gpuwrf/assets_manifest.json) not vendored in the public git tree. Fetch from repo root with `PYTHONPATH=\"$PWD/src\" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz` (or set GPUWRF_TABLES_DIR); Tier 0 of scripts/verify_reproducibility.sh verifies exact byte size and sha256 from the official gpuwrf.assets cache path and fails closed if absent. Rebuild from pristine WRF module_mp_thompson.F only for provenance regeneration.",
+      "release_asset": "thompson-tables-v1.npz",
+      "fetch_cmd": "PYTHONPATH=\"$PWD/src\" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz"
+    },
+    {
+      "name": "thompson-cold-collection-v1",
+      "path": "data/fixtures/thompson-cold-collection-v1.npz",
+      "checksum_sha256": "d1be99b9cdf4e124c025730bedc33c7c3dd80e08e469b443564927904062b83e",
+      "bytes": 73629141,
+      "vendored": false,
+      "release_asset": "thompson-cold-collection-v1.npz",
+      "fetch_cmd": "PYTHONPATH=\"$PWD/src\" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz",
+      "consumed_by": [
+        "src/gpuwrf/physics/thompson_tables.py (load_cold_collection_tables -> COLD_COLLECTION_TABLES)",
+        "tests/test_m5_thompson_tier1.py"
+      ],
+      "pinned_in": "src/gpuwrf/assets_manifest.json",
+      "pin_verified": true,
+      "rebuild_notes": "Pinned >10 MiB release asset (73,629,141 B, registered in src/gpuwrf/assets_manifest.json) required by mp_physics=8 cold-collection paths in Tier 1/2. Fetch from repo root with `PYTHONPATH=\"$PWD/src\" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz` (or set GPUWRF_TABLES_DIR); Tier 0 fails closed if absent."
+    },
+    {
+      "name": "thompson-mixed-phase-v1",
+      "path": "data/fixtures/thompson-mixed-phase-v1.npz",
+      "checksum_sha256": "d283aa9f0df70e360a5a566d2652830cf3616595de498d97bc8974ab714a39a2",
+      "bytes": 11865963,
+      "vendored": false,
+      "release_asset": "thompson-mixed-phase-v1.npz",
+      "fetch_cmd": "PYTHONPATH=\"$PWD/src\" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz",
+      "consumed_by": [
+        "src/gpuwrf/physics/thompson_tables.py (load_mixed_phase_tables -> MIXED_PHASE_TABLES)",
+        "proofs/b1/coupled_moist_smoke.py"
+      ],
+      "pinned_in": "src/gpuwrf/assets_manifest.json",
+      "pin_verified": true,
+      "rebuild_notes": "Pinned >10 MiB release asset (11,865,963 B, registered in src/gpuwrf/assets_manifest.json) required by coupled mp_physics=8 moist-column tests (proofs/b1/coupled_moist_smoke.py). Fetch from repo root with `PYTHONPATH=\"$PWD/src\" python3 -m gpuwrf.assets fetch data/fixtures/thompson-tables-v1.npz data/fixtures/thompson-cold-collection-v1.npz data/fixtures/thompson-mixed-phase-v1.npz` (or set GPUWRF_TABLES_DIR); Tier 0 fails closed if absent."
     },
     {
       "name": "rrtmg-tables-v1",
@@ -51,16 +83,16 @@
       "pin_verified": true
     },
     {
-      "name": "evidence-9810c01210-c06-tiedtke-rows-v1",
+      "name": "t-cfix-cu-c06-tiedtke-rows-v1",
       "path": "proofs/evidence_9810c01210/c06_tiedtke/c06_tiedtke_rows.npz",
       "checksum_sha256": "95ca642f31cbc6f464b1a2bea171717d3c3766a563ea7e9ab999e08b731e4dda",
       "bytes": 782519,
       "vendored": true,
       "consumed_by": [
-        "tests/test_evidence_9810c01210_tiedtke_c06_rows.py (pins this exact sha256)",
+        "tests/test_t_cfix_cu_tiedtke_c06_rows.py (pins this exact sha256)",
         "proofs/evidence_9810c01210/c06_tiedtke/mutants.py"
       ],
-      "pinned_in": "tests/test_evidence_9810c01210_tiedtke_c06_rows.py",
+      "pinned_in": "tests/test_t_cfix_cu_tiedtke_c06_rows.py",
       "pin_verified": true,
       "rebuild_cmd": "bash proofs/evidence_9810c01210/c06_tiedtke/build.sh BUILD && python3 proofs/evidence_9810c01210/c06_tiedtke/phyprep_from_restart.py RUN OUT BUILD && python3 proofs/evidence_9810c01210/c06_tiedtke/build_fixture.py OUT/phyprep.npz BUILD WORK proofs/evidence_9810c01210/c06_tiedtke/c06_tiedtke_rows.npz",
       "rebuild_notes": "Real c06 cu6 Tiedtke oracle rows: WRF phy_prep (REAL4) of a private pristine serial c06 wrf.exe restart at 2023-01-15_15:00 (RUN = that run dir; provenance proofs/evidence_9810c01210/c06_tiedtke/pristine_run/) + outputs of the UNMODIFIED module_cu_tiedtke.F called per tile row and per column. Needs gfortran + a WRF checkout + the c06 composite inputs to rebuild; vendored (783 KB) so tests need neither."

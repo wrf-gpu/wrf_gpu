@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gpuwrf"
-version = "0.6.1"
+version = "0.6.2"
 description = "A GPU-native WRF-compatible regional NWP model (JAX dynamical core + physics)"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 classifiers = ["License :: OSI Approved :: MIT License"]
 # Core runtime deps actually imported on the operational path
@@ -81,7 +81,7 @@ where = ["src"]
 "gpuwrf.runtime" = ["runtime_file_readers.json"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "evals/agentos"]
+testpaths = ["tests"]
 pythonpath = ["src"]
 markers = [
     "heavy: CPU tests exceeding the default 6 GiB RAM slot; opt in with --run-heavy (fresh 24G singletons).",

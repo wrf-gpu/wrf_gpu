@@ -45,7 +45,7 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = PACKAGE_DIR.parents[1]
 BUNDLED_DIR = PACKAGE_DIR / "_bundled"
 MANIFEST_PATH = PACKAGE_DIR / "assets_manifest.json"
-DEFAULT_URL = "https://github.com/wrf-gpu/wrf_gpu/releases/download/v{version}/{asset}"
+DEFAULT_URL = "https://github.com/science-to-gpu/wrf_gpu/releases/download/v{version}/{asset}"
 _CHUNK = 1 << 20
 
 

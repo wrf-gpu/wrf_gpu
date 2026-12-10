@@ -52,7 +52,7 @@ one version are deterministic. Deterministic and identically perturbed dense che
 use `rtol=2e-11, atol=2e-12` in float64 across both aspect ratios, rank-deficient
 ensembles, diagonal/dense/block errors, tempering and TEKI.
 
-Reproduce CPU-only algebra scaling with `proofs/evidence_7b1100bc10/scaling.py`, once per
+Reproduce CPU-only algebra scaling with `proofs/v45_ekialg/scaling.py`, once per
 fresh process and matrix shape. It reports median update wall time and Linux peak
 RSS including input construction and imports. Synthetic algebra measurements are
 not forecast timings or scientific cloud-skill evidence.
@@ -80,4 +80,4 @@ for both covariance structures. One old dense float64 matrix at that observation
 count alone would require 5,080,320,000 bytes [calculated]. At 100,800 observations,
 peak RSS remains below 538 MB. Timing at that size varied substantially
 (0.95–1.71 s across the diagonal/block samples); do not extrapolate throughput.
-Raw measurements: `proofs/evidence_7b1100bc10/receipts/SCALING.json`.
+Raw measurements: `proofs/v45_ekialg/receipts/SCALING.json`.

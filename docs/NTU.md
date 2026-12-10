@@ -36,7 +36,7 @@ compiled-program cache key.
 Original WRF has material initialization and timestep scratch sensitivity,
 and a negative cube-root intermediate that its existing zero maximum
 discards. These behaviors and the unchanged source witnesses are documented
-in [the upstream bug record](../proofs/evidence_d4647f4d81/UPSTREAM_WRF_BUGS.md). Because of
+in the upstream bug record. Because of
 them, original WRF results can depend on uninitialized memory; the reference
 uses zero-initialized scratch memory, and no new clipping operator was added.
 
@@ -61,7 +61,7 @@ The compiled CPU Pallas public-output run has zero nonfinite values over all
 reference runs; these are recorded as deviations.
 The maximum mass-field excess is 8.43e-9 kg/kg, the theta excess is
 1.22e-4 K and the RAINNC excess is 1.49e-8 mm. All values and limits are in
-[the reproducible deviation record](../proofs/evidence_d4647f4d81/COMPILED_DEVIATIONS.json).
+the reproducible deviation record.
 The original WRF compiler spread itself is large in some particle fields.
 
 The timings of this CPU run are not usable because the machine was suspended
@@ -77,7 +77,7 @@ A separate CPU caller test also passes: one 4x4x24
 NTU call, including all adaptive microsteps, took 4.49 seconds to lower,
 79.83 seconds to compile at LLVM opt0, and 11.48 seconds to execute.
 Process peak memory was 6.87 GiB (zero swaps).
-[The record](../proofs/evidence_d4647f4d81/CPU_COMPILATION.json) lists the exact source
+The record lists the exact source
 and settings. Timesteps, sedimentation substeps, columns and levels are not
 Python-unrolled. The large shared physics graph has a substantial CPU
 compiler cost; this result does not predict GPU compiler memory or speed.
@@ -91,6 +91,6 @@ The original WRF sixth-order diffusion reproduces this behavior on the same
 full-grid inputs. It is not rounding noise, and no new clipping was added.
 This is a known issue for this case; the [known-issue entry](../KNOWN_ISSUES.md#ntu56-development-case-scoped-f2-source-diffusion-undershoots)
 records the measured scope (`diff_6th_opt=2`, dt=18 s, CCNTY=2, legacy code path).
-The [qualification record](../proofs/evidence_d4647f4d81/QUALIFICATION.json) keeps the
+The qualification record keeps the
 failed rounding test. GPU speed and memory use have not been measured, and
 this finding does not cover other cases.

@@ -76,5 +76,5 @@ are restart-only in the WRF Registry; request them in `iofields_filename`:
 Compare at matching call and output times, and include daytime plumes as well
 as cloudy or stable nights. The proof table, per-column Dtke and PBL-rate
 conditioning floors, ENT initializer deletion test and measured CPU costs are
-in the [evidence report](../proofs/evidence_7cfdd8498c/BUDGET.md). These floors do not
+in the evidence report. These floors do not
 relax any physical-field byte-identity requirement.

@@ -15,8 +15,8 @@
   "timing_method": "first-publication polling (1 s); includes output; excludes first forecast hour",
   "tree": "dead7d004",
   "theme": "dark",
-  "out": "<USER_HOME>/wrf_validation/release-evidence/RD34/plots/b200_dark.png",
-  "json": "<USER_HOME>/wrf_validation/release-evidence/RD34/plots/b200.json"
+  "out": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/plots/b200_dark.png",
+  "json": "<USER_HOME>/wrf_gpu2_lanes/release-docs/RD34/plots/b200.json"
  },
  "old_version": {
   "b200_s_per_fch": {
